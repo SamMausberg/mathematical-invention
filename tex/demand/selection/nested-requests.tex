@@ -1,0 +1,98 @@
+\section{Several nested families of requests}\label{sec:nested-demand}
+
+Let \(K=2^k\). On each of a chain of spaces
+\(U_1\subset\cdots\subset U_h\), \(\dim U_1\ge k\),
+give all nonzero forms weight \(c_i>0\), adding weights
+on overlaps. Add demands \(\lambda_b>0\) on any set
+\(E\) of nonzero forms. For \(J\subseteq E\) put
+\(L_J=\operatorname{span}J\) and
+\(r_i(J)=\dim L_J-\dim(L_J\cap U_i)\).
+
+\begin{theorem}[\leanref{Demand/Selection/OptimalIntersection}{55}{Affordable maxima}]\label{sel:flag}
+The saving divided by \(n\) is bounded by
+\[
+ \max_{J\subseteq E}\Phi(J),\qquad
+ \Phi(J)=\sum_i c_i(2^{k-r_i(J)}-1)+\sum_{b\in J}\lambda_b .
+\]
+Equality is attainable exactly when some maximizing
+\(J\) has rank at most \(k\), in particular whenever
+\(E\) does. In that case the maximal common answer is
+the restriction of the total to the intersection of
+all maximizing \(k\)-spaces. Every optimal record has
+affine one-slot cells with maximizing spaces of constant
+forms.
+\end{theorem}
+\begin{proof}
+In a largest class, at each nonempty slice take \(J\)
+to be the extras whose readers skip the slot.
+The choice is constant on the slice and \(L_J\) consists
+of forms constant there. Squared Fourier coefficients
+are constant on its cosets. Each meets \(U_i\) in at most
+the fraction \(2^{-r_i(J)}\). Hence the mass on nonzero
+inside forms is at most \(2^{-r_i(J)}u-u^2\).
+Write \(\mathbb E_*\) for expectation at a uniform slot
+and uniform word of this class. Lemma~\ref{sel:slice}
+gives
+\[
+ \frac1n\sum_{b\in U_i\setminus\{0\}}s_b
+     \le p^{-1}\mathbb E_*2^{-r_i(J)}-1,\qquad
+ s_b/n\le\Pr_*(b\in J)\quad(b\in E).
+\]
+Use \(1/p\le K\) and sum. Equality forces \(p=1/K\)
+and \(\mathbb E u^2=p^2\) at every slot. This applies
+to every class since all then have maximal density.
+Every slice therefore has size \(|V|/K\), so \(J\)
+has rank at most \(k\) and must maximize.
+
+Conversely extend an affordable maximizing \(L_J\)
+to dimension \(k\) by adjoining independent elements
+from \(U_1\) modulo \(L_J\). The intersection dimension
+with every \(U_i\) is then \(k-r_i(J)\). This attains
+the bound. In any optimum the space of forms constant on
+a slice now has dimension at most \(k\). Its weight bounds
+the total demand skipping that slot. On every word the
+average skipped demand is at least the optimum per slot.
+Thus each space maximizes, every positive member skips
+and all counted savings are exact. Dimension below \(k\)
+would allow strict improvement inside \(U_1\). Hence
+the cells are affine.
+
+For the common answer, \(\Phi\) is supermodular.
+Indeed \(r_i\) is rank modulo \(U_i\), hence submodular
+by the dimension formula. The increment of \(2^{-r_i}\)
+on adding a form is zero or \(-2^{-r_i-1}\), nondecreasing
+under enlarging the set. Thus the intersection \(J_0\)
+of all maximizers also maximizes. It is affordable and
+its members skip everywhere. Every maximizing space \(P\)
+contains \(J_0\). Indeed \(J=E\cap P\) must maximize
+since \(\dim(P\cap U_i)\le k-r_i(J)\).
+In particular the common intersection lies in the completion
+of \(L_{J_0}\) inside \(L_{J_0}+U_1\). Subtract a form
+in \(L_{J_0}\) from any common form to leave a common
+form in \(U_1\). That remainder has positive weight if
+nonzero, hence skips everywhere by the local result.
+The kernel argument proves maximality.
+\end{proof}
+
+\begin{corollary}[One outside answer]\label{sel:outside}
+For unit demand in one \(D\)-space, \(D\ge k\), and
+weight \(w\) on one outside direction, the minimum cost is
+\[
+              n\min(2^D-K+w,\ 2^D-K/2).
+\]
+Below \(K/2\) every optimum requires all slots on some
+input for the outside form. Above it every optimum
+retains that answer. Below the threshold all local
+constant spaces lie in the inside space. Both menu choices win at equality.
+\end{corollary}
+\begin{proof}
+Take the empty set or the outside singleton. Strictly
+off the tie, equality forces the corresponding skip
+decision at every slot. At zero weight use the local
+space conclusion with no extras. Indeed only spaces
+inside can maximize below threshold. The price alone
+asserts no statistical independence. This proves the
+four-bit forecast \(n\min(4+w,6)\) at \(D=3,\ K=4\).
+\end{proof}
+
+For arbitrary demand at \(k=3\) see Theorem~\ref{counts:price}.

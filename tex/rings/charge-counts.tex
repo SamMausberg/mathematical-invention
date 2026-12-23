@@ -1,0 +1,109 @@
+\section{Counting charges}\label{sec:accounts}
+
+\begin{lemma}[Forests count charges exactly]\label{ring:forests}
+For any finite directed multigraph the number of departure
+minus arrival vectors of subsets equals the number of forests
+of the undirected multigraph, retaining multiplicities.
+On \(b\) vertices with minimum degree at least \(c b\),
+\(c>0\) fixed, multiplicity at most two and no loops, this
+number is at least
+\(\exp(-O_c(\log^2 b))\prod_v\deg(v)\).
+\end{lemma}
+\begin{proof}
+Delete one nonloop arc of column \(e_x-e_y\).
+On each occupied line parallel to this column the remaining
+attainable vectors form an integer interval. Indeed take two
+selections differing in charge by a positive multiple of the
+column. Orient additions forward and removals backward.
+The difference graph has a directed path from \(x\) to \(y\)
+since otherwise the reachable set has positive net outflow
+and no exit. Toggle the path to advance one unit. Thus putting
+the arc back adds exactly one vector per occupied line.
+Contracting \(x,y\) sums their entries and identifies exactly
+those lines. This gives deletion plus contraction as for
+forests. Loops affect neither count and both start at one.
+
+Independently point along one uniform incident edge at each
+vertex. The expected number of cycles of length \(j\) is
+at most \(2/(cj)\). From any start the chance of first closing
+there on step \(j\) is at most \(2/(cb)\), and each cycle
+has \(j\) starts. At least half the choices have \(O_c(\log b)\)
+cycles. Delete one pointer per cycle, obtaining a forest.
+The list of deleted pointers identifies the roots by their
+tails, hence recovers all orientations. There are only
+\(\exp(O_c(\log^2 b))\) lists.
+\end{proof}
+
+\begin{lemma}[Compatible dense charges]\label{ring:dense}
+Take a fixed number of classes of size \(l+o(n)\), \(l=\Theta(n)\).
+Across the required class pairs suppose every vertex is missing
+\(o(n)\) double edges. On each class of size \(p\) there is
+a symmetric family of zero-total vectors of log size
+\(p\log(2l)-o(n)\), including zero. On opposite sides of
+any available complete arrangement of class pairs, any
+independent choices are realized by a connected selection.
+Either side may comprise several classes.
+\end{lemma}
+\begin{proof}
+First reserve a connected spanning graph in the available
+double edges, taking both directions. For a bipartite graph
+of linear side sizes missing \(o(n)\) neighbors per vertex,
+choose \(\lceil\sqrt n\rceil\) centers per side so that every
+opposite vertex sees more than half. At missing fraction
+\(\eta=o(1)\) the chance of missing half of \(b\) sampled
+centers is at most \(2^b\eta^{b/2}\). Join centers by all
+available edges and attach others to least loaded adjacent
+centers. Common neighbors give connectivity and maximum
+degree is \(O(\sqrt n)\).
+
+Choose \(H=(1-o(1))l\) with slack specified below. Among
+independent uniform integers in \([-H,H]\) on a class,
+sum zero has probability at least \(1/(2pH+1)\).
+Symmetric unimodality persists under interval convolution
+by differences of sliding sums. Except with probability
+\(\exp(-\Omega(\sqrt n))\) all empirical cumulative frequencies
+deviate by at most \(n^{-1/4}\), by the exponential moment
+bound for indicators and a union bound over thresholds.
+Indeed for a centered indicator the moment at \(|w|\le1\)
+is at most \(\exp(2w^2)\) by expansion. Keep both properties
+and adjoin zero. For any \(a\) coordinates the magnitude of their sum is at most
+\[
+             (1+O(n^{-1/4})) H a(1-a/p).
+\]
+For \(a\le p/2\) sum the upper order statistics bounded by
+\(H(1-2(j-1)/p+O(n^{-1/4}))+O(1)\), and use symmetry.
+For larger \(a\) take complements. The bound persists on
+unions by \(\sum a_i^2/p_i\ge(\sum a_i)^2/\sum p_i\).
+
+Now let the two total sizes be \(p,q\). Choose the slack so
+the bound on a cut taking \(a,b\) points is at most
+\[
+ (1-\delta)\big(q a(1-a/p)+p b(1-b/q)\big)
+   \le(1-\delta)(qa+pb-2ab),
+\]
+where \(\delta=o(1)\) dominates the remaining missing fraction
+including reserves. The difference of the brackets is a square.
+The last bracket is the full cut size, at least a constant
+times \(n\) times the smaller cut side, by
+\(x+y-2xy\ge\min(x+y,2-x-y)/2\) on the unit square.
+Apply Lemma~\ref{clique:flow}.
+\end{proof}
+
+\begin{lemma}[Balancing in bundles]\label{ring:bundles}
+Partition terminals into one or two nonempty bundles, each
+of total charge zero. Suppose each misses at most \(d\)
+double edges to a separate set of helpers, and the largest
+absolute entry is \(B\). With more than \(2d+2B\) helpers
+for balance and more than \(2d\) for connection per bundle,
+disjoint throughout, there is a cancelling selection joining
+each bundle separately, activating even singletons.
+\end{lemma}
+\begin{proof}
+Pair positive and negative units in each bundle and route
+from negative to positive through a common balance helper.
+Avoid previously used pairs at either endpoint, excluding
+at most \(2B\) more helpers. Connect each terminal to a
+fixed one through common connection helpers, taking both
+directions of the union. For a singleton take a reciprocal
+pair. No other component is active.
+\end{proof}

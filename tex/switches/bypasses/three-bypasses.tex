@@ -1,0 +1,77 @@
+\section{Three bypass requests}\label{sec:triples}
+
+Return to \S\ref{sec:switches} with a finite nonabelian
+group, \(q\) record values and \(n\ge3\). Put
+\(N=n+1,\ b_i=\min(i,N-i)\) and symmetrize
+\[
+ d_{ij}=\min(N-i,N-j+i,j)\quad(i<j),\qquad d_{ii}=0 .
+\]
+By Lemma~\ref{switch:pair}, \(t_i+t_j\ge d_{ij}\).
+In particular \(t_j(F_i)=d_{ij}\) by reading outside
+a longest stretch avoiding both and cancelling in \(F_i\).
+Also \(t_i(H)=b_i\) by the fixed-product variation of
+Theorem~\ref{switch:mean}.
+
+Call a word admissible for \(i,j\) if in \(L,a,M,b,R\)
+the images of \(a,MbM^{-1}\) in \(Q=G/Z(G)\) are
+distinct and nonidentity. When both prices are below
+\(n-1\), their actual paths jointly read both distinguished
+positions and all common unread slots lie in one stretch.
+Indeed the proof of Lemma~\ref{switch:pair} applies with
+arbitrary backgrounds. For the outer two free stretches
+hold \(F_i\) fixed and vary
+\(F_j=L(aMb^{-1}M^{-1})L^{-1}F_i\).
+Two free letters giving noncentral discrepancy allow
+either answer to be fixed while changing the other.
+
+\begin{theorem}[Three distances]\label{switch:three}
+For \(i<j<k\) the least sum \(t_i+t_j+t_k\) is the
+sum \(S\) of the two smallest pair distances.
+\end{theorem}
+\begin{proof}
+Store the answer at their common endpoint.
+We have \(S\le d_{ij}+d_{jk}\le N\), and
+\(S\le b_i+b_j+b_k\) since \(d_{ik}\le b_i+b_k\)
+and one adjacent distance is at most \(b_j\).
+A price \(n-1\) suffices for the lower bound by the
+remaining pair.
+
+Set only the three letters \(A,B,C\) possibly nonidentity
+and require admissibility of all three pairs. Write
+\(a,b,c,d\) for the four gap lengths, \(U_{ij}\) for
+pairwise common unread sets and \(T\) for the triple
+intersection. Counting probes with multiplicity gives
+at least \(2n-\sum |U_{ij}|+|T|\), summing over pairs,
+by checking each position.
+
+A point in \(T\) lies in an ordinary gap. In the first,
+\(U_{ij},U_{ik}\) are both confined there and meet in
+\(T\), while \(U_{jk}\) lies before \(j\). The bound is
+at least \((n-a)+(n-a-b-1)\ge d_{ij}+d_{jk}\).
+In the second, \(U_{ij}\) lies there, \(U_{ik}\) between
+\(i,k\), and \(U_{jk}\) before \(j\). The subtracted
+count net of \(T\) is at most \(2b+a+c+2\).
+The bound becomes
+\((a+1)+(c+d+2)+(d+1)\ge b_i+b_j+b_k\).
+Reverse for the other gaps.
+
+A strict improvement would thus force on every admissible
+word exactly \(n\) probes, one per position. Each reader
+must then read its own distinguished letter and neither
+of the others. Choose two admissible triples
+\((A,B,C),(A,B',C')\) with \(BC=B'C'\) and
+\(BB'\ne B'B\). Use the symbol at the first.
+By Lemma~\ref{switch:classes} the path of \(i\) puts
+the second in that class. The path of \(k\) at the first
+also puts \((ABB'^{-1},B',C)\) in it. This third word
+need not be admissible. The path of \(j\) at the second
+requires \(ABB'^{-1}C=AC'=AB'^{-1}BC\), impossible.
+
+To make these choices take noncommuting \(B,B'\) with
+images \(u,v\). For \(|Q|\ge6\) choose
+\(f\notin\{u,u^2,v,v^2\}\) and
+\(g\notin\{1,u,v,fu^{-1},fv^{-1}\}\). For the only
+smaller noncyclic possibility, order four, take \(f=g\)
+the third nonidentity element. Lift to \(E,A\)
+respectively and take \(C=B^{-1}E,\ C'=B'^{-1}E\).
+\end{proof}

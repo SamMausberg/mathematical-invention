@@ -1,0 +1,63 @@
+\section{Memory for translated queries}\label{sec:reuse}
+
+\begin{lemma}[\leanref{Information/Observations/CoordinateShifts}{63}{Coordinate shifts}]\label{reuse:coordinates}
+For \(x,y\in\mathbb F_2^r\) and \(w\in\mathbb F_2\) put
+\(h(x,y,w)=w+x^\top y\). The value of \(h\) and its values after
+flipping each of the \(2r\) coordinates of \(x,y\) separately determine
+\((x,y,w)\).
+\end{lemma}
+\begin{proof}
+The differences give \(y_i\) and \(x_i\), respectively.
+Subtract \(x^\top y\) to recover \(w\).
+\end{proof}
+
+Let \(r\ge1\), \(m=2r+2\), \(G=(\mathbb Z/4)^m\) and
+\(T=G/2G\). Write \(\bar b=b+2G\) and \(d(\bar b)=2b\).
+For \(t=(s,x,y,w)\in T\) with \(s,w\) single bits and \(x,y\)
+of length \(r\), put
+\[
+ e=(1,0,0,0),\qquad h_0(t)=w,\qquad h_1(t)=w+x^\top y .
+\]
+For \(h=h_0,h_1\) and independent uniform \(a,b,c\in G\), define
+\[
+ J=a+c+d(\bar b+e h(\bar b)),\qquad R=(\bar a,\bar c,J),
+ \qquad U=a+2b+c.
+\]
+
+\begin{theorem}\label{reuse:memory}
+The nine variables
+\[
+ a,\ b,\ c,\ a+b,\ a+c,\ b+c,\ a+b+c,\ R,\ U
+\]
+have the same entropy vector for both choices of \(h\).
+The laws of \((R,U)\) agree and \(H(U\mid R)=1\) bit.
+
+An encoder observing \((a,b,c)\) sends one message \(M\). Given \(M,R\)
+and any \(q\in T\), a decoder must return \(J+d(e)h(\bar b+q)\)
+exactly. The minima of \(\log_2|\operatorname{supp}M|\) and
+\(H(M\mid R)\) both equal \(1\) for \(h_0\) and \(2r+1\) for \(h_1\).
+\end{theorem}
+\begin{proof}
+The map \(t\mapsto t+eh(t)\) is an involution. Conditional on
+\(t=\bar b,\bar a,\bar c\), the sum \(J\) is uniform in the prescribed
+coset. Thus \(t\) is uniform independently of \(R\), and
+\(U=J+d(e)h(t)\). Both functions are balanced.
+
+Only subsets containing \(R\) need comparison. If the selected sums
+among the first seven include one involving \(b\), their residues and
+\(R\) determine \(t\). The same holds if they determine \(a+c\).
+Given \(R,t\), the lifts \(a,b\) are independent uniform on their
+cosets and \(c\) follows from \(J\). Variations of those lifts by
+\(\xi,\eta\in 2G\) change the seven entries by
+\[
+ (\xi,\eta,-\xi,\xi+\eta,0,\eta-\xi,\eta).
+\]
+Each projected image size is independent of \(h\). In every remaining
+case at most one of \(a,c\) is selected, uniform on its coset
+independently of \(t\) given \(R\).
+
+For \(h_0\) the answers determine and require only \(w\) beyond \(R\).
+For \(h_1\) they determine \((x,y,w)\) by Lemma~\ref{reuse:coordinates},
+and these bits suffice. Each required vector is uniform independently
+of \(R\).
+\end{proof}

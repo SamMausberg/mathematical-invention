@@ -1,0 +1,316 @@
+\section{Polynomial weights and rational recurrences}\label{sec:growth}
+
+Use \(T,X,\Delta\) from Section~\ref{sec:harmonics}.
+Fix \(0\ne P\in\mathbb Q[x]\) without positive integer roots. Put
+\[
+ F=T P(X)\Delta,\qquad G=F^{-1}=T P(X)^{-1}\Delta .
+\]
+Let \(V_w\) consist of columns obtained from \(n\mathbb Q[n]\)
+by a fixed finite expression in \(X,F,G\) and rational linear
+combinations, with at most \(w\) applications of \(G\) on any branch.
+Write \(D_w=\Delta V_w\). On summands the variable \(x\) acts by
+multiplication by the index.
+
+Group the roots of \(P\) by differences in \(\mathbb Z\).
+For each group \(O\) let \(m_O\) be its largest multiplicity. Set
+\[
+ d=\deg P,\qquad c=\sum_O m_O,\qquad b=1+c .
+\]
+Define a monic polynomial \(B\) as follows. For each \(O\) and
+\(1\le h\le m_O\), take the first and last roots of multiplicity
+at least \(h\), ordered by integer differences. Include a factor
+\(x-\alpha\) at every site between them in steps of one, including
+both endpoints. Multiply all these factors. The result is rational
+by Galois invariance and has no positive integer root.
+
+Work in a splitting field \(K\) of \(P\). Write
+\[
+ Sf(n)=\sum_{1\le i<n} f(i),\qquad Ef(n)=f(n+1),\qquad
+ \partial=E-1,\qquad R_k=B^{-k}K[x].
+\]
+Choose the first root \(\rho_O\) of multiplicity \(m_O\) in \(O\).
+Use letters \(a=(x-\rho_O)^{-j}\) of weight
+\(\nu(a)=\lceil j/m_O\rceil\), \(j\ge1\).
+Weights add under concatenation. Define
+\(U_\varnothing=1,\ U_{va}=S(aU_v)\).
+
+\begin{lemma}[Rational differences]\label{growth:poles}
+Every \(f\in R_k\) can be written
+\[
+ f=\partial h+\sum_{\nu(a)\le k}\lambda_a a,\qquad
+ h,Eh\in R_k,\quad \lambda_a\in K .
+\]
+The \(\lambda_a\) are the sums of the corresponding partial fraction
+coefficients at that order over the integer translates of the pole.
+The \(U_v\) are linearly independent over \(K(n)\) on every tail.
+\end{lemma}
+\begin{proof}
+A rational difference has zero coefficient sums, by translation
+of partial fractions. For this criterion see Chen and Singer,
+\href{https://arxiv.org/pdf/1203.4200v1}{Proposition~2.5}.
+For \(k>0\) the sites available at order \(j\) in \(R_k\) form the
+interval for \(h=\lceil j/k\rceil\) in the construction of \(B\),
+or are absent. Each nonempty interval contains \(\rho_O\).
+The identity
+\[
+ \partial(x-\alpha)^{-j}=(x-\alpha+1)^{-j}-(x-\alpha)^{-j}
+\]
+moves the pole one step within the interval, keeping both terms
+there. Move all poles to their representatives. Polynomial terms
+are differences by leading degrees, also covering \(k=0\).
+
+In a nontrivial relation minimize the maximum word length, then
+the number of words of that length. The maximum is positive.
+Normalize one longest coefficient to one and subtract the relation
+from its shift. Since \(\partial U_{va}=aU_v\), minimality forces
+all resulting coefficients to vanish. Thus the longest coefficients
+are periodic rational functions, hence constants. For each prefix
+\(v\) one letter shorter the coefficient equation reads
+\(\partial r_v+\sum_a r_{va}a=0\), with absent coefficients zero.
+The pole sums force every \(r_{va}=0\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Successive quotients]\label{growth:quotients}
+For \(w\ge0\),
+\[
+ K\otimes_{\mathbb Q}D_w=
+ \bigoplus_{\nu(v)\le w} R_{w-\nu(v)}U_v .
+\]
+Each \(D_w\) is a free \(\mathbb Q[x]\)-module of rank \(b^w\).
+Moreover
+\[
+ \dim_{\mathbb Q}V_w/FV_w
+   =\dim_{\mathbb Q}GV_w/V_w=d b^w .
+\]
+On every finite table the corresponding quotients vanish.
+For \(w\ge1\),
+\[
+ D_w/D_{w-1}\simeq
+ \mathbb Q[x]^{\,c b^{w-1}}\oplus
+ \bigl(\mathbb Q[x]/(B)\bigr)^{\,b^{w-1}} .
+\]
+In particular \(P=x\) gives the dimension in
+Theorem~\ref{harmonics:doubling}. For \(P=x^d\) and
+\(P=x(x+1)\cdots(x+d-1)\), \(d\ge1\), the two dimensions of
+\(V_w/FV_w\) are \(d(d+1)^w\) and \(d\,2^w\), respectively.
+\end{theorem}
+\begin{proof}
+In summand coordinates the three operators become \(Y=X+S\),
+\(P(X)\) and \(P(X)^{-1}\), respectively. First \(D_0=\mathbb Q[x]\).
+If \(D_{w-1}\) is stable under \(X\), so is \(H=P^{-1}D_{w-1}\),
+which contains \(D_{w-1}\). Counting intermediate indices gives
+\[
+ [X,S]=S+S^2,\qquad
+ YS^k f=S^k Xf+k S^k f+(k+1)S^{k+1}f .
+\]
+For \(f\in H\) the second identity puts every \(S^k f\) in \(D_w\)
+by induction. Conversely their span is stable under \(S\) and \(X\)
+by the first identity, hence under both forward operators.
+Thus it equals \(D_w\).
+
+In the proposed decomposition directness follows from Lemma~\ref{growth:poles}.
+Division by \(P\) raises the bound on the right by at most one.
+To check closure under \(S\), reduce \(f\in R_k\), \(k=w-\nu(v)\),
+by the lemma. Each letter term appends a letter to \(v\)
+of weight at most \(k\). For the difference use
+\[
+ S((\partial h)U_v)=hU_v-(hU_v)(1)-S((Eh)\partial U_v).
+\]
+If \(v=ua\), the last coefficient \((Eh)a\) belongs to
+\(R_{k+\nu(a)}\). Induction on word length applies, starting with
+\(\partial U_\varnothing=0\). This proves containment in the sum.
+
+Conversely \(P^{\nu(a)}a\) is a polynomial, so every \(U_v\)
+is available at weight \(\nu(v)\), and \(P^{-k}K[x]U_v\)
+is available at weight \(w\). Induct on word length, simultaneously
+for all \(w\). For each order \(j\) with distinct extreme sites
+\(\alpha,\beta\) in \(P^{-k}\) on one orbit, take
+\[
+ h=\sum_{i=1}^{\beta-\alpha}(x-\alpha-i)^{-j},\qquad
+ \partial h=(x-\alpha)^{-j}-(x-\beta)^{-j}.
+\]
+Here \(h,Eh\in R_k\). The left side of the summation identity
+is available, and its last term is available by induction and
+\(S\)-closure. This gives \(hU_v\). Multiply by a polynomial
+congruent to one modulo one pole factor to order \(j\) and zero
+modulo the others to that order. Subtract the polynomial part
+times \(U_v\). This supplies every missing fraction.
+
+To descend, replace the letters at conjugate sites by the sums
+\(\sum_\rho \rho^i(x-\rho)^{-j}\), \(0\le i<\#\{\rho\}\),
+over each full conjugacy class. This change of alphabet
+is invertible over \(K\) by Vandermonde and preserves weights.
+It applies in each position by multilinearity. The resulting
+basis \(B^{\nu(v)-w}U_v\) is rational, so uniqueness of coefficients
+gives the same decomposition over \(\mathbb Q\).
+
+There are \(c\) letters of every positive weight. The word
+generating series is \((1-z)/(1-bz)\), giving \(b^w\) words
+through weight \(w\). Multiplication by \(P\) has cokernel
+\(\mathbb Q[x]/(P)\) on each summand, and \(G\) identifies the
+two quotients. Each old word contributes \(\mathbb Q[x]/(B)\)
+to the successive layer and each new word a free summand.
+Finite polynomial interpolation supplies every list of summands
+and there \(P(X)\) is invertible.
+\end{proof}
+
+\subsection*{Scalar outputs}
+
+A recurrence carries \(s\) scalars in a characteristic-zero field
+from row to row. Each update and
+output is selected from a fixed finite list of rational functions
+of the index and the current scalars, defined where used. Finite
+control is free. No other past values or new scalar inputs are
+available. The recurrence may depend on the desired column.
+Independence below means algebraic independence over \(\mathbb Q(n)\)
+modulo eventual equality.
+
+\begin{theorem}[Number of scalars]\label{growth:scalars}
+Put
+\[
+ r_w=\sum_{j=1}^w \frac1j\sum_{a\mid j}\mu(a)(b^{j/a}-1).
+\]
+Here \(\mu\) is the M\"obius function.
+Every \(y\in V_w\) admits a recurrence with \(r_w\) scalars.
+No \(r_w+1\) forward shifts of any such \(y\) are independent.
+There is a single \(y\in V_w\) for which every \(r_w\) distinct
+nonnegative shifts are independent. It requires \(r_w\) scalars.
+For \(b>1\), \(r_w\sim b^{w+1}/((b-1)w)\).
+\end{theorem}
+\begin{proof}
+Order the rational alphabet. A nonempty word is Lyndon if it is
+lexicographically smaller than every proper nonempty suffix.
+For the shuffle product these words freely generate a polynomial
+algebra by Radford's theorem, in the triangular form of
+\href{https://doi.org/10.4153/CJM-1989-025-2}{Melan\c con and Reutenauer, \S4}.
+In products of the \(U_v\), sorting the indices gives the shuffle
+terms at maximum length. A tie multiplies two letters. Partial
+fractions at the chosen sites give a linear combination of letters
+of weight at most the sum, since orders add at a common pole.
+There is no polynomial part since the letters are proper.
+The same weight bound holds in the rational basis.
+Thus the shuffle change of basis, invertible at each multiset of
+letters, acquires only shorter terms within the weight bound
+(cf.\ \href{https://arxiv.org/pdf/math/9907173v1}{Hoffman, Theorem~2.6}).
+By Lemma~\ref{growth:poles} the Lyndon columns are algebraically
+independent and their monomials through weight \(w\) span exactly
+the words through that weight. For their numbers \(l_j\) by weight,
+\[
+ \prod_{j\ge1}(1-z^j)^{-l_j}=\frac{1-z}{1-bz}.
+\]
+Logarithmic differentiation gives \(\sum_{j\mid k}j l_j=b^k-1\),
+so \(\sum_{j\le w}l_j=r_w\) by M\"obius inversion.
+For \(b>1\) we have \(l_j=b^j/j+O(b^{j/2}+1)\). Summing backwards
+gives the asymptotic by geometric domination for \(j\ge w/2\),
+the earlier terms being negligible.
+
+Write \(r=r_w\). In increasing weight order carry the Lyndon
+columns \(z_i(n)=U_{va}(n)\) for \(1\le i\le r\). They start
+at zero at \(n=1\) and satisfy
+\[
+ z_i(n+1)=z_i(n)+a(n)U_v(n).
+\]
+Each prefix \(U_v\) is a polynomial in preceding coordinates.
+The update is triangular with diagonal one. For \(y=Tf\in V_w\),
+both \(f,Sf\) lie in \(D_w\), so \(y=f+Sf\) and all its forward
+shifts are polynomial in the carried values over \(\mathbb Q(n)\).
+This proves the upper bounds and handles \(r=0\).
+
+For \(r>0\) take
+\[
+ y(n)=\sum_{i=1}^r n^{r-i}z_i(n+1).
+\]
+Each \(z_i(n+1)\) is the total of \(a(n)U_v(n)\), of weight at
+most \(w\). Hence \(y\in V_w\).
+Start formally at \(Z=z(n+1)\). The coordinates after \(k\) further
+steps are \(Z_i+Q_{i,k}(Z_1,\ldots,Z_{i-1})\).
+In their expansions in \(h=1/n\), every coefficient of \(h^j\)
+is polynomial in \(k\) of degree at most \(j\), with coefficients
+in \(\mathbb Q[Z]\). Indeed \(a(n+1+k)\) is proper, so its term
+at order \(j\ge1\) has degree at most \(j-1\) in \(k\).
+Inducting on \(j\), the increment has the same bound at order
+\(j\), and summing over \(0,\ldots,k-1\) raises degree by at most one.
+
+For \(r\) distinct shifts \(k\) form the Jacobian of \(y(n+k)\)
+in \(Z\), scaling column \(i\) by \(n^{i-r}\). Its \((k,i)\)-entry is
+\[
+ (1+kh)^{r-i}
+ +\sum_{\ell>i}h^{\ell-i}(1+kh)^{r-\ell}
+       \frac{\partial Q_{\ell,k}}{\partial Z_i}.
+\]
+At order \(j\) the sum has degree strictly below \(j\) in \(k\).
+Take successive divided differences of the rows at the chosen
+shifts, of orders \(j=0,\ldots,r-1\), and divide row \(j\)
+by \(h^j\). At \(h=0\) the matrix is
+\((\binom{r-i}{j})_{j,i}\), invertible by reversing columns.
+Thus the formal outputs are independent, since differentiating a
+relation of least degree would contradict the nonsingular Jacobian.
+The actual \(z(n+1)\) remain independent by the invertible update,
+so the conclusion holds for the sequences.
+
+With fewer than \(r\) carried values, each fixed path through \(r\)
+rows gives \(r\) rational functions of fewer variables over the
+index field. Take a nonzero relation for each possible path,
+clear denominators and multiply. The product is nonzero and
+vanishes on every run, contradicting consecutive independence.
+Even constants from a larger characteristic-zero field cause no
+change, by expanding the finitely many coefficients in a basis
+of their rational span.
+\end{proof}
+
+\begin{proposition}[Repeated division]\label{growth:repeated}
+For \(w\ge1\) put
+\[
+ e_w(n)=[z^w]\prod_{i=1}^n(1+z/P(i)).
+\]
+Then \(e_w\in V_w\). Its minimum scalar count is the rank over \(K\)
+of the matrix with columns \(j=1,\ldots,w\) of pole sums of \(P^{-j}\)
+from Lemma~\ref{growth:poles}. This rank tends to infinity for
+every nonconstant \(P\). It equals \(w\) for \(P=x^2\) and
+\(\lfloor w/2\rfloor\) for \(P=x(x+1)\).
+\end{proposition}
+\begin{proof}
+Set \(e_0=1\). The summand for \(e_j\) is \(e_{j-1}(n-1)/P(n)\).
+The numerator is one or a strict prefix sum, proving membership
+by induction. Put \(p_j(n)=\sum_{i=1}^n P(i)^{-j}\).
+The lemma expresses \(p_j\) as \(h(n+1)-h(1)\) plus its pole sums
+times independent one-letter totals. In the rational alphabet this
+matrix has the same rank \(s\) and rational entries. Thus \(s\)
+selected totals \(p_j\) suffice to compute the others, and together
+they have transcendence degree \(s\).
+Logarithmic differentiation gives
+\(j e_j=\sum_{i=1}^j(-1)^{i-1}p_i e_{j-i}\), an invertible triangular
+change. Keep the selected \(p_j\) by addition.
+Conversely \(w\) consecutive values of \(e_w\) recover
+\(e_1(n),\ldots,e_w(n)\) by iterating
+\[
+ e_{j-1}(n)=P(n+1)(e_j(n+1)-e_j(n)).
+\]
+Some \(s\) of the outputs in that window are therefore independent.
+The finite-path argument gives the lower bound.
+
+In one orbit let \(m\) be the largest pole order of \(1/P\),
+and \(a_i\) the distinct leading coefficients there at order \(m\),
+with counts \(h_i\), \(1\le i\le t\). The entry at order \(mj\)
+is \(\sum_i h_i a_i^j\). It cannot vanish for \(t\) consecutive
+columns by Vandermonde. Each nonzero such entry gives a new pivot.
+For \(x^2\) every column gives one. For \(x(x+1)\), reflection
+\(x\mapsto-1-x\) cancels all odd orders and each even column
+has top coefficient sum two.
+\end{proof}
+
+\begin{example}[Choice of inverse]\label{growth:choice}
+In summand coordinates keep \(X,Y=X+S\), and count either \(X^{-1}\)
+or \(X^{-k}\) as a single inverse, \(k\ge2\).
+The two languages give the same columns, with ranks through depth
+\(w\) equal to \(2^w\) and \((k+1)^w\), respectively.
+Without \(Y\), with inverse \(1/P\) and \(X\) available, the
+summands over all depths form \(\mathbb Q[x,1/P]\).
+\end{example}
+\begin{proof}
+The two inverse operations translate by
+\(X^{-k}=(X^{-1})^k,\ X^{-1}=X^{k-1}X^{-k}\).
+The proof of Theorem~\ref{growth:quotients} already gives closure
+under \(X\) at each depth. Omitting \(Y\) leaves precisely the
+fractions \(f/P^j\) with \(f\) polynomial.
+\end{proof}

@@ -1,0 +1,123 @@
+\section{When the grouped spaces cease to be unique}\label{sec:rank-extension}
+
+\begin{proposition}[An extra label]\label{rank:extension}
+Use \S\ref{sec:incidence}. Give each singleton rank five, every
+ordinary pair eight except \(BD\) of rank seven, and \(CD\)
+and all larger sets rank ten. Replace one summand \(U_2(ACD)\)
+by \(U_2(ACD\cup J)\) on one or two new labels \(J\).
+The minimum remains \(10b+\lceil b/3\rceil\) at every width.
+With one new label there are infinitely many inequivalent optimal
+grouped arrangements at each width. With two, at width \(4n\)
+equivalence within an explicit family is simultaneous similarity
+of arbitrary pairs of rational \(n\)-square matrices.
+\end{proposition}
+\begin{proof}
+The rank increments decrease under inclusion by inspection.
+The violation is one and \(I(C;D\mid A)=1\), so the decomposition
+in Theorem~\ref{rank:width} contains the required summand.
+The residual is a polymatroid since \(V\) has decreasing increments.
+Reserve the \(b\) corresponding planes in that proof. Replace
+them by \(F\oplus F\), \(F=\mathbb Q^b\), with \(A,C,D\) the
+axes and diagonal, and use graphs of \(T,S\) for the new groups
+(only \(T\) for one). Require all differences among \(0,I,T,S\)
+invertible. Thus the excess is still \(\lceil b/3\rceil\beta\)
+on the old labels, extended by ignoring the new. Generic cloning
+applies and realizes the given grouped spaces since every singleton
+has precisely its required dimension. The old restriction spans,
+so restricting to old columns and closures of old hyperplanes
+gives the reverse inequality.
+
+Restrict any isomorphism to the reserved space and project onto
+its counterpart. The three old labels force the result to be
+\(\operatorname{diag}(P,P)\). The whole new graph maps onto its
+counterpart in this space, forcing \(P\) invertible and intertwining
+the operators. Conversely extend by identity. Scalars away from
+zero and one give infinitely many examples.
+
+For arbitrary \(L,M\) use four equal blocks. Take \(T\) diagonal
+with scalar blocks \(2,\ldots,5\), and \(S\) upper triangular
+with diagonal \(6,\ldots,9\), first superdiagonal identities,
+blocks \(S_{13}=L,S_{14}=M\), and other blocks zero.
+The differences are invertible by their diagonals. An intertwiner
+is block diagonal by \(T\), then constant on the diagonal by
+\(S\), leaving precisely the two required equations.
+\end{proof}
+
+\begin{corollary}[A bound before rounding]\label{rank:interval}
+For any table of Theorem~\ref{rank:width} put \(v=3d-bk\).
+The excess on \(CD\) lies in \([0,v]\) and on every ordinary
+pair and triple in \([d-v,d]\). If \(v=o(b)\), the multiplicities
+after deletion in Proposition~\ref{rank:deletion}, divided by \(b\),
+converge to the dual coefficients of \(h+(k/3)\beta\) on the
+fourteen uniform types. The deletion need not preserve incidence.
+\end{corollary}
+\begin{proof}
+Use the inequality avoiding one specified pair in
+Theorem~\ref{rank:width} and monotonicity. Every grouped rank
+changes by at most \(v\) on deletion and the coefficients are linear.
+\end{proof}
+
+\begin{proposition}[Pair counts without controls]\label{strip:order}
+In Theorem~\ref{strip:controls} the pair data alone need not
+suffice for \(j=1\). At odd height with even \(j\), four stations
+of width \(2^r\) admitting independent tables per word and identity
+blanks can reproduce every count with at most three active stations
+and disagree on a four-station count.
+\end{proposition}
+\begin{proof}
+Assign the transpose to each indexed matrix. Pair traces agree
+but the two letters do not commute by \(T(c_1)=d_1\) in
+Theorem~\ref{strip:rank}. A length-\(2r\) word pairs nontrivially
+with their commutator, distinguishing triple order.
+For the second assertion the true traces vanish. At the successive
+stations assign a selected active word the units
+\(e_{12},e_{23},e_{34},e_{41}\), all other active words zero.
+The empty trace vanishes by even width. Only all four selected
+units close the cycle.
+\end{proof}
+
+\begin{proposition}[Reuse at one station]\label{strip:reuse}
+Even the traces on every single tour of four stations with
+identity blanks need not determine traces reusing the first
+station. This holds in dimension six over \(\mathbb F_2\),
+allowing singular tables, even with rank-one changes at that
+station. With no width constraint, closed word traces alone
+force no nonzero free polynomial identity on arbitrary generators.
+\end{proposition}
+\begin{proof}
+Use invertible \(2\times2\) tickets \(X\) including \(I\) and the
+two elementary shears. First realize each as \(X\oplus I_4\).
+Alternatively use \(M_2\oplus\mathbb F_2^2\), with
+\(L_X\oplus X\) at the last three stations, where \(L_X\) is
+left multiplication. At the first use
+\((I_4+u f_X)\oplus I_2\) with \(u=I_2\) viewed as a vector and
+\(f_X(Z)=\operatorname{tr}((X+I)Z)\). For product \(Y\) of the
+last three, \(\operatorname{tr} L_Y=0\), giving total
+\(f_X(Y)+\operatorname{tr}Y=\operatorname{tr}(XY)\).
+Restrict the first station to the blank and shears. For changes
+\(U,V\) from blank to the two shears, the first model gives
+\(\operatorname{tr}(UV)=1\) and the second \(UV=VU=0\).
+The two shears generate all six invertible \(2\times2\) matrices
+by row reduction, while the other two changes are independent
+and have every product zero, giving four transformations.
+
+For unrestricted width adjoin two copies of any representation.
+Their traces cancel. On words of length at most the degree of
+a given nonzero polynomial let generators prepend a letter,
+killing overflow. Evaluation on the empty word detects the
+polynomial in this summand.
+\end{proof}
+
+\begin{example}[Split injections]\label{rank:split}
+The endomorphism ring of a countably infinite dimensional rational
+space has no unital homomorphism into a nonzero finite matrix
+algebra over a field.
+\end{example}
+\begin{proof}
+Split a basis into two infinite sets. The two inclusions of
+copies and coordinate retractions give a row of length two with
+a left inverse. Its image would inject a double copy of a
+nonzero finite-dimensional space into that space. This ring
+obstruction alone gives no assertion about any fixed incidence
+table.
+\end{proof}

@@ -1,0 +1,102 @@
+\section{Random cuts of a cycle code}\label{sec:code-cuts}
+
+Let \(q\ge3\) be integral, \(d=\lfloor q/2\rfloor\), and let
+\(S\subseteq(\mathbb Z/q)^n\), \(n\ge1\), have size \(M>0\).
+Suppose every two distinct words in \(S\) differ in some coordinate
+by an element outside \(\{0,\pm1\}\).
+For independent uniform \(X,Y\) in \(S\) and \(A\subseteq[n]\), put
+\[
+ C_A=\Pr(X_A=Y_A),\qquad I_A=I(X_A;X_{A^c})
+\]
+with natural logarithms.
+
+\begin{theorem}\label{cuts:collision}
+For a uniformly random subset \(A\) of \([n]\),
+\[
+ \sum_{A\subseteq[n]}d^{|A|} C_A\le \frac{(2d)^n}{M},
+ \qquad
+ \mathbb E_A e^{-I_A/2}\le \sqrt{d^n/M}.
+\]
+The first inequality is sharp for products of maximum independent
+sets of the cycle.
+\end{theorem}
+
+\begin{proof}
+Let \(E\) be the adjacency matrix of the cycle and \(J\) the all-ones
+matrix. Put \(B=I+E/2\), \(L=(I+J/d)/2\).
+For a probability vector \(p\), minimize \(p^\top(I+E)p\) by moving
+mass between adjacent occupied vertices. At fixed combined mass the
+expression is affine in the split. Moving to a suitable endpoint cannot
+increase it. Iteration leaves at most \(d\) occupied vertices, no two
+adjacent, and the sum of their squared masses is at least \(1/d\).
+Thus \(B-L\) has nonnegative quadratic form on nonnegative vectors.
+
+Both \(B\) and \(L\) are sums of outer products of nonnegative vectors.
+For \(B\) take half the sum over edge indicators. Tensoring \(B-L\)
+with any such outer product preserves the inequality by contraction.
+Telescoping gives the same inequality for
+\(B^{\otimes n}-L^{\otimes n}\). On the uniform probability vector
+of \(S\) the first term gives \(1/M\) and the second gives
+\((2d)^{-n}\sum_A d^{|A|} C_A\). For the products in the statement,
+\(M=d^n\) and \(C_A=d^{-|A|}\).
+
+By Jensen's inequality \(H(X_A)\ge-\log C_A\), so
+\[
+ e^{-I_A/2}
+ \le\sqrt{M C_A C_{A^c}}
+ =\sqrt{M/d^n}\sqrt{d^{|A|}C_A\,d^{|A^c|}C_{A^c}} .
+\]
+Apply Cauchy--Schwarz and the first inequality.
+\end{proof}
+
+\begin{corollary}\label{cuts:rectangles}
+Let \(R_A\) be the least number of rectangles \(U\times V\) whose
+union is \(S\) across the split \(A,A^c\), allowing overlaps. Then
+\(I_A\le\log R_A\). For real \(s\),
+\[
+ \Pr_A(\log R_A\le s)\le\Pr_A(I_A\le s)
+ \le\sqrt{e^s d^n/M}.
+\]
+For a uniform subset of size \(\lfloor n/2\rfloor\) the last bound
+holds with the additional factor \(n+1\).
+\end{corollary}
+
+\begin{proof}
+Assign each word to one covering rectangle. At a word assigned to
+\(U\times V\) of assigned mass \(p>0\), the two marginal probabilities
+are at least \(|V|/M\) and \(|U|/M\).
+The information density is at most
+\(\log(M/(|U||V|))\le-\log p\). Averaging gives the entropy bound
+for the rectangle index. Apply Markov's inequality to
+Theorem~\ref{cuts:collision} and use
+\(2^{-n}\binom{n}{\lfloor n/2\rfloor}\ge1/(n+1)\).
+\end{proof}
+
+\begin{proposition}\label{cuts:conditional}
+Let \(\alpha\) be the largest size of a code satisfying the separation
+condition above. For a positive integer \(m\), let \(y\) be a nonnegative
+array on sets of at most three words, with \(y(\varnothing)=1\),
+vanishing on sets containing a forbidden pair. Suppose
+\[
+ \sum_v y(F\cup\{v\})=m y(F)\qquad (|F|\le2).
+\]
+If, for even one \(u\) with \(y(\{u\})>0\), the matrix
+\[
+ K_{vw}=\frac{y(\{u,v,w\})}{y(\{u\})}
+\]
+is a sum of outer products of nonnegative vectors, then
+\(m\le\alpha\). Conversely every \(1\le m\le\alpha\) admits such an
+array.
+\end{proposition}
+\begin{proof}
+Write \(K=\sum_j z_jz_j^\top\). Each \(z_j\) has support of size at
+most \(\alpha\), by nonnegativity and the forbidden zeros. Hence
+\[
+ m^2=\sum_{v,w}K_{vw}
+ =\sum_j\|z_j\|_1^2
+ \le\alpha\sum_j\|z_j\|_2^2
+ =\alpha\operatorname{tr}K=\alpha m .
+\]
+For the converse take \(y(F)=\mathbf1_{\{F\subseteq S\}}\) for a
+code \(S\) of size \(m\).
+\end{proof}

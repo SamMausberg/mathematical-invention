@@ -1,0 +1,214 @@
+\section{Majority lists from balance decisions}\label{sec:balance}
+
+Each of \(n=2m\ge2\) labelled balls has one of two colours.
+A deterministic procedure compares pairs for equality and decides
+whether the colours occur equally often. Its depth is the worst-case
+number of comparisons. A record gives the pairs, replies and decision
+on one input. Let \(D\) be the minimum depth. For \(d\ge D\) let
+\(L(d)\) be the least list size sufficient on every record of every
+correct procedure of depth at most \(d\). The list must contain a
+majority ball on every compatible non-tie. On ties return the empty list.
+
+\begin{proposition}\label{balance:decision}
+Write \(b(m)\) for the number of ones in the binary expansion of \(m\).
+Then \(D=n-b(m)\). Some optimal procedure always allows a single
+majority ball to be named on non-ties. Every function of the colouring
+determined by the records of each optimal procedure factors through
+the decision. If the comparisons must be fixed in advance, the minimum
+depth is \(n-1\) and every correct record determines the colouring up
+to reversal.
+\end{proposition}
+\begin{proof}
+Each component of the comparison graph can be reversed independently.
+All compatible colourings reproduce the record. With depth bound
+\(d\le n\), each leaf has at least \(n-d\) components and therefore
+contains a multiple of \(2^{n-d}\) colourings.
+At every prefix the number of compatible ties is divisible by
+\(2^{n-d}\), by summing over tie leaves. At the root,
+\[
+ v_2\binom{2m}{m}=b(m)
+\]
+since \(v_2(j!)=j-b(j)\).
+
+Starting with singletons, compare representatives of two active
+monochromatic groups of equal size. Merge on agreement and retire the
+pair as one balanced component otherwise. All sizes are powers of two,
+so at least \(b(n)=b(m)\) components remain. When active sizes are
+distinct, either none remain or the largest outweighs the rest.
+
+Swapping two unlike balls in a tie preserves a record of this procedure
+if they are paired together and all remaining pairs are unlike.
+Such swaps connect all ties. On a non-tie with \(j>0\) minority balls,
+fix one of them. If \(j\ge b(m)\), first pair the other \(j-1\) with
+majority balls. On any unexpected agreement continue by equal-size
+merges. Otherwise connect the unpaired balls except the chosen one by
+a tree. On the given input all agree, so the chosen ball is immaterial.
+Even attaching it if necessary costs at most \(n-j\) comparisons in
+total. If \(j<b(m)\), the leading binary power of \(n\) exceeds \(m\)
+and leaves at least \(b(m)-1\) balls outside it. Build a majority
+group of that size by equal-size merges, stopping on success and
+continuing the general procedure on failure. In both cases the orders
+can be fixed in advance for the chosen input. Flipping the chosen ball
+preserves the record. Iteration and global reversal connect all non-ties.
+
+A disconnected fixed graph admits a tie with an unbalanced proper
+component, by filling that component with as many balls of one colour
+as possible. Its reversal breaks the tie. A spanning tree suffices.
+\end{proof}
+
+\begin{lemma}\label{balance:list}
+On a non-tie any disagreement gives a list of two. With only agreements,
+write the component sizes as \(a_1\ge\cdots\ge a_c\). The minimum is
+\[
+ k=\min\{j:a_1+\cdots+a_j>m\}.
+\]
+For odd \(m\), \(L(D)=L(n-1)=(m+1)/2\).
+For even \(m\ge4\), \(L(n-1)\le\lceil m/3\rceil\), with equality
+if \(3\nmid m\).
+\end{lemma}
+\begin{proof}
+Use the disagreeing endpoints if available. Otherwise each component
+is monochromatic and no subset of sizes sums to \(m\). One ball
+from each of the first \(k\) components suffices. Any shorter list
+meets components totalling less than \(m\), which can all be made
+minority. The crossing part \(a_k\) is at least two. For odd \(m\) this gives the bound, attained by
+stopping after \(m\) agreeing disjoint pairs, using equal-size merges
+on divergence. The case \(m=1\) is immediate.
+
+For even \(m\) a jump by two would leave a tail starting at \(k\)
+of odd total \(m+1\), with no singleton. Hence \(a_k\ge3\).
+For \(3\nmid m\) take triples and a single remainder of size one or
+two. No subset sums to \(m\) modulo three. Compare along trees in
+these parts and complete a spanning tree on any disagreement.
+\end{proof}
+
+\begin{theorem}\label{balance:bound}
+Suppose \(m=M+t\), where \(M\) is a power of two and \(t\) is a
+positive even integer less than \(M\).
+Put \(A=\max\{2^{v_2(t)},\lceil M/(2t)\rceil\}\).
+Then
+\[
+ L(n-2)\le
+ \max\left\{\left\lceil\frac m4\right\rceil,
+            \left\lceil\frac{m-A}3\right\rceil\right\}.
+\]
+If \(3\mid m\), the first term alone suffices. Otherwise
+\(L(n-2)<L(n-1)\).
+For \(n=4^r+4\) with integer \(r\ge2\),
+\[
+ D=n-2,\qquad L(D)=\lceil n/8\rceil,\qquad
+ L(D+1)=\lceil n/6\rceil .
+\]
+\end{theorem}
+\begin{proof}
+Consider a record requiring \(k>\lceil m/4\rceil\) names.
+All replies are agreements. The first \(k-1\) parts cannot all be
+at least four, so \(a_{k-1}=a_k=3\). Put
+\(s=m-\sum_{i<k}a_i\in\{1,2\}\).
+If \(s=1\), the tail starting at \(k\) has no singleton and at most one two,
+since two twos could replace a leading three to make a tie.
+If \(s=2\), it has no two and at most one singleton. In either case
+its total \(m+s\) excludes \(3\mid m\) by reduction modulo three. With
+\(E=\sum_i(a_i-3)_+\) one has \(k=\lceil(m-E)/3\rceil\).
+
+At each prefix use the current sizes \(a\). Put \(P_0=2,\ P_1=1\),
+\(P_a=P_{a-1}-zP_{a-2}\), and \(P=\prod_a P_a\), counting repetitions.
+Since \(P_a(x/(1+x)^2)=(1+x^a)/(1+x)^a\), the number of ties is
+\[
+ [x^m]\prod_a(1+x^a)
+   =\sum_{i=0}^m [z^i]P\binom{2(m-i)}{m-i}.
+\]
+The term \(i=m\) vanishes modulo four. Indeed
+\(\deg P_a\le\lfloor a/2\rfloor\), with leading coefficient
+\(2(-1)^{a/2}\) for even \(a\), and at least two components remain.
+The tie count is divisible by four. Dividing by two and applying
+\(v_2\binom{2j}{j}=b(j)\) gives
+\[
+ \sum_{2^j\le m}[z^{m-2^j}]P=0
+ \qquad\text{in }\mathbb F_2 .
+\]
+Over this field \(\deg P\le d'=\sum_a\lfloor(a-1)/2\rfloor\).
+Until \(d'\) reaches \(M/2+t\), the test is just \([z^t]P=0\).
+
+Each join increases \(d'\) by zero or one. Forming a pair leaves
+\(d',P\) unchanged, and forming a triple multiplies \(P\) by \(1+z\).
+Ignoring pairs, \(t\) consecutive triple formations within this range
+are impossible. Otherwise \([z^t](1+z)^i P=0\) for \(0\le i\le t\),
+contradicting \([z^t]z^tP=1\) by linear combination. Every other join
+increases the current excess by at least one, and no join decreases
+it. Consequently the last \(d'\) in this range is at most \((E+1)(t-1)+E\).
+If the threshold is reached, this gives \(E\ge M/(2t)\).
+Otherwise only one final part can be smaller than three, so
+\[
+ 2m\le 3d'+E+2\le (3t+1)E+3t-1 .
+\]
+Thus \(E\ge(2M-t+1)/(3t+1)\), at least \(M/(2t)\) for
+\(t\le M/2\) and strictly positive otherwise.
+
+Put \(h=2^{v_2(t)}\). Since \(3\nmid m\) we have \(t\ne M/2\),
+so \(h\le M/4\) and \(t\le M-h\). If \(E<h\), all parts larger
+than three have total size at most \(4E\), leaving at least
+\((2m-4E-2)/3>t\) triples. At the first prefix with exactly \(t\)
+triples, \(d'\le t+E<M/2+t\), since
+\(\lfloor(a-1)/2\rfloor\le a-3\) for \(a\ge4\). Yet
+\[
+ P=(1+z^h)^{t/h}Q,\qquad Q(0)=1,\qquad \deg Q\le E<h,
+\]
+so \([z^t]P=1\), a contradiction. This proves the bound.
+For \(3\nmid m\) one has \(m\ge10\) and \(A\ge2\), so both terms
+are strictly below \(\lceil m/3\rceil\).
+
+For the stated family \(M=2^{2r-1}\), \(t=2\) and \(3\nmid m\).
+The bound gives \(\lceil m/4\rceil\). On the all-agreement path
+build \(m/2\) groups of four by equal-size merges. Their number is
+odd, so one may stop. Lemma~\ref{balance:list} gives both equalities.
+\end{proof}
+
+\begin{counterexample}\label{balance:sixes}
+Let \(B=4^u\) with integer \(u\ge3\), and \(n=4B+16\). Then \(D=n-2\), but
+\[
+ L(D)\ge (13B+32)/24>\lceil n/8\rceil .
+\]
+\end{counterexample}
+\begin{proof}
+A prescribed path of component joins ending in a decided state with
+at least two components extends to depth at most \(n-2\) if every
+prefix has tie count divisible by four. Each unused sibling then has
+the same divisibility by subtraction. Modulo global reversal, the
+number of tied orientations is even. Among any three representatives
+of distinct components some pair differs in an even number of these
+orientations, since each orientation separates zero or two pairs.
+Compare that pair and repeat. With two components only two orientations
+remain modulo reversal, so the decision is forced.
+
+Put \(m=2B+8\) and \(c=B/8+2\). Aim for \(c\) sixes, one pair
+and otherwise triples, using only agreements. Prepare each six as a
+four and two singletons, each triple as a pair and a singleton, by
+merging equal sizes. These prefixes have \(P=1\) modulo two in the
+notation of Theorem~\ref{balance:bound}. Write \(T,F,S\) for adjoining
+a singleton to a pair, four or five respectively. Perform
+\[
+ F^2(T^3FTFT^7STS)^{B/16-1}T^3FTFT^4S^4
+\]
+and then complete the remaining triples. The initial two fives are
+replenished by each repetition. The last block clears all four fives.
+In total this makes \(c\) sixes and \(B-2c\) triples before completion.
+
+With \(f\) fives and \(e\) triples plus twice the number of sixes,
+\(P=(1+z)^e(1+z+z^2)^f\). Through the displayed sequence
+\(e+2f\) never decreases and ends at \(B\). Only \([z^8]P\) needs
+testing. The possible residues are
+\[
+\begin{array}{c|ccccc}
+ f&0&1&2&3&4\\ \hline
+ e\bmod16&0&0,14&0,1,2,3,12&3,4,10,13,14&4,\ldots,11 .
+\end{array}
+\]
+In each column \(\sum_{j=0}^{f}\binom fj\binom{e+f-j}{8-2j}\)
+is even, giving the required zero. During completion \(f=0\) and
+\(B\le e\le(4B+14)/3<3B/2+8\). The two tested coefficients at
+\(8,B+8\) coincide since
+\(P=(1+z^B)(1+z)^{e-B}\). This proves divisibility throughout.
+No subset has sum \(m\equiv1\bmod3\). As \(6c<m\), the required
+length is \(\lceil m/3\rceil-c\).
+\end{proof}

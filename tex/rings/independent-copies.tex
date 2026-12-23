@@ -1,0 +1,209 @@
+\section{Independent information with copies}\label{sec:ring-copies}
+
+Use \S\ref{sec:copies} with directed cards and \(s=o(N)\).
+A local product at a wire varies literal cards of its cone
+against fixed other inputs. It realizes every pair
+\((d,\pi)\in\mathcal D\times\mathcal P\) as the charge
+and partition of the varied selection, recoverable from
+the wire. A private product additionally requires every
+path from each varied card to the output to use the wire.
+
+\begin{lemma}[Moving pairs]\label{ring:moving}
+Suppose \(p\ge q\to\infty\) rows and columns, disjoint,
+have at least \(\delta pq\) available cards across them in
+one direction. Some selections give independent charges
+and partitions with both log counts \(\Omega_\delta(p\log q)\).
+There are \(\Omega_\delta(p)\) disjoint row pairs. Each moves
+as a unit among at least \(q^{c_\delta}\) anchors, and
+independently splits \(D=\Theta_\delta(\sqrt q)\) cards
+as \(z,D-z\) with all \(1\le z<D\) independently possible
+per pair. Other counts are fixed. Anchor choices may be
+correlated.
+\end{lemma}
+\begin{proof}
+Sample \(J=\lfloor\sqrt q\rfloor\) anchor rows and
+\(l=\lfloor p/100\rfloor\) further pairs without replacement,
+and \(K=\lfloor\lambda\sqrt q\rfloor\) disjointly allotted
+columns per anchor. Three distinct random rows see at least
+\(\gamma q\) common columns in expectation for some
+\(\gamma>0\), since at least \(\delta q/2\) columns have
+degree at least \(\delta p/2\). A pair and anchor thus see
+\(D=\lfloor\gamma K/2\rfloor\) common allotted columns
+with probability at least \(\gamma/2\). Fix a choice with
+at least \(\gamma lJ/2\) good incidences. At least
+\(\gamma l/4\) pairs have \(\gamma J/4\) or more good anchors.
+
+Join each anchor to all its available allotted columns.
+For each retained pair choose a good anchor, using a fixed
+list of \(D\) common columns there. Place one card per column
+of the list, the first \(z\) from one row and the others
+from its mate, reversing throughout for incoming cards.
+The partition records the anchor assignments independently
+of the splits. Column counts depend only on assignments.
+There are at least \(2^{c_1 p\log q}\) assignments with
+\(c_1>0\) independent of fixed \(\lambda\) for large \(q\).
+Column vectors cost at most \(JK\log(p+1)\le2\lambda p\log q\)
+bits. Choose \(2\lambda<c_1/4\) and keep a most frequent
+vector. Whenever a pair has fewer than \(q^{c_1/4}\) choices
+left, freeze its most frequent assignment and its split.
+At most \(p\) steps leave at least \(2^{c_1p\log q/2}\)
+assignments, requiring linearly many pairs.
+\end{proof}
+
+\begin{theorem}[Products for one ring]\label{ring:products}
+For one ring the optimal bit width is
+\(\Theta(r\log(2+r))\). For absolute \(c,c'>0\), if
+\(s+1\le cn\) or \(b\le cr^2\), a private product has
+both log sizes at least \(c'r\log r\). Each charge can be
+tested by an outside completion. Any two partitions admit
+a separating cut for which the completion at every proposed
+charge \(d_0\) tests exactly
+\[
+             {\bf1}_{d=d_0}\,{\bf1}_{\pi\text{ crosses the cut}}.
+\]
+The same product sizes hold counting fixed cards within the cone.
+
+For \(b\le C r\log r\) there are \(\Omega_C(s+1)\) such
+wires with disjoint variable groups and the moving pairs
+of Lemma~\ref{ring:moving} with both dimensions of order \(r\).
+If \(s\to\infty\) these may be copied roots decoding charge
+and partition on every subset of \(\Theta_C(r^2)\) cards
+on \(\Theta_C(r)\) names. These are exact continuation
+classes on each such cube. The gated trees then add and
+join on their full attained products, with variation on
+both sides at \(\Omega_C(N)\) gates.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{copy:early}. Inside \(A\) take names of
+red degree at least \(a\) as \(H\), the rest as \(L\).
+Then \(h=|H|\le 2e/a\le a/100\) and each member of \(L\)
+misses at most \(2a\) double blue neighbors in \(L\).
+For up to \(n/20\) terminals in \(L\) with charge magnitude
+at most \(n/20\), and \(0.8n\) spare light names, use
+Lemma~\ref{ring:bundles} on blue cards. A single bundle tests
+charge. Two bundles respecting a partition have charge total
+zero separately for every vector in a product with that
+partition. They give the displayed test when every current
+component with cards meets the terminals. Blue choices never
+reach the wire.
+
+If at least half the red cards counted are within \(L\),
+retain \(\Omega(e)\) on at most \(n/100\) names by averaging,
+then a quarter by a bipartition in one direction. Write
+\(M,v\) for edge and nonisolated vertex counts. Every subset
+can be tested as above. At equal charge use a two-block
+coarsening of one partition separating a pair joined in
+another. Thus the wire reads both data on the entire cube,
+and by Lemma~\ref{copy:stars} its bits are at least
+\(\Omega(\sqrt M\log(2+M))\) and \(v/4\).
+
+If \(M\ge C_0v\) for a sufficiently large constant, one
+gets a product of both log sizes \(\Omega(\sqrt M\log(2+M))\).
+An independent fair split gives two disjoint induced graphs
+of at least \(M/8\) edges each by variance \(O(Mv)\),
+counting incident pairs. Prune each to large constant minimum
+degree \(D_*\), losing at most \(D_*v\) edges. In the first,
+take as leaves the side of larger sum of \(\log(1+d_x)\),
+and sample opposite centers at rate \(1/16\).
+Each leaf with \(k_x>0\) sampled neighbors chooses one.
+Its charge is fixed. Keeping the most frequent center counts
+leaves log partition count at least
+\[
+ \sum_{\rm leaves}\log\max(1,k_x)
+    -\sum_{\rm sampled\ centers}\log(1+d_x).
+\]
+The expected first term per leaf is at least
+\(\tfrac12\log(1+d_x)\) for large \(D_*\), since
+\(\Pr(k_x<d_x/32)\le64/d_x\).
+Thus some choice retains at least \(3/16\) of the full
+log degree sum. In the second graph fix a spanning forest.
+On the remaining \(\Omega(M)\) edges let each name on the
+side of larger log degree sum choose an initial segment
+independently. Its charge reads the length at fixed partition.
+Apply Lemma~\ref{copy:stars} to both sums.
+
+Otherwise, in the case where more than half the counted
+cards touch \(H\), we have \(e\le4nh\). At least half
+the heavy names have the same majority direction to \(L\),
+with at least \((a-2h)/2\) choices each. For \(h\) sufficiently
+large apply Lemma~\ref{ring:moving} with these as columns
+and \(L\) as rows. Balance each used heavy column of fixed
+degree \(d_j\) with opposite cards to the first \(d_j\)
+spare light names of its anchor's private list. These
+fixed cards may have any circuit color. List lengths total
+at most \(J+l\), since a column receives at most one card
+per assigned pair besides its anchor, and assignments per
+anchor are fixed in number by the column totals. The light
+terminals including lists number at most \(3l+2J\le n/20\),
+with magnitudes at most \(\max(K,D)\). They see every active
+component. Test the proposed vector shifted by the fixed
+contribution. To separate assignments isolate an anchor
+group with changed membership. Even counting only the fixed
+cards in the cone preserves the two freedoms, since those
+cards attach solely within fixed anchor groups. Both log
+sizes are \(\Omega(n\log(2+h))=\Omega(\sqrt e\log(2+e))\),
+splitting at \(h=\sqrt n\). For bounded positive \(h\)
+use a single heavy name, choosing \(u=\lfloor n/1000\rfloor\)
+of \(2u\) neighbors and balancing with \(u\) other fixed
+cards. This forces \(\Omega(n)\) bits.
+
+Thus all cases cost \(\Omega(\sqrt e\log(2+e))\) bits
+and the two exceptions to the product cost \(\Omega(e)\)
+with \(e=O(n)\). A largest group has \(e=\Omega(r^2)\).
+This proves the threshold and, with Proposition~\ref{copy:upper},
+the optimum. Near it all groups have \(e=O_C(r^2)\)
+so \(\Omega_C(s+1)\) have order \(r^2\). Neither exception
+applies. In the heavy case \(h=\Omega_C(r^2/n)\) and
+\(n\log(2+h)=O_C(r\log r)\) first imply \(n=O_C(r\log r)\),
+then \(h=\Omega_C(r/\log r)\), hence \(n=O_C(r)\) and
+\(h=\Omega_C(r)\). In the light case Lemma~\ref{copy:stars}
+gives an induced dense rectangle with both dimensions of
+order \(r\), so Lemma~\ref{ring:moving} applies too.
+
+For growing excess only the light case remains and all
+selected trees are whole since \(r=o(n)\). Omit the output
+tree. Equality of the summaries suffices against arbitrary
+continuations by addition and join. Necessity on the cube
+was proved above. Turn off other variables to decode each
+descendant and count gates as in Corollary~\ref{ring:subtrees}.
+\end{proof}
+
+\begin{proposition}[Local arithmetic without a width bound]\label{ring:local}
+For \(s=o(N)\) alone, in \(O(n+s)\) disjoint pieces
+one gets charge addition for unlimited rings, also partition
+join for one ring, on the full reached products in separate
+experiments. At least a constant fraction of \(N\) gates
+have variables on both sides.
+\end{proposition}
+\begin{proof}
+Pin copied originals to zero. Cut further from below at
+\(L=\lfloor n/1000\rfloor\) remaining leaves as in
+Theorem~\ref{graph:forest}. Stop at a prefix reaching
+\(\alpha N\) other leaves, \(\alpha=10^{-4}\).
+Retain leaves whose endpoints each have at least \(n/4\)
+later outgoing and incoming noncopied cards at that piece.
+At most \(2\alpha n^2\) cards are unavailable even at the
+end, so at most \(6\alpha n\) names have then failed.
+If fewer than \(\alpha n/4\) failed, their incident cards
+cannot exhaust half the prefix. Otherwise for each failed
+name count cards in its first failing direction before
+failure, excluding the failure piece and other failed names.
+For \(p\) failed names this retains at least
+\(p(n-1-n/4-2L-p)-s=\Omega(N)\), subtracting copied
+originals once. This also covers initial failures.
+
+In a piece at most \(4L\) terminals occur. All but
+\(80\alpha n\) names miss at most \(n/20\) future incidences.
+For one bundle or two respecting a selection, choose a fresh
+such good hub per bundle. At each terminal \(x\) put a future
+triangle \(x,a,b,x\) with a reciprocal link from \(a\)
+to its hub. For each selected \(x\to y\) add a future return
+\(y,a,b,x\). Use fresh good intermediaries throughout.
+From \(n/4\) choices exclude \(80\alpha n+4L+12L+2\)
+for quality, terminals and prior uses, and \(n/20\) for
+adjacency to the hub or preceding good name. These tests
+cancel and connect as required. Earlier bits and other
+piece bits are zero. Decode down each piece as before.
+Losing one gate per nonempty group costs \(o(N)\).
+On stars the partition may already follow from charge.
+\end{proof}

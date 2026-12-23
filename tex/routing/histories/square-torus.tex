@@ -1,0 +1,233 @@
+\section{Advance information on the square torus}\label{sec:gridinfo}
+
+Use \(F_b,D_N,L_b\) from Section~\ref{sec:separators}. For a
+finite law on \(W\in\mathcal W\) let \(E_b(S,W)\) be the infimum
+of \(\mathbb E c_W^0(U)\) over finite signals \(Y\) with
+\(I(W;Y)\le b\) bits and correct histories \(U\) conditionally
+independent of \(W\) given \(Y\). The space is fully revealed
+after choosing \(U\). Thus \(E_b(S,W)\le F_b(S)\) by sending
+the index of a minimizing choice from any given list.
+
+\begin{theorem}\label{gridinfo:law}
+For all sufficiently large \(N\) there is one past \(S_N\)
+and one finite law on spaces \(W\supseteq S_N\), each spanned by
+adjacent moves and admitting a norm-one section, such that
+simultaneously for every integer \(b\ge0\),
+\[
+ E_b(S_N,W)\asymp F_b(S_N)\asymp\sup_S F_b(S)\asymp 1+L_b .
+\]
+Here \(\dim S_N=O((\log N)^2(1+\log\log N)^2)\), and its joint
+support has order \(N^2\). The supremum is over nonzero pasts
+admitting a norm-one section. For any fixed price \(K>1\),
+the worst required number of bits is \(\Theta_K(N^2)\).
+
+For this finite family alone, permit a change of at most
+\(\eta\|x\|\) on each member \(x\) of the specified old basis,
+\(0\le\eta\le1\). For both the expected cost above and the worst
+cost with \(2^b\) choices the price is then
+\[
+                      \asymp 1+(1-\eta)L_b .
+\]
+This remains true for revision bounded by \(\eta\) in operator norm.
+\end{theorem}
+
+\begin{lemma}[Repeated inputs]\label{gridinfo:repeat}
+Take \(m\) separated copies of the subdivided square of
+Theorem~\ref{tilecodes:physical}, with the collars of
+Lemma~\ref{selection:blocks}. Give \(L\) the unweighted sum norm,
+keeping the linear functionals \(g_\nu\) unchanged. This preserves
+the norm products and the endomorphism norms. In each use \(T_i=BJ_i\) from
+Lemma~\ref{shared:branches}, with no auxiliary demands.
+Take the old basis
+\[
+ x_\nu=(T_0f_\nu,\ldots,T_0f_\nu).
+\]
+For \(\sigma\in\{0,1\}^m\) let
+\(W_\sigma=\bigoplus_{a=1}^m T_{\sigma_a}L\).
+A history \(U\) determines scores \(t_a\) independently of \(\sigma\).
+If a section of norm \(P\) on \(W_\sigma\) changes its old answers
+by at most \(\eta\|x_\nu\|\) on each basis member, then
+\[
+ \frac1m\sum_a|t_a-\sigma_a|\le\frac\eta2+C(P-1)/J .
+\]
+\end{lemma}
+\begin{proof}
+Write \(R_a\) for simultaneous extraction in copy \(a\) followed
+by coarse rounding. Thus \(\sum_a\|R_a v\|\le\|v\|/2\), also
+for flows using edges outside the boxes. Set
+\[
+ t_a=\tfrac12-(\rho J)^{-1}
+             \sum_\nu\langle g_\nu,R_a Ux_\nu\rangle .
+\]
+For \(f\in L\) put \(T_\sigma f=(T_{\sigma_a}f)_a\) and
+\(J_\sigma f=(J_{\sigma_a}f)_a\). Write \(V\) for the section.
+Each column of \(V\) on the individual half moves differs from
+its canonical flow by at most twice the excess load by
+Proposition~\ref{alternatives:terminals}. Hence
+\(\|(V T_\sigma-J_\sigma)f\|\le2m(P-1)\|f\|\).
+For arbitrary signs \(\xi_a\),
+\[
+ Y=\sum_a\xi_a R_a(VT_\sigma-J_\sigma):L\to Z,\qquad
+ \|Y\|\le m(P-1).
+\]
+Apply Theorem~\ref{tilecodes:physical} and maximize over the signs.
+Since \(T_\sigma f_\nu=x_\nu\) and
+\(R_aJ_\sigma=(1/2-\sigma_a)I\), this bounds the total score error
+for \(V\) by \(Cm(P-1)/J\). Replacing \(V\) by \(U\) on the list
+adds at most
+\[
+ \frac{\eta m}{2\rho J}\sum_\nu\|g_\nu\|_*\|f_\nu\|=\eta m/2 .
+\]
+The proof only uses agreement on the displayed span. Different
+spaces may have a larger intersection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gridinfo:law}]
+Take dyadic \(J\) from a sufficiently large absolute constant
+through \(c_0\log_2 N\). At level \(J\) use
+\(m_J=\lfloor c_1N^2 2^{-aJ}\rfloor\) copies in a horizontal
+band of height \(\lfloor N2^{-J}\rfloor\).
+Each copy with collars fits in a square of side \(C2^{3J}\).
+Counting in the two coordinate directions gives the required
+packing with \(a=7\), small \(c_1\) and \(c_0<1/8\).
+Leave gaps also across the seams. Take the direct sum of
+the old spaces of Lemma~\ref{gridinfo:repeat} over the levels.
+Their dimensions sum geometrically. Already the first level
+uses order \(N^2\) sites. All coefficients can be rational.
+
+Choose independent fair bits on all copies. The resulting
+spaces are distinct since midpoint evaluation determines
+the coefficients and each individual half move identifies its
+endpoint colour. Each space has its canonical norm-one section.
+For a chosen history apply Lemma~\ref{gridinfo:repeat} at any
+one level, setting other inputs to zero. Clip each score to
+\([0,1]\) and predict a one with that probability using fresh
+randomness. The mean fraction \(e\) of errors at that level is
+at most \(\eta/2+C\mathbb E(P-1)/J\).
+The estimate is a randomized function of the signal.
+By data processing and subadditivity of entropy on the error bits,
+\[
+ b\ge m_J(1-h_2(e))\ge c m_J(1/2-e)^2 ,
+\]
+where \(h_2\) is binary entropy. The last inequality follows by
+differentiation. Thus for \(\delta=1-\eta\),
+\[
+ \mathbb E(P-1)\ge cJ\big(\delta-C\sqrt{b/m_J}\big)_+ .
+\]
+If \(\delta L_b\) is sufficiently large, take a dyadic \(J\)
+comparable to a sufficiently small multiple of \(L_b\).
+Then \(m_J/(1+b)\ge c2^{L_b/2}\), so the square-root term is
+at most \(\delta/2\). Otherwise the unit lower bound suffices.
+
+For the restricted upper bound reveal every bit on levels
+\(J>C(1+L_b)\). These use at most \(b\) bits, since the sum is
+at most \(C' N^2 2^{-aC(1+L_b)}\), less than \((1+b)/2\) for
+large \(C\). On those levels store the corresponding canonical
+history. On the others store the midpoint. At a copy with bit \(i\)
+on an unrevealed level, answer \(T_i f\) by
+\[
+ J_i f+\delta(1/2-i)(J_1-J_0)P_Z f ,
+\]
+where \(P_Z\) is the cycle projection of norm \(O(J)\) from
+Corollary~\ref{tilecodes:intersection}. This changes the midpoint
+restriction by at most \(\eta\) in operator norm and costs at most
+\(1+C\delta J\). The direct sums use the sum norm by the simultaneous
+contractions. This proves both restricted upper bounds.
+For arbitrary continuations use Proposition~\ref{separators:torus}.
+For fixed \(K>1\) the lower estimate forces \(b\gtrsim_K N^2\),
+and the refinement in Theorem~\ref{separators:bound} suffices.
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Histories/CommonMargins}{60}{Common margins}]\label{gridinfo:margins}
+Let \(M\ge1\) be an integer. Among \(M^{d+s}\) distinct inputs
+suppose there are at most \((4M)^s\) possible reports, and the
+report together with a second coordinate determines the input.
+One report occurs on at least \(M^d/4^s\) inputs with distinct
+second coordinates.
+\end{lemma}
+\begin{proof}
+Take a largest fibre and cancel \(M^s\).
+\end{proof}
+
+\begin{theorem}[Small excess]\label{gridinfo:excess}
+For each \(N\ge4\) there is a fixed one-dimensional \(S\) such that
+for every integer \(b\ge0\)
+\[
+ \sup_{\operatorname{law}(W)} E_b(S,W)-1\asymp F_b(S)-1\asymp 2^{-b/D_N},
+\]
+where the supremum is over finite laws, allowed to depend on \(b\).
+The lower estimate uses spaces spanned by moves of a probability
+on the neighbours of one vertex into that vertex, with the vertex
+varying among the generators.
+For \(b\ge N^2\) this order holds also after taking the supremum
+over all pasts. For \(0<\epsilon\le1\) the worst number of bits
+for price at most \(1+\epsilon\) is
+\[
+                     D_N\log_2(1/\epsilon)+O(N^2).
+\]
+\end{theorem}
+\begin{proof}
+The upper bounds follow from Proposition~\ref{separators:torus}.
+Colour a vertex \((u,v)\) white if \(u+v\bmod N\) belongs to
+\(\{0,2,\ldots,2\lfloor N/2\rfloor-2\}\), black otherwise.
+The \(m=N\lfloor N/2\rfloor\) white vertices form an independent
+set. Use all \(4m\) edges incident to white vertices, oriented
+towards white. This graph is connected. On the residues of \(u+v\)
+it covers a cycle or a path, and within each residue the step
+\((1,-1)\) is possible in two moves through an adjacent residue.
+Write \(s=N^2-1\), \(d=4m-s=D_N\). Fix a spanning tree.
+
+Assign each edge an integer in \(\{0,\ldots,M-1\}\). Report the
+boundary except at one vertex. Each of the \(s\) entries takes
+at most \(4M\) values. Given the \(d\) entries off the tree, leaf
+elimination recovers the others. Use Lemma~\ref{gridinfo:margins}
+and choose uniformly from a largest fibre. Subtract one fixed
+member and divide by \(8M\), obtaining a random circulation \(z\)
+with \(|z_e|\le1/8\). Its off-tree numerators \(A\) satisfy
+\(H(A)\ge d\log_2 M-2s\).
+
+Put \(v_z(e)=1/4+z_e\). The entries incident to each white
+vertex form a probability. Ask for the boundary of each of these
+stars separately and take their span \(W_z\). The columns are
+isometric in the sum norm by negative white evaluation, a
+contraction even on the ambient torus. This evaluation determines
+the columns from the space and hence determines \(z\).
+The sum \(x=Bv_z\) is fixed with norm \(m\). Use \(S=\mathbb Rx\).
+By Proposition~\ref{alternatives:terminals}, if the cost is \(P\),
+\[
+                    \|Ux-v_z\|_1\le 2m(P-1).
+\]
+On the off-tree edges round \(8M(Ux-1/4)\) to integers
+\(\widehat A\). Then \(\mathbb E\|A-\widehat A\|_1
+\le 32Mm\mathbb E(P-1)\).
+
+For an integer vector of dimension \(d\) and mean absolute sum
+\(d t\), entropy is at most \(d\log_2(C(1+t))\).
+Compare with independent two-sided geometric weights as in
+Theorem~\ref{foresight:expected}, using ratio \(t/(1+t)\)
+for \(t>0\). Hence by data processing,
+\[
+ b\ge H(A)-H(A-\widehat A)
+   \ge d\log_2 M-2s-d\log_2(C(1+M\mathbb E(P-1))),
+\]
+since \(m/d\) is bounded. The ratio \(s/d\) is also bounded.
+Taking \(M\) a sufficiently large constant times \(2^{b/d}\),
+rounded up, proves the lower bound.
+\end{proof}
+
+\begin{corollary}\label{gridinfo:dimension}
+Let \(1\le k\), \(0\le b\le N^2\), and take the supremum over
+pasts of dimension at most \(k\). For either the worst menu price
+or the supremal expected price over finite laws, the excess \(A\)
+of this supremum over one satisfies
+\[
+ c\min\left\{L_b,\frac{\sqrt k}{1+\log(k+1)}\right\}
+       \le A\le C\min\{L_b,\sqrt k\}.
+\]
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{gridinfo:law} use just one level \(J\) comparable
+to a small multiple of the minimum on the left, with \(\eta=0\).
+For bounded minima use Theorem~\ref{gridinfo:excess}.
+The upper estimate is Proposition~\ref{separators:torus}.
+\end{proof}

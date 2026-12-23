@@ -1,0 +1,753 @@
+\section{Local comparisons and routing}\label{sec:routing}
+
+Let \(X_N=(\mathbb Z/N\mathbb Z)^d\), \(d\ge2\), \(N\ge2\).
+Choose nonzero generators \(a_1,\ldots,a_m\) of \(\mathbb Z^d\)
+and put \(A=(a_1,\ldots,a_m)\). Write
+\[
+ \tau_a h(z)=h(z-a),\qquad b_i=\delta_0-\delta_{a_i},\qquad
+ \Delta_i h=b_i*h,\qquad Bv=\sum_i\Delta_i v_i .
+\]
+Use \(b=(b_1,\ldots,b_m)\) also as a row over the real Laurent
+polynomial ring, with \(X^a=\delta_a\) and multiplication by convolution.
+Let \(W\) be a fixed finite Laurent matrix with \(bW=0\).
+On the torus take real matrices \(U=(u_{ij}(z,x))\), with output
+\((i,z)\) and input \((j,x)\), satisfying
+\[
+ BU=B,\qquad UW=0 .
+\]
+The second equation acts on every translate of every column of \(W\).
+For fixed \(w_{ij}>0\) the cost is
+\[
+ E_N(U)=N^{-d}\sum_{i,j,x,z}w_{ij}|u_{ij}(z,x)|.
+\]
+For coordinate edges take \(A=I_d,\ w_{ij}=1/d\).
+The square comparison for \(j,k\) is \(e_j b_k-e_k b_j\)
+in the input channels.
+
+Averaging by simultaneous translations gives kernels
+\(u_{ij}(z)=N^{-d}\sum_x u_{ij}(z+x,x)\) satisfying
+\(bu=b,\ uW=0\). Put \(E_D(u)=\sum_{i,j}w_{ij}\sum_{z\in D}|u_{ij}(z)|\).
+Write \(E=E_{X_N}\), or use the whole lattice for nonperiodic kernels.
+Thus \(E(u)\le E_N(U)\).
+All logarithms are natural.
+
+\begin{proposition}\label{routing:projection}
+For coordinate edges with all square comparisons,
+\[
+ u_{ij}=\Delta_j K_i+N^{-d}H_{ij},\qquad
+ BK=\delta_0-N^{-d},\qquad \sum_z K(z)=0
+\]
+with arbitrary constant matrix \(H\). For linear right inverses (sections) \(R\) of \(B\)
+on zero-sum data, the minimum mean cost of \(RB\) equals
+\(C_{N,d}=\min_R\|RB\|_{1\to1}\). The minimum norm of a projection
+onto \(\ker B\) is
+\[
+ C_{N,d}+1-2(1-N^{-d})/d .
+\]
+The same shift relates the orthogonal projection to the norm of
+\(RB\) for the minimum Euclidean norm section.
+\end{proposition}
+\begin{proof}
+At a nontrivial character \(b\ne0\). The squares force every row
+to be proportional to \(b\), with the factors \(K_i\) satisfying
+\(bK=1\) there. Set their constant modes to zero. The remaining
+mode of \(u\) is free. Conjugate symmetry gives real kernels.
+
+Connectivity gives the stated range of \(B\). Sections correspond
+to projections by \(P=I-RB\), since \(I-P\) factors through \(B\).
+Average under translations and signed coordinate permutations,
+acting on edges by signed permutations with the base point shifted
+on reversal. This preserves the respective linear constraints
+and contracts both costs. Edge transitivity equates every absolute
+column sum of each averaged matrix, so the mean equals the maximum.
+The diagonal of \(RB\) is constant and equals
+\((N^d-1)/(dN^d)\) by its trace. Subtraction from the identity
+gives the shift. The orthogonal projections are already invariant.
+\end{proof}
+
+\begin{corollary}\label{routing:nonlinear}
+Give the range of \(B\) the quotient norm from edge \(\ell^1\).
+The least Lipschitz constant of any right inverse is \(C_{N,d}\).
+For a fixed \(o\) it suffices to choose \(v_x\) with
+\(Bv_x=\delta_x-\delta_o\) and minimize the largest or the mean
+\(\|v_x-v_y\|_1\) on edges. Charging only the ratio of output norm
+to input norm permits constant one.
+\end{corollary}
+\begin{proof}
+The values \(v_x-v_o\), \(x\ne o\), specify a section on a basis.
+Its columns after composition with \(B\) are the stated differences.
+Adjacent inputs have quotient distance one by
+\(\|Bv\|_1\le2\|v\|_1\). Conversely the norm of a linear section
+is exactly the norm after composition with \(B\).
+For the last assertion choose a minimum norm lift at each input.
+\end{proof}
+
+\subsection*{The angular minimum}
+
+Allow now any real \(d\times m\) matrix \(A\) of rank \(d\).
+For \(x=r\theta\), \(r=|x|\), write
+\[
+ F(x)=r^{1-d}f(\theta),\qquad
+ \nu(M)=\sum_{i,j} w_{ij}|(MA)_{ij}|,\qquad
+ Jf=D_S f-(d-1)f\otimes\theta .
+\]
+Here \(D_S\) denotes tangential differentiation in ambient coordinates,
+and integrals of norms of measures denote total variations.
+Write \(\Phi(f)=\int_{S^{d-1}}Af\cdot\theta\) and
+\(T(f)=Af-(Af\cdot\theta)\theta\).
+
+\begin{proposition}\label{routing:energy}
+Over \(f\in BV(S^{d-1};\mathbb R^m)\) the positive minimum
+\[
+ \gamma(A,w)=\min_{\operatorname{div}(AF)=\delta_0}
+ \sum_{i,j}w_{ij}|D_{a_j}F_i|(\{1<r<e\})
+ =\min_{\Phi(f)=1,\ \operatorname{div}_S T(f)=0}\int_{S^{d-1}}\nu(Jf)
+\]
+is attained. Its minimizing profiles form a compact convex set in
+\(L^1\). For every invertible \(D\), \(\gamma(DA,w)=\gamma(A,w)\).
+Set \(\gamma_d=\gamma(I_d,1/d)\) and \(\gamma_1=0\).
+\end{proposition}
+\begin{proof}
+Polar integration against test functions gives \(DF=(dr/r)Jf\)
+off zero and gives the two constraints, using a test constant near
+zero for the flux. Thus any positive continuous homogeneous radius
+of degree one gives the same integral. Under \(x\mapsto Dx\)
+the field \(F(D^{-1}x)/|\det D|\) has the required source for \(DA\)
+and the derivative measures are pushed forward. This proves invariance.
+For a right inverse \(S\) of \(A\), \(S\theta/|S^{d-1}|\) is feasible.
+Since \(\nu\) is a norm and \(Jf\,\theta=-(d-1)f\), the energy
+controls the \(BV\) norm. Use \(BV\) compactness, lower semicontinuity,
+linearity of the constraints and nonzero flux.
+\end{proof}
+
+\begin{lemma}\label{routing:divergence}
+A compactly supported mean-zero \(BV\) function in an open box
+is the divergence of a compactly supported \(BV\) field there,
+with norm bounded by a constant for the box times the input norm.
+The assertion also holds on the sphere and the flat torus, and
+with \(W^{1,1}\) in place of \(BV\).
+\end{lemma}
+\begin{proof}
+For \(h(t,y)\) set \(m(y)=\int h(t,y)\,dt\). Choose a smooth
+compactly supported probability density \(\psi\) in the first interval.
+Use as first component
+\(\int_{-\infty}^{x_1}(h(t,y)-\psi(t)m(y))\,dt\).
+It has compact support, and integration bounds transverse derivatives
+in variation. Solve recursively for \(m\) and multiply the remaining
+components by \(\psi(x_1)\). This also proves the Sobolev assertion.
+On either manifold use a smooth partition of unity in finitely many
+coordinate boxes. Along a spanning tree of their intersection graph,
+transfer each leaf's integral to its parent by subtracting and adding
+a fixed smooth probability density in the overlap. Repeat until all
+pieces have integral zero. In coordinates multiply the data by the
+volume density and divide the resulting vector components by it.
+\end{proof}
+
+\begin{lemma}\label{routing:annulus}
+Let \(F\) be smooth on \(r_0\le r\le r_1\) with
+\(\operatorname{div}(AF)=0\) and unit flux of \(AF\) through each
+sphere. Then
+\[
+ \int_{r_0<r<r_1}\nu(DF)\ge\gamma(A,w)\log(r_1/r_0)-O_{A,w}(1).
+\]
+More precisely take its odd part, put \(s=\log r\),
+\(I=[\log r_0,\log r_1]\), \(f(s,\theta)=r^{d-1}F(r\theta)\)
+for this part and \(y(s)=\int_{S^{d-1}}\nu(Jf+\partial_s f\otimes\theta)\).
+For every nonnegative Lipschitz \(v\) vanishing at the endpoints,
+\[
+ \gamma(A,w)\int_I v\le\int_I (v+C|v'|)y .
+\]
+\end{lemma}
+\begin{proof}
+The odd part preserves flux and contracts cost, now \(\int_I y\).
+Tangential projection and the Poincar\'e inequality give
+\(\|f(s)\|_{W^{1,1}}\le C y(s)\) by oddness. In polar coordinates
+\(\partial_s(Af\cdot\theta)+\operatorname{div}_S T(f)=0\).
+Thus \(g=\int_I vf\) has flux \(\int_Iv\), with
+\(\operatorname{div}_S T(g)=\int_I v'Af\cdot\theta\).
+By Lemma~\ref{routing:divergence} this is the divergence of a
+tangential field \(Z\) of \(W^{1,1}\) norm at most \(C\int_I|v'|y\).
+Subtract \(SZ\) from \(g\), where \(AS=I_d\). The result has
+the same flux and zero tangential divergence. Estimating its cost
+and integrating \(\int_I v\partial_s f\) by parts gives the weighted
+inequality. Take \(v=1-\exp(-\operatorname{dist}(s,\partial I)/C)\).
+Then \(v+C|v'|=1\) almost everywhere and \(\int_I v\ge |I|-2C\).
+\end{proof}
+
+\subsection*{Lattice differences}
+
+\begin{theorem}\label{routing:transfer}
+Return to lattice generators. Put \(V=Kb\) for a convolution
+column \(K\). If \(BK=\delta_0\) in \(B(0,R)\), \(R\le N/4\),
+then for \(1\le r<R\)
+\[
+ E_{\{r<|z|<R\}}(V)\ge\gamma(A,w)\log(R/r)-O(1).
+\]
+Conversely there is a column with \(BK=\delta_0-N^{-d}\) and
+\(E(Kb)\le\gamma(A,w)\log N+O(1)\).
+
+For \(R\ge1\) on the infinite lattice one may instead obtain
+\(BK=\delta_0-p_R\) with support of \(K,p_R\) in a ball of radius
+\(O(R)\) and \(E(Kb)\le\gamma(A,w)\log R+O(1)\).
+Here \(p_R\) is the sample of \(R^{-d}p(\cdot/R)\) convolved
+with a fixed smooth compactly supported probability density,
+for any fixed compactly supported \(BV\) probability density \(p\).
+It has mass one. For smooth \(p\), every fixed difference of order
+\(q\) has \(\ell^1\) norm \(O_q(R^{-q})\).
+\end{theorem}
+\begin{proof}
+Identify lattice kernels with atomic measures. Let \(P_j\) be
+uniform probability on \([0,a_j]\), \(P=*_{j}P_j\), and \(P_{-j}\)
+the product omitting \(j\). Choose \(\rho\) to be the unit cube
+density convolved with a smooth compactly supported probability
+density. Its lattice translates sum to one, also after convolution
+with any probability. Since \(D_{a_j}P_j=b_j\), the interpolant
+\[
+ F_i=K_i*P_i*P*\rho,\qquad
+ D_{a_j}F_i=V_{ij}*P_i*P_{-j}*\rho
+\]
+satisfies \(\operatorname{div}(AF)=(BK)*P*\rho\).
+Hence its flux is one between a fixed radius and \(R-O(1)\).
+Integrate the derivative bounds on \(r+C<|x|<R-C\) with a
+sufficiently large fixed margin and use Lemma~\ref{routing:annulus}.
+An empty interval costs only \(O(1)\) in the assertion.
+
+In reverse, cut off a minimizing field by a smooth function
+\(\chi\) equal to one near zero, supported in a small ball on
+the unit torus. The divergence becomes \(\delta_0+h\), where
+\(h=\nabla\chi\cdot AF\) is \(BV\) with integral \(-1\).
+Add \(SY\), \(AS=I_d\), with \(\operatorname{div}Y=-1-h\)
+by Lemma~\ref{routing:divergence}. In the box version use
+\(-p-h\) and compact support in a box containing both supports.
+Dilate to scale \(L=N\) or \(R\) with amplitude \(L^{1-d}\),
+obtaining \(F_L\). The correction has bounded total variation
+independent of \(L\). Away from a fixed ball the weighted derivative
+cost is at most \(\gamma(A,w)\log L+O(1)\).
+The same construction works with the energy of any fixed feasible
+profile in place of the minimum.
+
+Sample at lattice points by
+\[
+ K_i(z)=(F_{L,i}*P_{-i}*\rho)(z),\qquad
+ BK(z)=(\operatorname{div}(AF_L)*P*\rho)(z).
+\]
+Differences \(\Delta_jK_i\) sample
+\(D_{a_j}F_{L,i}*P_j*P_{-i}*\rho\). Their absolute sums away
+from the origin are bounded by the corresponding variations
+outside a smaller fixed ball, by the partition of unity.
+For the finitely many remaining differences use local integrability
+of the homogeneous part and the global variation of the correction.
+The source samples of \(P*\rho\) form a fixed probability. Replace
+them by \(\delta_0\) using finitely many paths in the generators,
+at bounded cost. The difference bounds on \(p_R\) follow by
+differentiation before sampling, over \(O(R^d)\) points.
+\end{proof}
+
+\begin{proposition}\label{routing:profiles}
+Put \(\gamma=\gamma(A,w)\). In the local lower bound take an
+annulus of zero divergence and unit flux for the interpolant, of logarithmic length
+\(T\to\infty\) and cost at most \(\gamma T+o(T)\).
+Take its odd part in the notation of Lemma~\ref{routing:annulus}.
+Its average profile on the whole interval approaches the minimizing
+set in \(L^1(S^{d-1})\). The same holds in probability on a uniformly
+chosen member of any subdivision into equal intervals of lengths
+tending to infinity. With bounded additive excess it holds on
+every subinterval of length tending to infinity.
+
+Conversely every minimizing field is the local \(L^1\) limit off
+zero of rescaled interpolants of full sections at scales
+\(r\to\infty,\ r/N\to0\), before taking odd parts.
+\end{proposition}
+\begin{proof}
+On each interval \(I\) use the weight of Lemma~\ref{routing:annulus}
+with \(2C\) in the exponential. Writing \(M=\int_Iv\), the excess
+\(\int_I y-\gamma M\) bounds \(\tfrac12\int_I(1-v)y\) from above.
+The excesses sum to \(o(T)\), since each interval loses
+bounded length. Their ratios to length tend to zero in probability.
+The normalized corrected profile \((g-SZ)/M\) in that proof is
+then within \(o(1)\) of the ordinary average by the same estimates,
+with energy at most \(\gamma+o(1)\). Apply compactness.
+For bounded excess use the annular lower bound on both complementary
+intervals to bound the excess on any selected interval.
+
+Use the reverse construction of Theorem~\ref{routing:transfer}.
+Sampling and interpolating give a positive integral kernel of
+bounded range, with both marginals one by the partition of unity.
+Under rescaling \(H\mapsto r^{d-1}H(r\,\cdot)\) its range shrinks
+to zero. The homogeneous part therefore converges on compact annuli
+by continuous approximation. The correction tends to zero there
+by absolute continuity of the \(L^{d/(d-1)}\) norm of the unit-scale
+\(BV\) correction on balls of radius \(O(r/N)\). The bounded path
+repair is absent on these annuli.
+\end{proof}
+
+\begin{lemma}\label{routing:filter}
+Suppose \(W\) has rank \(m-1\) over the Laurent fraction field.
+There is a fixed finite list of nonzero lattice vectors \(v_l\)
+and a constant \(t>0\) such that, with \(M_l\) averaging
+\(\tau_{nv_l}\) for integers \(tN\le n\le2tN\), the operator
+\(Q=\prod_l(I-M_l)\) gives
+\[
+ V=Qu=Kb,\qquad BK=Q\delta_0,\qquad \sum_zK(z)=0 .
+\]
+For \(D=B(0,\epsilon N)\), all sufficiently small \(\epsilon>0\)
+and sufficiently large \(N\),
+\[
+ BK|_D=\delta_0,\qquad
+ E_D(V-u)\le C(\epsilon+N^{-1})E_{D^c}(u),\qquad
+ \sum_{i,k}\|(I-\tau_{e_k})K_i\|_1\le C E(u).
+\]
+Each translated term entering \(D\) comes from outside a fixed
+ball of radius \(cN\). The assertions except for the last norm
+bound hold also for arbitrary fixed real Laurent rows \(b\)
+vanishing at the trivial character with at least one nonzero entry.
+\end{lemma}
+\begin{proof}
+Multiply a nonzero minor of order \(m-1\) by a nonzero entry
+of \(b\). Its torsion zeros lie in finitely many sets
+\(\xi(v)=1\), \(v\ne0\). Here are details of this use of
+\href{https://doi.org/10.1112/S0025579300005210}{Mann's theorem}
+on relations among roots of unity.
+Expand the coefficients in a basis of their span over the field
+generated by all roots of unity. At a torsion zero every component
+vanishes. Choose a nonzero component and expand its coefficients
+in a power basis of a single cyclotomic field of order \(h\).
+In a minimal rational vanishing subsum at least two monomials
+have distinct lattice exponents, by independence of that basis.
+
+For a minimal relation of length \(k\), divide the roots by
+the first one and let \(n\) be the least common multiple of the
+resulting orders. For \(p^a\Vert n\) group by the exponent modulo
+\(p\) of a primitive \(p^a\)-th root. The \(p\) coefficients over
+\(\mathbb Q(\zeta_{n/p})\) cannot all vanish by minimality and
+the definition of \(n\). The cyclotomic degree formula thus
+excludes \(a>1\), which would give degree \(p\). For \(a=1\)
+the prime cyclotomic polynomial forces all coefficients equal,
+so \(p\le k\). Hence \(n\mid\prod_{p\le k}p\) over primes.
+The two exponents above give a vector \(v\) equal to their
+difference times \(h\prod_{p\le k}p\). Only finitely many choices
+occur.
+
+Include the trivial character in the cover. Orient the vectors
+so that a common linear functional is strictly positive on each.
+Take \(t\) small enough that every nonempty sum of the indicated
+shifts has norm below \(N/4\). The functional bounds the norm
+below by \(c'N\). The multiplier of \(Q\) vanishes on the cover.
+At every remaining frequency \(b\ne0\) spans the left kernel of
+\(W\), giving \(V=Kb\) and \(bK=\widehat Q\) there.
+Set \(K\) to zero on the killed modes. Conjugate symmetry gives
+real kernels.
+
+Each nonidentity term takes its mass from outside \(B(0,cN)\)
+for \(c<c'\) and small enough \(\epsilon\). Holding all but one
+shift fixed, a given point enters \(D\) for at most
+\(O(\epsilon N+1)\) choices by a nonzero coordinate of that vector.
+Summing the finitely many terms gives the estimate.
+Finally \(E(V)\le 2^{\#\{l\}}E(u)\), and each coordinate
+difference telescopes along a fixed path of generators.
+\end{proof}
+
+\begin{theorem}\label{routing:rank}
+For lattice generators and any real comparison matrix of generic
+rank \(m-1\),
+\[
+ \min_U E_N(U)=\gamma(A,w)\log N+O(1).
+\]
+For coordinate moves and all square comparisons the same expansion
+holds for \(C_{N,d}\). For a sequence attaining the leading
+coefficient, the kernels of Lemma~\ref{routing:filter} satisfy
+\(E_{D^c}(u)+E_D(V-u)=o(\log N)\) for each sufficiently small
+fixed \(\epsilon\). Bounded additive excess gives \(O(1)\) here.
+More precisely, for every feasible \(U\),
+\[
+ N^{-d}\sum_{i,j,x,z:\ z-x\notin D}w_{ij}|u_{ij}(z,x)|
+ \le 2(E_N(U)-\gamma(A,w)\log N)+O_\epsilon(1).
+\]
+\end{theorem}
+\begin{proof}
+Choose \(\epsilon\) so the factor in the local estimate is at
+most \(1/2\). Then
+\[
+ \gamma(A,w)\log N-O_\epsilon(1)
+ \le E_D(V)\le E(u)-\tfrac12 E_{D^c}(u)
+\]
+by Theorem~\ref{routing:transfer}. Its full section satisfies
+every comparison. On coordinate edges the square relations force
+rank \(d-1\) over the fraction field, and invariant sections have
+equal column norms after signed permutation averaging.
+For the last estimate bound \(E_D(u)\) and \(E_{D^c}(u)\)
+separately by the corresponding costs before translation averaging
+in \(E_D(V)\le E_D(u)+\tfrac12 E_{D^c}(u)\).
+\end{proof}
+
+\begin{proposition}\label{routing:moments}
+For each nonzero column \(W_0\) collect the vectors
+\(\sum_y y^\beta W_0(y)\) of its first nonvanishing total order.
+If no constant matrix \(M\) satisfies \(AM=A\) and \(Mv=0\)
+for every collected \(v\), the minimum is \(\Theta(\log N)\).
+In particular a single nonzero comparison suffices for this order
+on coordinate edges. In dimension two it gives the full coefficient.
+\end{proposition}
+\begin{proof}
+Use a smooth cutoff \(\chi\) equal to one on the unit ball and
+supported on the double ball. Put \(M_r=\sum_z\chi(z/r)u(z)\)
+and \(D_r=\{r/2\le |z|\le3r\}\) for \(1\ll r<N/10\).
+Testing \(bu=b\) against \(z_k\chi(z/r)\) gives
+\(AM_r=A+O(E_{D_r}(u))\) by bounded first differences.
+Test \(uW_0=0\) against \(z^\beta\chi(z/r)\). Its translates by
+\(y\), weighted by \(W_0(y)\), sum to \(v\) on the inner ball
+by the binomial formula. In the intervening annulus they are bounded
+in sum by Taylor expansion, since lower moments vanish and derivatives
+of order \(|\beta|\) are bounded. Thus \(M_rv=O(E_{D_r}(u))\).
+Finite-dimensional inconsistency forces \(E_{D_r}(u)\ge c>0\).
+Sum at radii increasing eightfold and use the section upper bound.
+Every nonzero column has a nonzero moment by polynomial interpolation.
+For coordinate edges \(M=I\) is forced. In dimension two the
+comparison has generic rank one.
+\end{proof}
+
+\begin{theorem}\label{routing:threshold}
+On any fixed generating alphabet, comparison rank \(r>m-d\)
+forces cost \(\Theta(\log N)\). At each rank \(1\le r\le m-d\),
+both bounded and logarithmic minima occur. Rank zero has bounded
+cost. More generally, if \(W(1)\) has rank \(r\) equal to the
+generic rank, the cost is bounded independently of \(N\).
+\end{theorem}
+\begin{proof}
+Choose \(r\) independent columns. Among their nonzero minors of
+order \(r\) choose one with least vanishing order at \(1\).
+Multiply these columns on the right by the adjugate of its
+submatrix. The resulting columns are still comparisons. Every
+entry is a signed minor or zero, and the selected rows are
+the chosen determinant times the identity. Substitute
+\(X_j=\exp(t_j)\). The vanishing order is unchanged, and the
+Taylor coefficients are moments divided by multi-index factorials.
+A nonzero coefficient of the determinant at the first order of
+vanishing thus supplies \(r\) independent moment vectors.
+If \(r>m-d\), one lies outside \(\ker A\). Apply
+Proposition~\ref{routing:moments}.
+
+If \(W(1)\) has full generic rank, use \(r\) of its columns
+near the trivial character and project along their span onto
+the orthogonal complement. This smooth matrix kills \(W\)
+and preserves \(b\) on the left since \(bW=0\). Elsewhere use
+\(b^*b/|b|^2\), well defined because the labels generate.
+Join the formulas by a smooth even cutoff. The resulting multiplier
+has absolutely summable Fourier coefficients by repeated integration
+by parts. Its periodized kernels have bounded cost and are real
+by conjugate symmetry.
+
+For bounded examples take \(r\) independent integral relations
+among the \(a_i\). Walk each relation from zero, using negative
+edges with the opposite sign at their forward base points.
+The edge counts have zero boundary and evaluate to the chosen
+vectors at \(1\). For logarithmic examples take \(r\) squares
+sharing one label, including one between linearly independent
+directions. Their rank is \(r\), and the first moments of that
+square span the two corresponding channel vectors.
+Proposition~\ref{routing:moments} applies. At rank zero use \(U=I\).
+\end{proof}
+
+\begin{example}\label{routing:dependent}
+For \(e_1,e_2,e_1+e_2\) the column \((1,X^{e_1},-1)^t\)
+permits bounded cost. The column \((b_2,-b_1,0)^t\) has
+the same rank and forces logarithmic cost.
+\end{example}
+\begin{proof}
+Replace the last move by the first two in succession in the first case.
+In the second, the first moments include a vector outside \(\ker A\).
+Apply Proposition~\ref{routing:moments}.
+\end{proof}
+
+\begin{corollary}\label{routing:components}
+For coordinate edges impose the square comparisons of a graph on
+the labels. The minimum equals the sum of the component minima
+weighted by \(|C|/d\), hence is
+\[
+ \left(\sum_C\frac{|C|}{d}\gamma_{|C|}\right)\log N+O(1).
+\]
+With only closed walks of length below four and \(N\ge5\), the
+minimum is one.
+\end{corollary}
+\begin{proof}
+For columns of a component sum over the other coordinates and
+discard other output channels. The boundary survives since omitted
+differences telescope. This contracts each column norm. Conversely
+use component rules on each coordinate slice. For a connected graph
+all row ratios to \(b_j\) coincide over the fraction field, giving
+the requisite rank for Theorem~\ref{routing:rank}. A singleton
+costs one since the identity attains the boundary lower bound.
+Shorter closed walks lift to closed walks on the lattice and
+cancel by reversal.
+\end{proof}
+
+\begin{corollary}\label{routing:weighted}
+For coordinate tori and positive \(w_N\) there exist linear
+sections at all sizes carrying every sequence of demands summable
+in quotient norms weighted by \(w_N\) to an absolutely summable
+sequence of outputs if and only if
+\(\sup_N(1+\log N)/w_N<\infty\).
+\end{corollary}
+\begin{proof}
+Use optimal sections for sufficiency. Otherwise choose distinct
+sizes with section norm divided by \(w_N\) at least \(4^j\).
+There choose maximizing demands of weighted norm \(2^{-j}\),
+zero elsewhere.
+\end{proof}
+
+\subsection*{Finitely supported differences}
+
+Now allow any finitely supported real kernels \(b_i\) of sum zero
+on \(\mathbb Z^d\), periodized on \(X_N\). Write
+\[
+ a_i=-\sum_z z b_i(z),\qquad A=(a_1,\ldots,a_m),\qquad
+ D_k=\delta_0-\delta_{e_k}.
+\]
+These vectors are the coordinates of \(b_i\) modulo the square
+of the ideal of zero-sum kernels. Indeed
+\(\delta_0-\delta_{x+y}\equiv(\delta_0-\delta_x)+(\delta_0-\delta_y)\)
+modulo this square, and the first moments vanish on the square
+and separate the classes of the \(D_k\).
+
+\begin{theorem}\label{routing:stencils}
+Suppose \(A\) has rank \(d\) and \(bW=0\) with \(W\) of generic
+rank \(m-1\). Then
+\[
+ \min E_N\ge\gamma(A,w)\log N-O(1).
+\]
+If the symbols \(\widehat b_i(\xi)=\sum_z b_i(z)e^{-\mathrm i z\cdot\xi}\)
+have no simultaneous zero other than the origin modulo \(2\pi\),
+equality holds up to \(O(1)\).
+\end{theorem}
+
+\begin{lemma}\label{routing:local}
+Under the rank assumption on \(A\), let \(V=Kb\) with
+\(bK=\delta_0\) on a ball \(\mathcal D=B(0,R)\), \(1\le R\le N/4\).
+Then \(E_{\mathcal D}(V)\ge\gamma(A,w)\log R-O(1)\).
+\end{lemma}
+\begin{proof}
+By telescoping write \(b=DL\), where \(D=(D_1,\ldots,D_d)\)
+and \(L\) has finite support with \(\widehat L(0)=A\).
+Normalize the determinant of a nonsingular minor at zero of order
+\(d\) to obtain a scalar kernel \(p\) of mass one. By the adjugate
+identity \(p*D_k\) is a finite convolution combination of the
+\(b_j\). No sign assumption on \(p\) is needed.
+
+Take \(\eta\) the centered unit cube density smoothed by a compactly
+supported even probability bump. Put \(P_i=\eta*p*K_i\).
+Let \(\mu_i\) be the vector measure with \(k\)th component
+\(L_{ki}\) convolved with uniform measure on \([0,e_k]\).
+Then \(\operatorname{div}\mu_i=b_i\) and \(\int d\mu_i=a_i\).
+For \(AS=I_d\) put
+\[
+ W_{ji}'=\mu_j*P_i-a_jP_i,\qquad H=P+S\sum_i W_{ii}'.
+\]
+Thus \(\operatorname{div}(AH)=\eta*p\) inside \(B(0,R/2)\)
+for large \(R\). Since \(p-\delta_0\) is the divergence of a
+compact vector measure \(\lambda\) by joining its atoms to zero,
+\[
+ D_{a_j}H_i=\eta*V_{ij}+\operatorname{div} Z_{ij},\quad
+ Z_{ij}=\lambda*\eta*V_{ij}-W_{ji}'
+             +a_j\big(S\textstyle\sum_k W_{kk}'\big)_i .
+\]
+Pass to the odd parts of \(H,Z\) and the even part of
+\(\eta*V\). In the inner ball the source is supported near zero and has
+mass one. Write \(v(z)=\sum_{ij}w_{ij}|V_{ij}(z)|\) and
+\(v_e(z)=(v(z)+v(-z))/2\). The principal term has weighted norm
+at most \(\eta*v_e\), and
+\[
+ |DH|+\sum_{ij}|Z_{ij}|\le C\kappa*v_e
+\]
+for a fixed nonnegative bounded compactly supported kernel \(\kappa\).
+Indeed differentiation of the cube in direction \(k\) gives
+opposite faces, hence \(\partial_k P_i\) is a fixed smooth
+convolution of \(p*D_k*K_i\), controlled by \(V\).
+The \(W_{ji}'\) are integrals of differences over bounded shifts,
+controlled by \(DP\), as are their derivatives.
+
+Choose an even smooth positive function \(\ell(x)\) equal to
+\(\sqrt{|x|}\) for large \(|x|\), with \(|\nabla\ell|\le1/2\).
+For \(|h|\le1\), \(\phi_h(x)=x+\ell(x)h\) is a diffeomorphism,
+by contraction for the inverse. With \(\rho\) a smooth even
+probability density supported in the unit ball define
+\[
+ \mathcal P H(x)=\int \rho(h)
+ [I_m+S(\operatorname{adj}D\phi_h-I_d)A]H(\phi_h(x))\,dh .
+\]
+After multiplication by \(A\) this is the average of the
+divergence-preserving pullbacks. In fact testing against a smooth
+function and changing variables shows that the divergence for
+each \(h\) is \(\det D\phi_h\,\operatorname{div}(AH)\circ\phi_h\).
+Thus the odd field \(\mathcal P H\) has unit flux between a fixed
+large radius \(R_0\) and \(R/8\).
+
+For \(r=|x|\) there, with \(Y=\nu(D\mathcal P H)\),
+\[
+ Y(x)\le\int\rho(h)(\eta*v_e)(\phi_h(x))\,dh+
+ Cr^{-1/2}\int_{|h|\le1}
+  (\kappa*v_e+|H|/r)(\phi_h(x))\,dh .
+\]
+Indeed both matrix factors from the pullback and the chain rule
+differ from identity by \(O(r^{-1/2})\), with derivatives
+\(O(r^{-3/2})\). In the principal term integrate
+\(\operatorname{div} Z_{ij}(\phi_h(x))\) by parts in \(h\)
+against \(\rho\), gaining \(1/\ell\).
+
+Use Lemma~\ref{routing:annulus} with
+\(1-\exp(-\alpha\operatorname{dist}(s,\partial I))\),
+\(0<\alpha<1/2,\ C\alpha\le1/2\) for its constant \(C\).
+Then
+\[
+ \gamma(A,w)\log R-O_{R_0}(1)
+ \le\int_{R_0<r<R/8}(1-\tfrac12r^{-\alpha})Y .
+\]
+Put \(\omega(z)=\max(R_0,|z|)^{-\alpha}\).
+Changing variables by \(\phi_h\) in the first term costs a
+Jacobian \(1+O(r^{-1/2})\). For large \(R_0\) the resulting bound is
+\(\sum_{z\in \mathcal D}(1-c\omega(z))v_e(z)\), since the contributing
+\(|z|\) are comparable to \(r\) and the kernels have integral one.
+The second term is at most
+\[
+ C\int_{R_0/2<|y|<R/4}|y|^{-1/2}(\kappa*v_e)(y)\,dy
+ \le C'R_0^{\alpha-1/2}\sum_{z\in \mathcal D}\omega(z)v_e(z).
+\]
+Here the spherical integral of \(|H|/|y|\) is bounded by that of
+\(|DH|\) by oddness. The last estimate uses bounded convolution
+range. Increase \(R_0\) to absorb this term. Bounded \(R\) requires
+only adjustment of the constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{routing:stencils}]
+The lower bound follows from Lemmas~\ref{routing:filter}
+and~\ref{routing:local}. For the upper bound use \(b=DL\) as above.
+There is a matrix of rapidly decreasing real kernels \(Q\) with
+\(D=bQ\). Near frequency zero invert the indicated minor of
+\(\widehat L\), and off zero use
+\(\overline{\widehat b_i}\,\widehat D_k/\sum_j|\widehat b_j|^2\).
+Join the formulas with a smooth even cutoff. Repeated integration
+by parts gives rapid decay, hence uniformly bounded convolution
+norms after periodization.
+
+Let \(H\) be the side \(N\) field obtained by cutoff and periodic
+correction in Theorem~\ref{routing:transfer}, before sampling.
+Thus \(\operatorname{div}(AH)=\delta_0-N^{-d}\). Use the operator
+\(\mathcal P\) in Lemma~\ref{routing:local} on the torus with
+\(\ell=1\) on the unit ball, equal to \(\sqrt r\) on intermediate
+annuli and smoothly constant of order \(\sqrt N\) outside radius \(N/4\).
+One may take it constant up to a fixed large radius, interpolate
+on the next dyadic annulus, and flatten on \(N/8<r<N/4\),
+with \(|D^j\ell|\le C_j r^{1/2-j}\) for \(1\le j\le3\)
+and \(|\nabla\ell|\le1/2\). Write \(Y=\mathcal P H\).
+Since \(\det D\phi_h=1+h\cdot\nabla\ell\), the constant divergence
+averages unchanged and the point source becomes \(\rho\). Moreover
+\[
+ \int\nu(DY)\le\gamma(A,w)\log N+O(1),\qquad
+ \|D^2Y\|_1=O(1).
+\]
+To see this, on dyadic annuli of radius \(r\gg1\) and their
+fixed enlargements the variation of \(H\) is \(O(1)\) and its
+mass \(O(r)\) by homogeneity and the \(BV\) embedding in
+\(L^{d/(d-1)}\) for the correction. The central bounded region
+after averaging has bounded derivatives through order two by the
+smooth kernel and local mass. Elsewhere the principal derivative
+\(DH(\phi_h)\) costs at most the variation with weight \(\nu\)
+outside a fixed ball plus \(O(1)\), changing variables on the
+whole region with Jacobian error \(O(r^{-1/2})\).
+On each annulus the other terms cost at most
+\(C(r^{-1/2}|DH|+r^{-3/2}\|H\|_1)\) using the enlarged annulus.
+On differentiating again, transfer one derivative in
+\(D^2H(\phi_h)\) to the smooth factors by integration by parts
+in \(h\), gaining \(1/\ell=O(r^{-1/2})\).
+The remaining terms have factors \(O(r^{-3/2})\) on \(DH\)
+or \(O(r^{-5/2})\) on \(H\). These costs are summable.
+The estimates follow first for smooth approximations on the
+annuli and then by convolution approximation and lower semicontinuity.
+
+Write \(\mathcal C\) for integration over unit cubes centered at
+lattice points. For each \(k\) take a probability \(P_k\)
+on \([0,e_k]\) uniform in length and let \(P\) be their convolution.
+Put \(Z=\mathcal C(Y)\) and
+\(J_k=\mathcal C((AY)_k*P_{-k})\), omitting \(k\) in \(P_{-k}\).
+Then \(DJ=\mathcal C(\rho*P)-N^{-d}\).
+Set \(K=Z+Q(J-LZ)\), so \(bK=DJ\). Taylor's formula gives
+\[
+ \|b_j*Z_i-\mathcal C(D_{a_j}Y_i)\|_1\le C\|D^2Y\|_1 .
+\]
+Also \(\|b_j*(J-LZ)\|_1\le C\|D^2Y\|_1\), since the continuous
+convolution kernel giving \(J-LZ\) before cube integration has compact
+support and zero mass by \(\widehat L(0)=A\), and \(b_j\)
+has zero mass too. Apply the same Taylor bound to their product.
+Thus \(E(Kb)\le\gamma(A,w)\log N+O(1)\). Replace
+\(\mathcal C(\rho*P)\) by \(\delta_0\) by writing their difference
+as \(D\) applied to a bounded finite path sum and adding its
+image under \(Q\) to \(K\). This costs \(O(1)\) and finishes
+the proof.
+\end{proof}
+
+\begin{corollary}\label{routing:sign}
+Let \(bW=0\) and let \(W\) have generic rank \(m-1\).
+Suppose \(\sigma\colon\mathbb Z^d\to\{1,-1\}\) is a character
+with \(\sum_z\sigma(z)b_j(z)=0\) for each \(j\).
+If the modified first moments \(a_j'=-\sum_z z\sigma(z)b_j(z)\)
+span \(\mathbb R^d\), the lower bound of
+Theorem~\ref{routing:stencils} holds with \(A'\) in place of \(A\).
+\end{corollary}
+\begin{proof}
+Lift \(u\) periodically to side \(2N\), then multiply \(u,b,W\)
+pointwise in the lattice variable by \(\sigma\). The new kernels
+satisfy \(u'W'=0\) and
+\[
+ b'u'=b'\sum_{v\in\{0,1\}^d}\sigma(Nv)\delta_{Nv}.
+\]
+Indeed twisting preserves convolution and the lifted source has
+the indicated copies. Generic rank is unchanged. Apply the filter
+of Lemma~\ref{routing:filter} to the twisted data, taking shifts
+so small that every sum has length below \(N/8\).
+The resulting column has boundary equal to the filtered sum of
+sources, thus \(\delta_0\) on \(B(0,\epsilon N)\) for small
+fixed \(\epsilon\). All terms contributing in that ball lie
+in a single fundamental cube of side \(N\). The same counting
+argument bounds its cost by the original \(E(u)\).
+Use Lemma~\ref{routing:local}.
+\end{proof}
+
+\begin{counterexample}\label{routing:otherzeros}
+With all pair comparisons \(e_i b_j-e_j b_i\) and \(w_{ij}=1/3\),
+the two lists below have equal first moments but different leading
+coefficients. Put \(T=\tau_{e_1}\), with \(D_k=I-\tau_{e_k}\).
+\[
+ b=(D_1,D_2,D_1/2),\qquad
+ c=((I-T^2)/2,D_2,(3I-T)(I-T^2)/8).
+\]
+Write \(\beta_q\) for the coefficient for the three moves
+\(q e_1,e_2,e_1\), \(q\) a positive integer. It decreases strictly
+with \(q\). The minima for \(b,c\) are respectively
+\(\beta_2\log N+O(1)\) and \(\beta_1\log N+O(1)\).
+\end{counterexample}
+\begin{proof}
+Rescale the first axis by \(1/q\) in Proposition~\ref{routing:energy}.
+Taking \(V=(F_1+F_3/q,F_2)\) gives
+\[
+ 3\beta_q=\min_V \sum_{i=1}^2
+       ((1+1/q)|\partial_1V_i|+|\partial_2 V_i|)(\{1<|x|<e\})
+\]
+over homogeneous unit sources of degree \(-1\), by the triangle
+inequality and the choice \(F_3=0\).
+If \(\partial_1V=0\) off zero, each component on the two open
+half planes is a constant times \(1/|x_2|\) by homogeneity.
+Local integrability forces all constants zero. Thus testing a
+minimizer at a larger \(q\) gives strict decrease.
+
+For \(b\) use Theorem~\ref{routing:stencils}. For \(c\), twisting
+by \((-1)^{z_1}\) gives first moments \(e_1,e_2,e_1\), so
+Corollary~\ref{routing:sign} gives the lower bound.
+Take a section for \(D_1/2,D_2\) with column weights \(2/3,1/3\)
+respectively in both output channels. Its leading coefficient
+is \(\beta_1\) by the display and linear invariance.
+Push its convolution column forward by
+\((z_1,z_2)\mapsto(2z_1,z_2)\) and append a zero third entry.
+The resulting \(K\) satisfies \(cK=\delta_0-\mu\), with \(\mu\)
+uniform on the image subgroup. Each \(c_i\) kills \(\mu\),
+so \(Kc\) is feasible. The pushforward contracts both original
+column norms, and \(c_3=(3I-T)c_1/4\) bounds the third by the first.
+\end{proof}

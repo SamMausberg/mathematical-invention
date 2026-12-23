@@ -1,0 +1,141 @@
+\section{Which probes can also select a cut?}\label{sec:shared-probes}
+
+In Section~\ref{sec:local-price} take
+\[
+ K=P_x\oplus H_{J(y_A)}(y_B)\oplus Z_L\oplus Z_R,\quad
+ Z_L=\bigoplus_{i=1}^m y_{d_i}P_y(E_i),\quad
+ Z_R=\bigoplus_{i=1}^m y_{d_i}P_y(D_i).
+\]
+All named regions and controls \(d_i\) are disjoint.
+Let \(S\) contain \(A,E_i\), exclude \(B,D_i,d_i\) and
+vary on remaining slots. Take \(j\) equal-size sets.
+Require \(F\oplus P_x(S^c)\oplus Z_R\) to cost at least
+\(n-u\) each and be line-balanced, as for \(F=P_z\).
+Rows \(H_i\) have raw depth at most \(r\). Set
+\[
+ a=\lceil\log_L j\rceil,\quad s_0\ge r+\max(m,a),\quad
+ w_0=3u+r+m+2s_0,\quad w_1=w_0+4s_0L^{s_0}.
+\]
+Assume \(u\ge\max(m,a),\ |B|\ge(a-m)_+\).
+At scale \(w\) require distances greater than \(2w+2s_0\),
+group sizes \(|E_i|,|D_i|>w+2s_0\), and these tests.
+\begin{enumerate}
+\item After at most \(w\) fixings in \(A\), the address law
+is unchanged and each positive fiber preserves averages
+through slot degree \(2s_0\) on remaining slots.
+Use only positive rows.
+\item After deleting at most \(w+s_0+r\) target slots,
+the real span of row signs on the full region contains a
+parity sign on \(r\) surviving \(y\)'s.
+\end{enumerate}
+The additional multiplication test fixes at most \(w+s_0\)
+target letters. Multiplication by the mean row sign followed
+by projection to degree \(l+r\) must be injective on
+homogeneous Walsh degree \(l\) in remaining target \(y\)'s,
+\(0\le l\le s_0\). Zero rows with \(r=0\) need no tests.
+
+\begin{theorem}[Joint price]\label{local:joint}
+At \(w_0\) the least excess lies between
+\(\max(r+m,a)\) and \(r+\max(m,a)\). At \(w_1\) with
+the multiplication test it equals \(r+\max(m,a)\).
+\end{theorem}
+\begin{proof}
+Select on the controls and \((a-m)_+\) further target slots.
+Save \(F\) plus \(P_x(S)\oplus Z_L\oplus H_J\).
+The other correction uses just the complement, including
+the selector. Fixing a witnessing address leaves every
+free \(x\) in the difference, proving hardness.
+
+Consider excess \(s\le s_0\). As in Proposition~\ref{local:packing},
+\(p\le |S|+u+r+m+s\) and a first witness \(U\) misses
+at most \(u\) of \(S\), so
+\(|S\triangle U|\le3u+r+m+s\). The mass count gives \(a\).
+Write \(\chi_T=(-1)^{P_x(T)}, W_j=(-1)^{H_j}, W=W_J\).
+Expand the second and first correction signs respectively as
+\[
+ f_2=\sum\chi_{T^c}v_T,\qquad
+ f_1=\sum\chi_T Wv'_T,\qquad v'_T=(-1)^{Z_L\oplus Z_R}v_T .
+\]
+We may mask both by the same region known on leaves of
+both trees. For every nonzero term put
+\(b=q-|T^c|,\ c=p-|T|\). These are nonnegative with sum
+\(s\). The inside degree of \(v_T\) is at most \(b\), the
+outside degree of \(Wv'_T\) at most \(c\). Some term lies
+inside the witness by averaging there, hence within \(w_0\)
+of \(S\).
+
+For any \(T\) within \(w\) of \(S\) we claim
+\[
+ \deg_{T^c\setminus A}v'_T\le c-r,\qquad
+ \deg_{T^c}v'_T\le c-r\quad\text{with multiplication}.
+\]
+Fix displaced address and inside target letters. Each
+coefficient above degree \(c\) outside \(T\cup A\) of
+\(W_jv'_T\) vanishes on address fiber \(j\). With other
+inside letters fixed it has degree at most \(b\) on inside
+addresses. Apply persistence to its square. Thus every
+row product has degree at most \(c\) there. Multiplying
+back gives degree at most \(c+r\) for \(v'_T\). Pick a
+top term and use the span parity avoiding its support and
+inside targets. This shifts the term up by \(r\) without
+cancellation, proving the first claim.
+
+For the second, average over inside addresses against
+each character of degree at most \(b\), fixing other inside
+letters. Persistence replaces \(W\) by its mean in each
+product since the tested degree is at most \(2b\).
+Thus the mean times each coefficient still has outside
+degree at most \(c\), now including displaced addresses.
+Fix a Fourier pattern off the targets outside, and the
+non-\(y\) pattern on outside targets. Keep all occupied
+slots counted, fixing their target \(y\)'s after extraction.
+There are at most \(s_0\) occupied targets by the first
+claim. On the rest the top degree \(l\le c-r\) increases
+by \(r\) by injectivity. Adding the occupied count proves
+the second claim. Only degrees through \(s-r\) are needed.
+
+Retain the controls and the \(y\)'s in \(E_i\cap T,D_i\setminus T\),
+fixing the rest to keep a nonzero coefficient. For each
+control vector the left supports in \(v_T\) lie within
+radius \(b\) of zero. In \(v'_T\) their translates are
+disjoint across vectors by group size. Thus some left
+coefficient isolates one control word after fixing the
+right bits. Its outside control degree is the number of
+outside controls, at most \(c-r\). Reverse sides using
+the right degree bound \(c-r\) on \(v'_T\), obtaining
+at most \(b\) inside controls. Hence \(s\ge m+r\).
+
+At larger spacing join first sets within symmetric distance
+\(2s\). Components have diameter at most \(4sL^s\) by the
+packing argument of Theorem~\ref{majority:all}. They are
+recognized by both trees. Mask to each distinct witness
+component. Every surviving \(T\) lies inside some first
+path there by leaf expansion, hence within \(w_1\) of
+its target. The second degree claim gives
+\(\deg(\chi_{[n]}(-1)^{Z_L\oplus Z_R}f_2)\le p-r\).
+On a retained second leaf this sign still uses parity on
+all \(n-q\) free slots. At a branch with a missing child
+the degree drops by at least one on every child, since
+coefficients of top degree on remaining slots are independent
+of the branch letter and vanish on the empty child.
+There are at most \(s-r\) such branches along a surviving
+path. Choosing uniformly among surviving children inflates
+each leaf probability by at most \(L^{s-r}\). Thus each
+region has mass at least \(L^{-(s-r)}\), proving addition.
+\end{proof}
+
+One may also cover targets by centers of radius \(u-\max(m,a)\)
+using \(a\) address digits. Each mismatch loses at most one
+free parity term. For \(m=0\) an address on varying slots
+instead works with radius \(u-2a\) given room for the
+replacements of Proposition~\ref{local:packing}.
+A common row shift can be given to the second reader.
+For parity rows the minimum maximum depth after such a
+shift is the Hamming radius, since any nonzero Walsh index
+of the shift must attain at least this much after some
+translation, and a parity center suffices. For one common
+parity on \(B\), even keeping the original opposite questions
+at \(m=0\), excess \(a\) suffices and is necessary at the
+smaller spacing with \(|B|\ge a\). Use the unshifted
+\(P_x(S)\) alone for the first correction and apply the
+witness count.

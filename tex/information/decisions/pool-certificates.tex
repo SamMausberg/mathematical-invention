@@ -1,0 +1,791 @@
+\section{Certifying good items}\label{sec:pools}
+
+Among \(n\) items the defective set \(D\) has size \(d\), where
+\(2\le d<n\). A test of \(R\subseteq[n]\) is positive if
+\(R\cap D\ne\varnothing\). A deterministic procedure must return
+some \(x\in D\). Its cost is the maximum number of tests. In a batch
+all tests are fixed in advance.
+
+A record lists the tests, their replies and \(x\). Let \(F\) consist
+of all \(d\)-sets consistent with the replies. Each reproduces the
+record, since the procedure is deterministic. Thus exactly
+\(g=n-|\bigcup F|\) items can be certified good.
+For \(1\le L\le m=n-d\), let \(C_L\) count inputs with \(g\ge L\).
+Write \(N=\binom nd\).
+
+\begin{theorem}\label{pools:uniform}
+For either schedule and each specified \(x\), some optimal procedure
+has a record with \(F=\{D:x\in D\}\).
+Consequently any rule that solves a further problem on \((D,x)\)
+from every optimal record can do so from \(x\) alone, with the same
+budget of additional tests.
+\end{theorem}
+\begin{proof}
+Follow positive replies in an optimum. Take its answer \(a\), or
+stop at the first impossible prefix with an arbitrary answer \(a\).
+For a batch use the whole positive vector, assigning an arbitrary
+answer if necessary. Insert \(a\) in every pool. Inputs omitting
+\(a\) follow their old paths. All others give the chosen record.
+The cost cannot increase. Relabel \(a\) as \(x\).
+Supply this fixed record to the rule whenever \(x\) is reported.
+\end{proof}
+
+\begin{lemma}[\leanref{Information/Decisions/PoolTests}{71}{Negative tests}]\label{pools:negative}
+Let \(\mathcal I\) be a nonempty hereditary family of subsets of
+an arbitrary ground set. Fix a finite binary tree of pool tests
+with a label at each leaf. There exist \(Z\in\mathcal I\) and a
+label \(x\) such that on every input \(D\) disjoint from
+\(Z\cup\{x\}\) for which the reported label belongs to \(D\),
+the union of the negative pools lies outside \(\mathcal I\).
+\end{lemma}
+\begin{proof}
+Starting with the empty union, reply negatively whenever adding
+the pool keeps the union in \(\mathcal I\). Otherwise reply
+positively. Take the final union and the reported label.
+An input as stated must diverge from the simulation. Its first
+divergence can only be a negative reply to a simulated positive.
+The union has then left \(\mathcal I\) and cannot reenter it.
+\end{proof}
+
+\begin{theorem}\label{pools:coverage}
+For each procedure and quota \(L\) there is an \(L\)-set \(B\)
+such that every input avoiding \(B\) certifies at least \(L\) good items.
+In particular
+\[
+ C_L\ge\binom{n-L}{d}.
+\]
+One adaptive procedure attains equality for every \(L\) at the
+minimum cost \(\lceil\log_2(m+1)\rceil\).
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{pools:negative} to sets of size less than \(L\),
+assigning arbitrary labels to impossible branches. Extend
+\(Z\cup\{x\}\) to an \(L\)-set. Every item in a negative pool
+is good.
+
+The possible answers meet every \(d\)-set, so at least \(m+1\) leaves
+are needed. Binary search with prefix tests locates the first defective
+among the first \(m+1\) items. For first defective \(i\), every later
+item is possible since \(d\ge2\). Thus \(g=i-1\).
+\end{proof}
+
+\begin{corollary}\label{pools:rigidity}
+The minimum mean of \(g\) under uniform sampling is \(m/(d+1)\).
+Equality requires the partition by first defective in some ordering.
+For a batch this requires all \(m\) nonconstant prefixes in that order.
+\end{corollary}
+\begin{proof}
+Sum the bounds of Theorem~\ref{pools:coverage} over \(L\).
+Equality requires every bound to be sharp. The witnessing sets
+are nested since a \(d\)-set avoiding the larger cannot meet the
+smaller. Order the items accordingly. Then \(g=i-1\) for minimum
+defective \(i\). No test can split inputs with that minimum.
+The negative side of a split would certify a further item at or
+after \(i\). A nonconstant batch pool omitting a label before one
+it contains would give just such a split at the first omission,
+since its complement has at least \(d\) items. All prefix lengths
+are required to distinguish consecutive minima.
+\end{proof}
+
+\begin{proposition}\label{pools:fresh}
+Given either the answer alone or an arbitrary optimal record, the
+least number of additional tests guaranteeing a good item is \(d-1\).
+At this budget the largest guaranteed quota is
+\(\lfloor(n-1)/d\rfloor\).
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{pools:uniform} it suffices to work on the \(n-1\)
+other labels with \(d-1\) defectives. Discard constant tests.
+On the positive path one must use \(d-1\) disjoint nonempty pools.
+Otherwise \(d-2\) representatives suffice to hit them, leaving room
+for any prescribed label. With disjoint pools only items outside
+their union are certified. Further, if a pool has size less than
+\(L\), answer negatively there after the earlier positives, then
+positively whenever a test meets its complement. At most \(d-2\)
+representatives in the complement suffice, again allowing any label
+there. Thus each pool and the remainder must have size at least \(L\).
+Conversely \(d-1\) disjoint pools of the stated size work.
+\end{proof}
+
+\begin{theorem}[Adaptive depth]\label{pools:design}
+At depth \(h\ge\lceil\log_2(m+1)\rceil\) put
+\[
+ e=2^h-m-1,\qquad k=\lceil\log_2(e+1)\rceil,\qquad s=2^k-e.
+\]
+The minimum number of inputs certifying no good item among
+adaptive procedures of depth at most \(h\) is
+\[
+ \begin{cases}
+ 0 & h\ge d,\ k\ge d-1,\\
+ \displaystyle\binom{n-k}{d-k}-\binom{n-k-s}{d-k} & \text{otherwise},
+ \end{cases}
+\]
+where an impossible choice has count zero. In particular the least
+depth guaranteeing both a defective and a good item is
+\[
+ \max\{d,\lceil\log_2(m+1+2^{d-2})\rceil\}.
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound consider the second case and remove forced tests.
+When \(k<h\), after \(i\le h-k\) positive replies the remaining inputs
+include every \(d\)-set meeting some set of size \(2^{h-i}-e\).
+Initially any \(m+1\) labels suffice. For step \(i\ge1\) write
+\(c=2^{h-i}>e\) and let \(A\) be the preceding set of size \(2c-e\).
+Since \(c<2c-e\le m+1\), one has \(n-c\ge d\).
+Each child has at most \(c\) possible answers. There must be a test,
+since fewer than \(|A|\) answers cannot meet all these inputs.
+
+The tested pool \(R\) has size at most \(c\). Otherwise choose an
+item of \(A\) and one of \(R\) outside the positive child's answers,
+then complete to a \(d\)-set avoiding those answers.
+If \(|R|<m+1-c\), all of \(A\setminus R\) must be answers of the
+negative child by the same completion argument. Thus
+\(|A\cap R|\ge c-e\). In the other case \(m+1\le2c\), possible
+only at the first step, where \(|R|\ge c-e\) and all inputs are
+available. This proves the induction.
+
+There remain \(k\le d-2\) tests on the positive path. Hit them by
+representatives and pad to a \(k\)-set \(K\). All inputs containing
+\(K\) and meeting the final \(s\)-set reach that leaf. Their union is
+the whole population and their number is at least the displayed
+difference. If \(k=h\), then \(h<d\) in the second case. Use \(K\)
+alone on the whole positive path. Now \(s=m+1\).
+
+For attainment when \(k<h\), divide \(m+1\) items into blocks of sizes
+\(s,2^k,\ldots,2^{h-1}\). Test the prefix omitting the last block.
+On a miss search that block by bisection. On a hit repeat on the
+shortened list until the first block alone remains. For \(k=0\)
+it is a singleton. Otherwise \(s\le2^{k-1}\). Test
+\(\min(k,d-1)\) distinct singletons outside it until a miss.
+On a first-test miss search the block. After any singleton hit a defective is
+known. With \(d-1\) hits the last defective lies in the first block,
+leaving \(m+1-s>0\) items certified outside. With fewer hits and
+no miss the failure count is the displayed difference.
+For \(k=h\), test \(\min(h,d)\) singletons until a miss. A first
+miss leaves enough depth to start the search anew since
+\(m+1\le2^{h-1}\). All hits determine the input if \(h\ge d\)
+and otherwise give precisely the stated failures.
+\end{proof}
+
+\subsection*{Batches}
+
+Let \(T(n,d)\) denote the minimum batch cost, with \(T(d,d)=0\).
+It is nondecreasing in \(n\) by restriction.
+
+\begin{theorem}\label{pools:batch}
+For \(m\le d+1\) one has \(T(n,d)=m\).
+For \(m=d+2\) one has \(T(n,d)=d+1\), and up to relabelling
+every optimum consists of the pairs \(\{x,y_i\}\),
+\(1\le i\le d+1\), with distinct partners. In this case
+\[
+ C_L=\sum_{j=0}^d\binom{d+1}j\binom d{d-j}
+      \mathbf1_{\{j=d\ \text{or}\ m-j\ge L\}} .
+\]
+This exceeds \(\binom{n-L}d\) for \(L\ge2\).
+For all \(m\le d+2\) the least batch cost guaranteeing both
+a defective and a good item is \(\max(d,m)\).
+\end{theorem}
+\begin{proof}
+In any correct batch of at most \(d\) nonempty pools some pool is a
+singleton. Otherwise one can avoid any specified item while hitting
+every pool by representatives and filling to \(d\) items. Restrict
+away from the singleton and repeat, discarding empty pools, until
+only \(d\) items remain. Thus at least \(m\) tests are needed in this
+range. The \(m\) prefixes of lengths \(1,\ldots,m\) suffice.
+
+Now let \(m=d+2\). The stated pairs work. All positives require \(x\).
+Otherwise the replies identify the defective partners, and if none
+occur all \(d\) untested labels are defective. A singleton in a
+\(d+1\)-test solution would leave \(d\) tests on \(2d+1\) items,
+which is impossible. Remove the all-positive answer \(x\) from
+every pool, choosing it arbitrarily if infeasible. The resulting
+nonempty pools are disjoint, since one intersection would allow
+\(d\) representatives avoiding \(x\). If \(b\) reduced pools have
+size at least two, then \(b\le d\). Deleting the singleton pools
+and their items leaves \(d+b\) items. For \(b>0\) a \(d\)-set
+hitting all remaining pools can avoid any specified item, giving
+one pattern with no common answer. Thus \(b=0\).
+
+When \(x\) is absent and \(j<d\) partners are defective, every
+untested item is possible. When \(j=d\) the input is known.
+All positives certify nothing. This proves the count. Every label
+except \(x\) occurs in some fully identified input, by taking \(j=0\)
+or \(j=d\). Equality in Theorem~\ref{pools:coverage} would require
+every successful input to avoid the same \(L\) labels.
+
+With fewer than \(d\) tests the positive path leaves room for any
+label after hitting the nonempty pools by representatives. The
+pairs also fail to guarantee a good item. For the matching bound
+test \(\max(d,m)\) distinct singletons. Uniform replies determine
+the input, and mixed replies give both kinds of item.
+\end{proof}
+
+\begin{theorem}\label{pools:plateau}
+For a correct batch of at most \(t\) tests,
+\[
+ 1-\frac{C_L}{N}\le
+ \frac dn\sum_{j=0}^{t-T(n-L+1,d)}\binom tj .
+\]
+If \(T(n,d)=T(n-L+1,d)\), the minimum \(C_L\) at optimum equals
+\(\binom{n-1}d\). For \(L\ge2\), if
+\(T(n,d)=T(n-2L+2,d)\) with \(n-2L+2\ge d\), the minimum
+at one test above optimum is \(\binom{n-2}d\).
+\end{theorem}
+\begin{proof}
+In a failing record the union of the \(j\) negative pools has size
+less than \(L\). Restricting to \(n-L+1\) items outside it saves
+\(j\) tests. Each pattern forces a specified defective, proving
+the bound. In the first equality case use the all-positive record
+of Theorem~\ref{pools:uniform}.
+
+In the second case at most one pool has size less than \(L\), by
+restricting away from any two such pools. Thus failures have at
+most two records, and must meet the set of their answers. For
+attainment test one singleton and add its item to every pool of
+a residual optimum with a full all-positive class. The two records
+in which the singleton hits or it misses and all residual tests hit
+certify zero and one good items respectively.
+\end{proof}
+
+\begin{corollary}\label{pools:linear}
+For fixed \(d\) there are \(\delta>0\) and infinitely many \(n\)
+satisfying both equalities of Theorem~\ref{pools:plateau} for
+\(L=\lfloor\delta n\rfloor\). Along this sequence, reducing the
+minimum coverage fraction by a sufficiently small fixed positive
+constant takes \(\Theta_d(\log n)\) additional tests.
+\end{corollary}
+\begin{proof}
+A pool chosen by independent fair bits separates two distinct sets
+of size at most \(d\) with probability at least \(2^{-d-1}\), by
+avoiding one and hitting a specified difference. A union bound over
+pairs gives full identification in \(O_d(\log n)\) tests.
+Thus the nondecreasing function \(T(n,d)\) has bounded increase
+on infinitely many dyadic intervals \([u,2u]\), by summing increments.
+Each has a constant interval of length at least \(c_d u\) for some
+\(c_d>0\). Use its right endpoint and \(0<\delta<\min(c_d/4,1/2)\).
+
+For \(1\le s\le c\log n\) extra tests and \(t=T(n,d)+s\), the sum
+in Theorem~\ref{pools:plateau} is at most \((et/s)^s\), by expanding
+\((1+s/t)^t\). This is \(o(n)\) for sufficiently small \(c>0\).
+Conversely identify all defectives in a fixed block of \(L\) items
+and add the block to every pool of an optimal batch on its complement.
+If the block is hit, report a defective in it. On inputs meeting
+both parts every outside label is possible, so the quota fails.
+Their fraction tends to \(1-\delta^d-(1-\delta)^d>0\).
+\end{proof}
+
+\subsection*{Concentration}
+
+\begin{theorem}\label{pools:records}
+For \(1\le r\le m+1\), any \(r\) records of one procedure together cover at most
+\(M_r=N-\binom{n-r}d\) inputs. The adaptive search of
+Theorem~\ref{pools:coverage} attains all these bounds.
+The least batch cost for equality at \(r\) is
+\[
+ r-1+T(n-r+1,d).
+\]
+Below this cost the deficit is at least \(b=\binom{n-r-1}{d-2}\).
+\end{theorem}
+\begin{proof}
+Covered inputs meet the set of reported labels. The first \(r\)
+possible minima in prefix search give equality. In a batch use
+the first \(r-1\) nonempty prefixes. To each pool of an optimal
+batch on the remaining items add the entire initial segment of
+length \(r-1\). Take the residual batch with a full all-positive
+class as in Theorem~\ref{pools:uniform}, using the unique input if
+only \(d\) items remain. These prefixes and the residual class give
+the required records.
+
+Suppose the deficit is less than \(b\). The reported labels are
+distinct since the last adds \(\binom{n-r}{d-1}\ge b\) inputs.
+Denote their set by \(X\). For each \(x\in X\) and each outsider
+\(u\) some covered input contains \(u\) and meets \(X\) just at
+\(x\), since there are \(b\) such inputs. Thus every pool meeting
+the outside is positive on all selected records. On pools inside
+\(X\) the record for \(x\) is its incidence column. Every pair of
+labels in \(X\) occurs as the exact intersection with \(X\) of some
+covered input, since \(\binom{n-r}{d-2}\ge b\). The union of their
+two columns must equal one of them. Consequently the columns form
+a strict chain, as different answers require different replies.
+In decreasing order, every proper nonempty prefix of \(X\) must
+occur as a pool. Restrict to the last label and all outsiders.
+At least \(r-1\) pools disappear.
+\end{proof}
+
+\begin{theorem}\label{pools:boundary}
+For \(1\le L\le\min(m,d+3)\) the least batch cost at
+\(C_L=\binom{n-L}d\) is \(L-1+T(n-L+1,d)\).
+\end{theorem}
+\begin{proof}
+The construction of Theorem~\ref{pools:records} with \(r=L\)
+has this cost. The first \(L\) possible minima certify only
+their predecessors. This gives the upper bound for all \(L\).
+
+At equality in coverage, precisely the inputs avoiding a fixed
+\(L\)-set \(B\) succeed. Discard constant rows. Each row smaller
+than \(L\) lies in \(B\), by putting it first in the simulation
+of Lemma~\ref{pools:negative}. Every larger row, including
+size \(L\), contains \(B\), since otherwise an input meeting
+\(B\) could miss it and succeed.
+
+On inputs meeting \(B\) all large rows are positive. For each
+nonempty \(I\subseteq B\) of size at most \(d\), its completions
+outside \(B\) have no outside item in common. Hence all such
+\(I\) giving one pattern of small rows must have a common item.
+No pattern can force a particular \(d\)-set inside \(B\), since
+then the full record would identify that input.
+
+We claim there are at least \(L-1\) small rows, and at least \(L\)
+if they cover \(B\). Starting at \(R=B\), repeatedly delete the
+unique item in the intersection of \(R\) with some small row,
+while \(|R|\ge2\). Each deletion uses a different row. For
+\(2\le|R|\le d+1\) a deletion is always possible, since otherwise
+omitting any one element of \(R\) gives the same pattern. Count
+one further row if the last item occurs.
+
+Suppose the deletion stops at size \(d+2\) or \(d+3\). Restrict
+the small rows to \(R\) and omit empty rows. A pattern forcing
+a \(d\)-set here still identifies the input, since each earlier
+deletion row excludes its deleted item. Take \(x\in R\) common
+to all \(d\)-sets hitting every remaining row, arbitrary if none.
+At size \(d+2\), omitting \(x\) and any \(y\ne x\) must miss a
+row. Hence every pair \(\{x,y\}\) occurs. These \(d+1\) rows
+alone would identify any \(d\) neighbours of \(x\), so at least
+\(d+2\) rows remain.
+
+At size \(d+3\) suppose at most \(d+2\) rows remain. Of the
+\(d+2\) other items call \(y\) ordinary if \(\{x,y\}\) is a row.
+For each pair \(u,v\) of exceptions, omitting \(x,u,v\) forces
+a row \(\{u,v\}\) or \(\{x,u,v\}\). The number \(b\) of exceptions
+therefore satisfies \(\binom b2\le b\). If \(b\le1\), taking
+\(d\) ordinary items identifies the input. If \(b=3\), the rows
+are exhausted. Any triple through \(x\) identifies the input
+consisting of all ordinary items and the one exception outside
+the triple. Without triples the three pairs of exceptions give
+identical replies with no common item.
+
+Let \(b=2\), with exceptions \(u,v\). On the input of all \(d\)
+ordinary items, some compatible input must contain \(x\), since
+otherwise the input is identified. Thus the exceptional row
+is the pair \(u,v\). One further row is necessary to distinguish
+the ordinary input from \(I=\{x\}\). It misses \(x\) and meets
+the ordinary items in exactly one item \(c\). Indeed two choices
+of \(c\) would give compatible intersections \(\{x,c\}\) leaving
+no common answer with the ordinary input. This row must also
+distinguish \(u\) from \(v\) on singleton intersections. Replacing
+\(c\) by \(u\) in the ordinary input now identifies it, since the
+negative pair excludes \(x,c\) and the further row specifies the
+exception. This proves the claim.
+
+If the small rows cover \(B\), the remaining tests solve the
+outside problem. The total is at least \(L+T(n-L,d)\), sufficient
+since a new item costs at most one singleton test. Otherwise take
+\(z\in B\) missed by all small rows. No outside input can hit
+all large rows since the completions of \(\{z\}\) force \(z\)
+on this pattern. Replace \(B\) by \(z\) in the large rows.
+They now solve the problem on \(n-L+1\) items.
+\end{proof}
+
+\begin{counterexample}\label{pools:eight}
+At \((n,d,L)=(8,2,6)\) the minimum coverage occurs already at
+the optimal batch cost five, one below the formula of
+Theorem~\ref{pools:boundary}.
+\end{counterexample}
+\begin{proof}
+Take columns with binary values \(31,28,26,20,17,1,0,0\).
+Group pairs by bitwise union. The classes, writing \(ij\)
+for \(\{i,j\}\), are
+\[
+\begin{gathered}
+ \{1j:2\le j\le8\},\quad \{23,34\},\quad \{25,26\},\quad
+ \{24,27,28\},\quad \{35,36\},\\
+ \{37,38\},\quad\{45,46\},\quad\{47,48\},\quad
+ \{56,57,58\},\quad\{67,68\},\quad\{78\}.
+\end{gathered}
+\]
+Each has a common endpoint and only the last identifies the input.
+
+For the lower bound put aside a universal column as in
+Theorem~\ref{pools:uniform}. No remaining pair may cover all rows.
+At most one copy beyond the distinct column types is possible,
+since three equal columns or two repeated types preclude a common
+answer. Three rows cannot solve seven items. Among the six remaining
+columns, a column of weight two would force the missing row unused,
+leaving only two rows for six items, which need five answers.
+Thus only the empty and three singleton types are available.
+
+Similarly four rows for eight items force weight at most two
+among the remaining seven columns. The two-element types intersect
+pairwise and cannot form a triangle, since the three pair unions
+would coincide. Thus they form a star. Among its vertices at most
+one singleton type occurs. The centre and a leaf would give three
+equal unions with their edge. Two leaves would give equal unions
+on disjoint pairs by matching each with the other edge. With \(r\)
+edges there are at most \(r+1+(4-r-1)+1=5\) types, also when
+\(r=0\). One duplicate cannot give seven.
+\end{proof}
+
+\subsection*{The number of appearances}
+
+Suppose \(n=2d+2\), so \(m=d+2\), and allow batches of at most \(m\)
+tests. Charge one appearance for each item in each pool.
+Discarding constant and repeated tests preserves the record partition.
+By Theorem~\ref{pools:batch}, after these deletions there are either
+\(m\) pools or \(m-1\) pairs with a common item.
+
+\begin{theorem}[Minimum appearance count]\label{pools:price}
+For \(2\le L<d\) the minimum number of appearances at
+\(C_L=\binom{n-L}d\) is
+\[
+ S_*=m+L(m-L).
+\]
+Up to permutations the unique minimizing family tests the singletons of
+an \(L\)-set \(B\) and the pools \(B\cup\{i\}\) for \(m-L\)
+distinct outside items \(i\). With one fewer appearance the least
+coverage is
+\[
+ \binom{n-L}d+\binom{n-L-1}{d-1}.
+\]
+For \(L=1\) the minimum price of equality is \(2m-2\).
+\end{theorem}
+\begin{proof}
+Call an \(L\)-set a witness if all inputs avoiding it succeed.
+Every pool of size at most \(L\) is contained in a witness. For
+size \(L\) this is immediate. For smaller pools put the pool first
+in the simulation of Lemma~\ref{pools:negative}.
+Two different witnesses give at least the second displayed count,
+by avoiding the second while containing a fixed item of the first
+outside the second.
+
+Suppose there is only one witness \(B\). The \(m-1\) pairs cannot
+occur since their union has size \(m>L\). Each pool meeting
+the outside costs at least \(L+1\).
+At least \(m-L\) pools meet the outside, by restriction to
+\(n-L\) items and Theorem~\ref{pools:batch}. This gives the bound
+\(S_*\). At minimum cost and minimum coverage each outside pool
+contains \(B\), since otherwise a \(d\)-set through a missed member
+of \(B\) could avoid the pool and succeed. Equality in the cost
+bound now gives precisely the stated design.
+
+On inputs avoiding \(B\) the design tests \(m-L\) further singletons,
+leaving only \(d\) other items. On inputs meeting \(B\), every
+outside item is possible because \(L<d\), so the quota fails.
+Remove one \(b\in B\) from one pool \(B\cup\{i\}\).
+The only additional successes have \(D\cap B=\{b\}\) and
+\(i\notin D\). If \(i\in D\) in this case, a further defective
+is still free since \(d\ge3\).
+
+For \(L=1\) equality requires all inputs through one item to fail.
+On each such record there can be no negative nonempty pool.
+Every nonconstant pool must therefore contain that item.
+With \(m\) distinct pools at most one is a singleton, and the
+\(m-1\) pairs attain equality at lower cost.
+\end{proof}
+
+\begin{corollary}\label{pools:price-records}
+For \(2\le r\le L<d\) the least number of appearances for \(r\)
+failing records to cover \(M_r\) inputs is
+\[
+ A_r=\binom{r+1}2+(m-r)(r+1).
+\]
+At minimum coverage there are between \(L\) and \(2^L-1\)
+failing records. The lower endpoint costs \(\binom L2\) appearances
+above \(S_*\), and the upper occurs at \(S_*\).
+Below \(A_r\) even arbitrary \(r\) records have deficit at least
+\(\min\{\binom{n-r-1}{d-2},\binom{n-2r}{d-1}\}\).
+\end{corollary}
+\begin{proof}
+Under equality or a deficit smaller than this minimum, use the
+chain in Theorem~\ref{pools:records}. Any pool meeting the outside
+costs at least \(r+1\). Otherwise it omits some \(x\in X\) and
+at least \(\binom{n-2r}{d-1}\) inputs meeting \(X\) just at \(x\)
+miss it. In the equality case, even if this binomial vanishes,
+any input through \(x\) avoiding that pool contradicts coverage of
+all inputs meeting \(X\). Such an input exists by nonconstancy.
+The required singleton rules out the \(m-1\) pairs. There are \(m\)
+distinct pools, and the only possible additional internal pool
+besides the proper prefixes is \(X\). This gives \(A_r\).
+Use all \(r\) prefixes and \(m-r\) pools \(X\cup\{i\}\) with
+distinct outsiders. Each minimum in \(X\) certifies exactly its
+predecessors.
+
+At minimum coverage, failure means meeting a fixed \(L\)-set \(B\).
+All rows meeting the outside contain \(B\), so the record on a
+failure depends only on \(D\cap B\). Each singleton intersection
+forces its own answer. The design of Theorem~\ref{pools:price}
+detects all nonempty intersections, while the prefix design here
+at \(r=L\) gives exactly \(L\) records and \(A_L=S_*+\binom L2\).
+\end{proof}
+
+\begin{corollary}\label{pools:jump}
+Let \(L=\lfloor d/4\rfloor\). As \(d\to\infty\), the minimum
+coverage fraction tends to \(1/2\) at \(m-1\) tests and is at most
+\((3/5)^L\) at \(m\) tests.
+\end{corollary}
+\begin{proof}
+Conditional on the common item being good, the number of defective
+partners has mean \(d(d+1)/(2d+1)\) and variance at most \(d+1\)
+by pairwise negative covariance. It exceeds \(m-L\) with probability
+tending to zero. Apply Theorem~\ref{pools:batch}. For \(m\) tests
+Theorem~\ref{pools:price} gives the probability of avoiding \(L\)
+specified items, at most \((m/n)^L\) for large \(d\).
+\end{proof}
+
+\subsection*{Coverage near two appearances per test}
+
+Keep \(n=2d+2\), \(m=d+2\), \(L=\lfloor d/4\rfloor\).
+Write \(p(S)\) for the least \(C_L/N\) with at most \(m\) tests
+and at most \(S\) appearances. Logarithms are natural.
+
+\begin{lemma}\label{pools:triangular}
+As \(d\to\infty\), every such batch either has coverage at least
+\(1/4-o(1)\) or, after reordering and relabelling, has rows
+\(i\in R_i\subseteq [i]\) for \(1\le i\le m\).
+In this latter case let \(Z\) be the union of the negative rows.
+Then
+\[
+ \Pr(|Z|\ge L)\le C_L/N\le
+ \Pr(|Z|\ge L)+\binom md/N
+\]
+for uniform \(D\).
+\end{lemma}
+\begin{proof}
+Discard repeated and constant rows. With \(m-1\) rows apply
+Theorem~\ref{pools:batch}. With \(m\) rows and a singleton \(z\),
+restrict away from \(z\). If another singleton occurs, delete
+it too. The remaining \(d\) rows on \(2d\) items admit successive
+singleton deletions by Theorem~\ref{pools:batch}, giving the stated
+order. Otherwise remove the all-positive answer \(x\) as in that
+theorem. The \(d+1\) reduced rows are disjoint. If \(b\) have size
+at least two, deleting the singleton items leaves \(d+b-1\) items.
+Here \(b\le d-1\) by disjointness, so \(b\ge2\) would allow
+representatives avoiding any specified item. Thus at least \(d\)
+rows are pairs through \(x\) after deleting \(z\).
+
+Without a singleton remove the all-positive answer \(x\), arbitrary
+if infeasible. Two disjoint pairs of intersecting reduced rows would
+save two representatives and allow an input avoiding \(x\). Setting
+aside the endpoints of any intersecting pair, or any two rows if
+none intersect, leaves \(d\) disjoint nonempty rows. Delete the
+two smallest and their items, at most four items by averaging.
+At most \(d\) rows remain on at least \(2d-3\) items with \(x\)
+excluded. At least \(d-3\) singleton deletions are required.
+At most two come from the rows set aside, and only their deletions
+can shrink other disjoint rows, at most two. Thus at least \(d-7\)
+original rows were pairs through \(x\) with distinct partners.
+In either pair case, conditional on \(x\) and any \(z\) both good,
+the good partners have mean \(d/2+O(1)\) and variance \(O(d)\).
+Each is certified. The conditioning event has probability at least
+\(1/4-o(1)\).
+
+For the stated order, the first positive row determines a defective,
+and all misses determine \(D\). If \(D\) contains a label beyond
+\(m\), the defective items in \([m]\) already meet all positive
+rows and leave room for any further item outside \(Z\).
+\end{proof}
+
+\begin{theorem}[Cubic asymptotics]\label{pools:onset}
+For some absolute \(\epsilon>0\), uniformly for integers
+\(0\le q\le\epsilon m\),
+\[
+ -\log p(2m+q)=\frac{q^3}{54m^2}
+  +O\left(1+\frac{q^{3/2}}m+\frac{q^4}{m^3}\right).
+\]
+In particular \(d^{2/3}=o(q)\), \(q=o(d)\) give
+\(-\log p(2m+q)\sim q^3/(54d^2)\).
+The leading term is attained with rows of size at most three.
+\end{theorem}
+\begin{proof}
+For the order of Lemma~\ref{pools:triangular} first take independent
+fair good-item indicators on \([m]\). Call an earlier item in a
+two-item row a centre. Let \(h\) count centres and \(a\) count
+singleton rows whose item is not a centre.
+
+Assign one indicator to each label \(i\in[m]\). Initially count it
+if \(R_i\) is negative and has size at most three. For a centre with \(|R_i|\ge2\), replace its indicator
+as follows. Choose one later pair containing it. If \(|R_i|=2\), count the centre when either
+pair is negative. If \(|R_i|\ge3\), use just the later pair.
+The sum \(Y\le |Z|\) is an increasing function on the cube, a polynomial of
+degree at most three. Each term has mean at least
+\((4-|R_i|)/8\), with at least \(1/8\) extra for every centre
+or singleton, counting their union once. Indeed either of two
+pairs with distinct other items is negative with probability \(3/8\).
+Thus
+\[
+ \mathbb E Y\ge m/4+(h+a-q)/8.
+\]
+Increase the good probability of each centre to \(1/2+s\), where
+\(s=(q-h-a)_+/(4(m-3q))\).
+If \(s>0\), at most \(q+h+a\) rows have size at least three
+by the cost bound. Singletons and pairs ending in centres together
+number at most \(h+a\). At least \(m-3q\) rows are pairs ending in
+noncentres, each gaining \(s/2\). The new mean is at least \(m/4\).
+
+Under this law \(Y\) reaches its mean with probability bounded
+below by an absolute constant. Indeed, a standardized indicator
+\(\xi\) with both probabilities at least \(1/4\) satisfies
+\(\mathbb E(u+v\xi)^4\le(u^2+8v^2)^2\) by expansion and
+\(|\xi|\le2\). Conditioning on all other bits and applying the
+triangle inequality gives
+\[
+ \|A+B\xi\|_4^2\le\|A\|_4^2+8\|B\|_4^2 .
+\]
+Induction gives \(\|P\|_4^2\le8^3\|P\|_2^2\) for
+\(P=Y-\mathbb EY\). Interpolation gives
+\(\mathbb E P_+=\|P\|_1/2\ge\|P\|_2/(2\cdot8^3)\).
+Apply Cauchy--Schwarz, treating constant \(Y\) separately.
+
+By Chebyshev, still with probability bounded below, \(Y\ge L\)
+and the good counts among centres and all \(m\) items are
+\(j=h(1/2+s)+O(\sqrt h)\) and \(K=m/2+hs+O(\sqrt m)\).
+The log likelihood ratio to fair bits is
+\[
+ j\log(1+2s)+(h-j)\log(1-2s)
+ =2hs^2+O(hs^4+s\sqrt h).
+\]
+To pass from fair bits to uniform \(D\), multiply each point mass
+by \(2^m\binom d{m-K}/N\). By Stirling's formula this is \(O(1)\)
+everywhere and at least \(\exp[-O(1+(hs)^2/m)]\) on this event,
+since \(|m-K-d/2|=O(1+hs+\sqrt m)\) and \(\epsilon\) is small.
+The negative log coverage is therefore at most
+\[
+ \frac{h(q-h-a)_+^2}{8m^2}
+ +O\left(1+\frac{q^{3/2}}m+\frac{q^4}{m^3}\right).
+\]
+The leading term is maximal at \(h=q/3,\ a=0\).
+
+Conversely take \(h=\lfloor q/3\rfloor\ge2\) singleton centres,
+\(u=q+h\) triples and \(v=m-h-u\) pairs. Each triple or pair
+uses a new item and respectively two or one centres, cycling through
+the centres separately for each row size. The cost is \(2m+q\).
+For fair bits the mean of \(|Z|\) is
+\(h/2+u/8+v/4=m/4-(q-h)/8\).
+Given the centres, the remaining contribution is a sum of independent
+indicators. Its mean together with the good centre count changes by
+at most
+\[
+ B=1+\tfrac12(\lceil v/h\rceil+\lceil 2u/h\rceil)
+   =m/(2h)+O(1)
+\]
+per centre. Consequently
+\[
+ \Pr(|Z|\ge\mathbb E|Z|+x)
+ \le\exp\{-2x^2/(m-h+hB^2)\}\qquad(x>0).
+\]
+Indeed a centred variable of range length \(b\) has log moment
+generating function at most \(\lambda^2 b^2/8\), by integrating
+the tilted variance bound \(b^2/4\) twice. Apply this conditionally
+first to the remaining indicators, then to the successive changes
+of the conditional mean on revealing centres, and optimize over
+\(\lambda\). Taking \(x=L-\mathbb E|Z|=(q-h)/8+O(1)\)
+gives exponent \(q^3/(54m^2)+O(1+q^4/m^3)\) for large \(q\).
+The bounded density factor and the exponentially small exception in
+Lemma~\ref{pools:triangular} cost \(O(1)\) in the bound for small
+enough \(\epsilon\). Bounded \(q\) needs no construction.
+\end{proof}
+
+\begin{corollary}\label{pools:exponent}
+Put \(I=2\log 2-\tfrac74\log(7/4)+\tfrac34\log(3/4)\).
+For each \(0<c<I\), the least cost with coverage at most
+\(e^{-cd}\) is \(\Theta_c(d)\).
+\end{corollary}
+\begin{proof}
+At least \(m\) appearances are needed by Theorem~\ref{pools:batch}.
+Divide \([m]\) into \(\lceil m/b\rceil\) blocks of size at most
+\(b\) and test all nonempty prefixes within each block. The price
+is at most \(m(b+1)/2\). If \(|Z|\ge L\), a choice of good
+initial segments has total size \(L\). Thus by
+Lemma~\ref{pools:triangular} coverage is at most
+\[
+ (b+1)^{\lceil m/b\rceil}\binom{n-L}d/N+\binom md/N.
+\]
+By Stirling's formula the first binomial ratio is \(e^{-Id+O(1)}\).
+Choose fixed \(b\) with \(\log(b+1)/b<I-c\).
+\end{proof}
+
+\subsection*{Ordered searches}
+
+Use the uniform law on defective sets. Let \(P\) allow all procedures
+using only singleton tests after their first positive test.
+Let \(Q\) allow all orders, reporting the first defective and its
+position, with the order disclosed. Subsequent tasks concern the
+defective set alone. Use the coverage convention of \S\ref{sec:records},
+identifying procedures with the same partition into record cells.
+
+\begin{theorem}[One task and two]\label{pools:orders}
+For every task \(R\) one has \(V_P(R)=V_Q(R)\).
+For \(n=8,d=3\), a choice between two total tasks, sampled
+independently after the procedure is fixed, gives
+\(V_Q-V_P=1/49\). The reader learns the chosen task. Coverage
+is minimized after averaging over the choice.
+\end{theorem}
+\begin{proof}
+Mark any leaves of one procedure in \(P\). We may mark whole
+leaves, since extending a marking to the leaves it meets
+preserves its neighbourhood.
+Call a sequence of distinct labels admissible if at each position
+some marked leaf forces that label defective and all preceding
+labels good. Any order beginning with this sequence puts each
+such leaf inside the corresponding position cell. Its neighbourhood
+in Theorem~\ref{records:marks} therefore includes all inputs hitting
+the sequence.
+
+We construct an admissible sequence hit by at least as many inputs
+as occur on marked leaves. In a singleton search follow negatives.
+List each tested label whose positive branch has a marked descendant,
+then the output if the negative path ends at a marked leaf.
+This sequence meets every marked input. Ignore impossible branches.
+
+Induct on the remaining number of preliminary tests, deleting labels
+already known good. For the next pool \(S\), the positive branch gives
+a sequence with \(i\) labels inside \(S\) and \(j\) outside.
+The negative branch gives by induction a sequence of length \(l\)
+outside \(S\). Use an empty sequence on an impossible branch.
+If \(j\ge l\), keep the positive sequence. Otherwise retain only its
+inside labels and append the negative sequence. Admissibility follows
+since every negative input avoids \(S\). Among inputs hitting \(S\),
+the number meeting a sequence with \(i\) inside labels depends only
+on its outside count and increases weakly with it, by symmetry and
+inclusion. Among inputs missing \(S\), only the outside count matters.
+Thus \(\max(j,l)\) suffices on both branches. Apply
+Theorem~\ref{records:marks} to comparison of cardinalities.
+Conversely, singleton searches realize every ordered partition.
+
+Choose distinct labels \(x,w,y,z\). Test \(S=\{x,w\}\).
+On a hit try \(y\), then \(x\), returning \(w\) if both miss.
+On a miss search in order beginning with \(z\) outside \(S\).
+Three cells of this tree are
+\[
+ Y=\{D:D\cap S\ne\varnothing,\ y\in D\},\quad
+ X=\{D:x\in D,\ y\notin D\},\quad
+ Z=\{D:D\cap S=\varnothing,\ z\in D\}.
+\]
+With probabilities \(5/7,2/7\) respectively forbid answers containing
+either of \(Y,Z\), or either of \(X,Z\). Allow all other subsets of
+the input space. Singletons always qualify. In units of \(1/(7\cdot56)\),
+failure costs at least \(5\cdot11+2\cdot15+7\cdot10=155\).
+
+The only forced labels in these cells are respectively \(y,x,z\).
+In any correct search, leaves containing these sets in full must
+therefore be distinct, each of size at most \(21\). If leaves
+containing \(Y,Z\) both occur, their first separating pool must
+hit every member of \(Y\), whose union is the whole population,
+and miss every member of \(Z\). Thus it is exactly \(S\).
+These two leaves are then \(Y,Z\) themselves. Any leaf containing
+\(X\) and disjoint from \(Y\) has size at most \(15\).
+Without a leaf containing \(Z\) the cost is at most
+\(5\cdot21+2\cdot15\) if both others occur. Without one containing
+\(Y\), a leaf reporting \(z\) and disjoint from \(X\) has size at
+most \(21-5=16\), giving at most \(2\cdot21+7\cdot16\) if both
+others occur. A single contributing leaf costs at most \(147\).
+Thus \(155\) is exact even for unrestricted adaptive searches.
+
+To contain \(Y\) an order must start at \(y\). Before \(x\) only
+\(y\) is possible for \(X\), and before \(z\) only \(x,w\) for \(Z\).
+After dropping positions with no failures, only \(yx\) and \(xz\)
+can score twice. The first two positions have sizes \(21,15\).
+The maximum bill is
+\(\max\{5\cdot21+2\cdot15,2\cdot21+7\cdot15,7\cdot21\}=147\).
+The difference gives the claim.
+\end{proof}

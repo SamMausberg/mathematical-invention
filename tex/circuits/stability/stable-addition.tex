@@ -1,0 +1,604 @@
+\section{Stability of color addition}\label{sec:stability}
+
+Use the circuits of Section~\ref{sec:color-circuits} on a palette $C$ of
+$q\ge2$ colors, allowing unused positions. The input is uniform on legal ordered lists. Let odd $n$
+tend to infinity, allowing $q$ to vary. Pad wire alphabets to size $q$ and
+extend tables arbitrarily. Write $d$ for normalized Hamming distance and
+$\mathrm{TV}$ for total variation. An addition on $C$ is an
+elementary abelian $2$-group law with prescribed identity $0$.
+
+\begin{theorem}[Local stability]\label{stability:law}
+Suppose a circuit with at most $n-1+o(n)$ gates has error $o(1)$.
+It uses $n-o(n)$ inputs and $q$ is within $o(q)$ of a power of two.
+If $q$ is a power of two, one can choose a single law $+$ and bijections
+$\lambda_w$ from the wire alphabets to $C$, fixing original inputs,
+such that at $n-o(n)$ gates $w=g(u,v)$, uniformly,
+\[
+ \Pr[\lambda_w g(X,Y)\ne\lambda_u(X)+\lambda_v(Y)]=o(1)
+\]
+for independent uniform port symbols $X,Y$. For each fixed radius, at all
+but $o(n)$ gates the neighborhood in the undirected graph of directly
+connected gates is a tree. The joint law of its labeled computation,
+including entering wires, is within $o(1)$ in $\mathrm{TV}$ of addition on
+independent uniform entering colors. In particular almost every gate sees
+a pair of operands within $o(1)$ in $\mathrm{TV}$ of its uniform table
+law. With probability $1-o(1)$ a legal
+run obeys all but $o(n)$ of the labeled equations.
+\end{theorem}
+
+A matching consists of a singleton and pairs of equal colors covering
+the positions. Draw the list first and choose uniformly among its matchings.
+By position symmetry the matching is uniform.
+
+\begin{lemma}[Refreshing matched colors]\label{stability:sampling}
+Select $r$ blocks of the matching before seeing any colors, for fixed $r$.
+Write $P$ for the experiment and $U$ for its modification refreshing the
+selected colors independently and uniformly. For any event $A$ in the
+matching data and resulting coloring,
+\[
+ U(A)\le C_r\sqrt{P(A)},\qquad P(A)\le C_r\sqrt{U(A)} .
+\]
+With $m_c^0$ the counts of colors on the remaining blocks put
+\[
+ a_c=1+2m_c^0,\quad W=q^{-1}\sum_c a_c^{-1},\quad
+ p_c=(qWa_c)^{-1}.
+\]
+Conditionally on the remaining colors and matching data, the selected
+colors under $P$ have mean $\mathrm{TV}$ distance $O_r(1/n)$ from
+$p^{\otimes r}$. Marginally, their law is within $o(1)$ of independent
+uniform colors, as is that of any fixed number of distinct positions.
+\end{lemma}
+\begin{proof}
+Given the matching, a block coloring with counts $m_c$ has probability
+proportional to $\prod_c((2m_c-1)!!)^{-1}$, with $(-1)!!=1$. The
+denominator counts compatible matchings, including the choice of
+singleton. Thus all blocks are exchangeable.
+
+Write $N_c$ for counts on positions and $\mu=n/q$. Their law is unchanged
+on fixing the matching by symmetry. Given the odd color and counts outside
+$c,j$ distinct, the split of $l=N_c+N_j$ is a fair binomial conditioned on
+parity, costing at most a factor two. Thus for $\theta=1/4$,
+$h=\log\cosh\theta<\theta/3$,
+\[
+ \mathbb E(N_j-N_c)^2\le2\mathbb E l,\qquad
+ \mathbb E\exp(\pm\theta(N_j-N_c)-hl)\le2 .
+\]
+Both hold also for $j=c$. Average in $j$ and apply Jensen to replace
+$N_j$ by $\mu$ on both sides. This bounds the variance by $4\mu$ and
+gives exponentially small tails at $N_c<\mu/2$ and $N_c>t\ge2\mu$,
+in $\mu$ and $t$ respectively. Since $|a_c-N_c|\le 2r+1$, for each fixed
+$k>0$,
+\[
+ \mathbb E a_c^{-k}=O_{r,k}((1+\mu)^{-k}).
+\]
+
+Given the remaining data the likelihood against independent uniform draws
+$x_i$ is $L/Z$, where
+\[
+ L=\prod_{i=1}^r (a_{x_i}+2\#\{j<i:x_j=x_i\})^{-1},\qquad Z=\mathbb E_x L .
+\]
+We have $Z\le W^r$, $Z^{-1}\le\mathbb E_x L^{-1}\le(2+\mu+2r)^r$
+since the mean of $a_c$ is at most $2+\mu$. Hence
+$\mathbb E_P (Z/L)^2=\mathbb E[Z\mathbb E_x L^{-1}]=O_r(1)$ by Jensen
+and the inverse moments. Likewise
+$\mathbb E_U (L/Z)^2=O_r(1)$ using
+$\mathbb E_x L^2\le q^{-1}\sum_c a_c^{-2r}$. Apply Cauchy--Schwarz.
+
+From $p^{\otimes r}$ accept with probability $L\prod_i a_{x_i}$ to
+obtain the true law. Rejection requires repetitions and has probability
+at most $2\binom r2\sum_c p_c^2/a_c$, by bounding each factor's loss.
+Since $W\ge(2+\mu)^{-1}$, its mean is $O_r(1/(q(1+\mu)))$ by the
+third inverse moment.
+
+Given block counts, sample without replacement. If $\mu\to\infty$,
+the empirical frequencies are within $O(1/\sqrt\mu)$ of uniform in mean
+$\ell^1$ by the variance bound and $|2m_c-N_c|\le1$. Sampling with
+replacement costs $O_r(1/n)$. If $q\to\infty$, the chance of a repetition
+is $O_r(1/q+1/n)$ by the same second moments applied to
+$\sum_c m_c(m_c-1)$. Distinct tuples are uniform by symmetry.
+Every subsequence admits one of these limits on a further subsequence. Fixed positions lie on distinct blocks
+except with probability $O_r(1/n)$.
+\end{proof}
+
+\begin{lemma}[Almost commuting involutions]\label{stability:centralizer}
+Call $R$ mixing if
+$\eta=\mathbb E_x\mathrm{TV}(\mathcal L(Rx\mid x),\mathrm{Unif}(C))=o(1)$
+for independent uniform $x$. Let $R$ be a mixing random permutation
+and put
+$\Delta(f)=\mathbb E_R d(fR,Rf)$. Suppose $\pi_z^2=1$ for $q$
+permutations indexed by uniform $z$, with $\pi_z$ mixing and
+$\mathbb E_z\Delta(\pi_z)=o(1)$. Then some elementary abelian $2$-group
+$V$ has order $q+o(q)$. If $q$ is a power of two there are bijections
+$\alpha:C\to V$ and $\beta$ from the indices to $V$ with
+\[
+ \alpha(\pi_z x)=\alpha(x)+\beta(z)
+\]
+except with probability $o(1)$. The same $\alpha$ works for any further
+families satisfying these hypotheses uniformly for the same $R$.
+\end{lemma}
+\begin{proof}
+The defect is subadditive and unchanged by inversion. If $f,g$ agree on
+a fraction $a$, then
+\[
+ a(1-a)\le\eta+\Delta(f)+\Delta(g).
+\]
+Indeed agreement at $x$ implies agreement at $Rx$ unless commutation
+fails, and replacing $Rx$ by a fresh uniform point costs at most $\eta$.
+
+Any mixing random $f$ of vanishing mean defect can be coupled to
+$\pi_z$ at mean distance $o(1)$. At each $x$ couple their images to
+agree as often as possible, lifting conditionally on those images.
+Both marginals are preserved for each $x$, so on drawing $R$
+independently they agree at $Rx$ with probability $1-o(1)$.
+Conditional on $x,f,z$ replace $Rx$ by a uniform point at mean cost
+$\eta$. For another uniformly indexed family we can match indices
+bijectively at this mean cost. Indeed a doubly stochastic matrix is a
+mixture of permutation matrices. Its positive support has a perfect
+matching since each row set has at least as many neighbors, by summing
+weights. This criterion follows by induction, splitting at a proper
+nonempty tight set if one exists and otherwise deleting any edge's
+endpoints. Subtract the minimum weight along the matching and iterate
+after rescaling.
+
+Discard $o(q)$ indices to make the defects uniformly $o(1)$. Among
+bounded length words in the remaining factors every distance is now
+$o(1)$ or $1-o(1)$ uniformly, so distance below $1/2$ defines equivalence.
+Keep one factor per class, giving a set $F$ of size $q-o(q)$.
+Indeed the original image list at $x$ misses $o(q)$ colors on average
+by mixing, and deletion and replacement by representatives affect only
+$o(q)$ entries on average.
+
+For independent uniform $i,j$, $\pi_i\pi_j$ is mixing and of small mean
+defect. Its coupling above has uniform target index, hence two uniform
+independent factors in $F$ have product at mean distance $o(1)$ from $F$.
+By Markov retain $E\subset F$ of size $q-o(q)$ such that for each
+$a\in E$, $ax$ is within $o(1)$ of $F$ for all but $o(q)$ partners
+$x\in F$. The approximants are injective in good partners by separation.
+We can thus require both partners and approximants in $E$ at loss
+$o(q)$, and inversion gives the same assertion for $xa$.
+
+Each $a$ is close to a two-letter word by approximating $ax$ in $(ax)x$.
+Every $abcd$ is close to a two-letter word by approximating $abx$ and
+$xcd$ in $E$ simultaneously. Each excludes only $o(q)$ choices of $x$
+by two successive approximations and injectivity. The two-letter classes
+therefore form a group under concatenation and replacement. Bi-invariance
+makes this well defined, both associations are close to the same
+six-letter word, $xx$ is the identity and reversal gives inverses.
+Every class sends all but $o(q)$ of the distinct classes of $E$ back
+into $E$ by the estimate for $abx$. Averaging over the group gives
+$|E|/|V|=1-o(1)$, writing $V$ for this group.
+
+More than three quarters of its elements square to one. For each such
+$a$, more than half of $x$ have $x^2=(ax)^2=1$ and thus commute with
+$a$. Its centralizer is the whole group. The center and then the kernel
+of doubling likewise fill the group. Thus $V$ is elementary abelian.
+If $q$ is a power of two, eventually $|V|=q$.
+
+Choose permutation representatives $P_h$, using $E$ on its classes.
+On average over $x$, their images miss $o(q)$ colors and
+$P_hP_j x=P_{h+j}x$ fails for $o(q^2)$ pairs. Fix $x$ satisfying both.
+Correct $o(q)$ entries of $h\mapsto P_hx$ to a bijection, with inverse
+$\alpha$. Testing the product identity on these corrected images loses
+only $o(q^2)$ pairs. Extend the class assignment on $E$ to an index
+bijection $\beta$ and use the bijective couplings for other families.
+\end{proof}
+
+\begin{lemma}[Five positions]\label{stability:five}
+Consider a family of functions on $q$-symbol alphabets
+\[
+ z=P(a,b),\qquad F_z(x,y,t)=D_z(g(x,Y_z(y)),t),
+\]
+with $x$ an original color and the table $g$ common to the family.
+Equip the family with a probability distribution.
+Assume for independent uniform $x,y,u$ that
+\[
+ F_{P(y,u)}(x,y,x)=u,\qquad F_{P(x,u)}(x,y,y)=u,\qquad
+ F_{P(x,u)}(x,y,u)=y
+\]
+and likewise with both arguments of $P$ interchanged, each with mean
+error $o(1)$ over the family. Then $q$ is within $o(q)$ of a power of
+two. If it is a power of two there is a common bijection
+$\alpha:C\to V$ to an elementary abelian $2$-group, $\alpha(0)=0$,
+and individual bijections $\beta$ of the message alphabet to $V$,
+with mean error $o(1)$ in
+\[
+                 \beta(P(a,b))=\alpha(a)+\alpha(b)
+\]
+on independent uniform colors.
+\end{lemma}
+\begin{proof}
+By Markov work with uniformly vanishing errors after discarding mass
+$o(1)$. A map of $q$ symbols to $q$ symbols decoded on uniform input
+with error $e$ is within $e$ of a permutation. Fix any independent
+decoder randomness favorably, then complete the injection on successes.
+
+The second test decodes $u$ from both $P(x,u)$ and $P(u,x)$ with
+the same decoder. For fixed $x,y$ with $m$ simultaneous successes, the
+sets of codes for these $m$ answers are disjoint, so at most $q-m$
+use two codes each. Thus $P$ is symmetric up to mean error $o(1)$.
+Replace its rows by permutations $R_a$ at mean cost $o(1)$. For
+$T_z(a)=R_a^{-1}(z)$ we have $T_z^2(a)=a$ with probability $1-o(1)$,
+since for uniform $a,z$ the pair $(a,T_z(a))$ is uniform and the new
+table is nearly symmetric. Retain the one- and two-cycles and fix all
+other points, obtaining involutions $\pi_z$. These are mixing since
+$T_z(a)$ exhausts the colors at each $a$.
+
+Changing $u$ to the message index using the row permutations, for
+independent uniform $z,x,y$ we obtain up to error $o(1)$
+\[
+ F_z(x,y,x)=\pi_z(y),\qquad F_z(x,y,y)=\pi_z(x),\qquad
+ F_z(x,y,\pi_z(x))=y .
+\]
+The first decodes $y$ from $Y_z(y)$, so replace $Y_z$ by a permutation
+$B_z$ at vanishing mean cost. Now $B_z(y)$ is uniform independently
+of $x,z$. The first equation decodes the second input of $g$ given
+$x,z$, the second decodes $x$ given $B_z(y),z$. Thus $g$ is within
+$o(1)$ of a table with permutation rows and also of one with permutation
+columns.
+
+Choose closest such tables using $g$ alone. Invert the row table at
+output $w$ to obtain a map from $x$ to the second input. Where the
+two tables agree this map is injective. Complete each partial injection
+to a permutation $L_w$ by fixed choices. This changes the inverse on
+$o(1)$ of pairs $x,w$. For independent uniform $z,w,x$, put
+$S_w^z=B_z^{-1}L_w$. Substituting the row inverse for $B_z(y)$ preserves
+uniformity, and changing to $L_w$ costs $o(1)$. Hence
+\[
+ D_z(w,x)=\pi_z S_w^z(x),\qquad D_z(w,\pi_z(x))=S_w^z(x)
+\]
+up to vanishing error. Applying the first at $\pi_z(x)$ shows mean
+commutation error $o(1)$ between $\pi_z$ and $S_w^z$. Consequently
+$R=L_v^{-1}L_w=(S_v^z)^{-1}S_w^z$ for independent uniform $v,w$ has
+$\mathbb E_z\Delta(\pi_z)=o(1)$. This $R$ depends only on $g$ and
+is mixing, since the unchanged row inverse is uniform at fixed $x$.
+Apply Lemma~\ref{stability:centralizer}, translate $\alpha$ to take
+$0$ to zero and set $z=R_a(b)$. Then $\pi_z(a)=b$ and $z=P(a,b)$
+except with probability $o(1)$, giving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stability:law}]
+By Lemma~\ref{stability:sampling} error remains $o(1)$ if we sample
+matchings with bounded density against uniform and then refresh a
+bounded number of blocks chosen without their colors. The same holds
+for dominated subprobabilities. Refreshing just the singleton shows
+that $N=n-o(n)$ positions are used, since an ignored singleton has
+success at most $1/q$.
+
+\smallskip\noindent\emph{Ordering the joins.}
+For $G$ gates, the total excess outdegree of nonsinks is
+$s=G-N+1=o(n)$. Cut at forks and mark joins as in
+Section~\ref{sec:color-circuits}. There are at most $s+1$ trees,
+at most $2s$ leaves supplied by earlier trees and at least $N-s-1$
+marked joins. Traverse the trees in order and their prunings in
+postorder, larger child first by own leaf count, including visits to
+leaves. A later own leaf cannot influence an earlier join, by tree
+order and uniqueness of its path to its tree root. At any cut the
+active tree has $O(1+\log n)$ pending completed subtrees. Each waiting
+first child means descent into a second child of at most half the parent
+size, apart from a just completed subtree. Thus leaves and joins visited
+differ by $o(n)$, counting also completed trees.
+
+Fix $0<\delta<1/5$ and $m=\lfloor\delta n\rfloor$. Cut after $N-2m$
+and $N-m$ leaves, including joins completed before the next leaf,
+forming early, middle and last regions. In the middle there are
+$\Omega_\delta(n)$ joins with a direct original middle input $x$ and
+another middle leaf $y$ under the opposite port. Indeed only $o(n)$
+middle leaves lack a first join by the second cut, by the pending bound
+and the number of singleton trees. Only $o(n)$ first legs contain
+unmarked gates. Joins with a wholly earlier child use pending subtrees
+from the first cut. Choose one such $x$ per qualifying join and the
+nearest middle $y$ across its gap. Each leaf occurs at most twice,
+since a gap between consecutive leaves belongs to just one join.
+
+\smallskip\noindent\emph{Testing an early block.}
+Keep edges between physically adjacent early marked joins in the
+same tree. This gives $o(n)$ components by the pending bound and the
+$o(n)$ unmarked gates. For fixed $L\ge2$ cut each component from
+below whenever accumulated size first reaches $L$, retaining a possible
+smaller remainder. This yields $O(n/L)+o(n)$ connected blocks of at
+most $2L-1$ joins. For each entering wire choose the own leaf below it
+nearest the gap at its receiving join. Each leaf is chosen at most
+twice in total. The $\ell$ witnesses for a block of $\ell-1$ joins
+are distinct, with disjoint paths to their ports, and influence the
+answer only through its root.
+
+Pass to a subsequence on which the frequencies of the finitely many
+block sizes converge. Ignore sizes accounting for $o(n)$ joins.
+For each remaining size choose a uniform block, two ordered distinct
+witnesses $a,b$, an independent uniform qualifying middle join with
+$x,y$, and $\ell-1$ uniform distinct last positions. Use one last
+position for $t$ and pair the rest with the other witnesses. On
+$a,b,x,y,t$ impose any of the six patterns of Lemma~\ref{stability:five},
+identifying the repeated variables as pairs and leaving the other
+position single. Pair the complement uniformly.
+
+Each choice record has probability $O(n^{-2-(\ell-1)})$ with parameters
+and limiting frequencies fixed. A uniform matching realizes its singleton
+and $\ell$ pairs with probability $1/[n(n-2)\cdots(n-2\ell)]$.
+Conversely a matching admits boundedly many records. The singleton
+locates the early block or the middle join up to bounded multiplicity.
+The unique pair crossing between those witnesses locates the other
+one, again with bounded multiplicity, and the remaining partners are
+forced. Thus the density is bounded.
+
+Refresh all prescribed blocks. Each test has error $o(1)$, and the
+untouched marginal law is common by block exchangeability. Fixing the
+other inputs gives precisely the form of Lemma~\ref{stability:five}.
+The early root message $P$ carries all influence of $a,b$.
+The middle table $g$ has direct input $x$, its other leg may depend
+on $P$ and $y$, and neither gate sees $t$. All influence of $x,y$
+passes through $g$. Choose one middle join with vanishing sum of mean
+test errors over all retained sizes and patterns. This proves the
+necessary condition on $q$. Henceforth suppose $q$ a power of two
+and use the common $\alpha$ given by that lemma.
+
+\smallskip\noindent\emph{Labeling wires.}
+In each block consider the function $H$ of its uniform independent
+witnesses at the root. We may use the same background distribution
+for all choices of the two witnesses, reserving the same last slots
+and the same complement. The root sees neither those slots nor the
+middle leaves. Hence for all but $o(n)$ early joins we may fix a
+background per block on which, summed over all pairs of indices, the
+mean errors of the two-variable slices tend to zero. Here a slice is
+compared with a permutation of the sum of its two $\alpha$-coordinates,
+averaging over uniform settings of the other coordinates.
+
+Resample the pairs $(1,\ell),\ldots,(\ell-1,\ell)$ successively,
+uniformly preserving each pair sum. At each step the tuple remains
+uniform and $H$ changes with probability at most twice the corresponding
+slice error. The final tuple is independent of the first given the total
+sum, since the first $\ell-1$ coordinates are fresh. Thus $H$ agrees
+except with probability $o(1)$ with a function of the sum, by taking
+a mode at each sum. To see that this function is within $o(1)$ of a
+bijection, fix a slice with both errors small and use its permutation
+translated by the sum of the fixed coordinates.
+
+Each wire, including an entering wire, depends on its own nonempty
+subset of witnesses. Fix the outside witnesses favorably for the root
+approximation. The subset sum can then be decoded from the wire with
+error $o(1)$ since all its influence passes through that wire.
+The decoder misses $o(q)$ sums by uniformity, so only $o(q)$ sums have
+multiple preimages. Keep unique preimages and complete to a bijection.
+Use $\alpha$ exactly at original leaves. At a join the two ideal sums
+are independent uniform, and coupling its three wire labels with the
+three sums gives the claimed table estimate.
+
+Discard the receiving gate on each direct interblock link to avoid
+conflicts. A fork cannot directly feed a marked join, since that port
+would be a leaf from an earlier tree. Thus the remaining prescriptions
+are consistent and can be completed arbitrarily. Apply $\alpha^{-1}$
+to all labels and transport addition to $C$. We lost at most
+$2\delta n+O(n/L)+o(n)$ gates, with absolute constant on $n/L$.
+Letting $\delta$ decrease and $L$ increase by diagonal choice proves
+the table assertion. The subsequence extraction suffices since the same
+argument applies to every subsequence.
+
+\smallskip\noindent\emph{Entering colors on legal runs.}
+Fix a radius $b$. Outside $o(n)$ centers, the neighborhood lies within
+one tree of physically adjacent marked joins. Indeed forks and unmarked
+vertices have total incident degree $o(n)$, and the remaining graph has
+bounded degree. Restrict first to early centers whose neighborhood is
+early. This loses only a further $O_b(1+\log n)$ early centers by the
+pending bound. There are $O_b(1)$ entering ports. Their own leaf sets
+are disjoint, and varying one of these leaves cannot affect any other
+entering port.
+
+We show that the mean $\mathrm{TV}$ distance of these ports from
+independent uniform symbols tends to zero. Choose the center uniformly.
+Fix integers $M\ge r\ge1$. A port with fewer than $M$ own leaves is
+small. Except at $o(n)$ centers every small port comes from a pure
+tree of original leaves. Indeed a leaf supplied by another tree can
+occur below such a port at only $O(M)$ receiving joins as the own count
+strictly increases at successive joins. Each receiving join is used
+by $O_b(1)$ centers. For each large port take the $M$ own leaves nearest
+the gap at its receiving join. A position occurs on at most $2M$
+such lists of joins by counting gaps.
+
+For a small pure port choose one leaf and prescribe it as singleton,
+pairing the rest of the list uniformly. The resulting matching law,
+counted on centers with that port, has bounded density by the same
+multiplicity bound. Refresh this singleton. With other positions fixed
+the answer decodes its color through the port. Thus the unary map to
+the port has mean distance $o(1)$ from a permutation. Its other leaves
+are asymptotically independent uniform even with the singleton position
+prescribed, since they lie in distinct blocks except with probability
+$O_M(1/n)$. The port on independent uniform leaves is therefore near
+uniform in mean. Under the actual law all the small ports together
+are near independent uniform in mean by Lemma~\ref{stability:sampling}
+applied to their disjoint bounded leaf sets.
+
+For each large port select the first $r$ candidates paired to last
+positions. Failure probability can be made arbitrarily small for fixed
+$r,\delta,b$ by taking $M$ and then $n$ large. Indeed at fixed $M$
+a candidate singleton or internal pair costs $O_M(1/n)$, and sampling
+the mates without replacement gives independent Bernoulli indicators
+of parameter $\delta$ in the limit.
+
+On success each selected leaf $i$ gives a unary map to its port at
+the actual other inputs. Its mean distance from a permutation, counted
+on successes, is $o(1)$. To prove this, exchange its pair $(i,j)$ and
+the singleton $h$ for singleton $i$ and pair $(h,j)$. The new matching
+has bounded density. Its singleton locates $O_b(M)$ possible centers.
+There are at most $n$ choices of $j$ and then $h$ is known. The factor
+$n$ is canceled by uniform choice of center. Transfer the old pair color
+to $i$ and the old singleton color to $(h,j)$, preserving the exact
+block law. Refresh $i$. This gives a decoder of vanishing mean error,
+since only $j$ besides $i$ could have changed color, and $j$ cannot
+affect the port. The argument applies to each of the boundedly many
+selected leaves.
+
+Condition on matching data and all unselected block colors.
+By Lemma~\ref{stability:sampling} replace the selected colors by
+independent $p$ draws at mean cost $o(1)$, including for the unary
+errors. Each large port now uses only its own selected draws and fixed
+data. Small ports are fixed. For $0<\xi<1/2$, except on backgrounds
+of probability $O(\xi)$ we have $W\le1/(\xi(1+\mu))$, by the first
+inverse moment. The implied constant is absolute for
+$n$ sufficiently large depending on $b,r$. Indeed if $\mu\to\infty$,
+the lower tail estimate gives $\mathbb E W\le4/\mu+O(\exp(-c\mu))$
+for some absolute $c>0$ since only a fixed number of blocks is removed.
+For bounded $\mu$, removal increases $W$ by $O_{b,r}(1/q)=o(1/(1+\mu))$,
+so use the moment bound with no removal.
+On at least $(1-\xi)q$ colors we have $a_c\le(2+\mu)/\xi$. Thus $p$
+contains a uniform component on this set of weight $\gamma=\xi^2/4$.
+Use the first draw from this component on each large port. Given the
+component choices and the other draws its distance from uniform is at
+most $\xi$. On good backgrounds and successful selections the resulting
+contribution to the port's mean distance from uniform is at most
+\[
+             \xi+(1-\gamma)^r+o(1).
+\]
+Indeed the unary errors are bounded in mean by their sum over all $r$
+coordinates, dropping the indicators that choose a particular one.
+Conditional independence gives the product estimate for large ports
+independently of the fixed data. Replacing them by uniform symbols
+leaves the unconditional small-port estimate already proved, charging
+failures of selection by their probability. Take $\xi$ small, then
+$r,M,n$ successively large.
+
+Let $\delta$ decrease. Markov's inequality gives the entering-port
+estimate uniformly outside $o(n)$ centers. Avoiding another $o(n)$
+centers ensures the table estimates throughout the neighborhood.
+Couple the entering wires to independent uniforms and evaluate the
+ideal tree. Each join there sees independent uniform operands by
+disjointness of its two subtrees, so a union bound gives the asserted
+joint law. The expected number of failed equations on a legal run is
+$o(n)$, proving the last claim by Markov. A prescribed output name
+can be kept by excepting the last gate.
+\end{proof}
+
+\begin{corollary}[Random circuits]\label{stability:random}
+For a random circuit with at most $n-1+o(n)$ gates uniformly, $q$ a
+power of two and mean legal error $o(1)$, the conclusions of
+Theorem~\ref{stability:law} hold
+with probability $1-o(1)$ over the circuit, allowing the law and
+labels to depend on the draw.
+\end{corollary}
+\begin{proof}
+Discard a vanishing tail by Markov. All remaining estimates for a fixed
+radius are uniform, since a sequence violating uniformity would contradict
+Theorem~\ref{stability:law}.
+\end{proof}
+
+\begin{proposition}[\leanref{Circuits/Stability/TripleSums}{24}{Three-color sums}]\label{stability:identify}
+Suppose two labelings of one gate with a direct original input give
+table errors $e,e'$ for laws $+,\oplus$, keeping that input fixed.
+For independent uniform $a,b,c$,
+\[
+             \Pr[a+b+c\ne a\oplus b\oplus c]\le4(e+e').
+\]
+\end{proposition}
+\begin{proof}
+In the first coordinates, write $B,D$ for the changes on the other
+input and output. Then $D(x+y)=x\oplus B(y)$ except on a fraction
+at most $e+e'$. Write $h=a+b$ and draw an independent uniform $y$.
+Test at $(a,y),(b,y+h),(c,y),(c+h,y+h)$. Each pair is uniform.
+The first two sums agree, as do the last two. On four successes
+$a\oplus b=B(y)\oplus B(y+h)=c\oplus(c+h)$.
+\end{proof}
+
+\begin{theorem}[Change of addition]\label{stability:affine}
+Suppose two additions $+,\oplus$ explain the tables of the same
+circuit as in Theorem~\ref{stability:law}, each with consistent labels
+fixing inputs and vanishing error at all but $o(n)$ gates. Then for
+some isomorphism $T:(C,+)\to(C,\oplus)$ and $c\in C$,
+\[
+                         T(x)\oplus c=x
+\]
+on $1-o(1)$ of colors. Conversely this condition suffices to transfer
+a table explanation. On independent uniform inputs
+$x\oplus y=x+y+T^{-1}(c)$ except with probability $o(1)$.
+\end{theorem}
+\begin{proof}
+There is a common good gate with a direct original input since $n-o(n)$
+originals have outdegree one. By Proposition~\ref{stability:identify}
+the ternary laws agree with probability $1-o(1)$. Fix a color $t$
+for which $x+y+t=x\oplus y\oplus t$ has vanishing error. Put
+$f(x)=(x+t)\oplus t$. Substituting $x+t,y+t$ shows that
+$f(x+y)=f(x)\oplus f(y)$ with error $\varepsilon=o(1)$.
+
+For every $h$ write $U_h(y)=f(y+h)\oplus f(y)$. For independent
+uniform $y,z$, test additivity at $(y+h,y+z)$ and $(y,y+z)$.
+Then $U_h(y)=U_h(z)$ except with probability at most $2\varepsilon$.
+Its mode $T(h)$ therefore has mass at least $1-2\varepsilon$.
+Since $U_{h+k}(y)=U_h(y+k)\oplus U_k(y)$, a union bound proves
+additivity of $T$ for all $h,k$. Also $T=f$ on $1-o(1)$ of colors by the
+original test, so $T$ is bijective, as a proper image would have at
+most $q/2$ colors. Thus $T(x)\oplus c=x$ on $1-o(1)$ of colors for
+$c=T(t)\oplus t$.
+
+Conversely transform each wire label by $T$ followed by a shift under
+$\oplus$. Use shift $c$ on inputs and at each gate take the sum of
+its two incoming shifts. This preserves the errors. Restoring the
+original input names changes a vanishing fraction of entries per table.
+Finally $x\oplus y=T(x+y)$ except with probability $o(1)$.
+Applying the approximation to $x+y+T^{-1}(c)$ gives the binary formula.
+\end{proof}
+
+\begin{corollary}[Changes of wire labels]\label{stability:wires}
+Under Theorem~\ref{stability:affine}, at all but $o(n)$ gates the
+changes of labels on all three wires are within $o(1)$ of
+$x\mapsto T(x)\oplus c_w$, with a consistent shift per wire and
+output shift the sum of input shifts.
+\end{corollary}
+\begin{proof}
+At a common good gate write the three changes as $A,B,D$. Then
+$D(x+y)=A(x)\oplus B(y)$ except on $o(1)$ of pairs. Choose $u,v$
+where the row $u$ and column $v$ have vanishing error and the equation
+holds at $(u,v)$. Substituting from these slices gives
+\[
+ D(x+y)=D(x+v)\oplus D(u+y)\oplus D(u+v)
+\]
+with vanishing error. Thus $z\mapsto D(z+u+v)\oplus D(u+v)$ is
+approximately additive on independent uniform pairs. By the mode
+argument above it is close to an isomorphism. The slices give the
+same linear part for $A,B$, with the required relation on shifts.
+Distinct affine maps agree on at most half the colors, so the
+approximating maps are unique and agree on shared wires.
+
+Cut at forks and delete unmarked and exceptional gates, losing
+$o(n)$ gates. In each component the linear part is common. Components
+without any direct original input contain only $o(n)$ gates in total,
+since a component of $k$ gates uses $k+1$ entering edges and the
+deleted vertices and forks supply only $o(n)$ edges. In every remaining
+component a direct original input fixes the linear part to $T$ by
+uniqueness.
+\end{proof}
+
+\begin{counterexample}[Choice of origin]\label{stability:origin}
+One exact addition tree admits two approximate table explanations
+with binary disagreement $(1-2/q)(1-4/q)$ and ternary disagreement
+$(8/q)(1-2/q)(1-4/q)$, as $q\to\infty$ through powers of two.
+For two different exact trees, the ternary laws determined by exact
+table explanations can disagree on $1-O(1/q)$ of triples.
+\end{counterexample}
+\begin{proof}
+Fix $e\ne0$. Let $f$ translate by $e$ except on $K=\{0,e\}$, which
+it fixes pointwise. Transport $+$ by $f$ to obtain $\oplus$. Then
+$f(x)\oplus e=x$ off $K$, so the converse in
+Theorem~\ref{stability:affine} gives table errors at most $4/q$.
+Binary disagreement holds exactly when $x,y,x+y$ all lie outside $K$,
+giving the stated fraction. Among $x,y,z,x+y+z$ disagreement requires
+an odd number outside $K$, hence exactly three. Each of four choices
+of the remaining position has probability $2/q$ times the binary
+fraction.
+
+For the second claim transport by a uniform permutation fixing zero.
+Except on $O(1/q)$ of triples all four colors are distinct and nonzero.
+Given the first three images, agreement prescribes the fourth, with
+probability at most $1/(q-4)$. Choose a permutation by averaging.
+Each law gives an exact tree by cancellation, and one direct gate
+determines its ternary operation under exact table explanations by
+Proposition~\ref{stability:identify}.
+\end{proof}
+
+\begin{counterexample}[Exact tables]\label{stability:collisions}
+For powers of two $q$ there are $(n-1)$-gate circuits of legal error at most $(n-1)/q^2$
+with no gate exactly equivalent to addition under bijections.
+\end{counterexample}
+\begin{proof}
+In an addition tree change one least probable operand pair at each
+gate to another value in the same row. Every row so changed has a
+collision. The first changed computation on any run must occur at
+a pair reached in the original tree, so a union bound suffices.
+\end{proof}

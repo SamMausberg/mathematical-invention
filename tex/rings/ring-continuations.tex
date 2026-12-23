@@ -1,0 +1,147 @@
+\section{Rings and their continuations}\label{sec:ring-rows}
+
+On \(n\ge2\) names the deck contains each directed card
+\(i\to j\), \(i\ne j\), once. A ring is a nonempty closed
+directed trail. Accept a selection if at most \(k\ge1\)
+rings cover its cards exactly once, including acceptance of
+the empty selection. Write \(*\) for no limit. Put \(N=n(n-1)\).
+Write \(d\) for departures minus arrivals, \(\pi\) for the
+weak component partition including isolates, \(b(\pi)\) for
+its number of nonsingletons, \(t(\pi)\) for its singleton
+count and \(M(\pi)=b(\pi)+\lfloor t(\pi)/2\rfloor\).
+
+\begin{proposition}[Two operations from the same columns]\label{ring:columns}
+For every budget, the universal additive group of
+\S\ref{sec:packets} is the integer zero-sum lattice on the
+names. The columns are \(e_i-e_j\). The rational flat is
+\(\pi\), and acceptance means \(d=0,\ b(\pi)\le k\).
+Different budgets have the same minimal nonempty accepted
+selections. For \(n\ge2(k+1)\) the first distinction between
+\(k,k+1\) uses \(2(k+1)\) cards.
+\end{proposition}
+\begin{proof}
+Opposite pairs and directed triangles impose
+\([ji]=-[ij]\), \([ij]+[jl]=[il]\).
+Thus the cards to a fixed origin generate, and their columns
+are a basis of the lattice. All acceptances balance, so no
+further relation holds. Along paths signed columns span every
+difference within a component, giving exactly the vectors
+summing to zero on each component. Union thus adds charges
+and joins partitions.
+
+Follow unused outgoing cards in a nonempty balanced component
+until stuck. Balance forces a return to the start. Remove
+this trail and splice in further such trails where they meet,
+until connectivity leaves no unused edge. Hence one ring
+per active component suffices and is necessary. Minimal
+nonempty acceptances are directed cycles. Closing one-ring
+acceptances under disjoint unions gives all balanced sets.
+Each active component needs at least two cards, and disjoint
+opposite pairs attain the last bound. The pairs themselves are
+recognizable as the two-card acceptances. For one ring two
+distinct pairs together pass exactly when their lines span
+a third card line, equivalently when they share an endpoint.
+\end{proof}
+
+\begin{theorem}[All budgets with a second deck]\label{ring:budgets}
+For a second full deck two first selections have the same row
+exactly when their charges agree and either their partitions
+agree or both have \(M\le k\). The same holds with arbitrary
+finite multiplicities in both stages. At one ring, \(n\ge4\),
+the idempotent coordinate thus has \(B_n-n\) classes, with
+\(B_n\) the Bell number. At six names the counts for budgets
+one through three are \(197,77,1\).
+\end{theorem}
+\begin{proof}
+Opposite pairs are neutral packets satisfying the rule of
+\S\ref{sec:packets}. Their full union passes. The largest
+active count under coarsening is \(M\), attained by pairing
+isolates. Thus all \(M\le k\) have constant accepting packet
+row. For \(M>k\) we show the closure of Lemma~\ref{packet:closure}
+is exactly the union of the cliques of the partition.
+Within-part additions never affect future answers.
+
+For two designated blocks keep them apart in a coarsening to
+\(k+1\) active blocks covering every vertex. Then adding an
+edge between them changes rejection to acceptance. To do this,
+first attain \(M\) active blocks, then merge without identifying
+the two. Two active blocks are easy to preserve. One designated
+isolate can pair with another or, if alone, attach to a
+different active block. For two designated isolates use
+distinct partners when \(t\ge4\). At \(t=3\) pair one with
+the third and attach the other to an active block. At \(t=2\)
+attach to different active blocks if \(b\ge k+1\).
+In the remaining case \(t=2,b=k\), keep the two isolates
+separate and fill the other cliques. Adding their edge now
+changes acceptance to rejection. These witnesses also describe
+all maximal changing sets for an edge. For a decrease of the
+active count to \(k\), fill the \(k+1\) blocks to cliques
+and distribute all isolates. For an increase to \(k+1\),
+fill the \(k\) active cliques and absorb every isolate except
+the two endpoints. In either case further additions prevent
+that change.
+
+Apply Theorem~\ref{packet:deck}. With repeated cards use the
+reversal of every selected card for the cancelling selection
+of identical support. For one ring the collapsed class consists
+of the indiscrete partition and the \(n\) choices of one
+isolate for \(n\ge4\). The small counts follow by grouping
+partitions by their sizes, using
+\(n!/\prod_j (j!)^{m_j}m_j!\) for \(m_j\) parts of size \(j\).
+\end{proof}
+
+\begin{theorem}[One deck at a specified cut]\label{ring:one-deck}
+For a tree wire with positions \(A\) and complement \(F\),
+all selections without accepting completion form a single
+failure row, if present. All others retain the exact charge.
+For \(*\) this suffices. For budget \(k\), at a fixed charge
+\(d\) the further equivalence of \(\pi,\pi'\) is
+\[
+ \sum_\rho c_F(-d,\rho)
+   \big({\bf1}_{b(\pi\vee\rho)\le k}
+      -{\bf1}_{b(\pi'\vee\rho)\le k}\big)^2=0 ,
+\]
+where \(c_F\) counts selections with the indicated data.
+These tests cost \(\exp(O(n\log n))\) time per cut. All gates
+add, join and project to the parent row in these quotient
+labels. At simultaneous minimum local alphabets this is the
+table up to bijections on attained symbols.
+\end{theorem}
+\begin{proof}
+Only charge \(-d\) can cancel \(d\), and the sum counts the
+separating choices. For either card set \(D\), in increasing
+order of coarseness compute
+\[
+ c_D(d,\tau)=[z^d]\prod_{ij\in D:\,i\sim_\tau j}
+                         (1+z_i/z_j)-\sum_{\rho<\tau}c_D(d,\rho).
+\]
+The product counts partitions refining \(\tau\).
+There are at most \(n^n\) partitions, \((2n+1)^n\) exponents
+at each multiplication and \(O(n^2)\) bits per count.
+Use Proposition~\ref{live:minimum} for the simultaneous optimum
+and the recurrence. Each card matters already at the empty
+selection. With just \(1\to2\) outside, \(2\to3\to1\) and
+\(2\to1\) have identical nonempty accepting rows even for one
+ring. The two-deck distinctions need not survive.
+\end{proof}
+
+\begin{example}[Incomparable distinctions]\label{ring:reversal}
+On the cut with increasing cards inside and decreasing cards
+outside, \(l=\lfloor n/2\rfloor\ge3\), allowing unlimited
+rings can erase \(l!\) distinctions and revive \(2^l-l-1\)
+others.
+\end{example}
+\begin{proof}
+All bijections from the first \(l\) names to the next \(l\)
+have the same charge. Given distinct \(\pi,\sigma\) choose
+\(i\) where they differ and an \(l\)-cycle \(\gamma\) taking
+\(\sigma^{-1}\pi(i)\) to \(i\). The outside matching
+\(\gamma\sigma^{-1}\) gives a single cycle with \(\sigma\)
+and a fixed point in the two-step permutation with \(\pi\).
+Conversely take subsets of at least two of the cards
+\(1\to2,3\to4,\ldots\). No balancing outside edge can cross
+between these two-name blocks by summing charges over each
+initial segment. Thus the only balancing completion takes
+the exact reverses. All fail for one ring but their charges
+are distinct and completable for unlimited rings.
+\end{proof}

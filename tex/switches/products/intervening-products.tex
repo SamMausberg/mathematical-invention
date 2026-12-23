@@ -1,0 +1,101 @@
+\section{Several omissions and intervening products}\label{sec:switch-gaps}
+
+Let \(|D|=k\), \(1\le k<n\), \(r=n-k\). The \(k+1\)
+surviving intervals have lengths \(l_j\), possibly zero,
+with largest \(L\). For \(a\ge1\) let \(B_a\) be the
+minimum possible largest bin sum on distributing these
+whole lengths into \(a\) bins.
+
+\begin{theorem}[The intact record for a specified request]\label{switch:gaps}
+With \(H\) given, the optimal cost is
+\[
+ \begin{array}{ll}
+ \min(r,n-L)&\text{if \(G\) has a nontrivial centerless quotient},\\
+ \min(r,n-B_a)&\text{if \(G/Z(G)\) is abelian of order \(a\)}.
+ \end{array}
+\]
+For any abelian quotient of \(G/Z(G)\) of order \(a\)
+the second expression is a lower bound. In the first
+two cases the respective maxima over \(D\) are
+\[
+ \min(r,n-\lfloor n/(k+1)\rfloor),\qquad
+ \min(r,n-\lceil r/\min(a,k+1)\rceil).
+\]
+\end{theorem}
+\begin{proof}
+Read all survivors or read outside a longest surviving
+interval and recover its product by cancellation. Below
+\(r\) probes some survivor is unread, hence every omission
+must be probed since otherwise it could compensate a change
+to this survivor. Between consecutive unread survivors
+write \(A,B\) for the intervening products before and after
+omission. Necessarily \(BA^{-1}\) is central by the
+two-variable calculation in Theorem~\ref{switch:mean}.
+
+In a nontrivial centerless quotient fix the bypass settings
+so every nonempty internal bypass run has nonidentity
+product there. Announce any \(H\). Maintain \(A\ne B\)
+in that quotient across every gap crossing an omission.
+Reading an internal survivor \(x\) merges two gaps.
+If \(A_1 x A_2=B_1 x B_2\) for every reply, then
+\(A_1^{-1}B_1=x A_2 B_2^{-1}x^{-1}\) throughout the quotient,
+so both old pairs agree. Thus an appropriate reply exists
+and can be lifted. An extreme reading just drops a gap.
+While any survivor remains free, solve for it to attain
+the announced product in \(G\). The image of the center
+is trivial. Thus unread survivors must finally lie in
+one interval.
+
+For the other lower bound label each interval by the
+preceding omitted product in the abelian quotient.
+Arbitrary bin assignments are possible up to translating
+the first label to identity. Different labels make the
+intervening discrepancy noncentral whatever the read
+survivors. Choose an assignment attaining \(B_a\).
+For the upper bound when the quotient is \(G/Z(G)\)
+itself, read omissions first and leave the largest label
+class unread. Every inner correction \(B A^{-1}\) is
+central. Multiply these corrections into \(H\), replacing
+the two known end products by left and right cancellation
+and multiplication. This proves the specified-set formula.
+To maximize cost distribute survivors as equally as possible
+among \(k+1\) or \(\min(a,k+1)\) intervals respectively.
+The largest bin must reach the average over nonempty bins
+and this distribution attains that lower bound.
+\end{proof}
+
+\begin{proposition}[Arbitrary records]\label{switch:many}
+For \(q\) records chosen just for all \(k\)-omission requests
+the optimum maximum \(t\) is at least \(\min(k,r)\),
+with equality for commuting switches and for \(k\ge n/2\).
+For nonabelian \(G\) also \(t\ge\lceil(r+1)/2\rceil\).
+Fewer than \(q\) records never save a reading.
+\end{proposition}
+\begin{proof}
+Suppose \(t<r\). At a fixed word let \(C\) be the positions
+where some single change alters the record. Every unread
+survivor lies there, so \(|C|>k\) by choosing omissions.
+Omit \(k\) members of \(C\). Every one must be read by
+Lemma~\ref{switch:classes}, since an unread omission could
+vary freely inside the class. Thus \(t\ge k\) and in fact
+\(|C|\ge k+n-t\). For commuting switches divide out the
+omitted product. Fix \(k-1\) omissions at identity to get
+the single-omission lower bound on \(r+1\) letters.
+Apply the same lemma for the smaller alphabet.
+\end{proof}
+
+The original single-omission forecast succeeds. The mean
+criterion was chosen afterwards. On three tracks \(S_3\)
+the intact record saves \(\max(0,\lfloor n/(k+1)\rfloor-k)\)
+readings in the worst case, thus none precisely for
+\(n<(k+1)^2\). At 100 switches it saves one for nine
+omissions and none for ten. The no-saving forecast above
+half holds for every record, but that threshold is not
+sharp for this record. The fixed-\(k\) leading saving
+\(n/(k+1)\) fails across noncommuting groups. Square
+symmetries have central quotient of order four, so four
+omissions save \(n/4-O(1)\), and ten cost 77 at length 100.
+For \(n\ge4\) the intact prices apply also under the two
+selection objectives in Proposition~\ref{switch:two}.
+The unrestricted fixed-\(k\) optimum for \(S_3\), \(k\ge2\),
+is left open.

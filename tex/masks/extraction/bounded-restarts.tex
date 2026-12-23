@@ -1,0 +1,70 @@
+\section{Recovering colorings from a reader}\label{sec:recover-colors}
+
+\begin{theorem}[Infimum exponent]\label{mask:reverse}
+Along any sequence in \S\ref{sec:mask-graph}, for every
+bounded reader and every \(\eta>0\) there is a fixed \(a\)
+with
+\[
+          q_0 b_{\lceil N/a\rceil}(G)\le W r^\eta
+\]
+eventually. Thus the infimum of \(\limsup\log_r(W/q_0)\)
+over bounded readers equals the infimum of
+\(\limsup\log_r b_{\lceil N/a\rceil}\) over fixed \(a\).
+\end{theorem}
+\begin{proof}
+We may assume \(W<L^2 r/2\), using \(r\) colors otherwise.
+On the path of Lemma~\ref{mask:path} start with
+\(A_{u,x},B_v\) and supply masks or blanks. The visible
+pair is determined at every wire. Choose one pair whose
+sum of alphabet sizes along the path is at most
+\(Z=(N+1)W/L^2\) by averaging. Take \(t+1\) equal
+intervals of length \(\Omega_t(N)\). Assign each label
+to one verifying interval by Lemma~\ref{mask:interval}.
+Tag colors by interval. It suffices to work within one
+such family.
+
+Use consecutive blocks of \(k+1\) steps, \(k\) fixed.
+At each block start fix one clean history per label.
+Count all clean continuations from those starts by
+\(m_i(x)\) at times \(0\le i\le k\), as in
+Theorem~\ref{mask:traces}. Choose for each \(x\) a time
+\(i<k\) with
+\[
+               m_{i+1}(x)\le D m_i(x),\qquad D=Z^{1/k},
+\]
+possible by multiplication. Within each time order these
+labels by decreasing \(m_i\), breaking ties arbitrarily.
+Independently draw for each one a uniform reachable clean
+symbol \(s\) there. Given this draw for \(x\), at most
+\(m_{i+1}(x)\) neighbors could choose the same symbol.
+Indeed each such neighbor gives a distinct edge trace
+through \(x\) on the full clean family at \(s\).
+Each earlier one chooses it with probability at most
+\(1/m_i(x)\). Thus the earlier conflict count \(Y\)
+has \(\mathbb E 2^Y\le e^D\) by independence. A union
+bound gives simultaneous counts \(O(D+\log r)\).
+Refine each time and symbol greedily in that order
+using this many shades plus one. This gives a proper
+coloring per block.
+
+Fix a witnessing clean path for each chosen symbol.
+Immediately after that symbol feed the singleton of
+its label, then blanks to the block end. Use the
+resulting clean history for the next block.
+Along a cycle of equal colors, start with the first
+label and at each indicated time switch to the next
+label's continuation from the identical symbol.
+The final history ends at a clean state for the
+first label. Any switch away from it has inserted
+a singleton excluding it, impossible by blank padding.
+Thus these colorings pass the entire cycle test.
+
+They use \(O_t(kZ(D+\log r))\) colors for
+\(\lfloor c_t N/(k+1)\rfloor\) layers with \(c_t>0\).
+Take \(k\) large in terms of \(\eta\), since
+\(Z\le r^{1+o(1)}\), then \(a\) sufficiently large.
+The other direction is Theorem~\ref{mask:upper}.
+\end{proof}
+
+For one fixed \(a\) at loss \(r^{o(1)}\) see
+Theorem~\ref{phase:budget}.

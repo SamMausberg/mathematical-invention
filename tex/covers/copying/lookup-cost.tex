@@ -1,0 +1,96 @@
+\section{The cost of combining safe records}\label{sec:lookup}
+
+\begin{theorem}[Five letters]\label{cap:lookup}
+For each real \(1<\alpha<2\) a fixed partial count question
+on five letters with five answers has \(r=q=1\) at width
+five and optimal depth
+\[
+               \Theta_\alpha\bigl(n/(s+1)^{1/\alpha}\bigr)
+                      \qquad(s=o(n)).
+\]
+Width six permits depth \(\lceil\log_2 n\rceil\).
+Thus at \(s=\lfloor\sqrt n\rfloor\) every exponent in
+\((1/2,3/4)\) occurs. Rational \(\alpha\) permit computable
+examples.
+\end{theorem}
+\begin{proof}
+Use blank or an address in \(\{1,2\}\) with one bit.
+Report empty or the singleton address. At address counts
+\(u,v\) with \(u+v\ge2\), require a bit only if all bits
+agree with a table \(f(u,v)\), then report it. Require
+\[
+ f(u,0)=0\ (u\ge2),\quad f(1,1)=f(2,1)=1,\quad
+ f(0,2)=f(0,3)=0.
+\]
+A chain uses the last nonblank bit after the first item.
+The five classes of empty, singleton addresses and longer
+homogeneous lists by bit, with mixed lists admitted everywhere,
+give a repeatable first cover. A nonsingleton fixes the
+only possible legal bit, and otherwise the counts fix it.
+At five states a second cover would have one set per answer.
+Across levels two address-one singletons force both
+homogeneous pairs into the second zero-bit set, by
+\(f(2,0)=0\). That set contains the legal zero pair at
+address two as well. Adding the first-level address-two
+singleton permits conflicting bits at \((2,1),(0,3)\).
+At six split address-two singletons by bit and for longer
+words store presence of address two with bit one, an OR
+test correct by \(f(u,0)=0\). This works on any shape.
+
+At \(k\) incomparable nonfinal joins use two own leaves
+each as in Lemma~\ref{cover:independent}. All five symbols
+are needed on each pair by blank padding and the prescribed
+pairs at \((2,0),(1,1)\). Thus each singleton address
+erases the bit. Feed these joins blanks or singletons.
+They force a circuit computing \(f(u,v)\) from \(k\)
+blank-or-address inputs for \(2\le u+v\le k\), since
+one can assign the required common bit without changing
+their signals. Freeze other branches and remove useless
+vertices. With \(b\) binary, \(a\) unary gates and
+\(k'\le k\) sources the excess is
+\(2b+a-(b+a+k'-1)=b-k'+1\le s\), counting surviving
+original uses. Absorb unary maps at their next use.
+The lookup therefore costs \(O(k+s)\) gates including
+encodings.
+
+Choose a single table with lookup size \(\Theta(k^\alpha)\).
+For sufficiently large \(K=2^j\) use disjoint bands
+\[
+ K/2<u+v\le K,\qquad
+ 1\le v\le L_K=\lfloor jK^{\alpha-1}\rfloor<K/2.
+\]
+The \((K/2)L_K\) entries use one
+\(K\)-slot word each. At most
+\(2^{O((K+G)\log(K+G))}\) patterns arise with at most
+\(G\) gates by listing predecessors, fixed-alphabet tables,
+encodings, constants and output. Choose the first pattern
+missed at \(G=\lfloor c K^\alpha\rfloor\) for sufficiently
+small \(c\), setting remaining free entries to zero.
+Padding covers \(K\le k<2K\). For rational \(\alpha\)
+integer roots and finite search suffice, skipping early
+bands with no missed pattern.
+
+Balanced binary adders count addresses in \(O(k)\) gates
+and \(O(\log^2 k)\) depth by summing \(O(jk/2^j)\) costs.
+Apart from fixed tests it suffices to tabulate the rectangle
+\(u\le k,\ v\le O(k^{\alpha-1}\log k)\), checking that
+range first. After padding, \(b\) index bits satisfy
+\(2^b=O(k^\alpha\log k)\), \(b=\Theta(\log k)\).
+Choose \(b/4\le2^a\le b/2\). Compute all functions of
+the first \(a\) bits by minterm disjunctions at cost
+\(O(2^a2^{2^a})\). Generate all remaining minterms by
+prefix extension, AND each with its selected function
+and OR in balance. This costs \(O(2^b/b)\) gates in
+depth \(O(b)\).
+
+Consequently \(k^\alpha=O(k+s)\) on every large antichain,
+or \(k=O((s+1)^{1/\alpha})\). Count at least \(n-s-2\)
+nonfinal joins by depth. Conversely take a sufficiently
+small constant times \((s+1)^{1/\alpha}\) nearly equal
+chain blocks, using one chain at bounded budgets.
+Select any block supplying a bit if present, valid on
+every legal input. Otherwise use the lookup with empty
+and singleton exceptions. Its overhead fits the surplus
+and \(\log^2 k=O_\alpha(n/k)\). The possible lack of
+computability is in the fixed infinite specification.
+\end{proof}

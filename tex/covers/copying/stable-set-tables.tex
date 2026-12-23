@@ -1,0 +1,191 @@
+\section{From stable sets to actual tables}\label{sec:cover-extraction}
+
+\begin{lemma}[Carrying an ambiguity]\label{cover:path}
+Start with finitely many experiments of summaries in a fixed
+finite \(F\subset M\), including a zero trial. Suppose one
+can follow a path of bounded-width signals, independently
+adjoining any one letter at each step. Earlier choices
+affect the next signal and the final answer only through
+the current signal, with unused steps blank. Stopping
+at each stage must give \(p\) whenever defined. For sufficiently
+many steps, one cover absorbing letters of size at most \(w\)
+contains each initial symbol fiber of tested summaries in
+a member.
+\end{lemma}
+\begin{proof}
+On \(B_j\supseteq F\) project the families of all experiments
+so far. They increase along the path and cover \(B_j\)
+after \(j\) steps. Two consecutive profiles then coincide
+within \(2^{|B_j|}+1\) further steps. This gives a truncated
+letter cover, safe by stopping, containing the initial fibers.
+If the assertion fails for arbitrarily long paths, pass to
+a subsequence fixing the initial family on \(F\). Apply the
+window limit in Theorem~\ref{cover:tower}, also fixing
+containing slots for those fibers.
+\end{proof}
+
+\begin{proposition}[A finite window]\label{cover:window}
+Let \(M=\mathbb Z\times L\) with \(|L|=b<\infty\),
+integer steps of magnitude at most one and all prescribed
+answers and initial trials supported in \([-T,T]\times L\).
+For the preceding cover test it suffices to use
+\[
+ K=T+(wb)^2,\qquad B=[-K,K]\times L .
+\]
+With \(B\subseteq B_j\), \(j+2^{|B|}+1\) steps suffice.
+\end{proposition}
+\begin{proof}
+Take maximal sets at the repeated profile and choose target
+slots for every truncated transition. From the initial fibers
+as seeds in their containing slots propagate along these
+transitions without truncation. This covers \(M\) since
+zero is a seed. The same construction extends any truncated
+cover satisfying the seed constraints.
+
+Track slot and second coordinate as a vertex of a graph of
+at most \(wb\) vertices. For a reached prescribed point in
+a particular slot take a shortest walk from a seed attaining
+the exact integer and vertex. If a maximum exceeds \(K\),
+fix a visit to it. At every level from \(T\) up to but
+excluding this maximum record the vertices at the last visit
+before and the first visit after that time. Two levels give
+the same ordered pair. Delete the ascent between their last
+visits and the descent between their first visits. The
+vertices match and the net deleted increment is zero.
+This contradicts minimality. Negation handles the minimum.
+Thus every reached prescribed point was already covered
+in its slot on the window. Safety follows.
+\end{proof}
+
+\begin{theorem}[Saturated components]\label{cover:tables}
+Suppose \(w=w_1<\infty\) and every irredundant minimum
+letter cover partitions \(M\) into the fibers of a surjective
+homomorphism \(\phi:M\to Q,\ |Q|=w\).
+In every width-\(w\) circuit, all but \(O_H(s+1)\) gates
+can be grouped into connected trees, each with at least
+\(H\) direct single-use original inputs for any fixed \(H\).
+Within one such tree one choice of \(\phi\) gives consistent
+labels on the wires, with the original letters labeled by
+\(\phi\). On the entire product of the actual operand ranges,
+\[
+              \ell_z(g(u,v))=\ell_x(u)+_Q\ell_y(v).
+\]
+Exit labels are bijective. Preserving each direct group's
+sum in its own quotient and fixing the exceptional positions
+preserves the actual answer on every input.
+\end{theorem}
+\begin{proof}
+There are only finitely many such partitions since there are
+finitely many tables of size \(w\) and images of the finite
+generators. Take \(h\ge2\) so \(B_h\) covers every quotient
+and distinguishes their partitions. After cutting at copies,
+fix external signals to their all-blank values.
+Call a gate with own leaves on both sides a join.
+At a join with sufficiently many strict join ancestors
+test all variations on at most \(2h\) own positions.
+Each ancestor offers an independent fresh sibling letter,
+and one may stop short of the answer port. By
+Lemma~\ref{cover:path}, equal symbols in those trials
+have the same label for one choice of quotient.
+With at least \(h\) own leaves the trials reach all \(w\)
+symbols and the labeling is bijective. The partition is
+then unique.
+
+Discard a constant number of upper join levels in each
+pruned tree. In every branch with at least \(h\) own leaves
+choose the partition at the highest remaining join.
+It works down the branch on all bounded trials since
+a collision travels up with all other letters blank.
+The smaller branches lose only \(O(s+1)\) joins.
+Nonjoins cost \(O(s+1)\) too since a tree with \(k>0\)
+own leaves has \(k-1\) joins. Child symbols with at least
+\(h\) own leaves have representatives with at most \(h\)
+variations. For smaller children every assignment in this
+context is a trial. Combining representatives gives the
+displayed rule on the tested ranges.
+
+Discard joins with a child having an external input but
+fewer than \(h\) own leaves. Each external slot pays for at
+most \(h\) such joins by strict growth of the own count.
+The remaining operands are saturated or depend only on
+their own inputs. Thus the tested ranges cover the entire
+individual ranges, including off-promise symbols.
+There are \(O(s+1)\) components and boundary slots by
+the degree count. Drop components with fewer than
+\(\max(h,H)\) direct letters. Counting their other leaves
+bounds the loss by \(O_H(s+1)\). Each remaining exit
+is saturated. Induct in circuit order to prove the last
+assertion, holding boundary signals fixed by the earlier
+exit equalities. This use of bijectivity cannot be replaced
+by an arbitrary decoding.
+\end{proof}
+
+\begin{proposition}[Reversible letters]\label{cover:group}
+For a group \(G=M\) put
+\[D=\{x-y:p(x),p(y)\text{ defined and unequal}\}.\]
+Then
+\[
+       w_1=w_2=\min_{H\le G,\ H\cap D=\varnothing}[G:H],
+\]
+with infinity allowed. If \(D\) meets every nonzero coset
+for every minimizing finite-index \(H\), the hypothesis
+of Theorem~\ref{cover:tables} holds.
+\end{proposition}
+\begin{proof}
+Translation permutes the maximal members. Translate an
+inclusion back and use maximality. The stabilizer of any
+member has index its orbit size. It avoids \(D\), since
+the member is compatible and contains a coset. Conversely
+cosets avoiding the forbidden differences give a self-merging
+cover. At equality there is one orbit. Under the stated
+residue condition no member contains two distinct cosets
+of its stabilizer.
+\end{proof}
+
+\begin{example}[Two earlier tests]\label{cover:recover}
+The erasures \(AC,BBC\) require five symbols despite four
+at any one cut. The same setwise rule on distinct elements
+of a matroid gives the residual spanning rows of
+Theorem~\ref{span:residual}.
+\end{example}
+\begin{proof}
+Use charges \(-2,-1,2\). Reserving the survivor leaves
+exactly \(2c=2a+b\), which is deletable. Group residues
+modulo seven as \(\{0,2\},\{1,3\},\{4,6\},\{5\}\).
+No hidden difference has magnitude \(1,3,4\).
+On seven consecutive charges no three may share a symbol.
+Both gaps would have to be two and their sum is forbidden.
+Sufficiently long blocks realize all needed bounded charges
+with an \(A\) present by using \(B,C\) and padding with
+the deletion packets. Thus common outside tests witness
+the forbidden differences.
+
+There is no blank. Order own leaves consecutively by tree
+traversal and concatenate the trees. Use a baseline of
+repeated \(AC\,BBC\), boundedly many deletion packets and
+one \(A\), of charge \(-2\). In changes from this background
+the stopping answers are \(0,1,4\) giving \(A,B,C\).
+Every sufficiently long interval has both \(A,B\).
+A fixed number of successive strict join ancestors adds
+enough positions in at most two intervals to supply a
+change \(0,\pm1\). Apply Lemma~\ref{cover:path} to bounded
+trials, fixing the path length first. A baseline \(A\)
+survives for large \(n\). The first four moduli divide a
+forbidden difference and five avoids all of them, meeting
+the last condition of Proposition~\ref{cover:group}.
+In the proof of Theorem~\ref{cover:tables} use
+\(F=[-8h,8h]\cap\mathbb Z,\ h\ge4\). Four positions
+realize every residue by choices of \(A,B\). Adding the
+own baseline charges back gives the ordinary additions
+on \(n-O(s+1)\) gates. See \S\ref{sec:erasures} for the
+general erasure argument.
+
+For distinct matroid positions use Lemma~\ref{cover:shape}
+with only the available elements. On live selections of
+different rows, fill outside until the losing side is one
+rank short while the winner still spans. Safety excludes
+their merger. Every row has a live representative and
+substitution composes rows, as in \S\ref{sec:span-rows}.
+This application uses neither repeated letters nor an
+additional copy of the ground set.
+\end{proof}

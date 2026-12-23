@@ -1,0 +1,304 @@
+\section{Exact factorization with surplus}\label{sec:exact-factors}
+
+There are \(n=q+1\) positions over a palette of \(q\) colors.
+Use arbitrary binary tables, alphabets of size at most \(q\),
+and free copying. Pad smaller alphabets. A perfect circuit
+returns the duplicate on every legal word. Let \(s=o(q)\)
+and allow at most \(q+s\) gates.
+
+\begin{lemma}[\leanref{Duplicates/Surplus/ColumnAction}{44}{From interchanges to a regular action}]\label{factor:action}
+Let \(R_i:X\to Y\) be bijections indexed by \(q\) colors,
+\(|X|=q\), taking all values at some point. Suppose for every
+three distinct indices there are bijections \(D_i:Y\to Z\)
+for those indices satisfying \(D_iR_j=D_jR_i\) on the triple.
+For fixed \(e\) the \(R_e^{-1}R_i\) form a regular abelian group.
+\end{lemma}
+\begin{proof}
+On each triple containing \(e\) substitute
+\(D_i=D_eR_iR_e^{-1}\) and cancel \(D_e\) to get commutation.
+The generated group is transitive by the point hypothesis.
+A point stabilizer fixes the entire orbit by commutation.
+Hence the group is regular and its \(q\) displayed elements
+exhaust it.
+\end{proof}
+
+\begin{theorem}[Two successive factorizations]\label{factor:two}
+For every perfect circuit there is a bijective naming of the
+colors by an abelian group \(G\) of order \(q\) with the
+following properties.
+\begin{enumerate}
+\item After at most \(\lfloor n/4\rfloor\) single-cell changes,
+the answer on \emph{all} inputs is a function of the sums of
+\(b=O(s+1)\) blocks. From those sums it costs \(O(s+1)\)
+binary gates. In suitable wire labels all but \(O(s+1)\)
+gates of the trimmed, modified circuit add.
+\item Changes are needed only if \(2G=0\). Each is at a
+gate joining two pure pairs of original positions and affects
+only the input \((0,0)\) in their sum coordinates. The fours
+are disjoint. No change is visible on a legal word.
+On independent letters the probability of a change anywhere
+in the computation is at most \(n/(4q^2)\).
+\end{enumerate}
+\end{theorem}
+
+The first pass tests a long prefix, retaining a positive
+fraction of the positions for completions. Its block sums
+then supply completions for tests in the remaining trees.
+This avoids charging the untested tail by its length.
+
+\begin{proof}
+Trim unused vertices. Each input influences the answer by
+varying it over a permutation in the other slots. For \(g\)
+gates the excess of outdegrees over one at nonoutput vertices
+is \(2g-(g+n-1)=g-q\). Cut every use of a multiply used
+vertex and insert a placeholder at the consuming port.
+There are at most \(s+1\) trees including singleton producers,
+and at most \(2s\) placeholders. The original positions in
+a tree are called its own leaves. Visit producers before
+consumers and each tree in postorder, taking the child with
+more own leaves first. A completed vertex is independent of
+unvisited positions.
+
+Just before the next position after \(a\) positions, the
+completed forest has \(O(s+1+\log(a+1))\) roots. Apart from
+whole trees, count completed first children along the active
+path. Their pending siblings contain the next position. The
+first pending sibling has at most \(a\) own leaves and each
+further such turn at least halves this bound.
+
+\paragraph{An early table.}
+Take \(h=\lceil L(s+1)\rceil\) positions first, with \(L\)
+a sufficiently large absolute constant. In their completed
+forest there are \(h-O(s+1+\log(h+1))\) gates with own leaves
+on both sides by trimming to those leaves, and only
+\(O(s+1+\log(h+1))\) other gates. Hence some completed root
+\(w\) has at least seven own leaves entering such splits
+directly. At most two enter a split spanning all its own
+leaves. Fix an entering leaf \(y\) at another split, an
+opposite own leaf \(x\), and an own leaf \(z\) outside this
+split under \(w\). Mark \(m=7\) own leaves including these.
+
+When all positions but a hole form a permutation, its \(q\)
+fillings require \(q\) different answers. Any wire through
+which all influence of the hole passes thus carries a bijection.
+Two such lines with identical computation outside the wire
+have identical raw symbols for each filling, by the common
+inverse decoder. This includes moving the hole inside the wire.
+
+For three distinct colors \(a,b,e\) freeze the early positions
+other than \(x,y,z\) injectively avoiding the three. The symbol
+at \(w\) has the form \(D_z R_y B(x)\) with \(R\) the raw
+split table. For distinct \(y,z\) among the three, complete
+outside the prefix by the remaining colors. The hole at \(x\)
+makes each factor bijective, and interchange gives
+\(D_zR_y=D_yR_z\). The raw table is fixed
+across freezes. Its columns take all values at one point by
+a hole at \(y\). Apply Lemma~\ref{factor:action}. Name \(y\) by \(R_e^{-1}R_y\)
+in this group \(G\). Label the opposite port by \(\lambda\)
+using an arbitrary origin, so
+\(\lambda R_e^{-1}R_y(u)=\lambda(u)+y\).
+
+For any injection \(E\) on the other \(h-m\) early positions
+the symbol at \(w\) is
+\[
+                        \rho_E\Big(\sum_{i=1}^m a_i\Big)
+\]
+for one bijection whenever \(m-1\) letters are distinct
+outside \(E\) and one is arbitrary. Indeed freeze \(m-2\)
+fresh distinct letters and compare \(x=t,y=b\) to \(x=b,y=t\)
+for fresh \(b\) and arbitrary \(t\). Cancelling the outside
+bijection gives \(\lambda B(t)+b=\lambda B(b)+t\).
+Thus the encoding of the sum with hole \(x\) is unchanged
+when \(b\) changes. Move any background letter to \(y\) by
+the common decoder. Replacements and permutations connect all
+backgrounds. The same decoder allows any marked hole position.
+
+\paragraph{Where to cut.}
+Start just before the last \(\lceil q/100\rceil\) positions.
+If the active path has more than twelve completed first children,
+roll back to the start of the pending sibling at the twelfth
+such turn. Its size in own leaves is at most \(n/4096\).
+Keeping completed trees, we have a front with \(O(s+1)\)
+completed roots and \(q/200\le d\le q/80\) remaining positions.
+Zero-position subtrees cost at most the number of placeholders.
+Call the front positions after the early prefix fresh.
+Within a completed tree only fresh own leaves count below a
+vertex. Call a subtree pure if it contains only such leaves.
+
+\paragraph{Testing a front wire.}
+Fix a reference injection \(\theta\) on the front except
+the \(m\) marks. The unused letters contain a set \(K\)
+realizing every sum by three distinct letters even after
+thirty deletions. Here we choose the injection to ensure this.
+In fact \(O(q^{1/3})\) letters suffice. Adjoin generators
+successively, using digits of radix the successive subgroup
+indices. Split the digits into three groups of product
+\(O(t)\) each, \(t=q^{1/3}\). When the next radix \(r\)
+would push a product \(p\) above \(t\), split it into
+\(a=\lfloor t/p\rfloor\) and \(\lceil r/a\rceil\), scaling
+the second generator by \(a\). This covers the digits, costs
+a factor at most two and finishes a product at least \(t/2\).
+Two splits leave product at most \(16t\). Translate the three
+sets of partial sums by \(u,v,-u-v\) with independent uniform
+\(u,v\). Pairwise independence gives \(O(t^2/q)=o(1)\)
+expected intersections across sets or with \(O(t)\) earlier
+letters. Take 31 disjoint copies.
+
+Clamp \(w\) to \(R=\rho_E(p)\) for any fixed \(p\). Take
+\(k=3,\ldots,6\) fresh own witnesses \(P\) below a front wire
+\(v\), fixing the other assigned positions. The available pool
+\(S\) has size \(d+m+k-1\) and contains \(K\). We claim the
+symbol is a bijective encoding of the witness sum on tuples
+having \(k-1\) distinct entries in \(S\) and one arbitrary entry.
+
+For two injections from \(S\) put their union in a common
+\((m+k-1)\)-set \(D\subset S\), possible since \(k\le m-1\).
+Use the same order of \(S\setminus D\) in the tail. For tuple
+\(a\) put the unused \(m-1\) members of \(D\) at the marks
+beside an early hole filled by
+\[
+                         p-\sum D+\sum a .
+\]
+These are legal tests of the clamp. Equal symbols at \(v\)
+give equal answers and hence equal sums, since the two sets
+of changes pass through \(w,v\). Every sum occurs by finishing
+with a triple. Width now gives precisely one symbol per sum.
+
+For a background \(B\subset S\) of \(k-1\) letters and free
+letter \(u\), take an injective competitor \(b\) with the same
+symbol, including \(k-3\) letters of \(B\) and finishing with
+a triple. Choose an \(m\)-set \(D_0\) of sum \(p\) in
+\(S\setminus B\) containing the entries of \(b\) outside
+\(B\), filling up to four and finishing with a triple.
+Set \(D=D_0\cup B\). Use \(D_0\) at the marks with hole
+\(u\) at the wire, versus the early hole above for \(b\).
+The answers give \(u=\sum b-\sum B\), proving the claim.
+
+For pure subtrees of size two through four, the raw function
+is independent of the reference. Reset it outside the subtree
+to avoid any two tuples and \(K\). Both comparisons with
+any injective competitor work directly since all four of its
+letters fit before the final triple. Thus the encoding holds
+globally for at most one repeated occurrence. For pairs, all
+sums have distinct-letter representations except zero when
+\(2G=0\). In that case the diagonals require a symbol separate
+from the \(q-1\) already required. Again each sum has one symbol.
+
+\paragraph{From wire tests to whole tables.}
+Keep splits having fresh leaves on both sides where each child
+with just one or two fresh leaves is pure. For each vertex
+with fresh leaves choose a designated one coherently upwards,
+inheriting a child's choice. Write \(p_v\) for the reference
+sum of its fresh own leaves. Label the message obtained by
+increasing the designated letter by \(t\) with \(p_v+t\).
+This is bijective for large vertices (at least three fresh
+leaves), by testing three witnesses including the designated
+one, and for small pure vertices. In particular all tests
+including the designated leaf read in these same labels as
+\[
+                  p_v+\sum_{i\in P}(a_i-\theta_i).
+\]
+Indeed the designated line determines the whole encoding.
+Use the given naming for original inputs and arbitrary
+bijections on any remaining wires.
+
+At a kept split take three witnesses including the designated
+one in each large child and all leaves in each small child.
+Their union includes the parent's choice. With two large
+children realize arbitrary prescribed label increments by two
+disjoint triples from \(K\). With one large child vary the
+small child's designated leaf freely and take a triple in
+the other. The joint test is permitted, and one child's own
+changes cannot alter the other's message. The parent therefore
+adds every pair of labels.
+
+With two small children use the pure test. For a singleton
+and a pair choose the first two letters distinct and the last
+freely. For two pairs realize one target by distinct letters,
+choose a third distinct letter and use the fourth freely.
+Two singletons present no restriction. Only two zero targets
+for two pairs in exponent two can be missed. Set this cell
+to zero. The pair gates are exact, both equalities cannot
+hold on legal words, and such pure fours are disjoint by
+the tree structure. On independent letters each simultaneous
+equality has probability \(1/q^2\). Sum over the fours.
+
+\paragraph{Counting and factoring the front.}
+Trimming to fresh leaves counts the splits as the number of
+fresh leaves minus at most the root count. Thus \(O(s+h+1)\)
+front gates are nonsplits by counting all leaves, placeholders
+included. Charge each rejected split to a nonfresh leaf in
+a small impure child. Each is charged at most twice since
+the fresh count strictly increases at each charge.
+Treat all rejected gates, copied gates and completed root
+gates as arbitrary, \(O(s+1)\) in total. Each connected
+component of remaining additions has one exit entering an
+arbitrary gate. Group its directly entering single-use original
+positions into one block if nonempty. Make other originals
+singletons. These are copied, enter arbitrary gates or are
+roots themselves. This gives \(O(s+1)\) blocks. Each exit
+adds its block sum and entering external signals with their
+multiplicities. Induction gives the whole front output vector
+from the sums, including the values needed at cut ports.
+
+\paragraph{Using the front to test the rest.}
+Make all remaining original positions fresh for this pass.
+Replace completed front subtrees by input ports in the
+remaining forest. Fix distinct letters \(Y\) on all front
+blocks smaller than ten, using \(O(s+1)=o(q)\) letters, and
+prescribe any totals on the other front blocks. Write \(A\)
+for the front total and \(C=\sigma-A\). We now have fixed
+front signals. The following two completions use
+Lemma~\ref{pool:dense}.
+\begin{enumerate}
+\item For any injection on the tail outside \(Y\), put
+\(A+\sum\mathrm{tail}-\sigma\) in one slot of a large front
+block. Fill the remaining slots with the complement of \(Y\)
+and the tail, adjusting that target. This gives a legal word
+with the displayed answer.
+\item For an injection on all but one tail slot outside \(Y\)
+of sum \(C\), use the complement for the large blocks. The
+remaining tail letter is free and is the answer.
+\end{enumerate}
+The complements have size at least \(.95q\), all totals match,
+and the front edits are invisible on these completions.
+
+Use an injective tail reference outside \(Y\). For a wire
+\(v\) require three spare own tail positions in its cut tree
+outside its subtree. Test three to six witnesses as before.
+The pool avoiding \(Y\) and all other reference tail letters
+has size at least \(.95q\). Such pools allow distinct triples
+of any sum after bounded deletions, by the two-letter count
+in Theorem~\ref{pool:exact} after a suitable first choice.
+The first completion separates injective tuples of different
+sums, and saturates the alphabet. For a tuple with a free
+letter take an injective competitor of the same message.
+Reset the three spare positions identically on both sides
+so that the background excluding the free letter sums to
+\(C\), avoiding both tuples, \(Y\) and the other background
+letters. This does not affect \(v\). The spare leaves have
+unique paths in this tree and cannot influence its incoming
+ports. Apply the second completion to the free letter and
+the first to the competitor. Equality of answers gives equality
+of tuple sums. For a pure subtree of size two through four
+reset \(Y\) and the other reference letters to avoid both
+tuples and argue directly as in the front.
+
+Keep the same splits with the additional spare-position
+condition at the parent, which implies it at its children.
+The common labels and whole-table tests apply verbatim with
+the unused tail pool. In a tree with at most six tail leaves
+there are at most five splits. Otherwise the splits missing
+three spares are nested, with strictly increasing counts
+among the last three possible sizes. Hence this costs only
+\(O(s+1)\) further gates. The number of new ports is
+\(O(s+1)\), so the trimming and charging counts apply again.
+
+Finally keep front root gates arbitrary and include the output
+among arbitrary gates. The component construction on the full
+circuit gives the asserted partition. Copied originals and
+arbitrary gates have \(O(s+1)\) outgoing uses in total by
+the excess bound. Thus the component sums from blocks and
+external signals, together with the arbitrary gates, require
+\(O(s+1)\) gates, absorbing conversions into tables.
+\end{proof}

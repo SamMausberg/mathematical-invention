@@ -1,0 +1,238 @@
+\section{Edits with surplus gates}\label{sec:routed-edits}
+
+\begin{theorem}[A fixed number of edits]\label{edit:surplus}
+Under Theorem~\ref{dup:local}, with \(q+o(q)\) gates, draw
+\(a_1,\ldots,a_t,b,c_1,\ldots,c_t\) uniformly without replacement
+for fixed \(t\ge1\). Delete the \(c_i\) from one palette, add
+the \(a_i\) and \(b\), and shuffle. With probability \(1-o(1)\)
+the answer in the local naming is
+\[
+                      b+\sum_i(a_i-c_i).
+\]
+Thus Theorem~\ref{edit:anchors} recovers the abstract group and
+the names up to affine isomorphism outside \(o(q)\) colors,
+even with \(o(q)\) altered replies. The conclusion concerns
+average questions. For growing \(t\) at minimum size see
+Theorem~\ref{tree:many}. Theorem~\ref{dup:exact-escape} precludes the
+general independent prediction of Theorem~\ref{tree:prediction}.
+\end{theorem}
+\begin{proof}
+\emph{The injection used in the proof of Theorem~\ref{dup:local}.}
+Take the completed front there, with \(n-d\) original positions,
+\(n=q+1,\ d=o(q)\). Under a uniform injection its retained tables
+have uniform cell error \(o(1)\) and operands within \(o(1)\) in
+total variation of uniform product, uniformly over retained gates.
+We may take \(d\ge q^{3/4}\) by shortening the prefix. The earlier
+operand marginals persist and the completed forest loses only
+\(o(q)\) joins by the pending-root count. Remove forks from the
+retained gates and omit copied originals as direct inputs. The
+remaining components have one exit each and number \(o(q)\),
+since they feed removed gates or the answer. All but \(o(q)\)
+originals enter directly with one use.
+
+Fix large \(D\), sent to infinity after \(q\). Cut off a piece
+whenever a gate collects at least \(2tD\) still available direct
+positions from below. Each has at most \(4tD\). Omit those with
+more than \(D^3\) gates, losing \(O_t(q/D^2)\) direct positions,
+and the unfinished parts, losing \(o(q)\). There remain \(m\)
+pieces with
+\[
+                  q/(8tD)\le m\le n/(2tD).
+\]
+Reserve disjoint sets of \(D\) incoming and \(D\) outgoing direct
+positions per route per piece. These are all original positions.
+No direct position can affect a second entering signal in its piece.
+
+For any bounded menu of direct changes independent of the injection,
+with other entering signals fixed, test each table on its original
+operands translated by the ideal changes from below. Conditioning
+on the changes preserves the product estimate. With probability
+\(1-o(1)\) all these equations hold within any specified piece
+by a bounded union bound. A zero total change preserves its exit.
+
+\emph{Terminal coupling.}
+Mark uniform ordered distinct positions \(I_1,\ldots,I_t,J\).
+Fill the rest by injection with ordered missing colors \(c_i\),
+and these positions by independent uniform \(a_i,b\).
+Conditioning on distinct marked colors costs \(1+O_t(1/q)\).
+Except with probability \(O_t(D^{-2})+o(1)\) the marks are direct
+in distinct kept pieces. Give each two auxiliary direct positions
+in its piece by a fixed rule.
+
+On these placements take a uniform front injection \(Y\), let
+\(c_i=Y_{I_i}\), and change the marked letters by independent
+uniform \(\Delta_i,\gamma\) to obtain \(a_i,b\).
+Order the unused colors together with \(Y_J\) on the last \(d\)
+positions. This is the marked law by symmetry. Call the edited
+word \(W\). Couple another front injection \(X\), uniform given
+the placements and changes, agreeing outside the marked triples,
+whose triple sums equal the edited ones except with probability
+\(o(1)\). For other placements take \(X\) independently.
+
+Indeed after freezing the exterior the pool has size \(r=d+O_t(1)\).
+Triple sums are close in mean conditional variation to independent
+uniforms. Replacement costs \(O_t(1/r)\). Ordered distinct pairs
+of each sum in the pool have count variance \(O(r^2/q)\) since
+disjoint pairs have nonpositive covariance and only boundedly
+many overlap each pair. Sum expected deviations over targets
+and divide by \(r^2\), costing \(O(\sqrt q/r)\). Diagonals cost
+\(O(1/r)\). Convolve with the third draw and take bounded products.
+Match common mass of the translated and original sum laws, then
+sample conditional fillings.
+
+With other entering signals from \(X\), a terminal piece on its
+edited direct letters and any of a bounded menu of further zero-sum
+changes depending only on parameters and placements gives its
+\(X\) exit with high probability. To justify the mixed inputs,
+order the terminal pieces by exits. Freeze \(Y\) outside triples
+of earlier terminals and keep the changes. For earlier sums
+\(s_j\) the ideal exit labels satisfy successively
+\[
+                 z_j=s_j+B_j(z_1,\ldots,z_{j-1}).
+\]
+Supply preceding exits and evaluate intervening gates as given.
+This triangular bijection is common to both injections since later
+direct inputs have no earlier use. Actual earlier exits agree
+with the rule on their own sums by the injection tests. The
+translated sums and original sums have close conditional laws
+in mean by the same pool argument. Consequently the joint laws
+of frozen data, parameters and earlier exits differ by \(o(1)\).
+All other entering wires of the present piece are functions of
+these data. Its tests on changed \(Y\) can therefore use \(X\)
+entering signals at cost \(o(1)\). The matched triple sums give
+the asserted exit equality.
+
+On \(X\) test in every piece all combinations of passing a route
+through by subtracting \(\Delta_i\) at an incoming position and
+adding it at an outgoing one, or doing nothing. Only \(o(m)\)
+pieces fail in probability for fixed \(D\), by averaging.
+This bad set depends only on \(X,\Delta\), independently of mark
+locations. At terminal pieces include starting at \(I_i\) or
+ending at \(J\) in the preceding mixed tests. Exclude all triple
+positions from routing ports when actually routing. By induction
+in circuit order, every such simultaneous change avoiding bad
+pieces leaves the answer on \(W\) unchanged.
+
+\emph{Paths.}
+In graph \(i\) draw the edge from outgoing port \(u\) to incoming
+port \(v\) when \(X_v=X_u+\Delta_i\). Ignore zero shifts at cost
+\(O_t(1/q)\). This is a uniform partial matching conditional on
+its size by separate port permutations. With \(M=Dm\) its mean
+size is \(M^2/(q-1)\) and variance at most \(16q\) by permutation
+exposure, since transposition alters at most four matches.
+Thus size is at least \(\beta M,\ \beta=1/(16t)\), with high
+probability. Put
+\[
+ \kappa=\beta/64,\quad \zeta=\kappa/t,\quad
+ R=\lfloor D^{1-1/(10t)}\rfloor,\qquad T=\lceil\log_R m\rceil+3.
+\]
+We give the estimates for either direction.
+\begin{enumerate}
+\item For \(v\) specified ports of which \(Z\) are matched,
+\(\mathbb E2^{v-Z}\le(2-\beta)^v\) by expanding the product
+of one plus each unmatched indicator. Thus
+\(\Pr(Z\le\beta v/4)\le e^{-\beta v/4}\). Apart from \(e^{-cD}m\)
+vertices both degrees reach \(8\kappa D\), with failure probability
+\(O(e^{-cD})\) for small \(c>0\), by Markov.
+\item For small fixed \(\eta>0\), no sets of \(h,Rh\) vertices
+with \(1\le h\le\eta m/R\) carry \(\zeta Dh\) or more edges
+from the first to the second with high probability. Choosing
+sets and source ports and sampling partners bounds failure per
+size by
+\[
+       (em/h)^h(em/(Rh))^{Rh}(eRh/(\zeta m))^{\zeta Dh}.
+\]
+For \(x=m/(Rh)\ge1/\eta\), choose \(\eta\) so
+\(\log(\zeta x/e)\ge(\log x)/2\). Since \(R=o_D(D)\), the bound
+is at most \(x^{-3h}\) for large \(D\), summable with vanishing sum.
+\item Any two sets of size at least \(\eta m/4\) have an edge
+in the specified direction with high probability. The first
+has at least \(\beta\eta M/16\) matches except at exponentially
+small cost in \(M\) by part 1. Partners miss the second with
+probability at most \((1-\eta/4)^{\beta\eta M/16}\).
+Both estimates pay for \(4^m\) choices.
+\end{enumerate}
+Apply simultaneously to all graphs. Remove bad pieces and degree
+exceptions, \(h_0\le(t+1)e^{-cD}m\) in the stated limits, then
+prune vertices of either degree below \(4\kappa D\) in any graph.
+Reaching \(2h_0>0\) removals would give some graph at least
+\(4\zeta D h_0\) internal edges counted at the later endpoint,
+contrary to part 2 by padding. If \(h_0=0\) pruning never starts.
+After any further \(6(t+1)\) edge deletions all remaining degrees
+reach \(2\kappa D\). Part 2 expands reachable sets by factor \(R\)
+up to size \(\lfloor\eta m/R\rfloor\), then to \(\eta m/2\).
+Part 3, omitting deleted tails, reaches at least \(3m/4\)
+in total within \(T\) steps, also in reverse.
+
+\emph{Counting repairs.}
+The surviving set before edge deletions is independent of placements.
+With probability tending to one in the stated limits it contains
+the terminal pieces. Delete edges using any triple position.
+For each route choose among at least \(m/2\) meeting vertices
+reachable from the start and leading to the end within \(T\)
+steps each way. Erase loops on the resulting walk, retaining
+the meeting vertex as data. Edge ports on the simple paths
+are all distinct. The indicated changes merely swap their
+letters since they agree with \(X\). Restore \(c_i\) at \(I_i\)
+and add all \(\Delta_i\) at \(J\). The resulting word \(V\)
+is legal with duplicate the claimed answer. Thus every wrong
+answer gives legal errors for at least \((m/2)^t\) meeting tuples.
+This existence statement permits fixing witnesses without keeping
+the coupling.
+
+The marked and legal spaces are uniform and have size ratio
+\((n)_{t+1}q!q^{t+1}/(n!q/2)=2(q)_t q^t\).
+Given \(V\), guess \(J\) and shifts in at most \(2q^t\) ways.
+Trace a path of length \(k\) backwards, with \(D\) incoming
+choices and at most two partners of prescribed color per step,
+then \(4tD\) starting choices for \(I_i\). All paths together
+recover \(W\). Outside triples its letters are distinct, so all
+possible walk edges there are determined, of outdegree at most
+\(D\). For a walk of length \(l\le2T\) choose the retained indices
+in \(\binom lk\) ways, at most \(D^{l-k}\) other moves and
+\(2T+1\) meeting indices. Summing gives at most
+\(4tD(2T+1)^3(4D)^{2T}\) per route including the path.
+Divide by the size ratio and meeting multiplicity. The probability
+of a wrong successfully repaired input is at most
+\[
+             \epsilon q^{2t(\log(4D)/\log R-1)+o(1)}.
+\]
+The limiting exponent \(2t/(10t-1)<1\) suffices. Let \(q\)
+grow first, then \(D\). Simultaneous translation makes the
+predicted answer uniform, so an affine change with \(o(q)\)
+exceptions preserves the conclusion.
+\end{proof}
+
+\begin{counterexample}[Growing edits]\label{edit:many}
+For \(t/(\log q)^4\to\infty,\ 2t+1\le q\), even zero legal
+error and \(q+o(q)\) gates allow disagreement tending to one
+against every group naming. For any \(t\to\infty\) the local
+ambiguity alone can change almost all predictions.
+\end{counterexample}
+\begin{proof}
+In Theorem~\ref{dup:exact-escape} use a fixed answer after the
+repeat test on a power-of-two sample of size
+\(q/\sqrt t\ll m\ll q/\log^2 q\), both ratios diverging.
+The number of doubled pairs sampled has mean
+\((t+1)(m)_2/(n)_2\to\infty\) and variance at most the mean
+by negative pair covariance. Every named prediction is uniform.
+
+For ambiguity use a cyclic addition chain and independently swap
+each of \(\lfloor q/\sqrt t\rfloor=h\) disjoint adjacent name
+pairs away from zero with probability half. Keep internal labels.
+Only \(o(q)\) columns per direct input and \(O(h)\) original
+occurrences on words of multiplicity at most two can be affected.
+The local conclusions persist, using a gate beyond the bottom
+for whole columns. Color the edited roles by signs \(+1,-1,0\).
+The number \(Z\) of chosen pairs with unequal signs has mean
+at least \(ht/q\) and variance at most
+\(\mathbb E Z(1+O(h/q))\), since revealing one pair changes
+the next probability by \(O(1/q)\). Thus \(Z\to\infty\) in
+probability. At least \(Z/4\) swaps have identical nonzero
+coefficient among \(\pm1,\pm2\) in the sum change. Condition
+on all others. Since \(2h<q\), the largest binomial atom bounds
+cancellation by \(O(1/\sqrt Z)\). The original answer falls
+in the pairs with probability \(2h/q\). Average and fix swaps.
+This last argument leaves open failure against every naming
+for slowly growing \(t\).
+\end{proof}

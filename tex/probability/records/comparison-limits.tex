@@ -1,0 +1,97 @@
+\section{Partial tasks and reporting limits}\label{sec:record-limits}
+
+\begin{proposition}[How many inputs can lack answers?]\label{records:answerless}
+In the partition model of \S\ref{sec:independent}, suppose
+\(V_P=V_Q\) for all tasks whose answerless inputs have mass at most
+\(\rho\in[0,1]\). Over finite spaces with arbitrary full-support
+laws the sharp supremum of \(D\) is
+\[
+                 \max\{1/e,\min(1/2,1-\rho)\}.
+\]
+If total-task equality holds for every full-support law on the
+same menus, partial-task equality follows for every law.
+\end{proposition}
+\begin{proof}
+Take a maximizing partition \(p\) and increasing failure score
+\(g\) in Proposition~\ref{records:public} for \(u=1\). If its
+singleton mass \(z\le\rho\), mark all cells with score at least
+\(t>0\). Only marked singleton inputs lack answers in the task
+of Theorem~\ref{records:marks}. Thus some right partition has
+mass at least the marked mass on supersets of marks. Writing
+\(c=\max_q b_q g\), the marked mass is at most \(\min(1,c/t)\).
+Integrate and subtract \(c\), giving at most \(-c\log c\le1/e\)
+by continuity at zero. Otherwise use \(D\le1-z\) and \(D<1/2\)
+from Theorem~\ref{records:total}.
+
+Corollary~\ref{records:both} supplies the first term. For
+\(\rho<1\) use Example~\ref{records:bit} with exceptional mass
+\(z>\max(\rho,1/2)\) and \(k\) equal pairs sharing the rest.
+Every allowed task serves the exceptional point. Each failing
+pair forces its enlarged right cell to fail, and
+\(z+(1-z)/k\ge1-z\), so averaging the right failure probabilities
+dominates the left. Adjoin the right menu to the left.
+The same hidden bit gives gap \((1-z)(1-1/k)\).
+Let \(k\) grow and decrease \(z\) to the cutoff.
+
+For the last assertion concentrate a limiting law positively
+on the union of marked nonsingleton cells. Total equality forces
+one right partition to cover the entire union by cells containing
+marks, by finiteness and continuity. Singleton marks are covered
+at their points automatically. Use Proposition~\ref{records:witnesses}
+in both directions.
+\end{proof}
+
+\begin{example}[Public choices]\label{records:lottery}
+Three disjoint uniform pairs \(A,B,S\) suffice for agreement
+on all public lotteries and a gap of \(1/3\) with a hidden bit.
+\end{example}
+\begin{proof}
+Take \(p\) with cells \(A,B\) and the singletons of \(S\).
+Use two right partitions with one cell \(A\cup S\) or \(B\cup S\)
+and the rest singletons. Include both on the left. On any total
+task their average failure dominates that of \(p\), hence also
+on lotteries. The partial task serving just the four singletons
+in \(A\cup B\) gives zero versus \(1/3\). Lift by
+Proposition~\ref{records:public}.
+\end{proof}
+
+\begin{theorem}[Mean report length]\label{records:budget}
+In Example~\ref{records:weighing} take even \(n\ge10\), with all
+placements on the left. On the right require a binary prefix
+report of mean length at most \(b\in[1+2/n,2]\) for the result
+at the given placement. Put \(k=1+\lfloor n(b-1)/2\rfloor\).
+Single-task coverage agrees. For every independent companion
+and total joint task, coverage agrees if \(k\ge n/4\).
+Otherwise with \(p=2k/n\),
+\[
+              0\le v_Q-v_P\le(1-p)2/n,\qquad v_P\ge p v_Q.
+\]
+Both bounds can be attained together.
+\end{theorem}
+\begin{proof}
+The three-outcome minimum is two minus the largest mass, using
+lengths \(1,2,2\). Halves cost one. One against one and halves
+give single-task agreement as in Example~\ref{records:weighing}.
+For three masses \(u_i\le1/2\) omit cell \(i\) with probability
+\(1-2u_i\), embed the remaining cells in opposite halves and
+fill arbitrarily. A uniform half then contains its assigned
+cell with the required cell law. This handles all placements
+with \(j\ge n/4\). Below \(n/4\) precisely \(j<k\) are allowed.
+
+For omitted \(k\le j<n/4\), with probability \(1-2j/n\)
+put the large cell inside the unweighed set of a one-against-one
+test. Couple it to that branch, losing inclusion only on tilts.
+Otherwise embed the small cells in opposite halves and sample
+a half. This loses at most \((1-p)2/n\) in all. The halves alone
+show the small cells contribute at least \(2j/n\) times the
+halves' mean decreasing score. Use Theorem~\ref{records:matching}.
+
+Use the spare-lot task there with bins of sizes \(n-2k,k,k\),
+as in Example~\ref{records:weighing}. Every allowed \(j<k\)
+supplies all bins on tilts. Halves always certify a part from
+the largest bin. The second lot guarantees four spares with
+probability at least \(2/n\), since \(j\ge2\) leaves four
+certain. Leaving the large bin unweighed at \(j=1\) gives right
+minimum \(2/n\). Weighing the two small bins against one another
+and using \(j=1\) on the second lot gives \(2p/n\).
+\end{proof}

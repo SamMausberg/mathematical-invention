@@ -1,0 +1,268 @@
+\section{Predetermined questions}\label{sec:law-designs}
+
+\begin{proposition}[Coefficient separation]\label{law:coefficients}
+For \(q>4\), any suite of relative distance \(\delta\) has
+\[
+ \mathbb E_j\left[1-\frac{\sum_a\binom{n_{ja}}2}{\binom{q-1}2}\right]
+                      \ge\delta-\frac2{q-2},
+\]
+where \(j\) is a uniform question and \(n_{ja}\) counts its
+nonneutral coefficients congruent to \(a\bmod p\).
+\end{proposition}
+\begin{proof}
+In a random cyclic naming transpose two random nonzero labels
+in a common coset of the order-\(p\) subgroup. This changes
+the law by the fixed point bound. The color pair is uniform.
+Equal coefficients modulo \(p\) leave the sum unchanged, and
+its label belongs to at most \(p-1\) of the \((q-2)(p-1)/2\)
+pairs given the naming.
+\end{proof}
+
+\begin{lemma}[Binary restrictions]\label{law:restrictions}
+For an invertible binary matrix \(A\) let \(H,T\) be independent
+fair subsets of rows and columns. There is a permutation matrix
+\(\Pi\) with
+\[
+ \operatorname{rank}(A-\Pi)\le C_0 g(A),\qquad
+ g(A)=\mathbb E(\operatorname{rank} A_{H,T}
+                +\operatorname{rank} A_{H^c,T}-|T|)
+\]
+for an absolute \(C_0\ge1\).
+\end{lemma}
+\begin{proof}
+Any square \(M\) admits a diagonal approximation with rank
+error at most \(3R(M)\) of Proposition~\ref{law:masks}.
+Interpolate on a largest invertible disjoint minor \(I,J\) by
+\(M_{*,J}M_{I,J}^{-1}M_{I,*}\). Outside \(I\cup J\) this agrees
+off the diagonal by bordering. Adjust the diagonal there.
+The remaining error vanishes on rows \(I\) and columns \(J\),
+so is supported on rows \(J\) or columns \(I\).
+Also \(\mathbb E\operatorname{rank}M_{T^c,T}\ge R(M)/4\)
+by retaining first rows then columns of that minor and following
+a basis at each step.
+
+Write \(D_h\) for the diagonal of the indicator of \(H\).
+The dimension gained by adding the \(D_h\) projection of the
+selected column space to itself is the integrand defining \(g\).
+In the column basis this is the cut rank of \(A^{-1}D_h A\)
+on \(T^c,T\). Hence some vector function \(f\) satisfies
+\(\mathbb E_h\operatorname{rank}(D_h A-A D_{f(h)})\le12g\).
+By subadditivity its mean Hamming defect of additivity is
+at most \(36g\) on independent inputs. Replace each coordinate
+by a linear form at total mean cost at most \(36g\).
+Indeed for failure probability \(e\) the normalized Fourier
+coefficients of its sign have cube sum \(1-2e\) by expansion
+and square sum one. Some coefficient is at least \(1-2e\).
+
+For the resulting linear map \(L\) the rank error is \(O(g)\)
+uniformly, by adding the errors at \(h'\) and \(h+h'\) and
+averaging. Comparing products now gives Hamming error \(O(g)\)
+in \(L(hh')=L(h)L(h')\) for every pair, with coordinate products.
+Any row using two or more bits fails with probability at least
+\(1/4\) by its nonzero bilinear defect. Also the weights of
+\(h,L(h)\) differ by \(O(g)\) by rank comparison.
+Take \(h\) supported on all inputs absent from singleton rows.
+There are only \(O(g)\) such inputs. Thus changing \(O(g)\)
+rows makes \(L\) a permutation. Reorder columns accordingly.
+Every disjoint block now has rank \(O(g)\) by the commutator
+bound. Apply the diagonal approximation. Invertibility permits
+only \(O(g)\) diagonal zeros, which may be replaced by ones.
+\end{proof}
+
+\begin{lemma}[Balanced bits]\label{law:bits}
+On \(n\) positions, \(n\) a power of two, impose \(a<n/4\)
+binary homogeneous linear constraints. The number of solutions
+of weight \(n/2\) for \(n\ge2\) is at least
+\[
+      2^{n-3a-nH_2(2a/n)}/(n+1)
+\]
+where \(H_2\) is binary entropy in bits.
+\end{lemma}
+\begin{proof}
+The case \(n=2\) is immediate. Fix one coordinate zero and
+add elementary symmetric equations of degrees \(1,2,4,\ldots,n/4\).
+They test divisibility of weight by \(n/2\), by factoring
+\((1+t)^w\) in binary. The product of one plus each constraint
+has degree below \(n-1\), hence even sum over the remaining bits.
+Besides zero there is a solution, necessarily of half weight.
+
+In any pairing match the \(00\) pairs to the \(11\) pairs.
+Propose flipping one position in each of the two pairs per
+match. The total syndrome is a sum of at most \(a\) of these
+syndrome vectors by choosing a basis. Omit those flips.
+Hold the at most \(2a\) exceptional pairs fixed. On the others
+there are at least \(2^{n/2-3a}\) valid orientations by linearity.
+Orient also the exceptions with one set bit, changing at most
+\(2a\) positions. Random pairing and independent orientations
+give a uniform half-weight word. At least a fraction \(2^{-3a}\)
+are within \(2a\) changes of a solution. Use the ball bound
+\(2^{nH_2(2a/n)}\) and the central binomial lower bound.
+\end{proof}
+
+\begin{theorem}[Superlinear length]\label{law:design}
+For \(q=2^s\to\infty\) every \(O(q)\) predetermined suite
+has two distinct elementary abelian laws differing on \(o(q)\)
+answers. More precisely correction of \(\lfloor\rho m\rfloor\)
+errors for fixed \(\rho>0\) requires
+\[
+                  m\ge c_\rho q\,L^{\circ J_\rho}(q),
+           \qquad L(x)=\log_2^* x ,
+\]
+where \(L\) counts logarithms down to one and \(J_\rho\)
+is a fixed positive integer. Repetitions and arbitrary legal
+length parameters \(k\) are allowed.
+\end{theorem}
+\begin{proof}
+Suppose \(m\le Cq,\ C\ge1\), with absolute distance at least
+\(\eta Cq,\ 0<\eta<1/4\). Regard questions as odd vectors in
+\(\mathbb F_2^q\), including the neutral coefficient.
+Call the unit vectors and their images original points.
+Quotient only by even directions.
+
+\emph{Scales.} Starting at \(\alpha_0=1/2\), take
+\(J=\lceil16/\eta\rceil\) steps. At \(\alpha=\alpha_i\) set
+\[
+ K=\lceil4C/\alpha\rceil,\quad \lambda=\eta C/(8K),\quad
+ b_0=\lambda/100,\quad B=\lceil16(C+1)/\lambda\rceil .
+\]
+Take \(b_{j+1}=2^{-2^{AC/b_j}}\) for \(j<B\) with a sufficiently
+large absolute \(A\), and \(\alpha_{i+1}=b_B/2\).
+Assume \(q\ge\alpha_J^{-2}\).
+
+Maximize question mass on original points at dimension cost
+at most \(\alpha_i q\). The maxima fall by at most \(Cq\)
+altogether. Choose a step losing at most \(\eta Cq/8\), with
+maximizer \(W_0\) at the smaller scale. In any extension costing
+at most \(\alpha q/2\) in total, nonoriginal points of multiplicity
+above \(K\) carry at most \(\eta Cq/8\) questions. All could be
+sent to one original at further cost \(Cq/K\).
+Next minimize the size of the union of original and question
+points over extensions of \(W_0\) costing at most \(b_jq\).
+The minima rise by at most \((C+1)q\). Choose a step with rise
+at most \(\lambda q/8\). Write \(b=b_j,\ b'=b_{j+1}\) and
+take a minimizer \(W\) at \(b'\). In \(V=\mathbb F_2^q/W\)
+no further quotient of cost at most \(bq/2\) reduces this union
+by more than \(\lambda q/8\), since \(b'\le b/2\).
+Use a basis of \(V\) from original points and let \(S\) consist
+of the distinct nonoriginal questions of multiplicity at most \(K\).
+
+\emph{Splits.} Assign bits to the \(q\) original positions.
+After \(l\) bits require every label class to have size \(q/2^l\)
+and indicator in \(W^\perp\). This holds initially. Each bit
+is a linear form on \(V\). A uniform admissible next bit loses
+at most \(O(q\sqrt{2^l b'})\) bits of entropy from \(q\), by
+Lemma~\ref{law:bits} in each class with at most \(b'q\) equations,
+\(H_2(x)=O(\sqrt x)\) for \(x\le1/2\) and \(b'q\ge1\).
+Its evaluations on any independent set admit a coupling with
+independent fair bits at expected cost \(O(q(2^l b')^{1/4})\)
+changes. Indeed the entropy deficit cannot increase by taking
+independent readings, by bounding the fibre size. Couple each
+conditional bit in turn by a fresh uniform variable. Sum the
+absolute biases by Cauchy--Schwarz using the entropy chain rule
+and \(1-H_2(1/2+x)\ge2x^2/\log 2\).
+
+Partition \(S\) by its bit readings into cells \(S_u\).
+Use two potentials, each bounded by \(Cq\). The first sums
+cell row ranks, the second sums expected ranks on a fair subset
+of basis columns. On splitting, the gain in either rank is
+the dimension of intersection of the two new row spans, hence
+is monotone on adding rows to either side.
+We show that \(O(C/b)\) bits suffice, allowing a total coupling
+loss per split of \(bq/(1000(C_0+1))\) as justified below.
+
+While \(\sum_u(|S_u|-\operatorname{rank}S_u)>\lambda q\),
+take a split maximizing the first gain. In each cell express
+the extra rows in a cell basis. Select a maximum number \(k_u\)
+of extra rows invertible on each of two disjoint sets \(I,J\)
+of \(k_u\) basis columns. Then \(\sum k_u\ge bq/10\).
+Otherwise span all selected rows and basis rows indexed by
+\(I,J\), at cost at most \(3bq/10\). Every unselected extra
+row is zero or a basis row modulo this span. Indeed eliminate
+on \(I\) and separately on \(J\). Outside \(I\cup J\) nonzero
+entries in distinct columns of the two remainders would border
+both minors. Thus one support is empty or both are the same
+singleton there. Include one original point as a target for
+zeros. Killing just the even differences to the targets costs
+at most \(3bq/10+1\le bq/2\) and merges more than
+\(\lambda q-bq/10\) points, impossible.
+
+Selected rows together with basis rows on \(I\) are independent
+by the other minor. The selected rows read as one, restricted
+to columns of \(I\) read as zero, give additional rank beyond
+the basis rows on side one. Fair readings give at least \(k_u/4\)
+in expectation by successive half selections. Each mismatch
+costs at most one. Thus every step gains \(\Omega(bq)\).
+At termination discard at most \(\lambda q\) extra rows.
+All remaining cells are independent.
+
+Put \(\kappa=b/(8(C_0+1))\). Seek for every selection of
+at least \(\lambda q\) remaining points, with row matrices
+\(M_u\) by cell, the inequality
+\[
+               \sum_u d_u\ge\kappa q,\qquad
+               d_u=R(M_u^\mathsf{T}M_u).
+\]
+While this fails take a split maximizing the second gain.
+In a violating selection take invertible pivot columns \(A_u\)
+of \(M_u\), leaving columns \(E_u\). Since \(A_u^\mathsf{T}E_u\)
+is disjoint, \(\operatorname{rank}E_u\le d_u\).
+By Lemma~\ref{law:restrictions} the selected rows differ
+from original basis points in total rank at most
+\(\sum_u(C_0g(A_u)+d_u)\). This must exceed \(bq/2\)
+by the quotient property. On pivot columns the fair expected
+gain is \(g(A_u)\). Restoring other columns costs at most
+\(d_u\) in gain, and a changed reading at most two.
+Thus the gain is again \(\Omega(bq)\). Both stages terminate
+within the asserted number of bits.
+
+\emph{One change of names.} Fix the resulting \(a\) address
+bits \(U\). Add a separate block \(Z_u\) of \(r\) bits for
+each address, with \(r\) even and \(r\kappa/8>2C+1\),
+\(r=O(C/b)\). All bits together number at most \(H=2^{A_1 C/b}\)
+for an absolute \(A_1\) independent of \(A\). Choose \(A\)
+so \(2^{AC/b}\) exceeds a sufficiently large absolute multiple
+of \(H+\log_2(1/b)+1\). Then \(\log_2 q>H+1\),
+\(2^H b'<1/4\), the stated coupling cost even summed over
+\(2^l\) cells with factor two is within budget, and total
+entropy loss over \(H\) splits is below \(q/2\).
+In particular independent fair data bits satisfy all split
+requirements with probability at least \(2^{-q/2}\), by
+multiplying the uniform lower counts at each stage.
+
+Complete to distinct names, adding \(F(u,Z)=Q(Z_u)\) to a
+spare bit in the second naming as in Theorem~\ref{law:simultaneous}.
+The change is nonaffine on each fixed-address slice.
+The defect at \(x\) is
+\[
+                 F(Ux,Zx)+\sum_i x_i F(U_i,Z_i).
+\]
+Both terms descend to \(V\) since the label class indicators
+annihilate \(W\). It vanishes at original points.
+For a selection of at least \(\lambda q\) remaining points
+a common cut of the basis columns realizes sum of cut ranks
+at least \(\kappa q/4\) for the matrices \(M_u^\mathsf{T}M_u\),
+by the random cut estimate of Lemma~\ref{law:restrictions}.
+Use original basis representatives for all evaluations.
+Across the cut the first terms have bilinear rank at least
+\(r\kappa q/4\) by the separate paired blocks. The second
+terms give only single-position signs. Insert balance by count
+characters and the indicator constraints by parity characters,
+also products of single-position phases. The argument of
+Proposition~\ref{law:masks} bounds the conditional absolute
+sign mean by \(2^{q/2-r\kappa q/8}<4^{-Cq}\).
+
+If the remaining defects always had weight at least
+\(\lceil\lambda q\rceil\), the polynomial argument there would
+contradict this bound. Hence some pair disagrees on at most
+\((\eta C/8+2K\lambda)q<\eta Cq\) questions. This proves
+the first assertion for fixed \(C\).
+
+Finally let \(u_i=1/\alpha_i\). Then
+\(L(u_{i+1})=O_\eta(Cu_i)\), since both \(B\) and \(AC/b_0\)
+are \(O_\eta(Cu_i)\) and each step on \(AC/b_j\) costs at most
+three exponentials. Since \(q<u_J^2\), iteration gives
+\(L^{\circ J}(q)=O_\eta(C)\) using
+\(L(xy)\le O(1)+\max(L(x),L(y))\) for \(x,y\ge1\).
+By counting namings \(m\ge q/2\) for large \(q\). Take
+\(C=\max(1,m/q)\) and \(\eta=\min(1/8,\rho/4)\).
+\end{proof}

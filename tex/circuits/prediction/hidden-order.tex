@@ -1,0 +1,505 @@
+\section{Prediction outside the cancellation promise}\label{sec:prediction}
+
+Use the circuits of Section~\ref{sec:color-circuits}, with odd
+$n\to\infty$ and $q=2^d$ colors. Measure legal error on uniform
+ordered legal lists unless the multiset is specified.
+Agreement and prediction probabilities use independent uniform
+inputs without a promise. Identify the palette with the field $F$ of
+order $q$. Write $T=\sum_i x_i$ and use natural logarithms.
+
+\begin{proposition}[Universal agreement]\label{prediction:universal}
+For every deterministic answer $C$ and every growth rate $q\to\infty$,
+some permutation $f$ of $F$ satisfies
+\[
+ \Pr\left[C(x)=f^{-1}\left(\sum_i f(x_i)\right)\right]
+ \ge \frac{1-O(1/\min(n,q))}{q}.
+\]
+\end{proposition}
+\begin{proof}
+Let $A$ be the set of odd-multiplicity colors and $a=|A|$. A count
+has expected parity sign $(1-2/q)^n$, and for two distinct colors
+the expected product is $(1-4/q)^n\le(1-2/q)^{2n}$ for $q\ge4$.
+Thus
+\[
+ \operatorname{Var}a\le\mathbb E a
+ =\tfrac q2(1-(1-2/q)^n)\asymp\min(n,q).
+\]
+As the mean is at most $q/2$, Chebyshev gives $5\le a\le q-5$
+except with probability $O(1/\min(n,q))$.
+
+At such an input choose $f$ uniformly. Agreement requires the images
+of $A\triangle\{C(x)\}$ to sum to zero. Complement this set if needed
+since the whole field sums to zero. Its new size $b$ is even with
+$4\le b\le q/2$. For $b$ distinct uniform elements let $P_b$ denote
+the probability of zero sum. The last element must be the sum of
+the preceding ones. Its coincidence with any specified earlier element
+has probability $P_{b-2}$, and these coincidences are disjoint. Thus
+\[
+ P_2=0,\qquad qP_b-1=-\frac{b-1}{q-b+1}(qP_{b-2}-1)\quad(b\ge4).
+\]
+The first factor has magnitude $3/(q-3)$ and subsequent ones at most
+one. Average over inputs and fix a permutation.
+\end{proof}
+
+Fix $\eta>0$ and assume $q\ge(1+\eta)n$ in what follows.
+
+\begin{lemma}[Testing for pairs]\label{prediction:sample}
+For some $m\asymp_\eta\sqrt{n\log n}$ and any prescribed $m$
+positions, a test using
+$O_\eta(\sqrt n(\log n)^{5/2})$ gates rejects a uniform ordering of
+any legal multiset with probability at most $n^{-100}$, and accepts
+independent colors with probability at most $q^{-10}$.
+
+Conversely for $m\le n/4$, even adaptive randomized tests of $m$
+positions have sum of errors at least $\exp(-C m^2/n)$ under uniform
+ordered legal lists and independent colors, for an absolute $C$.
+\end{lemma}
+\begin{proof}
+Let $m$ be the least power of two above $K_\eta\sqrt{n\log n}$.
+Put $\mu=\binom m2/n$ and take a constant
+$(1+\eta)^{-1}<a<1$. Accept if the number of repeats, $m$ minus the
+number of distinct colors, is at least $t=\lceil a\mu\rceil$.
+
+Pair equal copies of a legal multiset leaving one singleton paired
+to a dummy position. Random ordering gives a uniform perfect matching.
+Each pair internal to the sample contributes at least one repeat
+in the count, since $\lfloor l/2\rfloor\le l-1$ for $l\ge1$.
+Expose partners of unmatched sample positions. After $j$ exposures
+and $s<t$ internal pairs the next hit probability is
+$(m-j-s-1)/(n-2j)\ge(m-j-t)/n$ for $0\le j<m-t$.
+Until $t$ hits, couple from below by independent indicators with
+these lower probabilities, using a fresh uniform variable at each
+step. Their sum $B$ has mean $(1-o(1))\mu$. For small fixed $u>0$,
+\[
+ \Pr(B<t)\le\exp\{ut-(1-e^{-u})\mathbb EB\}\le e^{-c_\eta\mu}.
+\]
+For independent colors the next repeat after $j$ draws has probability
+at most $j/q$. Iterating the exponential moment bound gives acceptance
+probability at most
+\[
+ \exp\{-\mu(a\log(aq/n)-a+n/q)\}
+\]
+by using parameter $\log(aq/n)$. The parenthesis is positive at
+$q/n=1+\eta$ and has derivative $a-n/q$ in $\log(q/n)$, bounded
+below by a positive constant. Thus both estimates suffice for
+$K_\eta$ large.
+
+Sort the sample and count adjacent equalities with binary counters of
+at most $m+1$ states. To sort, sort halves in opposite orders and
+merge by comparing opposite entries, sending minima to the first
+half, then recursively merging each half. Thresholding the alphabet
+commutes with comparisons. In the binary merge the ones occupy a
+cyclic interval. If at most half are ones, the first half becomes zero
+and the remaining ones project to a cyclic interval in the second
+half. Otherwise apply this to zeros. This proves the merge by induction
+at every threshold. Each comparator costs two gates and the sort has
+$O(\log^2 m)$ levels of $O(m)$ gates.
+
+For the converse fix any random seed and pad to $m$ distinct probes.
+Exchangeability gives the first $m$ colors in law, since the unqueried
+positions remain exchangeable. On distinct colors both laws give the
+same uniform distinct tuple by palette symmetry. The smaller probability
+of this event bounds the sum of errors below. For independent colors it
+is $\prod_{j<m}(1-j/q)$, indexing from zero. For uniform legal lists
+use the matching of Lemma~\ref{stability:sampling}. Avoiding internal
+pairs costs factors $1-(m-1-j)/(n-2j)$ for $0\le j<m$.
+Condition on the matching and all colors outside the $m$ distinct
+blocks. By the block weight formula, insertion at color $c$ has factor
+$(2b_c+1)^{-1}$ for current block count $b_c$. Freezing these counts
+at their initial values only increases weights, with equality for
+distinct colors. Thus the true probability of distinctness dominates
+that for independent draws with the frozen weights. At least
+$q-(n+1)/2$ colors have weight one, so every normalized atom is
+at most $2/q$. The resulting factors are at least $1-2j/q$.
+Use $\log(1-z)\ge-2z$ for $0\le z\le1/2$ throughout.
+\end{proof}
+
+For designated hidden positions $X$ let $Y$ be all remaining inputs
+in order. A decoder sees $Y$, specified multiset data $S$ from $X$,
+and a message $L(X)$ taking at most $M$ values. The message rule can
+depend on the circuit but has no access to $Y$. Independent shared
+randomness is allowed.
+
+\begin{theorem}[Agreement with one sum]\label{prediction:blocks}
+Let $h$ be least with $h!\ge q$ and take $k\ge4$ with $kh=o(n)$.
+There is a circuit of size
+\[
+ n-1+O_\eta\big(\sqrt n(\log n)^{5/2}+kh\big)
+\]
+containing an ordinary addition tree on all inputs, with error at most
+$n^{-100}$ on a uniform ordering of every legal multiset.
+Hide $k$ designated blocks of length $h$ and disclose their separate
+multisets. Write $\rho=1/h!+(1-1/h!)/q$. Every decoder has success at
+most
+\[
+                 1/q+(1-1/q)\sqrt{M\rho^k}+q^{-10}.
+\]
+Given all disclosures, the answer law has mean total variation at
+most $\tfrac12\sqrt{(q-1)M\rho^k}+q^{-10}$ from uniform. The data
+$Y,S$ alone determine both operands and the result at all but $O(kh)$ gates.
+\end{theorem}
+\begin{proof}
+Partition $Y$ into $k$ nonempty groups. For distinct nonzero
+$a_1,\ldots,a_h\in F$ compute
+\[
+ U_i=\sum_{j=1}^h a_j X_{ij},\qquad V_i=\sum_{y\in Y_i}y,\qquad
+ H=\sum_{i=1}^k U_i V_i .
+\]
+Run Lemma~\ref{prediction:sample} on positions of $Y$. Output $T$
+on acceptance and $H$ otherwise. Use the $V_i$ and the unweighted
+hidden block sums as subtrees of $T$. Copying the $V_i$, the extra
+arithmetic costs $O(kh)$ gates including a selector masking one answer
+to zero and adding. Each multiplication by a fixed coefficient can be
+absorbed into a binary table. Only the hidden subtrees, extra arithmetic and
+selector can have undisclosed operands. On legal lists $T$ is correct.
+On independent lists replacing the output by $H$ costs at most $q^{-10}$.
+
+Fix shared randomness first. Write $\operatorname{cp}$ for the sum
+of squared atom masses.
+Given a block multiset, a second independent order comes from uniformly
+permuting the first, even with ties. For any nonidentity permutation
+equality of the two weighted sums is a nontrivial linear equation on
+the original uniform inputs, by distinctness of the $a_j$. Hence
+$\mathbb E_S\operatorname{cp}(U\mid S)=\rho^k$ by block independence.
+At fixed $S$ write $p_{u,l}$ for the joint masses of $U,L$. Then
+\[
+ \mathbb E_{L\mid S}\sqrt{\operatorname{cp}(U\mid S,L)}
+ =\sum_l\sqrt{\sum_u p_{u,l}^2}
+ \le\sqrt{M\operatorname{cp}(U\mid S)} .
+\]
+Given $S,L$, the vector $V$ is uniform
+independently of $U$. For $p_v$ the conditional law of $U\cdot v$,
+\[
+ \mathbb E_v\sum_z(p_v(z)-1/q)^2=(1-1/q)\operatorname{cp}(U\mid S,L).
+\]
+Indeed two independent conditional draws of $U$ have equal projections
+with probability $1/q$ unless they coincide. Even given $Y$ the
+answer law for $H$ is $p_V$. The maximum of a zero-sum vector is at
+most $\sqrt{1-1/q}$ times its Euclidean norm by subtracting the mean
+from a coordinate vector. Its $\ell^1$ norm is at most $\sqrt q$
+times that norm. Average using Cauchy--Schwarz.
+\end{proof}
+
+\begin{corollary}\label{prediction:sums}
+In Theorem~\ref{prediction:blocks} with $k=4$, every predictor $D(\sum_i f_i(x_i))$, with arbitrary maps
+$F\to F$, has agreement at most $1/q+4q^{-3/2}+q^{-10}$. The ordinary
+sum has agreement between $1/q$ and $1/q+q^{-10}$.
+\end{corollary}
+\begin{proof}
+Send the subtotal on $X$ and use $\rho\le2/q$. For the other assertion
+the unweighted sum on $X$ is uniform independently of $U,Y$ by linear
+independence of the weights and the all-ones vector. Thus $T=H$ with
+probability exactly $1/q$, and acceptance can only increase agreement.
+\end{proof}
+
+\begin{proposition}[Large palettes]\label{prediction:packed}
+Let $m=o(n)$ be a multiple of four with
+$m/\sqrt n\to\infty$. For $b=\lceil120\log_2 n\rceil$ and $q=2^{mb}$,
+the prediction bounds of Theorem~\ref{prediction:blocks} with $k=4$
+hold at size $n-1+O(m)$, with error on uniform ordered legal lists at
+most
+\[
+                 2^{12}\exp(-m^2/(16n))+m^2 2^{-b}.
+\]
+\end{proposition}
+\begin{proof}
+Use the same arithmetic. Here $h=O(m)$ since for a large constant
+$A$ the last half of the factors in $\lfloor Am\rfloor!$ already have
+product at least $2^{mb}$. Pack the first $b$ bits of each of $m$
+sampled colors from $Y$ into one wire by binary concatenation.
+From this wire select twelve disjoint pairs of equal prefixes if
+possible. Read each of the 24 selected colors by adding $m$ terms,
+each a binary function of the packed wire and a raw color, returning
+zero unless selected. Accept only if selection is possible and all
+twelve pairs agree in full.
+
+On a uniform legal list two distinct colors at given positions have
+equal prefixes with conditional probability at most $2^{-b}$ by
+symmetry. In the first $m/4$ partner exposures of the matching each
+conditional hit probability is at least $m/(2n)$. For the hit count
+$Z$ this gives $\mathbb E2^{-Z}\le(1-m/(4n))^{m/4}$. Unless $Z<12$
+or a prefix collision of unequal colors occurs, the test accepts.
+On independent inputs acceptance costs at most $m^{24}q^{-12}\le q^{-10}$
+by a union bound.
+\end{proof}
+
+\section{Predicting from a hidden order}\label{sec:prediction-order}
+
+Keep the model of Section~\ref{sec:prediction}. Suppose
+$(1+\eta)n\le q\le n^B$ for fixed $\eta>0,B>1$.
+Hide $1\le r=o(n)$ designated inputs and disclose just their pooled multiset
+and the ordered remainder, together with a message on the hidden inputs
+taking at most $M$ values. Write $p_M(C)$ for the largest agreement
+with $C$ over all message rules and decoders. Put
+\[
+ L=\log q,\qquad R=r!,\qquad r_0=\min\{j:j!\ge qML\}.
+\]
+Assume $r_0\le n^{1/4}$. Lower bounds on $p_M(C)$ apply to every
+deterministic answer. The upper bounds are attained by circuits with
+an addition tree, $n-1+O_\eta(\sqrt n(\log n)^{5/2})$ gates and error
+at most $n^{-100}$ on a uniform ordering of every legal multiset.
+
+\begin{theorem}[Message threshold]\label{prediction:threshold}
+For $M\ge2$, circuits with $p_M(C)=(1+o(1))/q$ exist if and only if
+\[
+                       R/(qML)\longrightarrow\infty .
+\]
+For $M=q$ this is $r!/(q^2\log q)\to\infty$. In particular $r_0+1$
+positions suffice and fewer than $r_0$ do not, with
+$r_0\sim2\log q/\log\log q$ in this case.
+\end{theorem}
+
+\begin{theorem}[Critical ratio]\label{prediction:critical}
+Suppose $R/(qML)\to c\in(0,\infty)$ and $M\to m$ with
+$2\le m\le\infty$. The least possible value of $q p_M(C)$ tends to
+\[
+ u_{m,c}=\inf_{\theta>0}\frac{c^{-1}+H_m(\theta)}{\theta},
+ \qquad H_m(\theta)=
+ \begin{cases}
+ m\log(1+(e^\theta-1)/m),&m<\infty,\\
+ e^\theta-1,&m=\infty .
+ \end{cases}
+\]
+In particular $u_{\infty,c}$ is the root greater than one of
+$u\log u-u+1=1/c$.
+\end{theorem}
+
+\begin{proposition}[No message]\label{prediction:none}
+The least possible $p_1(C)$ is $(1+o(1))\lceil R/q\rceil/R$.
+\end{proposition}
+
+\begin{lemma}[Random partition]\label{prediction:partition}
+If $M\ge2$ and $R\le A qML$ for fixed $A$, then
+$q p_M(C)\ge1+\delta_A$ for some $\delta_A>0$ and all sufficiently
+large $q$. In the regime of Theorem~\ref{prediction:critical},
+$\liminf q p_M(C)\ge u_{m,c}$.
+\end{lemma}
+\begin{proof}
+For each multiset there are $N\le R$ equally likely orders. Fix also
+the ordered remainder and let $b_z$ count orders with answer $z$.
+Write $\lambda=N/(qM)$. If $\lambda<1/2$, use $\min(M,N)$ nonempty
+groups and guess one order per group, succeeding with probability at
+least $2/q$.
+
+Otherwise assign each order independently to one of $M$ messages
+uniformly. The assignment is the same for every ordered remainder.
+For one message the answer counts $B_z$ are independent binomials
+with parameters $(b_z,1/M)$. Taking a most frequent answer per group
+gives expected success
+\[
+                    \frac{M}{N}\,\mathbb E\max_z B_z.
+\]
+One can fix the assignment after averaging over all disclosed inputs.
+
+For $B\sim\operatorname{Bin}(b,p)$ and $1\le j\le b$,
+\[
+ \Pr(B=j)\ge \frac{c_0}{\sqrt{j+1}}
+ \exp\{-bD(j/b\Vert p)\},\qquad
+ D(x\Vert p)=x\log(x/p)+(1-x)\log((1-x)/(1-p)),
+\]
+with endpoint values by continuity. Indeed changing $p$ to $j/b$
+gives a binomial with mode $j$ by the ratio of consecutive masses,
+and variance at most $j$. Chebyshev on the interval of radius
+$2\sqrt j$ gives the claimed factor, and the exponential is the ratio
+of the two masses.
+
+Choose $0<\delta<1/4$ with $32\delta^2 A<1/2$. If some
+$b_z\ge(1+\delta)M\lambda$, its mean suffices. Otherwise at least
+$q/2$ counts are between $(1-\delta)M\lambda$ and $(1+\delta)M\lambda$
+by their average. For these put $j=\lceil(1+\delta)\lambda\rceil\le b_z$,
+$p=1/M$ and $\mu=b_zp$. By $\log t\le t-1$,
+\[
+ b_zD(j/b_z\Vert p)
+ \le\frac{(j-\mu)^2}{\mu(1-p)}
+ \le32\delta^2\lambda+16.
+\]
+Thus each has probability at least a constant times
+$q^{-1/2}/\sqrt L$ of reaching $j$. Independence proves
+$\mathbb E\max_z B_z\ge(1+\delta/2)\lambda$ for large $q$.
+
+At the critical ratio $r\le r_0$ eventually since
+$(r_0+1)!/(qML)\to\infty$. The hidden colors are distinct with
+probability $1-o(1)$, so it suffices to consider $N=R$,
+$\lambda\sim cL$. The defining quotient for $u_{m,c}$ exceeds one since
+$H_m(\theta)>\theta$ for $\theta>0$, and its endpoint limits are
+$\infty$ and $m$. Thus $u_{m,c}>1$. Fix $1<u<u_{m,c}\le m$. Maximizing
+$\theta u-H_m(\theta)$ gives
+\[
+ I_m(u)=
+ \begin{cases}
+ mD(u/m\Vert1/m),&m<\infty,\\
+ u\log u-u+1,&m=\infty.
+ \end{cases}
+ \qquad I_m(u)<1/c .
+\]
+Indeed the derivative vanishes at
+$e^\theta=u(m-1)/(m-u)$ or $e^\theta=u$, respectively. The maximum
+is attained, giving strict inequality and also the asserted root
+formula by tangency.
+
+If some $b_z\ge uM\lambda$, its mean suffices again. Otherwise for
+any small fixed $\varepsilon>0$ a positive fraction of counts exceed
+$(1-\varepsilon)M\lambda$ by their average. Bound the corresponding
+binomials below in stochastic order by using
+$b=\lfloor(1-\varepsilon)M\lambda\rfloor$ trials. For
+$j=\lceil u\lambda\rceil$ and $\varepsilon$ small we have $j\le b$
+and
+\[
+ \frac b\lambda D(j/b\Vert1/M)\longrightarrow
+             (1-\varepsilon)I_m(u/(1-\varepsilon)).
+\]
+For $m=\infty$ this follows by expanding the second logarithm, whose
+contribution before division by $\lambda$ is
+$b/M-j+O(\lambda/M)$. Choose $\varepsilon$ so the limit is less than
+$1/c$. The mass bound now gives probability at least $q^{-1+\gamma}$
+for some $\gamma>0$ at each such color. Independence shows the maximum
+reaches $j$ with probability $1-o(1)$. Let $u$ increase to $u_{m,c}$.
+\end{proof}
+
+\begin{lemma}[Counts with limited independence]\label{prediction:counts}
+Let $t=\lceil L^2\rceil$. For each $z\in F$, let $D_z$ be a sum
+of indicators independent in sets of at most $t$, with common total
+mean $\mu$ across $z$. For each fixed $\theta>0$,
+\[
+ \mathbb E\max_z D_z
+ \le\frac{L+(e^\theta-1)\mu}{\theta}+o(1)
+\]
+uniformly in the number and means of the indicators.
+If there are at most $t$ indicators per sum, the bound improves to
+\[
+ \frac{L+\sum_i\log(1+(e^\theta-1)p_i)}{\theta}
+\]
+when the individual means $p_i$ are the same for every $z$.
+\end{lemma}
+\begin{proof}
+The second bound follows from the exponential moment of each sum,
+using $e^{\theta\max_z D_z}\le\sum_z e^{\theta D_z}$ and Jensen.
+For the first bound write $v=e^\theta-1$. If $\mu\le t/(2e)$,
+\[
+ \mathbb E e^{\theta\min(D_z,t)}
+ \le\sum_{j=0}^t v^j\mathbb E\binom{D_z}j\le e^{v\mu},
+ \qquad
+ \mathbb E(D_z-t)_+\le\mathbb E\binom{D_z}t\le2^{-t}.
+\]
+Here the factorial moments agree with the independent ones, and
+$t!\ge(t/e)^t$ by integrating $\log x$. Sum the tail costs over $q$
+colors.
+
+For larger $\mu$, put $h=\lceil L\rceil$. The centered moment of order
+$2h\le t$ agrees with that for independent indicators. Their centered
+sum $Z$ satisfies $\mathbb E\exp(\pm sZ)\le\exp(\mu s^2)$ for
+$0<s\le1$ by $e^{\pm s}-1\mp s\le s^2$. Adding the two exponential
+series gives
+\[
+ \mathbb E\max_z|D_z-\mu|
+ \le\big(2q(2h)!\,s^{-2h}e^{\mu s^2}\big)^{1/(2h)}
+ =O(\sqrt{\mu L})
+\]
+at $s=\sqrt{h/\mu}$. This is $o(\mu)$ uniformly in this range, and
+$v/\theta>1$.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorems~\ref{prediction:threshold}
+and~\ref{prediction:critical}]
+First suppose $r\le r_0+1$. Order the hidden colors, breaking ties by
+position. The sequence of counts of strictly smaller later colors
+is the inversion code of their ranks. It determines the tuple given
+its multiset, since each digit selects one remaining rank in increasing
+order. Using radices $r,r-1,\ldots,1$ gives an integer $J$ in
+$[0,R)$. Write $J=qi+j$ with $0\le j<q$.
+For a fixed multiset there is at most one order per code.
+
+Identify $j$ with an element of $F$ by any enumeration. Take the
+extension $E$ of $F$ of degree $r$, and identify $i$ with a point
+$w_i\in E$ by its $r$ base-$q$ digits, padding with zeros. This fits
+since $R\le r^r<q^r$. Let $\pi:E\to F$ be projection on one basis
+coordinate. Use a polynomial $G$ over $E$ of degree below
+$t=\lceil L^2\rceil$. Obtain its $rt$ coefficient coordinates by
+partitioning $Y$ into that many nonempty groups and using their sums
+as subtrees of $T$. In particular they are independent uniform colors.
+Use the test of Lemma~\ref{prediction:sample} on $Y$, returning $T$
+on acceptance and
+\[
+                         T+j+\pi(G(w_i))
+\]
+otherwise. The known term $T$ shifts all answers equally for fixed
+disclosed inputs.
+
+The roots of $x^{q^r}-x$ in a
+splitting field over $F$ form a field of $q^r$ elements by Frobenius
+and the nonzero constant derivative. Splitting is obtained by adjoining
+roots of irreducible factors successively. This also constructs $F$
+over the two-element field. An element of degree $r$ exists since
+elements of degree $a<r$ lie in fields of size $q^a$ and the union
+of the root sets of $x^{q^a}-x$ for $1\le a<r$ has size less than
+$q^r$. Use its power basis. Multiplication in $E$ costs $O(r^2)$
+gates for convolution followed by fixed linear reduction. Horner
+evaluation costs $O(r^2t)$. Computing the code needs $O(r^2)$ comparisons
+and additions, then $r$ successive multiplications by a radix and
+additions of one digit. Each step on $r$ base-$q$ digits takes $O(r)$
+gates, since a digit and incoming carry determine both new digit and
+outgoing carry, each below $q$. The resulting overhead fits the
+claimed bound as $r\le n^{1/4}+1$ and $L=O(\log n)$.
+
+On any at most $t$ distinct indices the shifts $\pi(G(w_i))$ are
+independent uniform elements of $F$. Indeed evaluation onto the indicated
+coordinates is surjective by interpolation, using for each point the
+product of linear factors vanishing at the others, normalized to equal
+one at that point. This independence is over $Y$, before conditioning
+on acceptance. Discarding the test and always using the second answer
+changes prediction success by at most $q^{-10}$.
+
+Fix the multiset and message rule. Fill the unused codes, extending
+to $b=\lceil R/q\rceil$ full rows of $q$ residues, and assign arbitrary
+messages to the extra entries. This can only increase each message's
+maximum answer count. Choose the completion before seeing $Y$.
+In row $i$ let $p_{il}$ be the fraction assigned message $l$.
+Every shifted residue $z$ occurs exactly once in each row, at a
+uniform position. Its count in message $l$ is therefore a sum of
+indicators with means $p_{il}$ and independence in sets of at most $t$. The decoder knows
+the shifts but can score at most the sum over messages of the maximum
+counts. With $N$ actual orders, Lemma~\ref{prediction:counts} gives
+expected success at most
+\[
+ \frac{M(L+o(1))+(e^\theta-1)b}{\theta N}.
+\]
+If $b\le t$, apply the second bound there and average the logarithm
+over the messages in each row. Since $\sum_l p_{il}=1$, concavity
+gives instead
+\[
+                    \frac{ML+bH_M(\theta)}{\theta N}.
+\]
+A multiset of $N$ orders has probability $N/q^r$. Thus
+\[
+ \mathbb E(1/N)=q^{-r}\binom{q+r-1}{r}
+               =R^{-1}\prod_{i=0}^{r-1}(1+i/q)=(1+o(1))/R
+\]
+since $r^2=o(q)$.
+
+If $R/(qML)\to\infty$, multiply the first estimate by $q$, average
+and let $\theta$ decrease to zero. The limiting upper bound is one,
+attainable as a lower bound by a constant guess. At the critical ratio
+use the second estimate for finite $m$, since $b=O(L)$ then, and the
+first for infinite $m$. Taking the infimum over fixed $\theta>0$ gives
+$u_{m,c}$.
+
+For $r>r_0+1$ use just $r_0+1$ hidden inputs for the code and reveal
+the others to the decoder in order. Conditioning on these leaves a
+message rule for the smaller block and independent coefficients from
+$Y$. The smaller multiset is known by subtraction and the smaller
+factorial still exceeds $qML$ by a diverging factor. This proves
+sufficiency. Lemma~\ref{prediction:partition} gives both lower bounds,
+passing to a bounded-ratio subsequence if necessary. For $M=q$ the
+estimate for $r_0$ follows from
+$\log(j!)=j\log j-j+O(\log(j+1))$ by integration.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prediction:none}]
+For $r\le r_0+1$ use just the rank residue $j$ without a shift
+in the preceding construction. No residue occurs more than
+$\lceil R/q\rceil$ times. Average using the same reciprocal count.
+Conversely the hidden colors are distinct with probability $1-o(1)$.
+Then $R$ orders are possible and a most frequent color occurs at least
+$\lceil R/q\rceil$ times. For larger $r$ truncate as above and use
+$\lceil R/q\rceil/R\sim1/q$ and the constant guess lower bound.
+\end{proof}

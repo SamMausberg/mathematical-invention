@@ -1,0 +1,606 @@
+\section{Local prices and the distribution of load}\label{sec:information-price}
+
+On the coordinate torus let \(J=\lceil\log_2 N\rceil\).
+Take \(x_1,\ldots,x_m\in X\), weights \(a_l>0\) and a real
+matrix \(\Gamma\) with \(\sum_l\Gamma_{il}x_l=0\) for every row.
+Put
+\[
+ A=\sum_l a_l\|x_l\|_X>0,\qquad
+ P_\Gamma=\min\left\{\sum_l a_l\|u_l\|_1:
+ Bu_l=x_l,\ \sum_l\Gamma_{il}u_l=0\ \text{for all }i\right\}.
+\]
+For all relations together this is the least weighted cost of a
+linear section on the span. In \(V=\ell^1_m\) take
+\(Y=\ker(\Gamma\operatorname{diag}(a_l^{-1}))\) and let
+\(\pi:V\to Z=V/Y\) be the quotient. Equivalently \(P_\Gamma\)
+minimizes the sum of the \(V\)-norms of a \(Y\)-valued flow with
+boundary \((a_lx_l)_l\).
+
+\begin{lemma}[Lifting on trees]\label{information:tree}
+For any finite-dimensional normed quotient \(\pi:V\to Z\) and linear maps
+\(z_s:\mathbb R^d\to Z\) on a finite rooted tree there are linear
+lifts \(W_s\) with \(\pi W_s=z_s\) such that
+\[
+ \|W_sv\|\le C_d\|z_sv\|,\qquad
+ \|W_s-W_t\|\le C_d\|z_s-z_t\|\quad(s,t\text{ adjacent}).
+\]
+The operator norms use the Euclidean domain.
+\end{lemma}
+\begin{proof}
+Induct from dimension zero. Allow an extra \(C_d\epsilon|v|\)
+in the first bound. Subdivide edges by linear interpolation to
+lengths \(\|z_s-z_t\|\le\epsilon/64\).
+At the root and subsequently at each marked vertex \(u\), put
+\(a=\|z_u\|+\epsilon\). Mark the first descendant along each path
+at distance at least \(a/8\). Its distance is at most \(9a/64\)
+and its parameter at most \(73a/64\) and at least \(55a/64\).
+Two consecutive stages thus fit within distance \(a/3\) of \(u\).
+
+Construct candidate lifts on all descendants within this distance.
+If \(\|z_u\|\le\epsilon\), lift \(z_u\) and the edge
+increments successively, columnwise with minimum norms. This costs
+\(O_d(\epsilon)\) in operator norm and \(O_d(1)\) times each
+edge length in variation. Otherwise choose unit \(v_1,\varphi\)
+in the domain and \(Z^*\) with \(\varphi z_u v_1=\|z_u\|\).
+Lift \(z_s v_1\) along paths by minimum norm initial value and
+increments, obtaining \(y_s\). Use the rank-one term
+\[
+ B_sv=y_s\,\frac{\varphi z_sv}{\varphi z_sv_1}.
+\]
+The denominator is at least \(a/6\) and \(\|y_s\|\le2a\).
+The scalar functionals have bounded norm and change by at most
+\(C\|z_s-z_t\|/a\). Hence \(B_s\) satisfies both estimates.
+The residual \(z_s-\pi B_s\) kills \(v_1\) and on each \(v\)
+has norm at most \(C\|z_sv\|\). Lift its restriction to
+\(v_1^\perp\) by induction, extend by zero on \(v_1\), and add.
+
+Use the first candidate throughout the first stage. In each later
+stage interpolate from the preceding candidate to the current one
+with weight \(\min(8t/a,1)\) on the latter at distance \(t\) from
+its start. The formulas agree at the marks. Both candidates have
+norm \(O_d(a)\) throughout the stage, so varying the weights
+preserves the edge estimate. Sum on subdivided edges and take a
+convergent subsequence on the original vertices as \(\epsilon\to0\).
+\end{proof}
+
+Choose any optimal flows \(v_l\) for the separate demands.
+Write \(F_i(x)=(a_lv_{l,i}(x))_l\), \(w(x)=\sum_i\|F_i(x)\|_1\).
+Regard \(F\) as a matrix with \(d\) columns and use the sum of
+column norms. On \(G\) with probability \(w/A\), put
+\(z=\pi F/w\), zero where \(w=0\). Partition the real torus
+into nested dyadic cubes of sides \(r_j=N2^{-j}\), \(0\le j\le J\),
+with one uniform common shift. Use half-open cubes. Write \(z_j\) for
+conditional means on these cubes, zero on cells of weight zero,
+and \(\delta_j=\|z_j-z_{j-1}\|\) for \(j\ge1\).
+
+\begin{lemma}[Conditional means]\label{information:mixture}
+For \(1<p<\infty\), with expectation over point and shift,
+\[
+ P_\Gamma/A\le C_{d,p}
+ \left(1+J^{1-1/p}\Big(\sum_{j=1}^J\mathbb E\delta_j^p\Big)^{1/p}\right).
+\]
+\end{lemma}
+\begin{proof}
+Use probability kernels \(\rho_j\) on \(G\) of radius \(O_d(r_j)\),
+\(1\le j\le J+1\). Take normalized samples of a fixed smooth bump
+supported in the unit ball and positive near zero, dilated by
+\(r_j\), using \(\delta_0\) (point mass)
+for \(r_j\le1\). Set \(k_{J+1}=\delta_0\),
+\(k_j=\rho_{j+1}*k_{j+1}\) down to \(j=0\).
+Then \(k_J=\delta_0\). The kernels \(k_j\) have radius \(O_d(r_j)\)
+and differences of orders \(b=0,1,2\) bounded in \(\ell^1\)
+by \(C_d r_j^{-b}\), by differencing the largest factor.
+The same bounds hold for \(\rho_j\).
+
+Fix the shift. Lift \(z_j\) to \(W_j\) by Lemma~\ref{information:tree}.
+Thus \(\|W_j\|\le C_d\) and
+\(\|W_j-W_{j-1}\|\le C_d\delta_j\).
+Lift \(k_{j+1}*(\pi F-z_jw)\) columnwise with minimum norms to
+\(D_j\). Put
+\[
+ L_j=k_j*(W_jw)+\rho_{j+1}*D_j,\qquad H_j=BL_j .
+\]
+Since \(\pi L_j=k_j*\pi F\) and \(\pi BF=0\), each \(H_j\)
+is \(Y\)-valued. All spatial norms below are sums.
+
+First,
+\[
+ \|D_j\|_1+r_j\|B(k_j*(\pi F-z_jw))\|_1
+ \le C_d\sum_{i>j}2^{j-i}\sum_x w(x)\delta_i(x).
+\]
+Indeed \(z_J=z\) on the support of \(w\).
+Each \((z_i-z_{i-1})w\) sums to zero on each parent cube.
+Subtract there the kernel translate at a fixed vertex of the cube.
+Telescoping over \(O_d(r_i)\) steps costs \(O_d(r_i/r_j)\) by the
+first differences of \(k_{j+1}\) and second differences of \(k_j\).
+
+At an output point \(x\) freeze \(z_a,W_a\) on the finest
+ancestor level \(a\le j\) whose cube contains the ball of radius
+\(C_dr_j\) covering all contributing vertices, admitting the whole
+torus at level zero. With \(b=(\Delta_i(k_j*w)(x))_i\),
+\[
+ \|W_ab\|\le C_d\|z_ab\|
+   = C_d\|B(k_j*(\pi F-z_aw))(x)\|.
+\]
+On both sides replace the frozen matrices inside the convolutions
+by their level \(j\) values. For \(a<i\le j\) every contributing
+\(y\) is within \(2C_dr_j\) of a level \(i\) face. Hence the total
+error after multiplying by \(r_j\) and summing over \(x\) is at most
+\[
+ C_d\sum_{i=1}^j\sum_y w(y)\delta_i(y)
+       {\bf1}_{\{\operatorname{dist}(y,\text{level }i\text{ faces})
+                      \le 2C_dr_j\}},
+\]
+by the first difference bound. The added term in \(L_j\)
+costs \(O_d(\|D_j\|_1)\) in \(r_j\|H_j\|_1\).
+For \(j=i+h\) the indicator has probability \(O_d(2^{-h})\)
+at each \(y\). Apply H\"older over shift, point and \(i\) and sum
+\(2^{-h(1-1/p)}\). Together with the preceding cancellation bound
+this gives a shift for which
+\[
+ \sum_{j=0}^J(r_j\|H_j\|_1+\|D_j\|_1)
+   +\sum_{i=1}^J\sum_y w(y)\delta_i(y)
+ \le C_{d,p} A J^{1-1/p}\Big(\sum_i\mathbb E\delta_i^p\Big)^{1/p}.
+\]
+Only the scalar bounds need averaging.
+
+Route \(H_0\) to a base vertex at cost \(O_d(N\|H_0\|_1)\)
+using its zero sum. For \(j\ge1\) send \(H_j(y)\) to its \(\rho_j\)-translates
+on paths, giving boundary \(H_j-\rho_j*H_j\) at cost
+\(O_d(r_j\|H_j\|_1)\).
+The remaining difference \(\rho_j*H_j-H_{j-1}\) has \(Y\)-valued
+lift \(\rho_j*L_j-L_{j-1}\) of cost at most
+\(C_d\sum_y w(y)\delta_j(y)+\|D_j\|_1+\|D_{j-1}\|_1\).
+Finally \(F-L_J\) is \(Y\)-valued of cost \(O_d(A)\).
+The boundaries telescope to \(BF\).
+\end{proof}
+
+\begin{theorem}[Comparison quotients]\label{information:comparison}
+Let \(D_p^p\) be the supremum of
+\(\sum_{j=1}^J\mathbb E\|M_j-M_{j-1}\|^p\) over martingales
+on finite trees in the unit ball of \(Z\). For \(1<p<\infty\),
+\[
+ P_\Gamma/A\le C_{d,p}(1+J^{1-1/p}D_p).
+\]
+Hilbert distortion at most \(D\) gives \(O_d(D\sqrt J)\).
+Uniformly equivalent norms with a common modulus of uniform convexity
+give \(o(J)\) as \(N\to\infty\).
+\end{theorem}
+\begin{proof}
+Each column of \(z_j\) is such a martingale for each fixed shift.
+Apply Minkowski and Lemma~\ref{information:mixture}. Orthogonality
+of increments gives \(D_2\le D\) in the Hilbert case after rescaling.
+In the uniformly convex norms first rescale to the unit ball.
+For two conditionally independent children \(x,y\) of a parent the
+deficit
+\((\|x\|^2+\|y\|^2)/2-\|(x+y)/2\|^2\)
+is bounded below by \(c_\eta>0\) if \(\|x-y\|\ge\eta>0\).
+Indeed a vanishing deficit forces the lengths to approach each
+other, then normalization and uniform convexity force the distance
+to vanish. By Jensen the expected deficits sum to at most one.
+The squared increments therefore sum in expectation to at most
+\(J\eta^2+4/c_\eta\), since the parent is the conditional mean
+of the second child. Return to the original norms and let
+\(\eta\downarrow0\).
+\end{proof}
+
+\begin{theorem}[Information in the load]\label{information:entropy}
+Sample a label \(L\) and edge \(\mathsf E\) with probabilities
+\(a_l|v_l(e)|/A\). Let \(I(L;\mathsf E)\) be relative entropy
+against the product of the marginals. Then
+\[
+ P_\Gamma/A\le C_d\min\{J,\sqrt{J(1+I(L;\mathsf E))}\}.
+\]
+For any partition of the columns let \(D\) be the class of
+\(L\) and \(r_D\) the rank of its columns. One may replace
+\(I(L;\mathsf E)\) by \(I(D;\mathsf E)+(\mathbb E r_D)\log 5\).
+For \(r\ge1\) rows, grouping by the supports \(\mathcal S_l\) gives
+the replacement
+\[
+ H(\mathcal S_L)+s\log 5\le s\log(5er/s),
+ \qquad s=\mathbb E|\mathcal S_L|,
+\]
+with value zero at \(s=0\). Here \(H\) denotes Shannon entropy.
+In particular \(P_\Gamma\ge\alpha A C_{N,d}\), for fixed
+\(0<\alpha<1\) and large \(N\), requires
+\(H(L)\ge I(L;\mathsf E)\ge c_d\alpha^2\log N\) for every
+choice of optima. Bounded \(s\) then requires polynomially many
+rows. For \(r\le(\log N)^b\) one needs
+\(s\gtrsim_{d,\alpha,b}\log N/\log\log N\).
+\end{theorem}
+\begin{proof}
+Write \(\mathsf E=(i,x)\). The matrix \(z(x)\) is the conditional
+mean given \(x\) of the signed column \(\pi e_L\) in position \(i\),
+using the sign of \(v_L(\mathsf E)\). For the label consisting of
+\(L,i\) and sign, \(\delta_j\) is bounded by the \(\ell^1\) change
+of conditional label laws. Its squared expectation is at most
+twice the drop in conditional entropy by Pinsker's inequality
+and conditioning on the parent. Indeed relative entropy dominates
+half the squared \(\ell^1\) distance by grouping where the first
+probability exceeds the second and applying the binary inequality
+(second derivative at least four). The drops telescope to at most
+\(I(L;\mathsf E)+\log(2d)\) by the chain rule.
+
+Identify \(Z\) with the range of \(\Gamma\operatorname{diag}(a_l^{-1})\)
+with quotient norm. In the span of each class \(D\) take a
+\(1/2\)-net of its unit ball with at most \(5^{r_D}\)
+points by volume. Its convex hull contains half the ball by
+separation. Given \(L=l\), draw a point of the corresponding net
+with mean \(\pi e_l/2\), independently of the edge.
+The class, point index, direction and sign give the same argument
+for \(z/2\), with information at most
+\(I(D;\mathsf E)+(\mathbb E r_D)\log 5+\log(2d)\)
+by bounding the conditional entropy given the class.
+For classes of equal support, \(r_D\le|\mathcal S_L|\).
+Sum the binary marginal entropies and use concavity to obtain
+\(H(\mathcal S_L)\le s\log(er/s)\).
+Apply Lemma~\ref{information:mixture} at \(p=2\).
+A full section gives the other bound by
+Theorem~\ref{routing:rank}, since
+\(C_{N,d}=\gamma_d\log N+O_d(1)\) with \(\gamma_d>0\).
+\end{proof}
+
+\begin{corollary}\label{information:local}
+Every \(k\)-dimensional \(S\subset X\) satisfies
+\[
+ p_{\rm loc}(S)\le C_d\min\{J,\sqrt{J\log(k+1)}\}.
+\]
+Some full section satisfies the same bound on \(S\). To control \(m\) further demands use \(k+m\)
+in place of \(k\).
+\end{corollary}
+\begin{proof}
+Take \(k>0\). For an extremizer \(H\) in Theorem~\ref{prices:dual}
+write \(\|Hf\|\le\beta(f)=\sum_l a_l|f(x_l)|\) with probability
+weights on unit vectors of \(S\). On the dual of their span, of
+dimension \(t\le k\), take an Auerbach basis \(f_i\) for \(\beta\)
+(a volume-maximizing tuple in its ball). Sample \(m'=C(t+1)^2\)
+times independently with probabilities
+\[
+ b_l=a_l(1+\textstyle\sum_i |f_i(x_l)|)/(t+1),
+\]
+assigning each occurrence weight \(a_l/(m'b_l)\).
+There is a sample of total weight at most two with new seminorm
+\(\widehat\beta\ge\beta/2\).
+Indeed for each \(\beta(f)=1\), \(a_l|f(x_l)|/b_l\) has mean one
+and lies in \([0,t+1]\) by the basis expansion. So does \(a_l/b_l\).
+Bernstein's inequality bounds each probability of deviation of the
+average by more than \(1/4\) by \(2\exp(-cm'/(t+1))\).
+Use a \(1/8\)-net of the sphere of size at most \(17^t\) by volume.
+The union bound gives positive probability of success for large \(C\).
+Then \(\sup\widehat\beta\le(5/4)/(1-1/8)=10/7\)
+on the whole sphere, and \(\inf\widehat\beta\ge3/4-10/56>1/2\).
+
+Apply Theorem~\ref{information:entropy} with all relations on
+the sample and label entropy at most \(\log m'\).
+Extend the resulting section to \(S\) by lifting a complementary
+basis. With rows \(g_e\) the trace bound is
+\[
+ p_{\rm loc}(S)=\sum_e(Hg_e)(b_e)
+ \le 2\sum_e\widehat\beta(g_e).
+\]
+The last sum before doubling is the sampled cost.
+Extension to \(X\) and enlargement of the span give the last claims.
+\end{proof}
+
+\begin{proposition}[Cotype criterion]\label{information:cotype}
+Suppose \(p_{\rm loc}(S)\le P(k)\) for \(\dim S\le k\) on every
+coordinate torus of fixed dimension \(d\). For \(q>2\), if
+\(\sum_{k\ge1} k^{-q/2}P(k)^q<\infty\), the Lipschitz-free
+space of Euclidean \(\mathbb R^d\) has Rademacher cotype \(q\).
+In particular \(P(k)=O_d(\log(k+1))\) would suffice for all
+\(q>2\). A bound \(P(K)<\mathbb E|\sum_{i=1}^K\varepsilon_i|\)
+at a single \(K>1\) suffices for some finite cotype, where
+\(\varepsilon_i\) are independent fair signs.
+\end{proposition}
+\begin{proof}
+For \(x_1,\ldots,x_k\) on a grid and independent fair signs,
+lift their span with norm at most \(P(k)\). For scalar sign sums
+\(Z\), \(\mathbb EZ^4\le3(\mathbb EZ^2)^2\) gives
+\(\|Z\|_2\le\sqrt3\,\mathbb E|Z|\) by interpolation.
+Apply this on each edge and use the triangle inequality in \(\ell^2\).
+The lift cannot decrease norms, so
+\[
+ \Big(\sum_i\|x_i\|_X^2\Big)^{1/2}
+ \le\sqrt3 P(k)\,\mathbb E\Big\|\sum_i\varepsilon_i x_i\Big\|_X .
+\]
+Order a longer list by decreasing norm and use each prefix.
+Conditional Jensen allows the full sign sum on the right.
+The \(k\)-th norm is bounded by this expectation times
+\(\sqrt{3/k}\,P(k)\). Summation of \(q\)-th powers proves the claim
+on grids.
+
+For the single-scale assertion let \(A_k\) be the best uniform
+ratio of the left side to the root mean square norm of the sign sum.
+Normalize that root mean square to one, so each
+\(\|x_i\|_X\le1\) by Jensen. On each edge the expected absolute
+sign sum of lifted coordinates is at least the sum of their moduli
+times \(\mathbb E|\sum_{i\le K}\varepsilon_i|/K\), by convexity
+and permutation averaging. Summing gives
+\(\sum_{i\le K}\|x_i\|_X^2\le\sum_{i\le K}\|x_i\|_X
+\le KP(K)/\mathbb E|\sum_{i\le K}\varepsilon_i|\).
+Also \(A_{km}\le A_k A_m\). Apply the estimate within
+\(m\) independent blocks of size \(k\), then to the resulting
+random vectors with fresh signs. Multiplying all signs in each
+block by the new sign preserves their joint law. Thus
+\(A_K<\sqrt K\) gives \(A_k\le C k^\beta\), \(\beta<1/2\), by
+padding to powers of \(K\). Repeat the prefix argument for
+\(q(1/2-\beta)>1\).
+
+The free space is the completion of finitely supported zero-mass
+measures in the transportation norm. Finite rational sets with
+the \(\ell^1\) metric embed after scaling into large grids without
+wraparound. Their norms agree since paths may be replaced by
+direct transports between endpoints and conversely. Approximation
+of the support and completion give the same inequalities, and
+metric equivalence transfers them to Euclidean distance.
+For the cotype question see
+\href{https://arxiv.org/pdf/2207.06108\#page=9}{Garc\'ia-Lirola
+and Grelier, \S5}.
+\end{proof}
+
+\subsection*{Fourier subspaces}
+
+\begin{theorem}\label{information:fourier}
+Let \(Q\) be the orthogonal projection onto \((\ker B)^\perp\)
+in the Euclidean edge space. Uniformly in \(N\) and \(t>0\),
+\[
+ \#\{(i,x):|(Qv)_i(x)|>t\}\le C_d\|v\|_1/t.
+\]
+The section \(Bv\mapsto Qv\) has norm at most \(C_d\log(k+1)\)
+on every Fourier subspace of real dimension \(k\).
+\end{theorem}
+\begin{proof}
+For the planar multipliers see
+\href{https://arxiv.org/pdf/cs/0509074\#page=15}{Naor and
+Schechtman, \S4, (25)}. In every dimension the symbol is
+\(\overline{b_i}b_j/\sum_l|b_l|^2\), zero at zero.
+Its kernel \(H\) satisfies, for shortest Euclidean lifts,
+\[
+ |H(x-y)-H(x)|\le C_d |y|(1+|x|)^{-d-1}
+ \quad (|x|>4\sqrt d\,|y|).
+\]
+Indeed on the continuous frequency torus with
+\(b_j=1-e^{-\mathrm i\omega_j}\), split smoothly into dyadic annuli
+of radii \(s\le1\) near zero and one outer piece at scale one.
+Rescaled derivatives are uniformly bounded since the denominator is
+comparable to \(s^2\). A unit spatial difference supplies another
+factor \(O(s)\) with all rescaled derivatives. Integration by parts
+bounds the coefficients by
+\(C_{d,p}s^{d+1}(1+s|x|)^{-p}\).
+Sampling adds the translates by \(N\mathbb Z^d\).
+For \(s\gtrsim N^{-1}\) the other translates contribute at most
+\(C_{d,p}s^{d+1}(sN)^{-p}\) for \(p>d+1\).
+Smaller scales missing the nonzero frequencies contribute nothing.
+Sum and telescope along coordinate steps.
+
+For \(t\ge \|v\|_1/n\) bisect the coordinate intervals repeatedly
+in nearly equal integer halves, keeping singletons. Take maximal
+boxes with average of \(\sum_i|v_i|\) exceeding \(t\).
+Their volume sums to at most \(\|v\|_1/t\) and the parent test
+bounds their averages by \(3^dt\). Replacing by vector averages
+gives squared Euclidean norm at most \(3^dt\|v\|_1\), so use
+orthogonality and Chebyshev at \(t/2\). Each subtracted piece
+has zero sum. Outside a ball about its corner of radius
+\(10\sqrt d\) times its diameter plus one, subtract the kernel
+translate at that corner. Summation of the difference estimate
+bounds the projected mass there by \(C_d\) times the mass of
+the piece. Use Markov at \(t/2\). The balls have total volume
+\(O_d(\|v\|_1/t)\) by bounded aspect ratio. Smaller \(t\)
+are immediate by counting.
+
+For \(\|Bv\|_X=\|v\|_1=1\) put \(a=\|Qv\|_1\ge1\).
+Each output component uses at most \(k\) frequencies if the demand
+does, so \(\|Qv\|_\infty\le ka/n\) by inversion. Integrate the
+counting bound from \(1/n\) to \(ka/n\) and count trivially below
+\(1/n\). This gives \(a\le d+C_d\log(ka)\). Absorb \(\log a\).
+\end{proof}
+
+\begin{theorem}[Frequency boxes]\label{information:bands}
+For \(2\le M\le N/8\) integral, let \(S_M\) have frequencies
+\(0<|\xi|_\infty\le M\). There is a weighted list in \(S_M\)
+of at most \(d(4M+1)^d\) demands of norm at most one, with
+weights summing to one, such that with all relations imposed
+\[
+ \gamma_d\log M-O_d(1)\le P_\Gamma\le p_{\rm loc}(S_M)
+ \le p(S_M;I)\le\gamma_d\log M+O_d(1).
+\]
+Group the list into \(d\)-tuples of weight \(c_l/d\) per demand
+and put the replies in the columns of matrices \(V_l(z)\).
+For every fixed matrix norm \(\nu\), with all list relations imposed,
+\[
+ \min_V\sum_l c_l\sum_z\nu(V_l(z))
+ =\gamma(\nu)\log M+O_{d,\nu}(1),\qquad
+ \min_{BR|_{S_M}=I|_{S_M}}\mathcal E_\nu(R)
+ =\gamma(\nu)\log M+O_{d,\nu}(1).
+\]
+As \(M\to\infty\), replies of weighted load \(O_d(\log M)\)
+give angular measures as in Theorem~\ref{norms:recovery}, with
+normalization \(\log M\) and the indicated list costs.
+The first chain of bounds holds also for \(q\) active coordinates,
+\(2\le q\le d\), with \(q\) replacing \(d\), and zero frequency
+elsewhere.
+\end{theorem}
+\begin{proof}
+Write \(h=N/M\). Let \(a\) be uniform on the cube
+\(\{0,\ldots,\lfloor h\rfloor-1\}^d\).
+Then \(\|\Delta_i a\|_1=O_d(1/h)\) and a path flow \(v\)
+with \(Bv=\delta_0-a\) costs \(O_d(h)\).
+Choose a real even smooth frequency cutoff \(D\) by setting
+\(\widehat D(\xi)=\eta(\xi/M)\), with \(\eta=1\) on
+\([-1,1]^d\), supported in \((-2,2)^d\). Then
+\[
+ |D(z)|+h|\Delta_i D(z)|\le C_{d,b}h^{-d}(1+|z|/h)^{-b}
+\]
+for any fixed positive integer \(b\). Indeed \(b\) differences
+of the multiplier in a largest coordinate of \(z\) cost
+\(O_b(M^{-b})\) per term, also after multiplying by \(h b_i(\xi)\).
+Use inversion and summation by parts.
+
+Write \(\nabla K=(\Delta_j K_i)_{ij}\) and fix \(\nu\).
+On a torus of side \(L\) the construction of
+Theorem~\ref{norms:full} gives a kernel \(K_L\)
+with \(BK_L=\delta_0-L^{-d}\) and, for \(1\le t\le L\),
+\[
+ \sum_{|z|\le 3t}|K_L(z)|=O(t),\qquad
+ \sum_{|z|\ge t}\nu(\nabla K_L(z))\le\gamma(\nu)\log(L/t)+O(1).
+\]
+Indeed in Theorem~\ref{routing:stencils} take the coordinate
+differences, with both factor matrices equal to identity, and
+omit mean subtraction. On each
+dyadic annulus of radius \(r\ge1\) the homogeneous part has mass
+\(O(r)\), as does the correction by the \(BV\) embedding.
+The averaging maps move points by \(O(1+\sqrt r)\) with bounded
+Jacobians in both directions. In the derivative estimate there
+the errors have bounded total mass, while the principal term on
+\(|z|\ge t\) uses only variation from radii \(\ge t/2\) for large
+\(t\), by the same displacement and bounded sampling range.
+This gives the stated integral of the logarithmic cost.
+The central path repair has bounded mass.
+
+Take \(K'=a*K_N+D*v\). Split \(K_N\) by a radial Lipschitz
+cutoff equal to one up to \(h\), zero beyond \(2h\), of slope
+\(O(1/h)\). The inner part after convolution costs \(O(1)\)
+by differencing \(a\) and using the mass bound. For the outer
+part the cutoff difference costs \(O(1)\) by the same bound.
+The remaining derivative is multiplied by a common weight
+between zero and one, and averaging by \(a\) contracts its cost.
+The last term costs \(O(1)\) by differencing \(D\).
+Thus the mean charge is at most \(\gamma(\nu)\log M+O(1)\)
+and the boundary symbol equals one on the band. For \(\nu_1\)
+average under signed coordinate permutations to bound the largest
+column sum by the same estimate.
+
+For the list take \(p\) to be the squared modulus of the inverse
+sum with coefficients \(\psi(\xi/M)\), normalized to mass one,
+for a fixed even smooth bump supported in \((-1/2,1/2)^d\)
+and positive near zero. Its frequencies satisfy \(|\xi|_\infty\le M\).
+Before squaring, use the estimates for smooth cutoffs.
+With the \(1/n\) inversion factor its squared norm is
+\(\asymp_d h^{-d}\) by Parseval. Hence
+\[
+ \sum_z|z|p(z)\le C_d h,\qquad \|\Delta_j p\|_1\le C_d/h.
+\]
+For bounded \(M\) where the sum is constant use instead
+\(p(z)=n^{-1}\prod_i(1+\cos(2\pi z_i/N))\).
+Choose positive quadrature weights \(c_l\) at \(z_l\in G\) with
+at most \((4M+1)^d\) nodes, exact for uniform probability through
+frequency \(2M\) in each coordinate. Apply Carath\'eodory to
+real evaluation vectors with the constant omitted.
+Take demands \(\tau_{z_l}\Delta_j p\) with weights \(c_l/d\).
+Their unit bound follows by sending \(p\) in direction \(j\).
+For a global rule, the reply matrices at \(z_l\) average its
+elementary responses against \(\tau_{z_l}p\). Since
+\(\sum_l c_l p(x-z_l)=1/n\) by quadrature, the list cost
+is at most \(\mathcal E_\nu(R)\).
+
+Write \(b=p*p\) and assemble the replies at \(z_l\) into columns
+of \(V_l\). The identity
+\[
+ \tau_x\Delta_j b=\sum_l n c_l p(x-z_l)\tau_{z_l}\Delta_j p
+\]
+follows by quadrature. Its coefficients sum to one.
+Applying the same formula to \(V_l\) supplies replies on every
+translate with all relations preserved. Average after translating
+back by \(-x\), obtaining \(U\) with
+\(\sum_z\nu(U(z))\le\sum_l c_l\sum_z\nu(V_l(z))\)
+for every matrix norm \(\nu\). Indeed the uniform average of
+each coefficient is \(c_l\). The span of the new translates contains \(b-1/n\), since
+some difference multiplier is nonzero at each nonzero frequency.
+The averaged section on this span therefore gives
+\(U_{ij}=\Delta_j K_i,\ BK=b-1/n\) for a mean-zero \(K\).
+
+Put \(L=\lfloor h\rfloor\). Multiply \(K_L\) by a smooth
+cutoff \(\lambda\) equal to one up to radius \(L/8\), zero past
+\(L/4\), with differences of order \(i=1,2\) bounded by \(C L^{-i}\).
+Transfer the product \(W\) by zero extension to the \(N\)-torus.
+Its difference cost is at most \(\gamma(\nu)\log h+O(1)\)
+by the mass bound and the total cost on side \(L\).
+Write \(BW=\delta_0-c\). The signed \(c\) has mass one,
+\(\|c\|_1=O(1)\), support of radius \(O(h)\) and
+\(\|\Delta_j c\|_1=O(1/h)\). Indeed
+\[
+ c(z)=L^{-d}\lambda(z)-
+ \sum_i(\Delta_i\lambda)(z)K_{L,i}(z-e_i)
+\]
+on the central chart. Differencing uses the mass bound and
+only \(O(1)\) total first differences of \(K_L\) on the cutoff
+annulus. Bounded \(L\) needs only the total bounds.
+Both \(c\) and \(b\) thus have absolute first moment \(O(h)\)
+and first differences of norm \(O(1/h)\).
+Choose path flows \(v_s\) of cost \(O(h)\) and boundary
+\(\delta_0-s\) for \(s=b,c\).
+Then \(c*v_b-b*v_c\) has boundary \(c-b\) and bounded difference
+cost. Adding it and \(W\) to \(K\) gives a full section.
+Theorem~\ref{norms:full} now bounds the list cost below by
+\(\gamma(\nu)(\log N-\log h)-O(1)\).
+
+For recovery use the measures of Theorem~\ref{norms:recovery}
+on \(U\), replacing \(T\) by \(\log M\) and the cutoff argument
+\(r\) by \(r/h\). The trace \(b-1/n\) pairs with
+the rescaled \(\Phi\) to give \(\log M+O(\sqrt{\log M})\)
+and with the angular tests to give \(o(1)\). Indeed the mass
+of \(b\) beyond \(he^{\sqrt{\log M}}\) is \(O(e^{-\sqrt{\log M}})\)
+by its first moment, and the test supports have relative volume
+\(O_d(e^{-d\sqrt{\log M}})\). The summation by parts there applies
+since the inner radius only increases and the first differences
+have total mass \(O_d(\log M)\). Thus
+\(\int\nu(Jf)\le\liminf\sum_l c_l\sum_z\nu(V_l(z))/\log M\)
+along each convergent subsequence. Finally summing out inactive
+coordinates and discarding their edge channels, or tensoring with
+uniform probability in these coordinates, gives contractions
+commuting with boundary. This proves the active-coordinate case.
+\end{proof}
+
+\begin{proposition}[Point pairs]\label{information:dipoles}
+For \(3\le M\le N\) put
+\(u(j)_l=\lfloor Nj_l/M\rfloor\), \(j\in(\mathbb Z/M)^d\).
+Use the \(dM^d\) demands \(\delta_{u(j)}-\delta_{u(j+e_i)}\).
+Fix any set of their linear relations. Let \(P\) be the minimum
+mean load divided by \(N/M\), the mean individual cost, and
+\(P_0\) the minimum mean load with the same relations on the
+elementary moves of the \(M\)-torus. Then
+\[
+ P_0-2d\le P\le P_0+2dM/N,\qquad P=P_0\quad(M\mid N).
+\]
+With all square identities, or with all relations, uniformly
+\(P=\gamma_d\log M+O_d(1)\). In these cases replies of normalized
+mean load \(O_d(\log M)\) give feasible angular limits of
+\(\nu_1\)-cost at most the lower limit of the normalized loads
+divided by \(\log M\) along the convergent subsequence as
+\(M\to\infty\).
+\end{proposition}
+\begin{proof}
+Between grids of sides \(n_1,n_2\) send each vertex \(x\)
+to the product probability from linear interpolation at
+\(x n_2/n_1\). Each positive edge maps to a flow of cost at most
+\(n_2/n_1\) with the induced boundary. Indeed in the moving
+coordinate use the same uniform \(t\in[0,1)\) at both endpoints,
+rounding \(y\) to \(\lfloor y+t\rfloor\) on the covering line.
+The forward path has expected length \(n_2/n_1\). Average over
+the other coordinates and project to the torus.
+
+In either direction each designated vertex maps within one
+grid step per coordinate of its required image. Connect its
+probability to that image by a fixed flow of cost at most \(d\).
+Correct each transformed reply by the signed difference of these
+endpoint flows. Every comparison survives since its signed endpoint
+counts vanish at each vertex, by injectivity of \(u\). This gives
+the two bounds and removes both errors when \(M\mid N\).
+The individual distances are the coordinate gaps, at most
+\(\lceil N/M\rceil\le N/2\), with mean \(N/M\).
+
+For square identities the coarse mean price is
+\(\gamma_d\log M+O_d(1)\) by Theorem~\ref{routing:rank},
+since the square columns span the kernel over the fraction field.
+A full section gives the same upper estimate. For recovery, average
+the corrected coarse replies by translations. Proposition~\ref{routing:projection}
+gives a gradient plus a constant matrix of size
+\(O_d(M^{-d}\log M)\). Use the cutoff of
+Theorem~\ref{norms:recovery} on this torus. Its support has volume
+\(o(M^d)\), so the constant part is negligible after normalization.
+The gradient has total mass \(O_d(\log M)\) and the exact full
+boundary. The angular conclusion follows as there, using the
+averaged replies for the cost inequality. The price bounds for
+arbitrary relations also transfer Theorem~\ref{sparse:comparisons}
+for \(\nu_1\) to these point pairs at side \(M\).
+\end{proof}

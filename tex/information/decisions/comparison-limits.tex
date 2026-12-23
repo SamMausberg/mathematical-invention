@@ -1,0 +1,93 @@
+\section{Limits of finite comparisons}\label{sec:comparison-limits}
+
+\begin{theorem}[A bounded number of exposed inputs]\label{choice:small}
+For every \(m\ge2\) two finite relational structures on the same
+six inputs and eight answers have identical primitive positive
+relations on either sort separately and on mixed lists exposing
+fewer than \(m\) inputs, with no limit on hidden variables.
+With the same legal pairs, full promise, trivial action and no
+comparisons, their minimum largest answer fibres at length \(r\)
+are \(2\) and \(2+\mathbf1_{r\ge m}\). Here we impose no additive
+sort as in \S\ref{sec:choices}.
+\end{theorem}
+\begin{proof}
+Legal answers at \(S_0,S_1,U,T_0,T_1,z\) respectively are
+\[
+      \{0,1\},\quad\{1\},\quad\{u_0,u_1\},\quad
+      \{a,b,c\},\quad\{a,c\},\quad\{\bot\}.
+\]
+Generate operations by projections, constants
+\((T_0,a),(T_0,b),(z,\bot)\), and the following maps.
+In either sort any nonsource argument returns its sink
+\(z,\bot\), respectively. Sources are \(S_i\) and \(i=0,1\).
+On them \(D\) sends \(S_i,i\) to \(U,u_i\), and \(J\) to
+\(T_i,a\) or \(T_i,c\) according as \(i=0,1\).
+On \(m\) sources \(P_*\) gives \(T_0\) for at most one \(S_1\)
+and \(T_1\) otherwise, and gives \(c\) for all ones, \(a\)
+otherwise. Map \(P_j\) additionally requires \(S_0\) in slot
+\(j\) for \(T_0\), with unchanged answer rule. Map \(K\)
+has the input rule of \(P_*\) but gives \(a\) on all source
+answers. Include all \(P_j,K\) in both families and \(P_*\)
+only in the second.
+
+Close under composition. Inserting a nonprojection generator
+in a used slot of another nonconstant generator gives sinks.
+Thus at most \(m\) variables matter. Take all invariant tables
+through arity \(\max(2m+2,6^m+8^m)\) as primitives. Every
+preserving operation agrees with one family operation on any
+such number of test vectors across sorts, since the joint family
+evaluations are invariant and contain projections. Witness pairs
+for \(m+1\) essential variables would contradict this. Restrict
+to the essential variables, repeating one for the rest (retain
+one dummy if necessary), and test the entire resulting domain.
+Thus the preserving operations are exactly the family. Use the
+power construction of Theorem~\ref{choice:periods} for nonempty
+relations and empty primitives otherwise. On fewer than \(m\)
+input columns some \(P_j\) always matches \(P_*\) since each
+column excludes at most one \(j\). On inputs alone use \(K\).
+
+Two constants fill the budget at \(T_0^r\). Consequently \(J\)
+forces all zeros at \(S_0^r\). At \(S_1^r\) only ones are allowed.
+Applying \(D\) fills \(U^r\), forcing constant answers on every
+pure source word. Partition \(r\ge m\) positions into \(m\)
+nonempty parts. The words with \(S_1\) on one part each have
+all-one answers. Now \(P_*\) adds \(c^r\) at \(T_0^r\).
+
+Conversely give all source positions a common bit indicating
+whether \(S_1\) occurs, and use \(u_0,a,\bot\) elsewhere.
+On words of \(U\)'s and sinks also allow uniform \(u_1\) on
+the \(U\)'s. On words of \(T\)'s and sinks also allow uniform
+\(c\) on the \(T\)'s. At \(T_0^r\) add \(b^r\), retaining
+\(c^r\) only in the second family for \(r\ge m\).
+Surviving nonsink coordinates of every operation on sources
+see the same bits in each argument. To give \(T_0^r\),
+\(J\) or \(P_j\) requires an all-\(S_0\) argument and cannot
+give \(c^r\). For \(P_*\) all \(m\) arguments would have
+to contain \(S_1\), at disjoint positions. This proves closure.
+\end{proof}
+
+\begin{proposition}[Intermediate equivalences]\label{erase:intermediate}
+On the clock of Example~\ref{erase:clock} allow invariant subsets.
+An equivalence between isomorphism and \(\sim\), cancellative
+and compatible with disjoint sum, product and unordered pairs,
+is exactly \(\sim\) with the additional test that the difference
+of two-cycle counts belongs to \(m\mathbb Z\), for some \(m\ge0\).
+Every such rule works. No finite set of isomorphism decisions
+identifies \(m=0\) within this family. Cancellation of repeated
+copies leaves just \(m=0,1\).
+\end{proposition}
+\begin{proof}
+Restriction to the order-eight subgroup determines all cycle
+counts above two and the sum of fixed points and twice the
+two-cycle count. Accepted differences form a subgroup by addition
+and reversal. Equal signed differences for two registered pairs
+give isomorphic cross sums, so cancellation transfers acceptance.
+The extra test amounts to fixed counts agreeing modulo \(2m\),
+compatible with addition and multiplication. For two-cycle difference
+\(a\) and second fixed count \(b\), unordered pairs give fixed
+difference \(\binom{b-2a}2-\binom b2+a=2a(a+1-b)\).
+Choose \(m\) larger than all tested absolute differences.
+The pair in Example~\ref{erase:clock} has difference one, so
+taking \(m\) copies proves the two last claims. Requiring preservation
+of existence of a fixed point also forces \(m=0\) by the same pair.
+\end{proof}

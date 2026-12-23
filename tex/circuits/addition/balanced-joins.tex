@@ -1,0 +1,269 @@
+\section{One copy of every color}\label{sec:balanced}
+
+Fix \(q\ge2\) colors with distinguished \(0\), and \(n=qk+1\).
+Erase one of each color. The legal count vectors are
+\(u_c=k\mathbf1+e_c\), with answer \(c\). Legal error
+\(\epsilon\) uses the uniform distribution on ordered legal
+words. Use the circuits of \S\ref{sec:erasures} with width
+\(q\) and at most \(n-1+s\) gates. All constants may depend
+on \(q\). For an abelian law on the colors with neutral element
+\(0\), write
+\[
+       \sigma=\sum_{x\in C}x,\qquad L(X)=\sum_i X_i-k\sigma .
+\]
+These are precisely the minimum quotient functions of
+Theorem~\ref{rules:answers} in its length range, since \(L_0=0\)
+and \(m=q\).
+
+\begin{lemma}[\leanref{Circuits/Addition/RowTranslations}{34}{A common experiment}]\label{balanced:repair}
+For \(\epsilon<\eta_q,\ n\ge K_q(s+1)\), some one law gives
+consistent bijective labels fixing originals and exact addition
+on all cells of \(n-O_q(s+1)\) gates. The answer on every word
+depends only on the sums of \(O_q(s+1)\) disjoint blocks
+partitioning the positions.
+\end{lemma}
+\begin{proof}
+Fix \(H=6q,\ l=2H+5,\ M=ql+1\).
+On any specified \(M\) positions one balanced complementary
+assignment works for all fillings of counts \(l\mathbf1+e_c\).
+Indeed each filling together with its survivor has probability
+tending to \(q^{-M-1}\), and all induce the same conditional
+distribution of the complement. If every complement failed,
+the error would be at least the smallest of these disjoint
+event probabilities. Take \(\eta_q\le q^{-M-1}/2\).
+Every position matters since the remaining counts are balanced
+with probability \((k+1)/n\), leaving a uniform answer.
+
+Cut at the at most \(s\) forks as in Lemma~\ref{colors:calibration}.
+Each fork becomes a tree root. Its uses are external leaves.
+The original leaves of a tree are its own positions.
+In the first tree with at least \(H\) own positions take a lowest
+subtree with at least \(H\). Its set \(B\) of own leaves has size
+\(h\in[H,2H-2]\). Exclude these and all earlier positions, at
+most \((H-1)(s+2)\) altogether. Call the others fresh. They
+cannot affect the subtree. Pruning to fresh own leaves gives
+\(n-O_q(s+1)\) joins with a fresh leaf on either side. Some join
+has a direct fresh input and another fresh leaf on its opposite
+side, since nonjoins have only \(O_q(s+1)\) slots. Fix this pair.
+
+Take any set \(T\) of at most five fresh leaves including this
+pair. Use the common experiment on \(B,T\) and further fresh
+positions as reserve. With the complement fixed, the message
+on \(B\) is symmetric and bijective separately in each letter.
+Indeed complete all but one letter to balanced counts. The
+remaining variable forces both its message map and the downstream
+decoder to permute. Reordering \(B\) preserves the answer and
+therefore the message. At a lowest binary split with two own
+letters, set all others to zero. With \(R(a)\) the message on
+one \(a\) and zeros, write \(R(a+b)\) for the message on \(a,b\)
+and zeros. The split itself identifies \((a,b)\) with
+\((a+b,0)\) by downstream injectivity. This equality persists
+in every other setting. By symmetry merge any two letters.
+Merging three in either order proves associativity. The operation
+is symmetric with zero and bijective rows, hence an abelian group.
+The message is \(R\) of the sum.
+
+Choose counts \(v\) on \(B\) with at least six of every color.
+Start \(T\) at zero and fill the reserve to \(l\mathbf1+e_0\).
+For \(x\) on \(T\), \(z=\sum x_i\), change the counts on \(B\) to
+\[
+                 v+(|T|-1)e_0-\sum_{i\in T}e_{x_i}+e_z .
+\]
+These are nonnegative and preserve mass and group sum.
+The fixed message thus permits a complete sum test on \(T\).
+At the reference join the table satisfies \(g(x,V(y))=W(x+y)\)
+for permutations \(V,W\), by varying one original at a time.
+Its rows give \(S_x=g_xg_0^{-1}\), distinct permutations with
+\(S_xS_y=S_{x+y}\). Hence the named law is independent of the
+successful background. Setting unused variables to zero gives
+a full sum test on any three or fewer fresh positions.
+
+Testing one leaf per branch labels a join by addition, since
+each input varies bijectively and the output encodes the sum.
+Testing the three entering branches of adjacent joins labels
+them jointly. Indeed fixing the third variable at zero makes
+the decoder of the first join bijective. Normalize labels at
+arbitrary base symbols, using zero on originals, allowing a
+constant at each gate. Two normalized solutions differ by one
+common automorphism. The changes of labels satisfy
+\(D(x+y+d)=A(x)+B(y)+d'\). Setting either input to zero proves
+\(A=B\) additive and \(D=A\), since all fix zero.
+Extend from the root of each connected component using the
+joint labels, applying this automorphism to match the parent.
+Each direct original label is an automorphism. Any two in
+one component agree by testing \((x,0),(0,x)\) at their positions.
+The exit decoder is bijective and all other entering values are
+fixed. Invert this common automorphism and remove gate constants
+from the leaves upwards by shifting output labels. Direct copy
+uses enter nonjoins, so no labels conflict. Group direct originals
+by component and keep the other positions as singletons.
+The exceptional gates and copies have \(O_q(s+1)\) slots.
+Exit induction proves the factorization.
+\end{proof}
+
+\begin{lemma}[Shuffled counts]\label{balanced:counts}
+For any fixed abelian law and \(b\) nonempty blocks let
+\(\nu_v\) be the law of their sums on a uniform ordering of
+counts \(v\), and \(U_v\) uniform on tuples with that total.
+Put \(D_v=\|v-(n/q)\mathbf1\|_\infty\). For \(D_v\le A\sqrt n\),
+\[
+ d_{\rm TV}(\nu_v,U_v)
+   =O_{q,A}\big((b+\sqrt b\,D_v)/n\big).
+\]
+For \(b\le c_q n\), with \(c_q>0\) sufficiently small,
+and \(D_v=O(1)\), the density on the whole slice lies between
+\(\exp(-O((b+1)^2/n))\) and \(\exp(O((b+1)/n))\).
+For two bounded offsets with the same total, the density ratio
+is \(\exp(O((b+1)/n))\).
+\end{lemma}
+\begin{proof}
+Refine each block into triples and at most two singletons.
+Write \(r\le2b\) for the number of singletons, \(M=n-r\).
+Only \(b\le c_q n\) needs proof. Work under independent uniform
+inputs conditional on the refined sums. Omit the zero coordinate
+from counts. For one letter let its indicator vector have mean
+\(\mu\) and covariance \(\Sigma\). Write \(D\) for the singleton
+counts minus \(r\mu\), \(h=v-n\mu-D\) in the remaining coordinates.
+The independent triples have count vectors of mean \(3\mu\)
+and covariance \(3\Sigma\), since any two letters remain independent.
+Their total equals \(M\mu+h\) with probability
+\[
+  q(2\pi M)^{-(q-1)/2}(\det\Sigma)^{-1/2}
+     \exp\{-I(h)+O((1+\|h\|)/M)\}
+\]
+for compatible sums and \(\|h\|\le cM\). Here \(I(h)\asymp
+\|h\|^2/M\) and
+\[
+             I(h)=h^\mathsf{T}\Sigma^{-1}h/(2M)
+                          +O(\|h\|^3/M^2).
+\]
+
+Indeed let \(K\) be the log moment generating function of the
+centered total. Its Hessian is \(M\Sigma\) at zero and bounded
+above and below by positive multiples of \(M\) on a small ball,
+by the finitely many types. Minimize \(K(\theta)-\theta\cdot h\)
+there. The boundary is positive for small \(c\), so
+\(\nabla K(\theta)=h\) and \(\|\theta\|=O(\|h\|/M)\).
+Taylor expansion gives the stated bounds on
+\(I=\theta\cdot h-K(\theta)\). Tilt each triple by this exponential.
+The probability at the tilted mean is obtained by Fourier
+inversion. A phase \(f\) on colors with \(f(0)=1\) has constant
+product on a prescribed triple sum exactly when it is a character,
+by replacing two letters by their sum and zero. Thus there are
+\(q\) equal contributions by compatibility. Off fixed neighborhoods
+the integrand decays exponentially by compactness. At the origin,
+with frequency \(y/\sqrt M,\ \|y\|\le M^{1/16}\), its centered
+logarithm is
+\[
+ -y^\mathsf{T}Vy/2+iM^{-1/2}P_3(y)+O(\|y\|^4/M),
+ \qquad V=M^{-1}K''(\theta)=\Sigma+O(\|\theta\|).
+\]
+The bounded-coefficient real cubic integrates to zero against
+the Gaussian. The remaining relative error is \(O(1/M)\) by
+integrating \(O((\|y\|^4+\|y\|^6)/M)\) against it. The rest of
+the neighborhood is negligible by the quadratic modulus bound.
+Undoing the tilt gives the formula. For ordinary independent
+letters the same estimate holds with just the origin, without
+the factor \(q\).
+
+Divide the conditional probability by \(q\) times the ordinary
+count probability to obtain the density relative to uniform
+on the refined slice. For bounded offsets the quadratic lower
+bound absorbs the linear error for the upper estimate. The
+lower estimate uses \(\|D\|=O(r)\). Changing \(h\) by a bounded
+vector changes \(I\) by \(O((1+r)/n)\), by inserting each
+maximizer in the other supremum. This proves the ratio assertion.
+
+For central offsets the density is bounded by \(C_{q,A}\).
+Under the uniform slice the singletons are independent uniform
+since a triple remains. Thus \(\mathbb E\|D\|^j=O_q(r^{j/2})\)
+for \(j=1,2,3\) by the fourth moment. In the logarithm of the
+density subtract the two quadratic expansions. The expected
+absolute difference is bounded by a constant times
+\[
+ \frac{r+D_v\sqrt r}{n}
+       +\frac{rD_v^2+D_v^3+r^{3/2}}{n^2}
+       +\frac{1+D_v+\sqrt r}{n}.
+\]
+Since \(|e^x-1|\le\max(1,e^x)|x|\), this gives the desired
+bound. Projection preserves all the comparisons.
+\end{proof}
+
+\begin{theorem}[\leanref{Circuits/Addition/JoinCells}{14}{All joins}]\label{balanced:joins}
+For sufficiently small fixed \(\eta_q>0\), if
+\(\epsilon<\eta_q,\ n\ge K_q(s+1)\), every join after cutting at
+forks as in Lemma~\ref{colors:calibration} adds on its entire table under consistent bijective
+labels fixing inputs, for one law with identity \(0\).
+A join has original leaves of its tree under both children.
+There are at least \(n-1-s\) joins. The answer factors exactly
+on every word through at most \(3s+1\) block sums.
+For \(s=o(n)\) the law is unique among such descriptions on
+\(n-o(n)\) gates. Every law occurs.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{balanced:counts} to the blocks of
+Lemma~\ref{balanced:repair} and mix the legal totals uniformly.
+The independent error \(\Delta=\Pr(f\ne L)\) is at most
+\(\epsilon+O_q((s+1)/n)<1/(3q^2)\) for the indicated constants.
+For each cut tree separately fix all other positions with
+conditional independent error at most \(\Delta\). Its incoming
+copies are fixed by acyclicity. Each wire with own leaves admits
+a decoder of their sum with error at most \(\Delta\), by fixing
+the remaining leaves by averaging, and subtracting their
+contribution and the fixed offset. Each sum is uniform, hence
+the decoder is bijective. On originals use the identity.
+At each join the two true sums are independent uniform. Three
+decoder errors cost less than \(1/q^2\), leaving a correct witness
+for every sum pair. This proves the entire table. No directly
+copied port enters a join. A direct original in two dense
+descriptions identifies the law by the row products above.
+Every law supplies a tree computing \(L\).
+
+Prune each tree to its own leaves. There are at most \(s+1\)
+nonempty trees, giving the join count. In the pruned trees cut
+at every gate with just one surviving child. There are at most
+\(2s\) such gates by subtraction. Each cut adds at most one
+part with own leaves. Group the direct original leaves of
+each remaining part, including isolated originals.
+The same exit induction proves the bound \(3s+1\).
+\end{proof}
+
+\begin{theorem}[Operand frequencies]\label{balanced:frequencies}
+At least \(n-6s-2\) joins in Theorem~\ref{balanced:joins} have
+operand law within \(O_q((s+1)/n)\) of uniform product given
+any survivor. Every cell occurs. On any \(t\ge1\) of these gates
+chosen in advance, prescribe separate tests of the two operands
+in \([0,1]\). The conditional probability that their mean on one
+run differs by more than \(v>0\) from the mean of their uniform
+product expectations is at most \(B_q e^{-b_qtv^2}\).
+\end{theorem}
+\begin{proof}
+Within each part trim to its \(a\) direct originals. Select
+its branching vertices except the top split, at least \(a-2\)
+gates. Compare with independent inputs conditioned on the same
+total. Given the block sums, the entering offsets are fixed,
+and leaves in each block are uniform at their sum independently
+between blocks. At a selected split both sides and the exterior
+in its block are nonempty, giving independent uniform operands.
+Observing any wire adds at most one block by splitting a part.
+Lemma~\ref{balanced:counts} gives the first estimate and positivity
+on increasing \(K_q\).
+
+Absorb shifts and labels in the tests \(h_g\), taking zero on
+unselected splits. Draw the two child sums \(x,y\) uniformly
+at their prescribed total \(z\), from the top down. With \(\mu_g\)
+the independent mean put \(m_g(z)=\mathbb E(h_g\mid z)-\mu_g\),
+zero at leaves. At a split with children \(a,b\) the increment
+\[
+       h_g(x,y)-\mu_g-m_g(z)+m_a(x)+m_b(y)
+\]
+has conditional mean zero, absolute value at most three, and
+the corrections telescope since root tests vanish. At most
+\(2t\) increments can contribute. Their conditional exponential
+moments are bounded by \(\cosh(3\lambda)\le e^{9\lambda^2/2}\)
+by convexity, giving tail \(2e^{-tv^2/36}\). For \(t\le c_q n/4\)
+the pointwise upper bound in Lemma~\ref{balanced:counts} on
+at most \(3s+1+2t\) blocks transfers this tail up to a constant.
+For larger \(t\) split into boundedly many comparable batches
+and use a union bound.
+\end{proof}

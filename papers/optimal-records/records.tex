@@ -1,0 +1,252 @@
+\section{The division of the slots}\label{sec:records}
+
+Saving \(g\) gives price \(n\). To see what happens at equality,
+supply the wrong symbol to a reader of depth less than \(n\).
+Its answer must then be wrong on \emph{every} input.
+
+\begin{lemma}[Fixed division]\label{records:division}
+The minimum price is \(n\). For every optimal record and every
+pair of readers attaining its two depths, there is a fixed
+\(B\subseteq[n]\) such that on every input the first reader
+inspects exactly \(B^c\) and the second exactly \(B\).
+\end{lemma}
+
+\begin{proof}
+Take readers of depths \(p=\cost{f}{h}\) and \(q=\cost{g}{h}\).
+If \(p=n\), the price is at least \(n\), with equality only for
+\(q=0\). In that case \(h\) determines \(g\), so one is a permutation
+of the other since \(g\) takes all \(K\) values. The first reader must inspect every slot on every input,
+as changing any \(x_i\) changes \(f\) and preserves \(h\). The case
+\(q=n\) is symmetric.
+
+Suppose \(p,q<n\). Give the first reader a prescribed symbol \(a\)
+and run its tree on the whole product with uniform measure, including
+inputs for which \(h\ne a\). Complete any branch impossible under \(h=a\) with an arbitrary
+answer within depth \(p\), as we may also do for the second tree
+at depth \(q\).
+
+Identify each nonempty leaf with the set of inputs reaching it.
+Since the path fixes only the slots it reads, some \(x_i\) remains
+free. The guess is therefore correct on exactly \(1/K\) of the leaf.
+The success set for \(a\) has measure \(1/K\) and contains
+\(\{h=a\}\). Summing over all \(a\) gives total measure one on
+both sides, so every inclusion is an equality. The same count applies to the second reader. Either
+reader answers correctly with \(a\) exactly when \(h=a\).
+
+Now prescribe \(a\) to the first reader and \(b\) to the second.
+Two leaves are \emph{compatible} if some input reaches both.
+If their paths both missed slot \(i\), we could vary \(x_i,y_i\)
+independently without changing either guess. For \(a\ne b\) we
+could make both guesses right, and for \(a=b\) just the first.
+Either outcome contradicts the success criterion. Compatible
+paths must therefore cover every slot, giving \(p+q\ge n\).
+
+Assume \(p+q=n\). Compatible leaves now read complementary sets.
+We claim that every leaf of one reader is compatible with every
+leaf of the other. Fix a leaf \(L\) of the first tree and prescribe
+\emph{any} symbol \(b\) to the second reader. Each leaf \(M\) of
+this second tree that meets \(L\) fixes only slots left free by \(L\).
+Under the product measure, conditioning on \(L\) therefore preserves
+the probability of \(M\). Hence
+\[
+  1=\sum_{M\cap L\ne\varnothing}\Pr(M\mid L)
+   =\sum_{M\cap L\ne\varnothing}\Pr(M).
+\]
+Every leaf has positive probability. Thus for every \(b\), all leaves
+of the second tree meet \(L\) and read precisely the slots missed
+by \(L\). Fix one of those leaves and interchange the readers.
+For every \(a\), the first reader must inspect exactly the slots of \(L\).
+\end{proof}
+
+At a feasible cut \(B\) the two depths are consequently
+\(|B^c|\) and \(|B|\). To describe the records in \(\Rec_B\)
+we need a label for \(x_B\) that works for every choice of the
+visible letters \(x_{B^c}\).
+
+Fix the same base inputs \(x^0,y^0\) throughout. For \(f\), the \emph{isolated section}
+on \(S\subseteq[n]\) is \(f_S(x_S)=f(x_S,x^0_{S^c})\), constant
+when \(S\) is empty. We call \(S\) a
+\emph{block} of \(f\) if changing the exterior preserves the partition
+of the settings on \(S\). In other words, for all \(u,v\) on \(S\)
+and all \(z\) on \(S^c\),
+\[
+             f(u,z)=f(v,z)\quad\Longleftrightarrow\quad f_S(u)=f_S(v).
+\]
+For nonempty \(S\), both \(f_S\) and \(f(\,\cdot\,,z)\) take all
+\(K\) values. Thus the block condition says precisely that
+\(f(u,z)=\rho_z(f_S(u))\) for a permutation \(\rho_z\).
+This is the usual factorization of a \emph{multiary quasigroup}
+(a reversible function). The outer map \((a,z)\mapsto\rho_z(a)\)
+is reversible since \(f_S\) is onto and \(f\) is reversible.
+Use the same conventions for \(g\). We abbreviate the values
+\(f_S(x_S),g_S(y_S)\) to \(X_S,Y_S\). At cut \(B\) the two hidden
+labels form the pair
+\[
+             P_B=(X_B,Y_{B^c}).
+\]
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Optimal records]\label{cuts:exact}
+Each optimal record belongs to a unique feasible cut, and
+\[
+   \Cuts=\{B\subseteq[n]\mid B\text{ is a block of }f
+                    \text{ and }B^c\text{ is a block of }g\}.
+\]
+At each nonempty proper feasible cut the records are precisely
+\(h=M(P_B)\), where
+\(M\) is a Latin square, bijective in each of its two arguments.
+At \(\varnothing\) the only record class is \(g\), and at \([n]\)
+it is \(f\).
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{records:division} gives the cut and settles the endpoints.
+At an interior cut, once the first reader's view of \(B^c\) is fixed,
+varying \(x_B\) forces the reader to give all \(K\) answers from
+\(K\) symbols. Its decoder is a permutation. Since the view and \(f\)
+now determine \(h\), the record ignores \(y_B\). The second reader
+similarly shows that \(h\) ignores \(x_{B^c}\).
+
+Hold \(y_{B^c}\) fixed. For each choice of \(x_{B^c}\) the first
+decoder shows that \(f\) and \(h\) induce the same partition of the
+settings on \(B\). Since \(h\) ignores \(x_{B^c}\), this partition
+is independent of the exterior. Thus \(B\) is a block of \(f\).
+Exchanging the readers gives the block \(B^c\) of \(g\). These two
+partition identities say that \(h\) depends only on \(P_B\) and is
+bijective in each label separately.
+
+Conversely, given the two blocks, the first reader knows the second
+label and can invert \(M\) to obtain the first. The block condition
+then gives \(f\). Likewise the second reader recovers \(g\).
+Addition modulo \(K\) supplies a Latin square for every \(K\).
+
+In each slot the record is bijective in one letter and ignores
+the other. This holds even at the endpoints. The slots where it
+uses \(x_i\) are precisely those in \(B\), proving uniqueness.
+\end{proof}
+
+Once the two labels are given, this is the familiar Latin square
+condition for two-way relaying~\cite[\S III]{relay}. Here the
+decoding requirement also forces the labels themselves.
+
+\section{The two conversion costs}\label{sec:prices}
+
+Choose \(h\in\Rec_B\) and \(h'\in\Rec_C\).
+To see how much extra work the one-symbol restriction can impose,
+compare the cost of recovering \(h'\) from \(h\) with that of
+recovering \(P_C\) from \(P_B\). Put
+\[
+ I=B\cap C,\qquad U=B\setminus C,\qquad V=C\setminus B,\qquad
+ J=B^c\cap C^c.
+\]
+The records use different letters on the \emph{changed slots}
+\(U\cup V\) (Figure~\ref{fig:record-slots}). Write
+\[
+                \delta=|U|+|V|,\qquad \ell=\min(|I|,|J|).
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+    dot/.style={circle,inner sep=0pt,minimum size=4.6pt,open mark},
+    used/.style={dot,fill=black}]
+  \node[anchor=east] at (-12,0) {Source \(h\) or \(P_B\)};
+  \node[anchor=east] at (-12,-10) {Target \(h'\) or \(P_C\)};
+  \foreach \pos/\partname/\src/\dest/\foot in {
+    0/I/-5/-5/{\(f_I(x_I)\)},
+    26/U/-5/5/{vary \(y_i\)},
+    52/V/5/-5/{vary \(x_i\)},
+    78/J/5/5/{\(g_J(y_J)\)}}{
+    \begin{scope}[shift={(\pos,0)}]
+      \node at (0,15) {\(i\in\partname\)};
+      \draw[guide] (-9,11.5) -- (9,11.5);
+      \node at (-5,7) {\(x_i\)};
+      \node at (5,7) {\(y_i\)};
+      \draw[emphasis] (\src,0) -- (\dest,-10);
+      \foreach \a in {-5,5} {
+        \node[dot] at (\a,0) {};
+        \node[dot] at (\a,-10) {};
+      }
+      \node[used] at (\src,0) {};
+      \node[used] at (\dest,-10) {};
+      \node at (0,-17) {\foot};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{A solid mark shows which letter affects the value.
+An open circle marks the letter it ignores. A read reveals both.
+Varying \(y_i\) in \(U\) or \(x_i\) in \(V\) changes the target
+alone, so each of these slots must be read.}\label{fig:record-slots}
+\end{figure}
+
+Fix the letters in all changed slots. What remains unknown on the
+common sides \(I,J\) enters both pairs through the same two labels
+\[
+                       r=f_I(x_I),\qquad s=g_J(y_J).
+\]
+For \(I\ne\varnothing\), evaluate \(f_B\) using the block \(C\).
+The letters on \(V\) are at base, so the label of \(C\) is \(r\).
+Outside \(C\) we have \(x_U\) and base letters on \(J\), so \(f_B\)
+is a known permutation of \(r\), as is \(f_C\) by symmetry.
+If \(I=\varnothing\), the changed slots already give \(f_B,f_C\).
+The same argument for \(g\) shows that either pair determines
+\((r,s)\), which in turn determines both pairs.
+
+When \(I,J\) are nonempty, \(h\) and \(h'\) are now Latin squares on
+the same \(K\times K\) array of pairs \((r,s)\). The stored symbol
+specifies \(K\) cells, one in each row and column. One unread slot
+in \(I\) still allows any row, and one in \(J\) still allows any
+column. If the target varies among those \(K\) cells, the reader
+must therefore exhaust one common side.
+
+\begin{theorem}[Conversion at arbitrary cuts]\label{transfer:price}
+For the full pairs of labels,
+\[
+                  \cost{P_C}{P_B}=\cost{P_B}{P_C}=\delta.
+\]
+Single records also cost \(\delta\) in either direction if \(\ell=0\).
+For \(\ell>0\), compare the partitions of the array into symbol
+classes given by the two Latin squares. Then
+\[
+  \cost{h'}{h}=\cost{h}{h'}=
+  \begin{cases}
+    \delta & \text{if the partitions agree at every setting of \(U\cup V\)},\\
+    \delta+\ell & \text{if they differ at some setting}.
+  \end{cases}
+\]
+At the same cut, distinct record classes cost \(\ell\) to convert.
+\end{theorem}
+
+\begin{proof}
+The reader must inspect every changed slot on every input. Skipping one would allow
+the change in Figure~\ref{fig:record-slots} to alter the target
+without affecting the source or any reply. The reader would follow
+the same path and return the same value. These \(\delta\) reads
+suffice for the full pairs by passing from \(P_B\) to \((r,s)\)
+and then to \(P_C\).
+
+If exactly one common side is empty, each record is bijective in the
+surviving label by Theorem~\ref{cuts:exact}. If both are empty, we
+have read the whole input.
+
+For \(\ell>0\), agreement of the partitions lets us rename the
+source symbol by a permutation that may depend on the letters just
+read. Even if the partitions differ, reading the smaller common side
+as well gives one of \(r,s\). The source square gives the other, so
+we can evaluate the target.
+
+To see why the extra reads are necessary, fix a setting of
+\(U\cup V\) where the partitions differ.
+Since both have \(K\) classes, neither refines the other. Two cells
+therefore have the same source symbol and different target symbols.
+On any input realizing the first cell at this setting, the reader
+must exhaust \(I\) or \(J\). Indeed, if it left \(i\in I\) and
+\(j\in J\) unread, reversibility would let us realize the second
+cell by changing \(x_i\) and \(y_j\) alone. The source symbol and
+every reply would stay fixed, forcing the same answer on both inputs.
+This path also reads every changed slot, so it costs at least
+\(\delta+\ell\).
+The argument works in either direction. For \(B=C\) there are no
+changed slots, so agreement means precisely equality up to a fixed
+renaming.
+\end{proof}

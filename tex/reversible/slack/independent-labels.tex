@@ -1,0 +1,96 @@
+\section{Independent answers at one split}\label{sec:independent-labels}
+
+On a fixed product \(A|B\) give the first reader \(A\)
+and the second \(B\) in full. Allow respectively \(r,t\)
+further probes across the split. One arbitrary \(K\)-symbol
+must serve both. In conversions neither side is free.
+
+\begin{theorem}[Separate permutation tests]\label{slack:laws}
+Write \(A=(a,u),B=(v,b)\) in independent letters. Let
+\(F(a,v),G(u,b)\) be uniform on each single \(v\)-line
+and each single \(u\)-line respectively. Suppose
+\(|A|>4t, |B|>4r\). Feasibility implies that permutations
+\(\beta_{a,v},\alpha_{u,b}\) exist with
+\[
+ J=\beta_{a,v}(F),\quad I=\alpha_{u,b}(G),\qquad
+ \deg_v\beta,\deg_b I\le r,\quad\deg_u\alpha,\deg_a J\le t,
+\]
+where degrees test each output indicator. For any such
+choice every feasible record is \(M_z(I,J)\), a Latin
+square depending on the word \(z\). Each specified entry
+costs at most \(4[3(r+t)]^3\) raw probes, independently of
+\(K\). Conversely every fixed Latin combination works with
+cross budgets \(8r^3,8t^3\).
+\end{theorem}
+\begin{proof}
+Prescribed predictions permute symbols pointwise. Two equal
+guesses could be made simultaneously correct by a free
+letter outside both paths, contradicting unique success.
+Write \(P_j,R_i\) for symbols predicting \(j,i\) respectively.
+Their indicators have degrees at most \(r,t\) on \(B,A\).
+Freeze \(a,b\). On \(G=i,F=j\) they agree. Restriction
+to a fiber of length \(m\) is injective on degrees \(d<m/2\)
+since the mean square is unchanged, each term missing a
+letter. On the product of fibers the common indicator for
+symbol \(c\) lies in the tensor product of the two restricted
+degree spaces, by extending bases on each fiber. Lift it
+uniquely to bidegree \((t,r)\), obtaining \(W_{ijc}\).
+It equals \([P_j=c]\) whenever \(G=i\), and \([R_i=c]\)
+whenever \(F=j\), with the opposite variable unrestricted.
+Its square minus itself vanishes by injectivity at degree
+\(2t\) on the first fiber. Likewise line sums equal one
+by extension from the two fibers. Thus \(W\) describes
+a Latin square \(\Lambda_z\). Freeze \(u,b,i\) and take
+its row for \(\beta\). At \(j=F\) the value is \(R_i\).
+This gives the first test, and columns give the other.
+
+Now use any passing permutations. Project \([R_i=c][J=j']\)
+onto \(v\)-degree at most \(2r\). Its \(A\)-degree remains
+at most \(2t\). In the expansion
+\[
+ \sum_j [F=j] W_{ijc}[\beta(j)=j']
+\]
+the projection replaces \([F=j]\) by \(1/K\), by testing
+against degree \(2r\) and using \(4r<|B|\).
+Multiply by \(K[\alpha(i)=i']\) and sum over \(i\).
+This gives \([\Lambda_z(\alpha^{-1}(i'),\beta^{-1}(j'))=c]\)
+of \(A\)-degree at most \(3t\). Reversal gives \(B\)-degree
+at most \(3r\). Apply Lemma~\ref{path:sections}. Conversely
+given \(A\) compute \(I\), invert the fixed square to get
+\(J\), then compute \(\beta^{-1}(J)\), two degree-\(r\)
+tasks on \(B\). Reverse for the other answer.
+\end{proof}
+
+\begin{corollary}[Universal information at exact cuts]\label{slack:universal}
+At an interior cut of Theorem~\ref{cuts:exact} the pair
+\(P_B\) gives every specified record with cross budgets
+\(R,R\) in \(O_K(R^3)\) raw probes, zero at zero.
+For \(K\ge3\) choose \(c=2\) for odd \(K\), \(3\) otherwise.
+There are \(c\) exact records such that any label \(L_B\)
+giving each at cost \(t_B\) gives the pair at cost \(ct_B\).
+If both sides exceed \(cK^2t_B\), it needs \(K^2\) values
+at least. At equality in size, two such labels at cuts
+\(B,C\) satisfying the respective bounds obey
+\[
+ d'-c(K^2t_B+t_C)\le t_{L_C}(L_B)\le d'+c(t_B+K^2t_C).
+\]
+\end{corollary}
+\begin{proof}
+Take the exact partial names in Theorem~\ref{slack:laws}.
+For a side of length at most \(4R\) read it and compute
+the corresponding answer from the pair. Run all prescribed
+predictions for the unique success if the opposite side
+exceeds \(R\), otherwise read everything.
+
+Take sum and difference in cyclic names, adding for even
+\(K\) the sum after cycling only the upper half of the
+first alphabet. This breaks the only possible ambiguity,
+simultaneous translation by \(K/2\). Run all decoders for
+all at most \(K^2\) proposed names. Two free letters realize
+all pairs, so the dictionary must be bijective. Its inversion
+costs \(cK^2t_B\). Compose with Theorem~\ref{transfer:price}.
+For \(K=2\) every exact Latin record gives the same partition.
+When \(D\ne0\) in Theorem~\ref{transfer:fixed}, even the
+entire fast family needs at least the shorter length minus
+\(ct_B\) to give \(L_B\).
+\end{proof}

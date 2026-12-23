@@ -1,0 +1,61 @@
+\section{Moments on the cube}\label{later:laws}
+
+Let \(B=\{-1,1\}^n\). For \(r\ge0\), let \(V_r\) denote the space of
+functions on \(B\) represented by polynomials of degree at most \(r\).
+The moments through degree \(r\) of a law on \(B\) are its expectations
+on \(V_r\). Equivalently one may give all marginal laws on at most
+\(r\) coordinates, by expanding the indicators of their atoms.
+
+\begin{theorem}\label{later:moments}
+Let \(\mu\) have support \(S\subseteq B\). Its moments through degree
+\(r\) determine \(\mu\) among all laws on \(B\) if and only if
+\begin{enumerate}
+\item the restriction \(V_r\to\mathbb R^S\) is onto, and
+\item some \(p\in V_r\) vanishes on \(S\) and is strictly positive on
+\(B\setminus S\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A law with the same moments has zero expectation of \(p\), hence is
+supported on \(S\). Surjectivity then determines its masses.
+
+Conversely, let \(v(x)\) list the square-free monomials of degree at
+most \(r\) at \(x\), including \(1\). A dependence among the \(v(s)\)
+for \(s\in S\) would give a nonzero signed perturbation of \(\mu\)
+on \(S\) preserving the moments. Small multiples preserve positivity,
+so these vectors are independent.
+
+Project the remaining vectors orthogonally off their span. If zero
+lies in the convex hull of the projections, some probability law on
+\(B\setminus S\) has moment vector \(\sum_{s\in S} b_s v(s)\), with
+\(\sum b_s=1\). Subtracting \(\epsilon b_s\) at each \(s\) and adding
+\(\epsilon\) times that law contradicts uniqueness for small
+\(\epsilon>0\). Otherwise the closest point of the convex hull to
+zero has strictly positive inner product with every projected vector.
+Its inner product with \(v(x)\) gives the required polynomial.
+When \(S=B\) take \(p=0\).
+\end{proof}
+
+\begin{corollary}\label{later:degree}
+If \(d\) is the least degree for which restriction onto
+\(\mathbb R^S\) is surjective, the least determining degree \(r\)
+satisfies
+\[
+ d\le r\le \min\{2d+1,n\}.
+\]
+\end{corollary}
+\begin{proof}
+For each square-free monomial \(M\) of degree at most \(d\) and each
+coordinate \(x_i\), choose \(P\in V_d\) agreeing with \(x_iM\) on
+\(S\). Sum the squares
+\[
+ (x_iM-P)^2=1-2x_iMP+P^2
+\]
+and add the squares of a basis of the kernel of restriction on
+\(V_d\). The result belongs to \(V_{2d+1}\). At any zero, successive
+multiplication and substitution reduce every monomial to a member of
+\(V_d\) agreeing with it both there and on \(S\). A singleton
+indicator outside \(S\) therefore vanishes at every zero, since its
+reduction belongs to the kernel. Apply Theorem~\ref{later:moments}
+and use \(V_n=\mathbb R^B\).
+\end{proof}

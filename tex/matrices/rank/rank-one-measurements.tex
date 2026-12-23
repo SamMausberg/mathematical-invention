@@ -1,0 +1,372 @@
+\section{Linear measurements of rank-one matrices}\label{sec:quaternions}
+
+Let \(V=\mathbb R^n\), \(n=4m\), \(m\ge1\). A linear map on
+real \(n\times3\) matrices gives the record
+\[
+ T_x y=(aT_0+bT_1+cT_2)y
+ \qquad\text{on } X=yx^t,\quad x=(a,b,c).
+\]
+Here \(T_i\) are the coordinate slices. All measurements are simultaneous and signed.
+Assume throughout that equal records imply equal energies
+\(\|X\|_F^2=|x|^2|y|^2\). No regularity is required of the decoder.
+
+A quaternionic structure on a subspace \(U\subseteq V\) consists of skew operators
+\(I,J\) on \(U\) with \(I^2=J^2=-1\), \(IJ=-JI\).
+Write \(\mathcal Q=\operatorname{span}(1,I,J,IJ)\).
+For \(w\ne0\) the four images of \(w\) are orthogonal of equal length.
+The orbit of \(w\) under the unit quaternions is the sphere of radius
+\(|w|\) in the line \(\mathcal Q w\). The orbit of zero is \(\{0\}\).
+Lines and their orthogonal complements are invariant, so
+\(4\mid\dim U\). Write \(P_U\) for orthogonal projection.
+
+\begin{theorem}[Linear extraction]\label{quaternions:extraction}
+The minimum number of measurements is \(n\).
+From any successful \(n+s\) measurements one can choose \(U\), a quaternionic
+structure on \(U\), and a linear map \(P\) from the record space to \(U\)
+such that
+\[
+ \operatorname{codim}_V U\le8s,\qquad
+ PT_x y=(a+bI+cJ)P_Uy\qquad(x\in\mathbb R^3,\ y\in V).
+\]
+One may take \(U=V\) for \(s\le1\). If \(|T_xy|=|x||y|\), the general
+bound improves to \(3s\). In each case the record gives the orbit of
+\(|x|P_Uy\), hence \(\|P_LX\|_F^2\) for every quaternionic line \(L\) in \(U\).
+\end{theorem}
+\begin{proof}
+Comparison with zero makes each nonzero slice injective.
+Left multiplication by \(i,j\) on \(\mathbb H^m\) gives the stated
+formula with \(P=1\), \(U=V\), attaining \(n\) by taking squared length.
+The orbit assertion follows since \(a+bI+cJ\) scales lengths by
+\(|x|\) and commutes with line projections.
+
+Use linear record coordinates in \(V\oplus F\), \(\dim F=s\), with
+\[
+ T_0=(1,0),\quad T_1=(A,B),\quad T_2=(C,D),\qquad
+ (A_t,B_t)=b(A,B)+c(C,D),\quad t=(b,c).
+\]
+On \(D_t=\ker B_t\), compare \(T_xy\) with \(T_0(a+A_t)y\)
+for every \(a\). This gives
+\[
+ |A_ty|=|t||y|,\qquad \langle A_ty,y\rangle=0.
+\]
+Thus \(A_t\) is skew in pairings on \(D_t\).
+If also \(A_ty\in D_t\), then \(A_t^2y=-|t|^2y\) by its norm
+and pairing with \(y\).
+
+Put \(K=\ker B\cap\ker D\), \(r=\operatorname{codim}K\).
+Whenever \(y,Ay,Cy\in K\), the two axes and their sum give
+\(A^2y=C^2y=-y\) and \(CAy=-ACy\).
+Hence
+\[
+ U_0=\{y:y,Ay,Cy,ACy\in K\}
+\]
+is invariant under \(A,C\). Indeed \(Ay,Cy\) and their first images
+lie in \(K\), so \(ACAy=Cy\) and \(ACCy=-Ay\).
+The restrictions give \(I,J\) on \(U_0\), of codimension at most \(4r\).
+
+Write \(Q=P_{U_0}\). Skew pairing on the kernels gives linear maps
+\(h_1,h_2\) on the respective images of \(B,D\) with
+\[
+ QA-IQ=h_1B,\qquad QC-JQ=h_2D.
+\]
+Pairing against \(U_0\) on \(D_t\) gives
+\(bh_1(By)+ch_2(Dy)=0\) whenever \(bBy+cDy=0\).
+Thus \(h_1-h_2\) vanishes on all \(f\) with
+\((f,f)\in S=\operatorname{im}(B,D)\subset F^2\).
+These \(f\) have codimension at most \(2s-r\) in \(F\).
+In \(U_0\) take \(U\) perpendicular to the quaternionic span of
+the discrepancy image on \(\operatorname{im}B\cap\operatorname{im}D\).
+This costs at most \(4(2s-r)\) more dimensions.
+The projected maps agree on the intersection and extend to one
+linear \(h:F\to U\). Take \(P(v,f)=P_Uv-h(f)\).
+
+If \(B,D\) are onto and \(S\) has codimension at most one, no further
+dimensions are lost. In the hyperplane case write its equation
+\(\ell(f)+k(g)=0\) with both forms nonzero.
+Testing \((f,\lambda f)\) for \(\lambda\ne0\) gives agreement on
+every \(\ker(\ell+\lambda k)\), which together span \(F\).
+This argument works for any invariant subspace of \(K\) in place of
+\(U_0\). It splits off that subspace, since its records lie in
+\(T_0U\) and those of \(U^\perp\) lie in \(\ker P\).
+
+For \(s=1\), an isometry from a hyperplane to \(V\) that is skew in pairings
+extends uniquely to a skew orthogonal operator. Its compression to
+the odd-dimensional hyperplane kills a unit vector, which maps to a
+unit normal. Send this normal to the negative of the vector.
+The remaining orthogonal complement is preserved, and skewness
+determines the extension uniquely.
+Thus \(A=I+pB,\ C=J+qD\) for skew orthogonal \(I,J\).
+For independent rows \(B,D\), skew pairing on
+\(\ker(B+\lambda D)\) gives
+\(\langle p-q,y\rangle Dy=0\) there for every \(\lambda\ne0\).
+Since \(D\) is nonzero there, \(p-q\) is normal to distinct
+hyperplanes, hence zero. For dependent rows rotate the transverse
+axes first to make one row zero and use one common correction.
+After subtraction each \(bI+cJ\) is skew and agrees on \(D_t\)
+with \(A_t\). Uniqueness after scaling gives
+\((bI+cJ)^2=-|t|^2\), also immediate for \(D_t=V\).
+Rotating back preserves these identities.
+
+Finally in the norm-preserving case choose orthogonal record
+coordinates. Then \(A_t\) is skew everywhere and
+\(B_t^tB_t=|t|^2+A_t^2\), so \(A_t\) preserves \(D_t\).
+Expanding \(B_tA_ty=0\) on \(K\) gives
+\(BAy=DCy=0\), \(DAy=-BCy\).
+Impose \(DAy=0\) on \(K\). Then \(Ay,Cy\in K\) and
+\(ACy=-CAy\in K\) by the two kernel invariances.
+Thus \(U_0\) costs at most \(3s\) and global skewness gives \(h=0\).
+\end{proof}
+
+\begin{proposition}[Information at minimum width]\label{quaternions:minimum}
+Use \(n\) measurements calibrated by \(T_0=1\), so \(I=T_1,\ J=T_2\). The functions of
+\(|x|y\) determined by the record are exactly the functions of its
+quaternionic orbit. A function of \(X\) determined separately by
+every minimum design is a function of energy alone.
+\end{proposition}
+\begin{proof}
+Write \(E=\operatorname{span}(1,I,J)\). For every unit quaternion
+\(q\), take a unit \(p\in E\cap E q^{-1}\) by dimension.
+Then \(pq\in E\), so \(y,qy\) give identical records at unit
+short factors corresponding to \(pq,p\).
+Conversely the record belongs to the orbit.
+
+Every matrix in the domain has the record of one on the reference
+slice. For two reference vectors \(y,y'\) of equal positive length
+choose \(w\) of that length perpendicular to both.
+Choose one structure with \(Iw=y\) and another with \(I'w=y'\)
+by completing orthonormal frames. Both reference inputs are linked
+by equal records to the same matrix on the second slice with vector
+\(w\). The zero case is immediate.
+\end{proof}
+
+\begin{proposition}[Complex products]\label{quaternions:products}
+Let \(1\le k\le m\) and \(V=G\oplus\mathbb C^k\oplus\mathbb C^k\)
+orthogonally. Take a quaternionic structure on \(G\).
+For \(d=a+ic\) the \(n+2k\) real measurements
+\[
+ T_x(g,u,v)=\big((a+bI+cJ)g,\ du,\ bu+dv,\ bv\big)
+\]
+determine energy but admit no quadratic energy decoder.
+If \(\dim G\ge4\), the largest dimension of a fixed quaternionic
+subspace \(U\subseteq V\) for which the record determines the orbit
+of \(|x|P_Uy\) is \(\dim G=n-4k\), allowing any structure on \(U\).
+\end{proposition}
+\begin{proof}
+For each coordinate triple \((p,q,r)=(du,bu+dv,bv)\) the energy is
+\[
+ |p|^2+|r|^2+\tfrac12(|q|^2+|q^2-4pr|)
+       =(|d|^2+b^2)(|u|^2+|v|^2),
+\]
+since the discriminant is \((bu-dv)^2\).
+Sum and add the squared length on \(G\).
+Restrict to one product block. A symmetric decoder matrix \(H\) would satisfy
+\(T_0^tHT_0=1\). Since \(T_2=T_0R\) for \(R(u,v)=(iu,iv)\),
+the mixed coefficients force \(A=T_0^tHT_1\) skew and \(AR=-RA\).
+But \(A(u,0)=(0,u)\) by \(T_1(u,0)=T_0(0,u)\).
+
+Suppose \(\dim U>\dim G\ge4\), and put \(Q=P_U\).
+If a linear map on a subspace sends each \(z\) into \(\mathcal Q z\),
+it acts by one fixed quaternion provided the subspace meets two
+distinct lines nontrivially. Indeed comparing \(z,w,z+w\) on distinct
+lines forces equal multipliers by quaternionic independence.
+A third vector handles coincident lines.
+
+On \(D_*=\{(g,u,0)\}\) we have \(T_xy=T_0M_xy\) with
+\[
+ M_x(g,u,0)=((a+bI+cJ)g,du,bu).
+\]
+Thus \(QM_xy\in\mathcal Q Qy\) and \(|QM_xy|=|x||Qy|\).
+The map \(QM_x\) factors through \(Q|_{D_*}\), whose image cannot lie in one
+line since the images \(M_xD_*\) span \(V\) and \(\dim U\ge8\).
+Hence \(QM_xy=(a+bI'+cJ')Qy\) for quaternion scalars
+\(I',J'\) which are perpendicular imaginary units by the norm identity.
+For the third slice compare with the reference at \((Jg,iu,iv)\)
+on all of \(V\). The same argument gives one multiplier on \(U\),
+necessarily \(J'\) by agreement on \(QD_*\).
+Applying the second and third moves in either order to \((0,u,0)\)
+gives \((0,0,iu)\). Since \(I',J'\) anticommute,
+\(Q(0,u,0)=0\), then \(Q(0,0,u)=0\).
+Thus \(U\subseteq G\), a contradiction. Taking \(U=G\) works.
+\end{proof}
+
+\begin{theorem}[Two extra measurements]\label{quaternions:classification}
+At width \(n+2\), exactly one of the following holds.
+\begin{enumerate}
+\item Linear postprocessing gives the formula of
+Theorem~\ref{quaternions:extraction} on \(V\).
+\item Up to orthogonal coordinates on each input factor and invertible
+linear record coordinates, the design is that of
+Proposition~\ref{quaternions:products} with \(k=1\).
+\end{enumerate}
+The first case is equivalent to solvability in a real symmetric
+matrix \(H\) of
+\[
+ T_i^tHT_i=1,\qquad T_i^tHT_j+T_j^tHT_i=0
+ \quad(0\le i,j\le2,\ i\ne j).
+\]
+For \(n\ge8\) it is also equivalent to recovery of the orbit of \(|x|y\)
+for some fixed structure. For \(n=4\) that orbit requires only length.
+\end{theorem}
+\begin{proof}
+Use the coordinates of Theorem~\ref{quaternions:extraction}.
+We may assume the records span the output, by the smaller widths
+already treated. Rotating short axes is harmless since any square
+solution can be recalibrated on the original reference slice.
+If all \(B_t\) have rank at most one, then \(B=f\ell,D=g\ell\)
+for independent \(f,g\in F\) and a common functional \(\ell\).
+Indeed two independent images and independent functionals would give
+a rank-two sum. The hyperplane extension argument now removes both
+corrections by a single map on \(F\), prescribed freely on \(f,g\).
+
+\emph{Noninvariant kernel.}
+Suppose some orthonormal pair of short directions, used as the first
+two axes, gives \(\operatorname{rank} B=2\) and
+\(A D_*\not\subseteq D_*\), where \(D_*=\ker B\).
+Then \(E=D_*\cap AD_*\) is invariant under \(A\) since
+\(w,Aw\in D_*\) gives \(A^2w=-w\).
+Its dimension is even, at least \(n-4\)
+and less than \(n-2\), hence \(n-4\).
+Put \(L=D_*\ominus E\). We have \(V=E\perp(L\oplus AL)\).
+Extend \(A|_{D_*}\) to \(J\) by \(JAv=-v\) on \(v\in L\).
+This is orthogonal by skew pairing on \(D_*\), even if \(L,AL\)
+are not perpendicular. Subtract a linear function of the residual
+to replace \(A\) by \(J\), and identify \(F\) with \(L\) via \(BJ|_L\).
+Thus for \(y=e+u+Jv\) the first slices are \((y,0),(Jy,v)\).
+
+For \(p^2+q^2=1\) put
+\[
+ R(e+u+Jv,w)=q^2u-pqv+w.
+\]
+Then \(\ker R=\operatorname{im}(pT_0+qT_1)\) by substitution and
+dimension, and \(R(-qT_0+pT_1)y=-qu+pv\).
+Energy on \(\ker R\) is squared length of the first component.
+Hence
+\[
+ |(a+bJ+cC)y|^2-|x|^2|y|^2=c(aM+bN+cP_*)(y)
+\]
+vanishes on \(\ker RT_x\), with \(M,N,P_*\) quadratic forms.
+At \(c=0\), for \((a,b)\) independent of \((p,q)\), this kernel
+is \(pv=qu\) and \(RT_x\) is onto. Kernels vary continuously
+at full rank by solving in a nonsingular minor.
+Divide by \(c\) and pass to zero. Varying \((a,b)\) shows that
+\(M,N\) vanish whenever \(u,v\) are dependent. Thus both are
+multiples of \(\Delta=\det[u\ v]\) on \(L\), since testing
+\(u=0,v=0,u=v\) separately leaves an alternating cross term.
+Choose nonzero \((a,b)\) annihilating \(aM+bN\) identically
+and repeat after division by \(c^2\), using continuity for the
+one parallel direction. Thus \(P_*\) is also a multiple of \(\Delta\).
+
+If the error vanishes identically, the first component suffices.
+Otherwise \(\Delta=0\) on \(\ker RT_x\) wherever \(RT_x\) is onto,
+by continuity from the dense set with nonzero scalar coefficient.
+Set \(h=pu+qv,\ k=-qu+pv\), and write \(RT_2y=Ze+Hh+Kk\).
+For all small nonzero \(t\), applying this conclusion at
+\(x=(-q,p,t)\) shows that
+\[
+ k=-t(1+tK)^{-1}(Ze+Hh)
+\]
+is parallel to each nonzero \(h\). Varying \(e,h\) forces \(Z=0\)
+and \((1+tK)^{-1}H\) scalar. Taking \(t\to0\) gives \(H\) scalar.
+If \(H\ne0\), then \(K\) is also scalar.
+
+Thus \(T_2E\subseteq\bigcap_{p,q}\ker R=T_0E\), with equality by injectivity.
+The first component gives a square solution on \(E\), and
+\(C(E^\perp)\perp E\) by polarizing \(P_*\) against \(E\).
+If \(H\ne0\) anywhere, it is nonzero on an open arc. Then both blocks of \(RT_2\) on \(u,v\)
+are scalar there. Independence of \(q^2,-pq,1\) on the arc implies
+that every block of \(T_2\) on these coordinates is scalar.
+Then \(Cu\in\operatorname{span}(u,Ju)\) for \(0\ne u\in L\),
+but \(M,N,P_*\) vanish there, giving \(Cu\perp u,Ju\) and \(|Cu|=|u|\).
+Thus \(H=0\) throughout.
+
+Substitute \(u=ph,v=qh\) in \(RT_2y=0\). Comparing the four
+cubic coefficients after homogenizing gives
+\[
+ T_2(u+Jv)=\big(F_1u-F_2v+J(F_2u+F_1v),\ F_2v\big)
+\]
+for operators \(F_1,F_2\) on \(L\).
+Identify \(L\) with \(\mathbb C\). Skew pairing gives
+\(\langle u,Jv\rangle=\kappa\langle u,iv\rangle\), \(|\kappa|<1\)
+by directness. Vanishing of \(M,N\) on \(L\) says
+\(F_1+\kappa i F_2,\ F_2-\kappa i F_1\) are skew, hence real
+multiples of \(i\). Solving makes \(F_1,F_2\) complex scalars \(f,g\).
+Adding the residual to the first \(L\)-coordinate now gives
+the coefficients of
+\[
+ ((a+cf)+(b+cg)z)(u+vz).
+\]
+Equip both factors with the Hermitian norm whose square is
+\(|u|^2+|v|^2+2\kappa\langle u,iv\rangle\). The
+error at \((u,v)=(1,0)\) vanishes, so \(x\mapsto(a+cf,b+cg)\)
+is isometric for this norm. A complex isometry to standard
+\(\mathbb C^2\) can send the real unit normal of its image to
+\((0,i)\). Apply it to both factors and its symmetric square to
+the coefficients. The image hyperplane is now \(\mathbb C\times\mathbb R\).
+An orthogonal change of short axes and recalibration on \(E\)
+give the second case.
+
+\emph{Invariant kernels.}
+Otherwise choose both transverse axes of rank two, possible since a
+nonzero minor vanishes in only finitely many projective directions.
+Now \(A_tD_t\subseteq D_t\) for every rank-two direction.
+On \(K=\ker B\cap\ker D\), both \(B_tA_t=0\) and
+\(A_t^2=-|t|^2\) hold for all \(t\) by polynomial identity.
+If \(r=\operatorname{codim}K=2\), this makes \(K\) quaternionic,
+impossible by dimension.
+
+For \(r=4\) the argument for the \(3s\) bound gives an invariant
+space in \(K\) of dimension at least \(n-6\), hence all of \(K\)
+by divisibility. Split it off as above. On the remaining four-space
+use coordinates \((By,Dy)\in F^2\).
+For \(t\ne0\) invariance gives
+\[
+ A_t(-cz,bz)=(-cL_tz,bL_tz),\qquad L_t^2=-|t|^2.
+\]
+The two components are quadratic in \(b,c\) and divisible by \(c,b\)
+respectively. Their quotients up to sign agree, so \(L_t\) is linear
+in \(t\). Its coefficients are anticommuting complex structures
+on a real plane, impossible since in coordinates for one the other
+is \(z\mapsto d\bar z\), with nonnegative square.
+
+For \(r=3\), \(P_{K^\perp}A_t|_K\) has rank at most one by minors,
+since generically \(A_tK\subseteq D_t\) and \(\dim(D_t/K)=1\).
+On either axis the skew compression to the odd space \(K\) kills
+a unit vector, which therefore maps isometrically into \(K^\perp\).
+The two image lines are distinct since the two kernels \(D_t\)
+are distinct. Thus the rank-one maps have a common kernel \(E\)
+in \(K\). A unit \(u\in K\ominus E\) must be the killed vector
+up to sign on each axis, since the projections are contractions
+attaining norm one. Hence \(Au=\ell_1,Cu=\ell_2\) are orthonormal
+in \(K^\perp\) by the norm formula for all \(t\).
+Skew pairing makes \(E\) invariant. Split it off using
+\(\operatorname{codim}_{F^2} S=1\).
+
+On the remaining four-space complete \(u,-\ell_1,-\ell_2\) to
+an orthonormal basis and write coordinates \((v,\tau)\).
+For \(h=T_0u\) the record is
+\[
+ (x\cdot v)h+L(x\times v)+\tau Mx
+\]
+with linear \(L,M\). Indeed at \(v=x,\tau=0\) it equals
+\(|x|^2h\) by the two identities on \(K\), leaving an alternating
+bilinear term. The space \(Z=\operatorname{span}(h,\operatorname{im}L)\)
+has dimension four. Two cross terms give \(T_0\ell_i\) up to sign
+and the third has nonzero residual \(\pm B\ell_2\)
+since \(\ell_2\in\ker D\setminus K\).
+Thus \(M^{-1}Z\) contains a unit \(p\) since the output has dimension
+six. The \(p\)-slice maps onto \(Z\). Its induced squared norm at
+\(\alpha h+Lz\) equals \(\alpha^2+|z|^2\), by comparing with
+\(\tau=0\), unit \(x\perp z\), \(v=\alpha x-x\times z\).
+Consequently \(Mp\) is a unit perpendicular to \(h,L(p^\perp)\),
+hence \(\epsilon Lp\) for a sign \(\epsilon\).
+Linearity forces the same sign throughout \(M^{-1}Z\).
+We may therefore send \(\alpha h+Lz\) to \((\alpha,z)\) and
+\(Mx\) to \((0,\epsilon x)\) by one linear map. Its output has
+squared length \((x\cdot v)^2+|x\times v+\epsilon\tau x|^2
+=|x|^2(|v|^2+\tau^2)\), giving the first case.
+
+The equations for \(H\) express quadratic decoding by coefficient
+comparison. Linear extraction supplies such a decoder, while
+Proposition~\ref{quaternions:products} excludes it in the second
+case and gives the claimed orbit distinction.
+\end{proof}

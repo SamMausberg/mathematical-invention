@@ -1,0 +1,119 @@
+\section{Which searches add}\label{sec:background}
+
+Use \S\S\ref{sec:joint}--\ref{sec:minimum} on trees
+with fixed total commutative questions, finite joint
+monoid \(M\), primary map \(\pi\), fixed alphabets
+and blank padding. Letters generate \(M\), possibly
+with duplicate names. Take \(h\ge2\) allowing all
+representatives. Within a middle subtree every wire
+determines its primary class. We can read the entire
+sum there at cost \(O(t+1)\). Simulate all questions
+with each representative outside, including evaluation
+of the primary output from the subtree exit and fixed
+data. For large \(n\) width below \(|P|\) is impossible.
+Below \(|M|\) predetermined probes cost order \(n\)
+by the marked cuts of Theorem~\ref{read:joint}.
+
+For a preceding sum \(m\), write \(I_m=m+M\) and
+\[
+ f_m(x)=\begin{cases}m+x&I_{m+x}=I_m,\\
+                       \bot&\text{otherwise}.\end{cases}
+\]
+Call a successful addition live. Write \(G=(f_m)_m\).
+
+\begin{lemma}[\leanref{Reading/Exponents/StableFibers}{41}{Stable information}]\label{price:stable}
+Each \(f_m\) maps additively to a group with absorbing
+failure. The tests at equal ideals differ by renaming.
+\(G\) and \(\sigma\) of \S\ref{sec:minimum} have identical
+fibers. Thus the width of \((\pi,G)\) is exactly \(U\).
+\end{lemma}
+\begin{proof}
+Live additions have a return to \(m\). Use
+\((m+x)\circ(m+y)=m+x+y\), well defined by substitution,
+with inverses given by returns. Failure persists.
+Mutual translations of equal ideals preserve liveness
+and translate the answers back and forth.
+Now \(x\) is live at \(m\) exactly when \(m+e_x=m\).
+Indeed iterate its return, absorbing the idempotent,
+and conversely add \((\omega-1)x\).
+Hence \(\sigma x\) determines all tests since it
+determines \(e_x\) and gives \(m+\sigma x=m+x\)
+when live. Conversely the test at \(e_x\) yields
+\(e_x+x=e_x+y\) for equal test lists. Reverse and
+apply the stable equality criterion.
+\end{proof}
+
+\begin{lemma}[Conditional costs]\label{price:add}
+At fixed exits of independent regions, costs of
+computing live group values including failure add
+when their product is required and each region has
+a live possibility. The same holds for an OR when
+absence is possible throughout. Costs here are minimum
+worst probes given the exits.
+\end{lemma}
+\begin{proof}
+Charge only live inputs, respectively absence, requiring
+correctness throughout. The optimum is unchanged.
+After the charged bound any undecided branch has just
+one possible uncharged answer. At a partial transcript
+with a charged completion use the minimum remaining
+charged depth. Unless the answer is determined, any
+chosen probe has a reply retaining a charged completion
+and decreasing this depth by at most one, by the first
+probe recurrence. Reply independently in each region.
+Until all depths vanish, simultaneous charged choices
+and a change of answer in one region are possible.
+Cancellation or absorption detects that change.
+External observations see only fixed exits. Conversely
+read the regions separately.
+\end{proof}
+
+Let \(B(v)\) be the maximum over \(m\) of the minimum
+cost to read \(f_m\) of a subtree sum, charging also
+for its exit if read. This increases weakly upwards
+by blanking the rest and simulating any exterior probe
+from the exit. Use base two logs and put
+\[
+ \Delta=\min(n,1+d-\lceil\log n\rceil),\qquad
+ Q=n\log(2+\Delta)/\Delta
+\]
+at allowed preparation depth \(d\ge\lceil\log n\rceil\).
+
+\begin{theorem}[Depth charge]\label{price:depth}
+For \(W<U\), on every antichain of vertices of sizes
+\(m_v\ge h\) in the middle subtree,
+\[
+             \sum_v\log m_v\lesssim\sum_v B(v)\lesssim t .
+\]
+In particular \(t=\Omega(Q)\).
+\end{theorem}
+\begin{proof}
+Let \(b_v\) maximize conditional cost over tests and
+attainable exits. By Lemma~\ref{price:stable} there is
+a collision, so \(1\le b_v\le B(v)\le 1+b_v\).
+Mark all possible probes in optimal conditional trees
+for all exits and tests and the exit itself, at most
+\(\exp(O(b_v))\) marks. No remaining piece can own
+\(h\) slots. With the rest blank, all joint sums there
+would be distinguished up to \((\pi,G)\) at its exit
+by the marks. Thus \(\log m_v=O(b_v)\).
+Group by maximizing test, fix those exits and blank
+all else. Each nonconstant test has a live input.
+Apply Lemma~\ref{price:add} to the joint reader in
+each group.
+
+Cap actual depth at \(n-1\). Retain sizes at least
+\(s=\max(h,\lceil\sqrt\Delta\rceil)\). The \(A\)
+terminals number \(O(t/\log(2+\Delta))\). Discarded
+subtrees of size at least \(h\) cost \(O(ts)\) leaves
+by the antichain bound. Smaller ones cost \(O(1)\)
+per retained vertex. With \(A>0\) these vertices number
+at most \(O(A(1+d-\log A))\) by summing
+\(\min(A,2^i)\) at level \(i\), using capped depth.
+Put \(x=n\log(2+\Delta)/t\). Substitute \(A\le C n/x\)
+for large \(x\) using the increasing bound
+\(A(2+d-\log A)\). Thus
+\(x=O(s\log(2+\Delta)+\Delta+\log x)=O(\Delta+\log x)\),
+also if \(A=0\) by the discarded count. This proves
+the claim.
+\end{proof}

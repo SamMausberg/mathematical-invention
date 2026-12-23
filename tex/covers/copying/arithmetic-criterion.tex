@@ -1,0 +1,167 @@
+\section{When the arithmetic can replace the graph}\label{sec:cover-choice}
+
+On \(v\ge2\) vertices each slot gives an independent
+count in \(\{-1,0,1\}\) and an optional edge, with
+repetitions. Write \(t\) for total count, \(\pi\) for
+component partition and \(b=|\Pi_v|\). Fix \(P\ge5\),
+prime \(q>\max(100,P)\), \(a\) nearest to \(3q/7\), and
+\[
+ S=\{t:|t|\le P^2q,\ P\nmid t,\ \|at/q\|\ge1/4\},
+\]
+where the norm denotes distance to an integer. Require one
+for connected graphs at zero, zero for connected graphs at
+\(t\in S\setminus5\mathbb Z\) and zero for two components
+at \(t\in S\). Leave everything else free.
+
+\begin{lemma}[Four messages]\label{cover:four}
+One isolated cut with enough slots on both sides costs
+exactly four messages regardless of \(P,v\). No common
+outside assignment separates histories with equal counts.
+\end{lemma}
+\begin{proof}
+The signed differences \(1,3,4\) belong to \(S\) since
+\(2/7-2/q>1/4\). Also \(S\) hits every class modulo
+\(r<P\) and every nonzero class modulo \(P\).
+Choose the target class with a representative nonzero
+modulo \(P\), stepping by \(r\) if necessary. Step by
+\(\operatorname{lcm}(r,P)\) to meet the distance test,
+then reduce modulo \(q\operatorname{lcm}(r,P)\).
+Four half-open quarters for \(at/q\bmod1\) suffice since
+conflicting answers have count difference in \(S\).
+Connecting outside and shifting to zero forbids the three
+small differences. Among counts zero through six no
+three can coincide in color by the gap argument of
+Example~\ref{cover:recover}.
+\end{proof}
+
+\begin{theorem}[Coherent choice]\label{cover:choice}
+For \(n\ge C_{v,P,q}(s+1)\) the exact minimum is
+\(\min(P,5b)\). In Theorem~\ref{cover:tables} one
+operation suffices throughout any minimum circuit, even at
+equality. Only minimizing operations occur on the retained
+components, and each minimizer is realizable on every tree.
+The alternatives are
+\[
+                t\bmod P,\qquad (t\bmod5,\pi)
+\]
+with addition and, in the second case, join of partitions.
+A positive fraction of outputs have bijective labels.
+At retained gates with at least \(h=\max(P,v+5)\) own
+leaves on both sides the law holds on the full square.
+\end{theorem}
+\begin{proof}
+Test zero in the first quotient or zero and connectedness
+in the second. Conversely in a minimum letter cover of
+\(\mathbb Z\times\Pi_v\), unit count shift permutes the
+maximal sets. Each orbit of length \(r\) gives periodicity
+\(r\) and \(r\ge5\) by the three small differences after
+connecting. Two distinct partitions can be joined with
+one mark to give connected and two-block respectively,
+in some order. Bundle the blocks separating a pair together
+in the other partition into two sides keeping that pair apart.
+
+If \(r<P\), a set meeting two layers would admit this test.
+Shift the connected count to zero and move the other by
+multiples of \(r\) to hit \(S\). Thus each such orbit uses
+only one layer. An orbit of length \(P\) exhausts the cover,
+so every member meets every layer. The test now forces
+equal residues modulo \(P\) across layers, hence also within
+a layer by comparison with another one. Periodicity gives
+the first quotient. Otherwise each layer requires at least
+five members. Equality forces one orbit of five per layer,
+with only one residue per member since nonzero differences
+modulo five can be shifted to signed \(1,3,4\).
+This proves the classification. In Proposition~\ref{cover:window}
+take \(T=\max(P^2q,2h)\), \(j=K+v\). The two partitions
+of the summary space differ already on one edge.
+Apply Corollary~\ref{cover:prices} and
+Theorem~\ref{cover:tables}. Contracting maximal subtrees
+with fewer than \(h\) own leaves leaves at least
+\(k/(h-1)-1\) joins per tree of \(k\) own leaves.
+This gives the fraction after the bounded losses. Extra
+ancestors allow each bounded trial separately to be completed
+legally by connecting and cancelling.
+
+At \(P=5b\) suppose both types occurred. Use sufficiently
+many direct inputs in each component. In the count component
+compare connected and two-block marks at zero. In the
+product component compare no marks at zero and at
+\(d\in S\cap5\mathbb Z\), possible since \(P>5\).
+Leave everything else blank. Each component keeps its
+label, even if one feeds copies to the other. The answers
+must differ.
+\end{proof}
+
+\begin{corollary}[Unasked bits]\label{cover:unasked}
+In the product case on every input with one or two
+components the actual answer is
+\({\bf1}_{5\mid t,\ \pi\text{ connected}}\).
+For three or more components neither answer is forced.
+In the count case multiples of \(P\) always give one.
+For \(P\nmid t\) the answer is zero if
+\(5\nmid P\), \(5\nmid t\), or the graph is disconnected.
+If \(P\ge4v-2\), in particular at the tie, this is exact
+pointwise. On each remaining input either answer can occur
+with the count choice. A two-block input of count zero
+separates the tie alternatives.
+For three vertices and \(q=101\), at \(P=24,25,26\)
+the prices are \(24,25,25\). One edge at zero gives one,
+either bit, and zero respectively.
+
+On a minimum product tree a wire with at least \(v+5\)
+outside positions determines the product summary on all
+assignments. Thus the law holds up to every such parent.
+\end{corollary}
+\begin{proof}
+Preserve the residues on all direct groups and the exceptional
+positions. In a group of length \(l\ge m\) with modulus \(m\)
+the available counts form a step-\(m\) interval within
+\(m\) of both extremes. These intervals add without gaps
+on their grid. The \(O(s+1)\) groups and exceptions therefore
+allow any required bounded target in the total residue
+after increasing \(C\). For the product keep all marks.
+Use zero or an element of \(S\) of the required residue,
+including residue zero for two blocks since \(P>5\).
+For more blocks the product solver itself may assign either bit.
+
+For count alone connect freely to test zero. In a nonzero
+class modulo \(P\) one can hit \(S\) away from multiples
+of five if \(5\nmid t\) and \(5\mid P\), or if \(5\nmid P\)
+by simultaneously prescribing residue one modulo five and
+meeting the distance test modulo \(q\), since \(5Pq\le P^2q\).
+Otherwise for a disconnected graph the fixed marks alone
+are disconnected and can be completed to two blocks.
+
+In the remaining case \(5\mid P,\ 5\mid t,\ P\nmid t\)
+and the graph is connected. The ordinary count solver gives
+zero. Fix \(v-1\) slots witnessing a spanning tree of this
+input. In a separate subtree keep their exact subtotal and
+a flag testing that all these specified marks occur.
+At most \(2(2v-1)\) states suffice, and all other positions
+can be aggregated modulo \(P\). At the root also accept when
+the flag holds and \(5\mid t\). This never contradicts a
+required zero. The large subtree still uses only the count.
+Finally different product residues are separated by connecting
+and shifting outside, and different layers at equal residues
+by the two-block test at residue zero.
+\end{proof}
+
+\begin{corollary}[Flats]\label{cover:flats}
+For a fixed positive-rank finite matroid use optional
+element marks, spanning and rank one short. All preceding
+width and choice conclusions hold with \(b\) the number
+of flats, replacing \(v\) in size allowances by the ground
+set size plus one. For the two possible answers on the
+remaining inputs \(P\ge4\operatorname{rank}(M)+2\) suffices,
+where \(M\) here denotes the matroid.
+\end{corollary}
+\begin{proof}
+A basis resets all layers and supplies the fixed slots
+for the extra acceptance flag. Extend a basis of one flat
+together with an element of the other outside it to a basis.
+Deleting that element and closing gives the separating
+hyperplane. A deficit of at least two leaves both bits free
+in the product case. Nonspanning fixed marks can be completed
+to a hyperplane. Minimal positive supports at zero recover
+the bases even when the chosen operation discards the flats.
+\end{proof}

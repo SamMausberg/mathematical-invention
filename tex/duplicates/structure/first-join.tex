@@ -1,0 +1,214 @@
+\section{The first common gate}\label{sec:meet}
+
+\begin{lemma}[Sampling a cell]\label{tree:exposure}
+Shuffle \(p\) prescribed distinct letters and \(q+1-p\) independent
+uniform letters, \(0\le p\le q\). On any two disjoint nonempty
+blocks the probability of any prescribed pair of sums is
+\(O(q^{-2})\), uniformly in the subset and sizes.
+\end{lemma}
+\begin{proof}
+Condition on the positions of the prescribed letters. A block
+containing a free letter supplies a uniform sum independently.
+A block wholly prescribed occurs with probability at most \(p/(q+1)\).
+If it is a proper part of the prescription, either its sum or
+that of its complement fixes the last letter of the smaller part,
+at cost at most \(2/p\). If it exhausts the prescription, its
+positions have probability \(\binom{q+1}p^{-1}\le1/(q+1)\).
+This handles one wholly prescribed block.
+
+Two wholly prescribed blocks cost at most \((p/(q+1))^2\)
+in positions. If they leave a third nonempty part, all three
+sums are specified. Hide the largest part and one letter of each
+other part. Both letters are forced among at least \(p/3+2\)
+choices without replacement. If the two exhaust the prescription,
+use \(2/p\) for the split and
+\(p\binom{q+1}p=(q+1)\binom q{p-1}\ge q(q+1)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tree:prediction}, part 2]
+At the first failure both operands are ideal. Apply the lemma
+to ideal child sums and sum the wrong-cell probabilities. Under
+independent inputs each ideal cell has mass exactly \(q^{-2}\).
+Legally an exceptional cell is impossible by Theorem~\ref{dup:exact-tree}.
+\end{proof}
+
+\begin{lemma}[\leanref{Duplicates/Structure/MeetingCost}{30}{Charging the meeting gate}]\label{tree:cost}
+Give leaves nonnegative costs \(w_i\). At every split \(T,U\)
+charge \(|U|\sum_T w_i+|T|\sum_U w_i\).
+The total charge in an \(n\)-leaf tree is
+\((n-1)\sum_i w_i\). If each child contributes its least
+leaf cost instead, the total plus twice the tree minimum is
+at most \(2\sum_i w_i\).
+\end{lemma}
+\begin{proof}
+For each leaf the opposite children on its path partition
+all other leaves. The second assertion follows by induction
+since twice the parent minimum is at most the sum of the two
+child minima.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tree:prediction}, part 3]
+Pick distinct positions \(i,j\) uniformly in order. Put a
+permutation outside \(j\), calling the letter at \(i\) now \(c\).
+Overwrite \(i,j\) by independent uniform \(a,b\).
+Conditioning at the end on distinct \(a,b,c\) costs \(1+O(1/q)\)
+and gives the one-edit law.
+
+Fix \(i,j\) and let \(Z\) be their first common gate, with children
+\(T,U\) respectively. Below the root complete the reference in
+\(Z\) by a uniform letter at \(j\) outside its background.
+At the root copy \(c\) to \(j\). This is exactly the local reference
+of Lemma~\ref{tree:gate}. Given it, the shifts \(a-c,b-\theta_j\)
+are independent uniform. Replace the two raw child messages by
+the corresponding lines \(H_T^i,H_U^j\), apply the gate lemma
+with \(k=j\), then return to the raw line at \(j\) in \(Z\).
+The sum shift is uniform. Thus the exit agrees with that on
+the original permutation with \(a+b-c\) at \(j\), up to error
+\[
+ O(\epsilon_i+\epsilon_j+\mu_{J(T)}+\mu_{J(U)})
+ +q^{-2}\mathbf1_{\{Z\text{ admits an exception}\}}.
+\]
+At the root the lemma already compares to the answer. Otherwise
+leave all higher gates untouched. The comparison word is legal
+with uniform filling conditional on the permutation, costing
+\(\epsilon_j\).
+
+Average over the pair. Lemma~\ref{tree:cost} charges the two
+endpoint errors at their ordinary mean (count both orders).
+A \(B\)-side charge requires at least one position there, of
+probability at most \(2b/(q+1)\). Thus the total ordinary cost
+is \(O(\epsilon+e^{-cq})\). Exceptional splits have
+\(\sum |T||U|=O(q)\), by disjointness of the fours and at most
+one split of sizes \(2,q-2\). Their cost is \(O(q^{-3})\).
+Conditioning on any specified missing color now costs at most \(q\).
+
+For sharpness take the disjoint fours in Theorem~\ref{dup:exact-tree}
+and shift their exceptional cells by a nonzero constant. Both doubled
+pairs occupy the two bottom pairs of some four with probability
+\(8(q/4)/(q+1)_4\), causing exactly one shift. Conversely changing
+one fixed diagonal cell of a bottom pair in an ordinary cyclic tree
+costs \(1/(q\binom{q+1}2)\) legally and twice that on one edit.
+The same ratio holds for many disjoint pairs with a common shift
+of order greater than two, counting overlaps to lower order.
+\end{proof}
+
+
+\begin{theorem}[Many random edits at minimum size]\label{tree:many}
+Under Theorem~\ref{tree:prediction}, fix \(0<\delta<1/2\).
+Delete \(t\) colors, double \(t+1\) others, uniformly without
+replacement, and shuffle, where \(1\le t\le(1/2-\delta)q\).
+The error against the sum of doubled colors minus the sum of
+deleted colors is
+\[
+                 O_\delta(t\epsilon+t^2/q^3).
+\]
+The second term is needed even with perfect legal answers.
+\end{theorem}
+\begin{proof}
+Mark \(t+1\) uniform positions, one designated \(j\).
+Put a uniform permutation outside \(j\). Delete the colors on
+the other marks, then fill all marks by a uniform injection
+from the surviving palette. This gives the required shuffle.
+Within the least subtree containing the marks complete a reference
+at \(j\) as before, using at the root a copy from an opposite
+mark. Its two sides have uniform injection marginals.
+
+Retain only the marked leaves and their branching nodes, suppressing
+paths of single descent. Use the sum of changes from the reference
+as the shift at each retained node. Conditional on the permutation
+and reference, any such shift has atom bound \(O_\delta(1/q)\).
+For disjoint nodes the pair bound is \(O_\delta(1/q^2)\).
+Indeed expose all fillings except one in each indicated node.
+There remain at least \(q-2t\) choices at the last draw.
+
+At each branching node use a mark of minimum \(\epsilon_i\)
+on each incoming branch, except at a branching root where we use
+the copied pair. Ask for the exit line designated by the next
+branching node, or by \(j\) at the top. Between branches this
+comparison costs nothing extra. On entering a branch with just
+one mark use its raw line. After a join below the top the exit
+line in Lemma~\ref{tree:gate} is a permutation \(H\).
+To propagate along the intervening path, return to the raw line
+at that same mark with the same total shift, then at the next
+entrance replace the raw line by its permutation. The intervening
+siblings are unchanged. At the top return to the raw line
+at \(j\) and use the legal test there, unless already at the
+root. The answer compared is exactly the stated difference.
+All comparisons are made on the reference and ideal shifts
+without conditioning on earlier successes. The atom bounds
+therefore multiply their costs by at most a constant depending
+on \(\delta\).
+
+The sum of the incoming minima is at most twice the sum of
+marked costs by the threshold argument in \S\ref{sec:sum-tree}.
+The copied pair and final test add at most a constant times
+that sum. Charges in \(B\) occur at most twice per mark there
+by counting nodes in the restricted tree, plus a root charge
+only if \(B\) is hit. Taking expectations gives
+\(O_\delta(t\epsilon+t e^{-cq})\). A split can be used only
+with marks on both sides, of probability at most
+\((t+1)t|T||U|/(q+1)_2\). Sum the exceptional cell bounds
+as in part 3.
+
+For the shifted fours the expected hit count is
+\(8(q/4)\binom{t+1}2/(q+1)_4\). Its second factorial moment
+is \(O(t^4/q^6)\) by choosing two disjoint fours and four
+distinct doubled colors. A single hit forces error.
+\end{proof}
+
+\begin{proposition}[Exposure and the error scales]\label{tree:sharp}
+Every nonexceptional ideal cell has legal mass \(\gg q^{-3}\).
+Legal error \(o(q^{-3})\) forces eventual perfection, sharply.
+Both terms in the independent bound are necessary even for the
+best prediction from the multiset. For \(m\sim\delta q\),
+\(0<\delta\le1/2\), legal error asymptotic to \(2\delta/q\)
+allows optimal multiset success \(e^{-\delta}+o(1)\).
+\end{proposition}
+\begin{proof}
+A uniform proper nonempty subset of prescribed size has probability
+\(\gg1/q\) of each sum except the missing values of
+Theorem~\ref{dup:exact-tree}. Indeed use the replacement experiments
+of Lemma~\ref{tree:gate} on a uniform subset. The result is again
+uniform by symmetry. Singletons and their complements are immediate.
+At least one child supplies such a sum unless the cell is exceptional.
+Choose the legal hole at a fixed position of the other child, then
+its filling supplies the second sum. Perfection follows from the
+integrality argument in part 1, and the single diagonal example
+gives sharpness.
+
+Apply distinct nonzero cyclic shifts on equality at \(m\) disjoint
+bottom pairs as in Theorem~\ref{dup:tree}, without mergers.
+The legal error is \(m/\binom{q+1}2\). Independently the count
+\(N\) of hits is binomial with parameters \(m,1/q\).
+Given the multiset and \(N\), the hit set is exchangeable.
+When positive, reveal all but a random last hit. Success then costs
+at most \(1/(m-N+1)\) by distinct shifts. Split at \(N=m/2\)
+and use bounded mean. For \(1\ll m\ll q\), the single-hit event
+alone forces error at least \((1-o(1))m/q\sim q\epsilon/2\),
+attained to first order by the ordinary sum. For the other term
+give the fours distinct nonzero shifts in exponent two. The same
+argument uses \(m=q/4\) and hit probability \(q^{-2}\), forcing
+error \((1+o(1))/(4q)\) at zero legal error.
+\end{proof}
+
+\begin{proposition}[Separation of full predictions]\label{tree:unique}
+For two non-affinely equivalent namings the independent sum
+predictions disagree with probability at least
+\[
+ \tfrac12\left(1-(1-1/(2q))^{\lfloor(q+1)/2\rfloor}\right).
+\]
+\end{proposition}
+\begin{proof}
+Write \(g\) for the change of names. Shifts \(h\) with
+\(g(x+h)-g(x)\) constant in \(x\) form a subgroup, proper unless
+\(g\) is affine. Thus a random shift has nonconstant difference
+with probability at least half. Two independent evaluations of a
+nonconstant difference disagree with probability at least \(1/q\).
+So replacing independent \(x,y\) by \(x+h,y-h\) changes the
+second sum with probability at least \(1/(2q)\).
+Prepare such alternatives independently on disjoint pairs, and
+choose by fair coins. The first prediction is fixed and the
+input law unchanged. If a pair changes the second sum, exposing
+all other coins leaves success at most half. Conversely an affine
+change preserves the prediction since \(n-q=1\).
+\end{proof}

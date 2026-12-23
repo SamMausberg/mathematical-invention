@@ -1,0 +1,109 @@
+\section{Addition, closure and a second deck}\label{sec:packets}
+
+For items \(E\) and an accepting family containing the empty
+set put
+\[
+ G=\mathbb Z^E/\langle{\bf1}_Y:Y\text{ accepted}\rangle,\qquad
+ d(X)=[{\bf1}_X].
+\]
+Every abelian naming summing to zero on accepted sets factors
+uniquely through this quotient by linear extension. For a common
+accepting value use differences of accepted sets instead.
+A rejected zero rules out a pure zero test. One can next test
+whether the answer on zero sets depends only on the span of the
+selected columns in \(G\otimes\mathbb Q\). The span composes
+by taking the span of a union. This need not work. Accepting
+just the empty set and both singletons on two bits kills both
+columns while distinguishing their union.
+
+Partition \(E\) into nonempty packets of sum zero indexed by
+\(J\). Let \(T(X)\) be the packets touched and \(h(R)\) the
+answer on the union of the packets in \(R\). Assume
+\[
+             f(X)=1\iff d(X)=0\ \text{and}\ h(T(X))=1 .
+\]
+Thus on the zero fiber one may fill the touched packets.
+For each \(j\) separately take the maximal sets \(H\) omitting
+\(j\) for which adding \(j\) changes \(h\). Collect these in
+\(\mathcal H\) and put
+\[
+                 C(R)=\bigcap_{R\subseteq H\in\mathcal H}H
+\]
+with empty intersection \(J\).
+
+\begin{lemma}[\leanref{Continuations/Boundary}{80}{Observable closure}]\label{packet:closure}
+Two packet sets have equal closure exactly when union with any
+packet set gives equal answers. The closures compose by closing
+a union. Any description by additive names vanishing on accepted
+sets and idempotent joins of item labels must determine this
+closure from the join on whole packets.
+\end{lemma}
+\begin{proof}
+If \(j\in C(R)\), adding it makes no change on any superset
+of \(R\). Otherwise extend a changing set to a maximal one
+for \(j\). Hence filling the closure preserves every union
+test. Conversely if \(H\) contains \(R\) and misses part of
+\(R'\), adding its distinguished \(j\) changes the answer at
+\(R\cup H\) and cannot at \(R'\cup H\), by maximality.
+Thus equal test results imply equal lists of containing \(H\)'s.
+The union law follows by testing with further unions. Whole
+packets have additive value zero under every proposed naming.
+Equal joins would remain equal after union even with overlaps.
+\end{proof}
+
+\begin{theorem}[\leanref{Continuations/Cancellation}{21}{Exact information with a second deck}]\label{packet:deck}
+Allow one further copy of every item. Use the same charge
+and touched-packet rule on the combined selection. The exact
+continuation classes of the first selection are
+\[
+ \begin{cases}
+  \bot,& h(U)=0\ \text{for all }U\supseteq T(X),\\
+  (d(X),C(T(X))),&\text{otherwise}.
+ \end{cases}
+\]
+In particular if \(h(J)=1\) the pair alone is exact.
+The conclusion holds for any abelian charges with neutral
+packets satisfying the rule.
+\end{theorem}
+\begin{proof}
+On each touched packet take the missing items in the second
+deck, taking the entire packet if none are missing. This
+selection has charge \(-d(X)\) and touches exactly \(T(X)\).
+It can be supplemented by arbitrary full packets outside
+\(T(X)\). Thus the first case has exactly the empty accepting
+row, and different completable charges separate by cancellation.
+
+At equal charge and different closures choose \(H,j\) as in
+Lemma~\ref{packet:closure}, orienting so that \(T(X)\subseteq H\).
+Supplement the cancelling selection for \(X\) to touch exactly
+\(H\), and test also with packet \(j\) added. Both continuations
+balance either input. Exactly one input changes answer.
+Conversely the pair determines every future test by addition
+and closure. This proof uses no repeated item within either deck.
+\end{proof}
+
+\begin{lemma}[Transfer to actual tables]\label{packet:transfer}
+Vary two disjoint input blocks independently, with all their
+influence leaving through two ports and then through one
+result wire. Assume fixed background signals into this
+calculation and outside tests which cannot affect them.
+If a proposed label of the joint choices determines each test
+answer, and different labels have a common legal test giving
+different answers, the result symbol determines the label.
+If in addition any two distinct proposed labels at either port
+can be separated with the other port fixed, both port symbols
+also determine their labels. The gate then computes the stated
+composition after decoding, on the full product of tested ranges.
+\end{lemma}
+\begin{proof}
+A collision at the result propagates through identical outside
+computations. A collision at an input gives a result collision
+with the other input fixed. Independence realizes every product
+cell. With as many symbols as labels the decoding is bijective
+on that range. Without saturation equal labels may retain
+different raw symbols.
+\end{proof}
+
+Only tests actually available outside a block transfer in
+this fashion. A second deck supplies such tests abstractly.
+A gate in a single deck requires its own witnesses.

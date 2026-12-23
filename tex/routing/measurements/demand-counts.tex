@@ -1,0 +1,66 @@
+\section{The number of prescribed demands}\label{sec:counts}
+
+Fix \(d\ge2\) and \(0<\alpha<1\). Write \(k_\alpha\) for the least
+real dimension of \(S\subset X\) such that \(p(S;I)\ge\alpha C_{N,d}\).
+Use a superscript \(F\) for the restriction to Fourier spaces and
+a subscript \({\rm loc}\) for the use of \(p_{\rm loc}(S)\).
+Put \(D_2(T)=T^2(1+\log T)^3\) and \(D_d=D_d^*\) for \(d\ge3\)
+as in Theorem~\ref{gradients:polar}.
+
+\begin{theorem}\label{counts:dimensions}
+For all sufficiently large \(N\),
+\[
+ \begin{aligned}
+ \alpha^2 C_{N,d}^2&\le k_\alpha\le k_\alpha^F
+      \le C_{d,\alpha} D_d(T),\\
+ N^{c_d\alpha^2}&\le k_{\alpha,{\rm loc}}\le k_{\alpha,{\rm loc}}^F
+      \le C_{d,\alpha}N^{d\alpha},\qquad
+ k_{\alpha,{\rm loc}}^F\ge N^{c'_d\alpha}.
+ \end{aligned}
+\]
+For the first upper bound one can alternatively present at most
+\(C_{d,\alpha} D_d(T)\) ternary demands. With any multiplier
+\(a_N\to\infty\), at most \(a_N D_d(T)\) real Fourier dimensions
+or that many ternary demands suffice for simultaneous recovery
+for all matrix norms as in Theorems~\ref{norms:recovery}
+and~\ref{design:recovery}, using the latter measurements in the
+plane. With the single cutoff \(\chi\) the corresponding bound is
+\(a_N D_d^*(T)\) in every dimension.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{prices:dual}, Corollary~\ref{information:local}
+and Theorem~\ref{information:fourier} for the lower bounds.
+In Theorem~\ref{information:bands} take \(M=\lceil C N^\alpha\rceil\)
+with \(C\) sufficiently large, since
+\(C_{N,d}=\gamma_d T+O_d(1)\).
+
+For the global bounds with a single cutoff, the coefficient of
+each dilate at scale \(M=e^s\) is bounded by
+\(C_p(M/N)^d(1+M|\xi|/N)^{-p}\) for every integer \(p>d\)
+by \(p\) differences as in Theorem~\ref{routing:fourier}.
+Integration in \(s\) gives \(O(|\xi|^{-d})\) off zero. Below and
+above the shells of Theorem~\ref{gradients:polar} the total absolute
+mass is \(o(1)\), by summing the bounds
+\(O((Me^{\sqrt T}/N)^d)\) and \(O((Me^{-\sqrt T})^{d-p})\)
+per scale and using \(2\sqrt T\le s\le T-2\sqrt T\).
+Apply that theorem and Theorem~\ref{norms:recovery}, first with
+fixed accuracy for \(\nu_1\), then with increasing finite lists
+and decreasing tolerances as slowly as needed. Each conjugate pair
+uses two real demands. Use Proposition~\ref{norms:rounding} for
+the alternative inputs. For the smaller planar count apply
+Theorem~\ref{design:recovery} directly. In both cases use
+\(\mathcal E_{\nu_1}\le\|R\|\).
+\end{proof}
+
+\begin{corollary}\label{counts:detector}
+In dimension three fix \(c<\Lambda/3\). For correct rules on
+the simultaneous lists with \(\limsup \mathcal E_{\nu_1}/T\le c\),
+a single smooth tangent field \(W\) gives a strictly positive
+lower limit for the measurements of \(\int W\cdot f\).
+\end{corollary}
+\begin{proof}
+Shrink the rotation average in Theorem~\ref{cubic:observable}
+to bound its entries by \(1+\epsilon\) with \(3(1+\epsilon)c<\Lambda\).
+For each limit the integral is at least \(\Lambda-3(1+\epsilon)c\).
+Use \(f=-Q\theta/2\) and subsequence compactness.
+\end{proof}

@@ -1,0 +1,716 @@
+\section{Independent experiments}\label{sec:independent}
+
+Retain the finite model of \S\ref{sec:records}. A partial task
+may have no valid answer at some inputs. A total task serves every
+singleton. Write \(a_p,b_q\) for the laws of the compatible sets,
+with probabilities computed under the actual procedures.
+An independent experiment has a finite input set with its own law
+and a nonempty finite family \(G\) of procedures. Choose the two
+procedures before sampling. Every pair is permitted and the joint
+cell is the product of the two cells.
+
+\begin{theorem}[Partial matching]\label{records:matching}
+For \(s\ge0\) let \(D_s\) be the supremum of
+\(sV_{Q\times G}(R)-V_{P\times G}(R)\) over independent experiments
+and total joint tasks. Then
+\[
+ D_s=\max_{f}\bigl(s\min_q b_q f-\min_p a_p f\bigr),
+\]
+where \(f\) ranges over decreasing functions from nonempty subsets
+of \(X\) to \([0,1]\), and \(a f\) denotes expectation.
+Equivalently, for each \(p\) match mass from \(a_p\) to
+\(s\sum_q\lambda_q b_q\), allowing a left cell to supply only
+supersets. Minimize the unsupplied right mass over matchings and
+\(\lambda\in\Delta(Q)\). The largest of these minima is \(D_s\).
+The supremum is attained.
+\end{theorem}
+\begin{proof}
+Fix a minimizing pair on the left. Averaging the indicator of service
+over its second record gives a decreasing function of the first cell.
+The right can use the same second procedure. Conversely, sample a
+threshold \(u\) uniformly in \((0,1]\), keeping just the index of
+the interval cut out by the finitely many values of \(f\). Append
+an independent fair bit and reveal only the index. For that index
+allow any set \(C\) with \(f(C)\ge u\) as an answer valid throughout
+\(C\) times the corresponding two points. Add individual joint
+singletons for totality. No record can use these. The conditional
+probability of service given the first cell \(C\) is \(f(C)\).
+
+For fixed \(p\), maximize the flow from left to right under the two
+mass bounds and the simplex constraint on \(\lambda\). By finite
+linear programming duality the maximum is
+\[
+ \min_{r,t}\{a_p r+s\max_q b_q(1-t)\},
+ \qquad r(C)\ge t(L)\quad(C\subseteq L),\quad 0\le r,t\le1 .
+\]
+Indeed the capacity multipliers are \(r,1-t\), truncated at one,
+and the simplex multiplier bounds the right costs.
+Replacing both functions by \(f(C)=\max_{L\supseteq C}t(L)\)
+cannot increase the cost. Subtract from \(s\) and maximize over \(p\).
+\end{proof}
+
+For \(s=1\) the equivalence of the score and coupling formulas is
+the one-step Markov decision process identity of
+\href{https://lmcs.episciences.org/781/pdf\#page=8}{de Alfaro,
+Majumdar, Raman and Stoelinga (2008), Theorem~3.1}, with directed
+cost \(\mathbf 1_{\{C\not\subseteq L\}}\) and score \(1-f\).
+The coupling concerns cell laws. Its two inputs need not coincide.
+
+\begin{theorem}[Sharp loss]\label{records:loss}
+With \(d=d_\mu\) allowing partial tasks in
+Theorem~\ref{records:laws}, put \(D=D_1\) and \(k=|Q|\). Then
+\[
+ d\le D\le d+(1-d)(1-1/k)^k .
+\]
+The coefficient \(1/e\) obtained without bounding \(k\) is best
+possible, even for uniform inputs and exact partitions giving
+identical coverage for every separate task under every input law.
+\end{theorem}
+\begin{proof}
+Indicators of service give the lower bound. Write \(g=1-f\) and
+maximize \(a_p g-\max_q b_q g\) for fixed \(p\). On fixing an order
+of the cells compatible with inclusion and increasing \(g\), the
+admissible scores are mixtures of indicators of nested upper sets,
+including the empty set. At an optimum at most \(k\) indicators
+suffice. Indeed maximize a common lower bound on the \(k\) expected
+differences over the simplex. At a vertex with \(l\) positive weights,
+these weights and the lower bound have \(l\) degrees of freedom
+after normalization, requiring \(l\) tight inequalities.
+
+Let \(1\ge t_1>\cdots>t_h>0\) be the positive levels of this score,
+\(h\le k\), and \(c=\max_q b_q g\). For each \(t_i\), service outside
+the upper level set gives
+\(a_p\{g\ge t_i\}\le d+c/t_i\).
+Suppose \(d<1\) and \(h>0\). With \(t_{h+1}=0\) and \(u=c/(1-d)\),
+\[
+ a_p g-c\le d+(1-d)
+ \left[\sum_{i=1}^h(t_i-t_{i+1})\min(1,u/t_i)-u\right].
+\]
+The bracket is piecewise linear. Its maximum occurs at zero or
+at some \(t_j\), where it is \(t_j\sum_{i<j}(1-t_{i+1}/t_i)\).
+For \(j>1\), the arithmetic--geometric mean inequality bounds this
+by \((j-1)t_j(1-t_j^{1/(j-1)})\le(1-1/j)^j\).
+These bounds increase with \(j\). The omitted cases are immediate.
+
+Sharpness follows from Corollary~\ref{records:both}.
+\end{proof}
+
+The scalar bound is the stopping inequality of
+\href{https://doi.org/10.2307/1999311}{Hill and Kertz (1983),
+Corollary~3.5(7)}. For \(d<1\) let \(g=1-f\) under
+\(a_p\), remove the top \(d\) mass, splitting ties, and renormalize.
+Offer \(t\mathbf1_{\{g\ge t\}}\) at the positive levels of \(g\)
+in increasing order. The maximum is \(g\), taking zero for no offers.
+Until a zero occurs there is just one history, so the stopping value is
+\(\max_t t\Pr(g\ge t)\). For the limiting tail see
+\href{https://cowles.yale.edu/sites/default/files/2022-08/d1625.pdf\#page=8}{Bergemann
+and Schlag (2007), Proposition~1}, at zero cost and lower endpoint.
+
+\begin{example}[One weighing]\label{records:weighing}
+One of ten labelled parts is heavy, uniformly at random. All others
+have equal mass. Use a balance once, with \(j\) parts on each pan. The record gives the
+loads and the result. Family \(P\) allows all placements and
+\(1\le j\le5\). Family \(Q\) allows only \(j=1,5\).
+The two have equal coverage for every single task.
+With a second independent lot under \(P\), a total task has
+coverages \(2/25\) and \(1/5\), respectively.
+\end{example}
+\begin{proof}
+The cells have sizes \(j,j,10-2j\), omitting zero.
+For \(2\le j\le4\) a proper union of failing cells fits inside
+the eight unweighed positions of a one-against-one design.
+If every cell fails, put the two pans in opposite halves.
+In either case a design in \(Q\) fails at least as often.
+
+Partition the first lot into bins \(A,B,C\) of sizes \(6,2,2\).
+Require distinct parts, one normal part from each bin and two more from the
+second lot. Permit a distinct extra normal part from the second
+lot in place of each of the parts from \(B,C\). Four normal parts
+from the second lot can be certified with probability at least
+\(1/5\), with equality for \(j=1\). Two are certain.
+In \(Q\), equal halves always leave a normal part of \(A\).
+For \(j=1\) either tilt supplies all three bins, and leaving \(A\)
+unweighed gives equality. For \(j=2,3,4\) the probability of a
+certified part of \(A\) is at least \(2/5\), giving the product
+lower bound. Weighing \(B\) against \(C\) attains it. A balance
+leaves no certified part of \(A\), and either tilt requires at
+least three spares, unavailable on a balance at \(j=1\).
+\end{proof}
+
+\subsection*{Repetition}
+
+Let \(H\) consist of mixtures of the laws \(b_q\) followed by
+random replacement of a cell by a nonempty subset. Fix \(p\) and put \(a=a_p\).
+Write \(D_i\) for the positive-mass cells of \(a\) and
+\(a_i=a(D_i)\). Let \(\mathcal K_p\) consist of all vectors
+\(0\le v_i\le h(D_i)\) for some \(h\in H\). For nonnegative
+scores \(x_i\) write
+\[
+ g_x(C)=\max_{D_i\subseteq C}x_i,\qquad
+ H_p(x)=\max_{v\in\mathcal K_p}v\cdot x=\max_q b_q g_x ,
+\]
+with empty maximum zero. Indeed, each right cell can assign its
+mass to a highest scoring contained \(D_i\), or discard it.
+
+\begin{theorem}[Independent repetitions]\label{records:rate}
+On \(l\)
+independent copies permit a separate fixed procedure in each
+coordinate. Let \(d_l\) be the largest difference
+\(V_{Q^l}-V_{P^l}\) over total tasks. With relative entropy
+\(K(r,a)=\sum_C r(C)\log(r(C)/a(C))\), one has
+\[
+ \lim_{l\to\infty}-l^{-1}\log(1-d_l)
+ =\max_p\min_{h\in H,\,r}
+    \max\{K(r,a_p),K(r,h)\}=:I ,
+\]
+where \(r\) ranges over laws on nonempty subsets of \(X\)
+and \(-\log 0=+\infty\).
+For \(0<s<1\) put
+\[
+ M_s(p)=\max_{h\in H}\sum_C a_p(C)^s h(C)^{1-s}.
+\]
+Then
+\[
+ I=\max_p\sup_{0<s<1}(-\log M_s(p))\le -\log(1-D).
+\]
+If \(D=0\) every \(d_l=0\). Otherwise \(I>0\).
+\end{theorem}
+\begin{proof}
+Use zero cost at zero numerator and infinite
+cost for positive mass outside the support. The set \(H\) is a
+compact convex polytope, by splitting the mass of each right cell
+among its subsets. Theorem~\ref{records:matching} gives \(D=0\)
+exactly when every \(a_p\) belongs to \(H\). Products of the
+matchings for any left tuple match mass at least \((1-D)^l\)
+to a mixture of right tuples. Success on the right implies success
+on the matched left boxes. Thus \(1-d_l\ge(1-D)^l\).
+
+Fix \(p\) and put \(a=a_p\). The finite pairs
+\((K(r,a),K(r,h))\) with \(h\in H\), enlarged coordinatewise,
+form a closed convex upper set by compactness, lower semicontinuity
+and the log-sum inequality. If nonempty, separate it from the open
+square strictly below its first diagonal point. The separating
+weights are nonnegative and may be normalized to \(s,1-s\).
+Thus the diagonal value equals the supremum of the infima of
+the weighted sums. Open endpoints suffice by nonnegativity of
+both costs, approximating an endpoint weight by interior weights.
+For fixed \(h\) and interior \(s\), normalizing \(a^sh^{1-s}\)
+minimizes the sum in \(r\), giving minus the log of its total
+mass. Disjoint supports give infinity. This also proves the
+formula when the upper set is empty. The separation thus gives the variational
+identity for the entropy expression, which vanishes precisely when
+every \(a_p\in H\).
+
+Choose \(v\in\mathcal K_p\) maximizing \(\sum_i a_i^s v_i^{1-s}\).
+The maximum is \(M_s(p)\) by monotonicity.
+The optimizer is positive wherever possible, since a segment
+towards a positive entry gains order \(t^{1-s}\) there and loses
+only \(O(t)\) on positive entries. Set
+\(x_i=(a_i/v_i)^s\), infinite at impossible entries, and
+\(\beta=(1-s)/s\). Differentiating towards every feasible vector
+on the possible entries gives
+\[
+ H_p(x)=v\cdot x=M_s(p)=\sum_i a_i x_i^{-\beta}.
+\]
+Impossible entries never contribute to a right expectation. Here
+\(0\cdot\infty=0\).
+
+Accept a box when the product of its \(g_x\) scores is below one,
+with zero taking precedence. Offer all accepted boxes as answers.
+This rule is decreasing under inclusion. Under any right tuple
+the failure probability is at most \(M_s(p)^l\) by independence
+and Markov's inequality. Under repeated \(p\) the acceptance
+probability is at most the same by the negative moment above,
+since \(g_x(D_i)\ge x_i\). Add singleton answers for totality.
+The law of \(\{y\}\) for \(y\sim\mu\) belongs to \(H\) by sampling
+the true input conditionally on its right cell. It dominates the
+singleton entries of \(a\), so their sum is at most \(M_s(p)\).
+Thus \(1-d_l\le3M_s(p)^l\), also when \(M_s(p)=0\).
+
+For finite \(I\), take a minimizing left tuple for any task.
+For each coordinate take minimizing \(r_i,h_i\) in the formula,
+using the same choice for repeated procedures. Under \(\prod_i r_i\)
+either service or failure has probability at least half. Compare
+with the product of the left laws for service and with
+\(\prod_i h_i\) for failure. The log likelihood ratio of the
+reference product to this comparison law has mean at most \(lI\)
+and variance \(O(l)\), by independence and finiteness of the choices.
+The same event thus has comparison probability at least
+\((1/2-o(1))\exp(-lI-l^{2/3})\) by Chebyshev's inequality.
+Failure under the shrunk mixture cannot exceed the largest right
+failure probability. This bounds \(1-d_l\) from below.
+\end{proof}
+
+For fixed \(p\) the variational formula is the Chernoff value
+for \(\{a_p\}\) against \(H\). See
+\href{https://arxiv.org/pdf/1308.6702v4\#page=10}{Brand\~ao,
+Harrow, Lee and Peres, Theorem~7} for unrestricted tests of convex
+hypotheses. Here acceptance must be hereditary and include singleton
+boxes. The power optimization is the finite case of
+\href{https://arxiv.org/pdf/2402.18810v4\#page=27}{Larsson, Ramdas
+and Ruf, Theorem~6.1}, with \(\gamma=1/s\) and unused mass
+assigned to an extra outcome.
+
+\begin{proposition}[A common input]\label{records:shared}
+Suppose the records identify exact partition cells.
+For an additional partition of the same input, the largest coverage
+difference in favour of \(Q\), over additional partitions and total
+tasks, is
+\[
+ \sigma=\max_p\min_q\mu\{x:A_p(x)\not\subseteq B_q(x)\}.
+\]
+On \(l\) independent inputs, require instead one fixed procedure
+per family repeated on every coordinate, with no additional partition.
+The largest difference \(e_l\) over total tasks then satisfies
+\[
+ (1-\sigma)^l\le 1-e_l\le |Q|(1-\sigma)^l.
+\]
+\end{proposition}
+\begin{proof}
+Call a cell of \(p\) split if no cell of \(q\) contains it.
+For a minimizing \(p\), choose \(q\) minimizing the mass split.
+On unsplit cells inclusion persists after intersection with the
+additional partition. For equality disclose the cell of a maximizing
+\(p\). Allow all proper subsets of its cells and all singletons.
+Repeating \(p\) serves just its singleton cells. Each \(q\) also
+serves precisely the split cells among the rest.
+
+For independent repetitions the same inclusion holds if no split
+cell is visited, giving the lower bound. Fix a maximizing \(p\).
+Allow all product cells of each repeated \(q\) as answers. This
+total task always succeeds on the right. On repeating \(p\), it
+succeeds exactly when some \(q\) splits none of the visited cells.
+Sum the probabilities over \(q\).
+\end{proof}
+
+\subsection*{Separate tasks and the repetition rate}
+
+\begin{theorem}\label{records:ceiling}
+If \(d<1\), then \(M_s(p)>(1-d)s^s\) for all \(p\) and
+\(0<s<1\). In particular
+\[
+ I<-\log(1-d)+1/e .
+\]
+\end{theorem}
+\begin{proof}
+Use the optimizer and scores in the proof of
+Theorem~\ref{records:rate}.
+Order the \(x_i\) decreasingly, and put \(u_i=\sum_{j\le i}a_j\).
+Marking the first \(i\) cells forces some right procedure to
+cover mass at least \(u_i-d\) by supersets of marks. Thus
+\(M_s(p)\ge (u_i-d)x_i\) whenever \(u_i>d\). With
+\(\beta=(1-s)/s\) the negative moment identity gives
+\[
+ M_s(p)^{1+\beta}\ge\sum_i a_i(u_i-d)_+^\beta
+ >\int_d^1(u-d)^\beta\,du=s(1-d)^{1/s}.
+\]
+The maximum of \(-s\log s\) is attained only at \(1/e\).
+Equality in the rate bound would therefore require a sequence
+\(s\to1/e\), impossible by continuity and finiteness of \(P\).
+\end{proof}
+
+\begin{lemma}[Realization by partitions]\label{records:realize}
+Let \(a\) be a strictly positive rational probability vector and
+\(\mathcal K\) a nonempty rational polytope of subprobabilities
+closed under coordinatewise decrease. Write
+\(h(x)=\max_{v\in\mathcal K}v\cdot x\).
+On a finite uniform space there are a partition \(p\) without
+singletons and a family \(Q\) of partitions such that for
+\(P=\{p\}\), \(d,D\) equal the maxima of \(a\cdot x-h(x)\) over
+binary scores and over \([0,1]\)-valued scores, respectively.
+Moreover
+\[
+ M_s(p)=\max_{v\in\mathcal K}\sum_i a_i^s v_i^{1-s}.
+\]
+If the binary maximum vanishes, \(d=0\) for every input law.
+\end{lemma}
+\begin{proof}
+For any exact left partition, the scores on its blocks can be
+chosen freely. Their least increasing extension is \(g_x\).
+Thus binary and real scores give the two comparisons by
+Theorems~\ref{records:laws} and~\ref{records:matching}.
+
+Give type \(i\) exactly \(N\) blocks of mass \(a_i/N\) in \(p\).
+Take \(N\) at least two and at least the number of types, with
+each block smaller than half any positive vertex entry of its type.
+For every ordered pair of vertices \(v,w\), make right cells of
+masses \(v_i/2,w_i/2\), omitting zeros. Put a distinct whole
+block of type \(i\) in each, allowing all choices. Fill the spaces
+proportionally from each unused block, including leftover mass as
+a destination. Split the leftover into individual points. Unless
+both vertices vanish there are at least two positive destinations,
+so no further block lies in a cell. All prescriptions are rational.
+A common subdivision into uniform points makes every left block
+nonsingleton.
+
+Every right allocation, summed by type, is bounded by
+\((v+w)/2\). Repeating one vertex and averaging the choices
+allocates its mass uniformly across each type. Thus all of
+\(\mathcal K\) lifts uniformly by mixing, and type-constant
+scores give exactly \(h(x)\). For the affinity, H\"older gives
+\[
+ \sum_j (a_i/N)^s b_{ij}^{1-s}
+ \le a_i^s\Big(\sum_j b_{ij}\Big)^{1-s}
+\]
+for allocated masses \(b_{ij}\), with equality on uniform lifts.
+For arbitrary block scores let \(x_i,y_i\) be the top two of
+type \(i\). The left mean is at most \(a\cdot(x+y)/2\).
+Choosing the two vertices optimizing \(x,y\) and placing their
+blocks gives right expectation at least \((h(x)+h(y))/2\).
+This proves both maxima.
+
+Suppose the binary maximum is zero. Mark blocks arbitrarily.
+If some type has two marks, use the preceding two optimizers
+for the binary scores, chosen with support only on marked entries
+by downward closure. Both are nonzero. All designated blocks are
+marked, and the cells together have room for all marked points.
+Fill first from unused marks, proportionally across the cells,
+then from the other blocks over the remaining space and leftover.
+Thus no further block lies in a cell. Include these fillings in \(Q\).
+If each type has at most one mark, retain just those blocks and
+split the rest into points. This allocation belongs to \(\mathcal K\)
+since \(a_i e_i\in\mathcal K\) by the binary bound and \(N\) is
+at least the number of types. These additions preserve all bounds
+and cover every marked point by a cell containing a mark.
+Apply Proposition~\ref{records:witnesses}.
+\end{proof}
+
+\begin{corollary}[Simultaneous sharpness]\label{records:both}
+For each rational \(0\le d<1\), uniform examples with that
+separate deficit have \(D\to d+(1-d)/e\) and
+\(I\to-\log(1-d)+1/e\) simultaneously. At \(d=0\) the families
+can agree on all separate tasks under every law.
+\end{corollary}
+\begin{proof}
+Take \(a_i=1/n,\ u_i=i/n\) for \(1\le i\le n\) and
+\(\mathcal K=\operatorname{conv}\{0,u_1e_1,\ldots,u_ne_n\}\).
+For any nonempty marking \(S\), \(\max_{i\in S}u_i\ge |S|/n\).
+Use Lemma~\ref{records:realize} and adjoin \(Q\) to the left
+family, naming cells exactly. This gives equality for all laws.
+Scores \(\min(1,1/(eu_i))\) have mean tending to \(2/e\)
+and right expectation \(1/e\). For \(\beta=(1-s)/s\),
+H\"older gives
+\[
+ M_s(p)=\left(n^{-1}\sum_i u_i^\beta\right)^s\longrightarrow s^s,
+\]
+with mixture weights proportional to \(u_i^\beta\).
+Take \(s=1/e\). For positive \(d\), reserve mass \(d\) in an
+extra left block split into points on the right. The remaining
+mass scales by \(1-d\), multiplying every \(M_s(p)\) by \(1-d\).
+Scoring the extra block one adds \(d\) to the scaled deficits.
+\end{proof}
+
+\subsection*{Total tasks and public choices}
+
+For \(0\le u\le1\) let \(J(u)\) be the largest advantage
+\(V_{Q\times G}-V_{P\times G}\) over total joint tasks and
+independent experiments in which every procedure leaves a
+nonsingleton cell with probability at most \(u\).
+In particular \(J(1)=D\). A public lottery selects a total task
+independently and reveals its index after the procedures are fixed.
+
+\begin{proposition}\label{records:public}
+One has
+\[
+ J(u)=\max_{p,g}\{a_p g-\max_q b_q g\},
+\]
+where \(0\le g\le1\) is increasing under inclusion with
+\(g(\{x\})\le u\) for every \(x\). Thus \(J(0)\) is the largest
+advantage on public lotteries. A single hidden fair bit without
+a public index gives exactly \(d\).
+If \(z\) is the singleton mass of a maximizing \(p\), then
+\[
+ uD\le J(u),\qquad
+ J(u)-J(0)\le u\min\{z,1-z-J(0)\}.
+\]
+\end{proposition}
+\begin{proof}
+Average failure over a minimizing companion as in
+Theorem~\ref{records:matching}. Totality gives the singleton cap.
+Conversely, disclose a uniform threshold \(t\in(0,1]\), discretized
+at \(u\) and the scores. Hide a fair bit only for \(t\le u\).
+Allow every \(C\) with \(g(C)<t\) on its product with the
+corresponding companion cell. Adding individual joint points
+does not change failure. With just the hidden bit, intersect
+validity sets across its two values to get a partial task.
+Conversely lift a partial task across the bit and add points.
+
+Scaling scores gives the lower bound. Erasing singleton scores
+costs at most \(uz\). Also put \(h(y)=g(\{y\})\) on inputs where
+\(p\) gives a singleton and zero elsewhere. Every right score
+dominates \(h\), so subtracting \(u\) and taking positive parts
+reduces every right expectation by at least \(\int h\,d\mu\).
+On the left the reduction is at most this plus \(u(1-z)\).
+The resulting scores are bounded by \(1-u\) and vanish on
+singletons, giving the other bound.
+\end{proof}
+
+Henceforth records name exact partition cells. Write \(\delta\)
+for an upper bound on \(V_Q-V_P\) over separate total tasks.
+Take \(0\le\delta\le1\) and put \(\alpha=1/e\).
+
+\begin{theorem}[Two separate bounds]\label{records:total}
+Assume also \(d\le\varepsilon\), with
+\(\delta\le\varepsilon\le1\). The sharp supremum of \(D\) is
+\[
+ \delta+\alpha(1-\delta)+(1-2\alpha)
+ \min\{\varepsilon-\delta,(1-\delta)/2\}.
+\]
+For a maximizing \(p\) of singleton mass \(z\),
+\[
+ D\le\min\{1-z,\ \delta+\alpha(1-\delta)+(1-2\alpha)z\}.
+\]
+In particular agreement on total tasks alone gives \(D<1/2\)
+and \(I<\log 2\). Under that agreement the sharp supremum
+of \(J(0)\) is \(1/e\).
+\end{theorem}
+\begin{proof}
+For any \(u\) take a maximizing \(p,g\) in
+Proposition~\ref{records:public}, using \(u=1\) for \(D\).
+Write \(h\) as in that proof, \(w(t)=\mu\{h\ge t\}\) and
+\(c=\max_q b_qg-\int h\,d\mu\ge0\). Let \(p(t)\) be the mass
+of nonsingleton left cells of score at least \(t\). Then
+\(J(u)=\int_0^1p(t)\,dt-c\).
+
+For \(t>0\) mark those cells, optionally adding all singleton
+cells of score at least \(t\). Failure on supersets of marks
+is respectively a total or a partial test. Some right procedure
+therefore has failure mass at least
+\(\max\{p(t)-\delta,p(t)+w(t)-\varepsilon\}\).
+On its failure event the excess above \(h\) is at least
+\((t-h)_+\). Hence with \(E=\varepsilon-\delta\),
+\[
+ p(t)\le\delta+\frac{c+\int_0^t w(v)\,dv}{t}-(w(t)-E)_+ .
+\]
+Use \(p(t)\le1-z\) below \(\alpha\) and integrate the displayed
+bound above \(\alpha\). The term \(c/t\) cancels \(c\).
+Writing \(x=\min(z,E)\), the part \(\min(w,E)\) contributes
+at most \((1-\alpha)x\). For \(W=(w-E)_+\) the contribution is
+\[
+ \int_0^\alpha W(v)\,dv+
+ \int_\alpha^1(\log(1/v)-1)W(v)\,dv\le\alpha(z-x).
+\]
+This gives \(\delta+\alpha(1-\delta)+(1-2\alpha)x\).
+Combine with \(J(u)\le1-z\). For \(u=0\), \(w=0\) and the
+bound is \(\delta+\alpha(1-\delta)\).
+
+At \(\delta=0\), equality \(D=1/2\) would force \(z=1/2\),
+\(c=0\) and score one on every nonsingleton block of positive
+mass. Marking any such block forces some right cell containing
+it. On the whole block \(h=0\), contradicting \(c=0\).
+Apply Theorem~\ref{records:rate}.
+
+For sharpness combine three disjoint experiments, disclosing
+the component and allowing all combinations of procedures.
+Deficits add with the component masses, by restricting tasks
+and conversely tagging answers. Independent thresholds for the
+components can be drawn together. On mass \(\delta\) split a
+left pair into points on the right. Put Example~\ref{records:bit}
+on mass \(\min(2E,1-\delta)\), and use the zero-deficit case
+of Corollary~\ref{records:both} on the rest. The latter needs
+only public thresholds since the witnessing partition has no
+singletons. This proves all asserted suprema.
+\end{proof}
+
+\begin{example}[A hidden bit]\label{records:bit}
+Even under agreement on every public lottery the sharp suprema
+of \(J(u)\) and \(I\) are \(u/2\) and \(\log 2\), respectively.
+For \(k\ge2\) there are examples with \(2k+1\) inputs and
+\(z=(k-1)/(2k-1)\) satisfying
+\[
+ d=z,\qquad J(u)=uz,\qquad 1-d_l=(1-z)^l+z^l .
+\]
+\end{example}
+\begin{proof}
+For \(k\ge2\) give \(p\) disjoint pairs \(B_i\), each of mass
+\(1/(2k-1)\), and a point \(w\) of mass \(z=(k-1)/(2k-1)\).
+The partition \(q_i\) retains \(B_i\cup\{w\}\) and isolates
+all other points. Take \(Q=\{q_i\}\), \(P=Q\cup\{p\}\).
+Each failing pair forces the enlarged block of its \(q_i\)
+to fail. Thus average right failure dominates failure under \(p\)
+on every total task, also after averaging over tasks.
+
+With a hidden fair bit ask for its value at \(w\), and elsewhere
+for the position within the pair. Only the isolated points
+succeed on the right, and \(p\) always fails. Thus \(d\ge z\).
+Erasing the singleton mark from any partial test costs at most
+\(z\) under \(p\), so \(d=z\). Every partition has singleton
+mass \(z\). Thus Proposition~\ref{records:public} gives
+\(uz\le uD\le J(u)\le uz\). For any families agreeing on
+public lotteries it gives \(J(u)\le u/2\).
+
+For the lower bound on \(1-d_l\) take any
+left tuple. At each occurrence of \(p\) match the pair mass to
+the enlarged blocks of a uniform right mixture, and match other
+coordinates identically. If \(p\) occurs \(r\ge1\) times this
+matches mass \((1-z)^r\). Moreover all singleton boxes succeed
+on the left and are disjoint from this matching. They have mass
+\(z^l\). For \(r=0\) there is no advantage.
+For the reverse bound fail exactly on boxes containing a product
+of \(p\)-blocks with at least one pair. Repeated \(p\) succeeds
+only on the singleton box. Every right tuple fails just when all
+its enlarged blocks occur. This proves the formula and gives
+\(I=-\log(1-z)\).
+\end{proof}
+
+\subsection*{Partial disclosure}
+
+\begin{lemma}[Fixed singleton mass]\label{records:tail}
+Fix \(0\le z\le 1-\delta\). Require every partition of the
+first experiment on either side to have singleton mass \(z\).
+Put \(M=1-\delta-z\). With only the total deficit bound \(\delta\),
+the sharp supremum of \(J(u)\) is
+\[
+ \delta+\max_{0\le c\le1}\left(\int_0^1 B(t)\,dt-c\right),
+ \qquad
+ B(t)=\max\{y\in[0,M]:ty-\min(t,u)\min(y,z)\le c\}.
+\]
+The same supremum holds on imposing \(d\le\delta+z\).
+\end{lemma}
+\begin{proof}
+Use the notation of Theorem~\ref{records:total}.
+On the right event forced by marking nonsingletons there is
+mass at least \(y=(p(t)-\delta)_+\) of score at least \(t\).
+At mass \(v\) the excess is at least
+\(tv-\min(t,u)\min(v,z)\), since savings occur only on the
+left singleton mass. This is increasing in \(v\), so
+\(y\le B(t)\), giving the upper bound.
+The maximum exists by bounded convergence, since \(B(t)\)
+is continuous in \(c\) for \(t>0\).
+
+For the converse fix \(c\). If \(M=0\), split a block of mass
+\(\delta\) into two nonsingletons on the right, leaving the
+singletons unchanged. Omit zero masses. For \(M>0\) take
+\(n\ge2\), \(\eta=M/n\). Give the left partition singleton
+mass \(z\) of score \(u\), in points of mass \(\eta\) and a
+possible remainder. Give one block of mass \(\delta\) score one
+if present, and \(n\) ordinary blocks of mass \(\eta\) the scores
+\(\sup\{t:B(t)\ge i\eta\}\), \(1\le i\le n\), taking zero
+for the empty set. By monotonicity and left continuity of \(B\),
+their tail differs from \(B\) by at most
+\(\eta\). Use the least increasing extension. Give each nonsingleton block
+two pieces of relative masses \(1/n,1-1/n\), both nonsingletons.
+
+For every nonempty marking of \(k\) ordinary blocks take a right
+partition. Split the \(\delta\)-block and all unmarked blocks into
+their two pieces. Keep a lone mark. Otherwise retain the two lowest
+scoring marks in separate cells. Replace
+\(r=\min(k-2,\lfloor z/\eta\rfloor)\) other marks by as many
+singleton points of mass \(\eta\), putting these points in the
+second cell and isolating all points of the replaced blocks.
+Of each remaining mark send the smaller piece to the second
+cell and the larger to the first. Leave other singletons alone.
+
+Thus right cells containing a mark have mass \(k\eta\), and all
+partitions have singleton mass \(z\). The total deficit is at most
+\(\delta\), the partial one at most \(\delta+z\), by marking the
+failing ordinary blocks. Adjoining all right partitions on the left
+preserves these bounds. For \(k\ge2\) let \(t\) be the second
+lowest marked score. The defining inequality of \(B\) holds for
+\(y=(k-1)\eta\). Only the two retained ordinary blocks occur whole in
+these cells. At most \(2\eta\) of the second cell came from ordinary
+blocks. On each imported singleton the additional score is at
+most \((t-u)_+\). The right expectation above \(zu\) is therefore at most
+\[
+ tk\eta-\min(t,u)r\eta+2\eta\le c+4\eta ,
+\]
+since \(r\eta\ge\min(y,z)-\eta\). A lone mark costs at most
+\(\eta\). The left expectation is at least
+\(zu+\delta+\int_0^1B(t)\,dt-\eta\).
+Apply Proposition~\ref{records:public} and let \(n\to\infty\).
+\end{proof}
+
+\begin{theorem}\label{records:disclosure}
+Under the bounds of Theorem~\ref{records:total}, write
+\(R=1-\delta\), \(X_0=\min\{\varepsilon-\delta,R/2\}\).
+For \(0\le u\le\alpha\) the sharp supremum of \(J(u)\) is
+\(\delta+\alpha R\). For \(\alpha<u<1\), put
+\[
+ A(b)=\frac{b(1-u)}{e(b-u)},\qquad
+ L(b)=u(1+\log(b/u)),\qquad u<b\le1 .
+\]
+Let \(2A(b_0)=L(b_0)\). The sharp supremum is
+\[
+ \delta+\min_{b_0\le b\le1}
+ \{A(b)(R-2X_0)+L(b)X_0\}.
+\]
+\end{theorem}
+\begin{proof}
+Use \(p(t),z,c,w,E,x\) from Theorem~\ref{records:total}.
+For \(u\le\alpha\), integrate \(p(t)\le\delta+(c+uz)/t\)
+above \(\alpha\) to get \(\delta+\alpha R+(u-\alpha)z\).
+The split pair and Corollary~\ref{records:both} suffice.
+
+Otherwise \(2A\) decreases from infinity to \(2\alpha\)
+and \(L\) increases from \(u\) to more than \(2\alpha\).
+For \(b\ge b_0\) set \(a=A(b)\le L(b_0)/2<u\).
+Use \(p(t)\le1-z\) below \(a\), the integral inequality of
+Theorem~\ref{records:total} on \([a,b]\), and
+\(p(t)\le\delta+c/(t-u)\) above \(b\), since the excess on a
+failing input is at least \(t-u\). The coefficient of \(c\)
+cancels by
+\[
+ \log(b/a)+\log((1-u)/(b-u))=1 .
+\]
+The term \(\min(w,E)\), supported up to \(u\), contributes
+at most \(x(L(b)-a)\). The excess \(W\) contributes at most
+\(a(z-x)\), since its coefficient at \(v<a\) is \(\log(b/a)\le1\)
+and for \(a\le v\le b\) is \(\log(b/v)-1\le0\).
+The result is \(\delta+aR+(L(b)-2a)x\). For \(X_0<R/2\)
+use \(x\le X_0\). Otherwise take \(b=b_0\), which minimizes
+the asserted expression.
+
+For attainment assume \(R>0\), using a split pair otherwise.
+The function \(Z(b)=RA(b)/(2A(b)+b-u)\) decreases strictly.
+If \(X_0\le Z(1)\) take \(b=1\). If \(X_0\ge Z(b_0)\)
+take \(b=b_0\). Otherwise choose \(Z(b)=X_0\).
+Put \(z=\min(X_0,Z(b))\), \(a=A(b)\), \(c=a(R-2z)\),
+\(M=R-z\). Then \(c\ge(b-u)z\), with equality for \(b<1\).
+On the four intervals cut by \(a,u,b\) in \((0,1]\) the
+function \(B(t)\) of Lemma~\ref{records:tail} is successively
+\[
+ M,\qquad z+c/t,\qquad (c+uz)/t,\qquad c/(t-u).
+\]
+Integration gives \(\delta+\int_0^1 B(t)\,dt-c
+=\delta+a(R-2z)+L(b)z\), unchanged on replacing \(z\) by
+\(X_0\).
+
+Since \(z\le\varepsilon-\delta\), the construction of the lemma
+also satisfies the partial bound. This gives the claimed value
+at the chosen \(b\), proving minimality.
+\end{proof}
+
+\subsection*{Conditional simulation}
+
+\begin{example}\label{records:simulation}
+For each \(2\le k<n\) there are exact partitions with \(D=0\)
+such that the least worst-input total variation error in simulating
+a mixture of right records from a single left partition is
+\((1-k/n)(1-1/k)\). Both the mixture and the randomized map on
+records are chosen before the input. Total variation is half the
+\(\ell^1\) distance.
+\end{example}
+\begin{proof}
+Let \(p\) partition \(nk\) uniform points into \(n\) blocks of
+size \(k\). Retain \(k\) blocks in distinct right cells.
+Distribute each other block bijectively among these cells.
+Allow all choices. Each cell has size \(n\). With a uniform
+design and a uniform cell the retained block is uniform, giving
+a full matching. Also, any marked set of blocks is covered by
+cells containing a mark, by retaining all marks when there
+are at most \(k\) and only marks otherwise.
+
+For any mixture let \(q_i\) be the probability of retaining
+block \(i\). Throughout this block the simulated law is constant.
+If it puts mass \(t\) on cells containing the block, the average
+overlap with the true conditional laws is at most
+\(\min(t,q_i)+(1-t)/k\), since each other cell meets the block
+in at most one point. This is at most \(q_i+(1-q_i)/k\).
+Use \(\sum_i q_i=k\). Uniform design and resampling a uniform
+point of the observed block attain equality, also if the design
+is named in the record.
+\end{proof}
+
+For the conditional distance see
+\href{https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf\#page=2}{Raginsky
+(2011), (1) and (3)}.

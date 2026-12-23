@@ -1,0 +1,87 @@
+\section{Preparing for later questions}\label{sec:joint}
+
+Use \S\ref{sec:capacity} with one essential primary answer
+and \(m\) further coordinates. Only the primary answer
+is emitted. A reader for a chosen coordinate knows the
+solver. It can probe any slot or wire on that run, including
+the answer, adaptively at unit cost. No other record survives.
+Use deterministic worst cost \(t\), computation free.
+Test safety jointly, with no obligations at undefined
+coordinates. Raw slots and the final answer are exempt
+from the intermediate width \(W\).
+
+\begin{theorem}[\leanref{Reuse/Observations}{41}{Joint preparation}]\label{read:joint}
+Let \(b\ge2\) bound all alphabets and put
+\(K=3+m(b^t-1)/(b-1)\). At depth \(d\ge1\) on trees,
+\[
+                       n\le K N_{\rm joint}(d).
+\]
+Conversely a joint tree gives two probes at the same
+depth. Thus for fixed tasks bounded reading has exactly
+the joint depth orders, including impossibility.
+
+For a finite presentation with \(s\) extra gates and joint
+degrees \(1\le r<\infty,\ q\in\{r-1,r\}\),
+\[
+                       n=O(d^r+(s+1+K)d^q).
+\]
+At \(r=0\) the bound is \(O(s+1+K)\). For \(s=o(n)\)
+bounded reading again has the joint depth orders of
+Theorem~\ref{cap:surplus}, with logarithmic depth for
+unbounded height.
+\end{theorem}
+\begin{proof}
+Mark the two root operands and every possible inspection
+location. Simulate root observations from its operands.
+A decision tree has at most \(\sum_{i<t} b^i\) question
+nodes even when the next location depends on earlier
+answers. Equal tuples on the marks imply identical transcripts.
+
+Cut at the marked outputs, including marked leaves. The
+root owns no leaves. In each of at most \(K\) pieces
+vary only its own leaves, fixing all else blank. All
+observations depend on these leaves through the exit.
+Thus its symbol is jointly safe. Absorb unary paths and
+decode at the last gate. A lone leaf works directly.
+Conversely emit only the first answer at the final gate
+and simulate the joint decision from its two operands.
+
+For copies append one observer of the whole tuple instead
+of the final gate. Keep every gate serving that observer,
+including gates useful only later. With \(g\) retained gates
+and \(k\le K\) observed signals, the excess uses number
+\(2g+k-(n+g)\le s+K\) by primary essentiality. Cut all copies before taking
+profiles on own inputs. No interior signal of an own
+path is observed separately. At incomparable gates all
+influence of their respective own inputs passes through
+the chosen symbols. A conflicting sum would preserve
+the observer tuple and violate joint safety. Thus the
+antichain proof of Theorem~\ref{cap:surplus} applies with
+\(O(s+1+K)\) roots after removing the observer.
+
+For the converse use the joint tree or repeatable blocks
+of that proof. In the latter case expose the final set
+of possible sums on a fixed number of bit wires and decode
+the primary answer. Every wire can feed the answer, folding
+in any unused bits by ignored operands at constant cost.
+The scalar answer fits by the first cover. Read those
+bits for the other answers. This construction claims a
+fixed cost depending on the task. Two probes suffice
+whenever the joint decision itself fits at the last merger.
+\end{proof}
+
+\begin{lemma}[Disjoint pieces]\label{read:cut}
+For \(n\ge 3a,\ a\ge1\), reserve at least \(n/3\)
+outside slots and obtain \(l\ge(n/3-a)/(2a)\)
+vertex-disjoint pieces each with \(a\) to \(2a-1\)
+own slots and one proper exit. More than half have at
+most one incoming piece if \(l>0\).
+\end{lemma}
+\begin{proof}
+Follow larger children to the first subtree of size at
+most \(2n/3\). Inside it take bottom-up cuts whenever
+the number of unassigned slots below first reaches \(a\).
+Earlier cuts become holes. Fewer than \(a\) slots remain.
+There are fewer than \(l\) piece edges since each piece
+has at most one parent and there is no cycle.
+\end{proof}

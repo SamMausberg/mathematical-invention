@@ -1,0 +1,491 @@
+\section{Circulation under changes of norm}\label{sec:transition}
+
+Use the angular problem for a matrix norm \(\nu\), with \(d\ge3\),
+unnormalized area \(d\sigma\) and \(\omega=|S^{d-1}|\). Write
+\[
+ E_\nu(f)=\int\nu(Jf),\quad
+ Jf=D_S f-(d-1)f\otimes\theta,\quad
+ C=I-d\theta\otimes\theta,\quad L=|C|=\sqrt{d(d-1)}.
+\]
+Here \(|\cdot|\) is the Frobenius norm on matrices. The minimum
+\(\gamma(\nu)\) is over \(BV\) fields with
+\(\int f\cdot\theta=1\) and \(\operatorname{div}_S(\Pi f)=0\),
+where \(\Pi=I-\theta\otimes\theta\). For the radial minimum
+\(\gamma_r(\nu)\) require \(\Pi f=0\). Put \(f_0=\theta/\omega\).
+For a smooth matrix \(P\), \(J^*P\) is negative row divergence
+of the degree-zero extension at radius one, by integration on
+a logarithmic shell. In particular \(\int Jf=0\).
+
+\subsection*{An exact threshold}
+
+Write \(M_s,M_a\) for the symmetric and skew parts of \(M\).
+Take \(Ae_1=e_2,\ Ae_2=-e_1\), with \(A=0\) on their orthogonal
+complement. For \(|t|<1,\ b\ge0\) define
+\[
+ \nu_{t,b}(M)=\big(|M|^2+2t(AM_s):M_a\big)^{1/2}+b|M_a|.
+\]
+The quadratic form dominates \((1-|t|)|M|^2\).
+
+\begin{theorem}\label{transition:threshold}
+For \(\nu_{t,b}\) the unique radial minimizer is \(f_0\), of cost
+\(L\). Put \(H=d\sqrt2/4,\ D=d(d-2)/2,\ b_*=|t|H/L\).
+Then
+\[
+ \gamma(\nu_{t,b})=L\quad\Longleftrightarrow\quad b\ge b_* .
+\]
+In this case \(f_0\) is the unique minimizer. For \(b<b_*\) every
+feasible field of cost \(E<L\) satisfies
+\[
+ -\operatorname{sgn}(t)\int(A\theta)\cdot f
+ \ge\frac{H(L-E)}{D(b_*-b)} .
+\]
+\end{theorem}
+\begin{proof}
+Set \(a=A\theta\) and \(v\wedge w=v\otimes w-w\otimes v\). Write
+\[
+ B=(AC)_a=A-\tfrac d2 a\wedge\theta,\qquad
+ B'=B+(d/4-1)A=\tfrac d4(A-2a\wedge\theta).
+\]
+Since \(A:(a\wedge\theta)=|a\wedge\theta|^2=2|a|^2\),
+we have \(|B'|=H\). Differentiating gives
+\(J^*C=L^2\theta\) and \(J^*B=J^*B'=Da\), since the row
+divergences of \(a\otimes\theta\) and \(\theta\otimes a\)
+are \((d-1)a\) and \(a\) at radius one.
+The ellipsoidal term has gradient \((C+tB)/L\) at \(C\).
+Thus with \(m=\int a\cdot f\),
+\[
+ E\ge L+tDm/L+b\int|(Jf)_a|
+   \ge L+D(tm/L+b|m|/H).
+\]
+This gives the stated bounds, with \(m=0\) for radial fields.
+Since \(Jf_0=C/\omega\), equality in the first bound at a minimizing
+field of cost \(L\) in the indicated cases requires \(Jf=C\mu\)
+for some positive measure \(\mu\), by strict convexity of the
+ellipsoid applied to the polar decomposition. Multiplication by
+\(\theta\) gives \(f\,d\sigma=\theta\mu\), so \(\mu=h\,d\sigma\).
+Now \(J(h\theta)=hC+\theta\otimes D_S h\) forces \(h=1/\omega\).
+
+For the converse let \(q=(\theta_1,\theta_2,0,\ldots,0)\),
+\(u=|q|\) and \(Z=u^{d-4}a\).
+This tangent field has zero surface divergence by rotation invariance
+of \(u\) and area. It belongs to \(W^{1,1}\), since near \(u=0\)
+its length is \(u^{d-3}\), its derivative is \(O(u^{d-4})\)
+and the area density in \(u\) is \(O(u)\). The traces at
+\(u=\epsilon\) thus give vanishing boundary integrals. Using
+\(a\wedge q=u^2 A\) and \(\nabla_S u=q/u-u\theta\), one obtains
+\[
+ (JZ)_a=u^{d-4}\big(B+\tfrac{d-4}2(A-a\wedge\theta)\big)
+       =\tfrac{2(d-2)}d u^{d-4} B'.
+\]
+Thus \(H\int|(JZ)_a|=D\int a\cdot Z\).
+For \(b<b_*\) the right derivative of the cost of
+\(f_0-\epsilon\operatorname{sgn}(t)Z\) at zero is
+\((b-b_*)\int|(JZ)_a|<0\), by domination by a multiple of \(|JZ|\).
+\end{proof}
+
+\begin{theorem}\label{transition:rate}
+Fix \(0<|t|<1\). As \(\delta=b_*-b\downarrow0\),
+\[
+ L-\gamma(\nu_{t,b})\asymp_{d,t}
+ \begin{cases}
+ \delta^2/\log(1/\delta)& d=3,\\
+ \delta^2& d\ge4 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For the preceding competitor the error after the linear term
+is at most
+\[
+ C_1\int\min\{\epsilon |JZ|,\epsilon^2|JZ|^2\}
+\]
+by the Lipschitz bound and Taylor expansion of the ellipsoidal
+norm near \(C/\omega\). The skew term is linear.
+For \(d\ge4\) this is \(O(\epsilon^2)\). For \(d=3\), splitting
+at \(u=\epsilon\) gives \(O(\epsilon^2\log(1/\epsilon))\).
+Take \(\epsilon\) a small fixed multiple of \(\delta\)
+or of \(\delta/\log(1/\delta)\), respectively.
+
+For the opposite bound we may use smooth fields of cost \(E<L\).
+Averaging \(Qf(Q^{-1}\theta)\) over rotations near the identity
+preserves feasibility and increases the cost by a factor at most
+\(1+o(1)\), since \(Jf\) transforms by conjugation.
+Write \(s=\operatorname{sgn}(t),\ P=-sB'/H,\ M=Jf,\ K=M_a,\ k=|K|\)
+and set
+\[
+ I_0=\int k,\qquad
+ D_0=\int(k-P:K),\qquad
+ R_0=\int\frac{|M-\lambda C|^2}{|M|},\quad
+ \lambda=\frac{M:C}{L^2}.
+\]
+Use zero for quotients at zero denominators. Then
+\[
+ E\ge L-\delta I_0+b_*D_0+c R_0 .
+\]
+Indeed in Euclidean coordinates for the ellipsoid the supporting
+remainder dominates the squared distance to the supporting line
+divided by twice the norm. Use norm equivalence and
+\(\int B:M=\int B':M\). Since \(\int|M|\) is bounded,
+Cauchy--Schwarz gives \(I_0^2\lesssim R_0\).
+Hence \(I_0=O(\delta)\) and \(D_0+R_0=O(\delta I_0)\),
+proving the bound for \(d\ge4\).
+
+Also \(\int |M-C/\omega|=O(\delta)\). Indeed
+\(\int|M-\lambda C|\lesssim R_0^{1/2}\) and, for \(p=\theta\cdot f\),
+\[
+ |p-\lambda|+|\nabla_S p|\lesssim |M-\lambda C|
+\]
+by \(M\theta=(1-d)f\) and \(\nabla_S p=\Pi(f+M^t\theta)\).
+Use Poincar\'e and \(\int p=1\).
+
+In dimension three average first about the third axis, which
+contracts the norm integral. With polar angle \(\psi\),
+\(u=\sin\psi,\ z=\cos\psi\), write the azimuthal component as
+\(-s g(\psi)e_\phi\). Identify a skew matrix with the vector
+whose cross product it implements. Then \(P\) has vector
+\(-s(z e_r+u e_\psi)/\sqrt2\), and the first two components
+of the vector of \(K\) are
+\[
+ -\tfrac s2\big((g'+g\cot\psi)e_r+g e_\psi\big),
+\]
+by taking half the curl of \(r^{-2}f\) at radius one.
+Thus \(|g|\le\sqrt2 k\). Projection onto \(u e_r-z e_\psi\)
+has matrix norm \(u|g'|/\sqrt2\). Using
+\(2k(k-P:K)\ge|K-(P:K)P|^2\) gives
+\[
+ \int_{S^2}\frac{u^2|g'|^2}{k}\le4D_0,\qquad
+ \frac{2\pi D}{H}\int_0^\pi u^2g\,d\psi=I_0-D_0 .
+\]
+Let \(\tau=\delta^{1/8}\). On \([\tau,\pi-\tau]\) the oscillation
+of \(g\) is at most
+\[
+ \left(\int\frac{u^3|g'|^2}{k}\,d\psi
+       \int\frac{k}{u^3}\,d\psi\right)^{1/2}
+ \lesssim \tau^{-2}\sqrt\delta\, I_0=o(I_0).
+\]
+Here both integrals are over this interval and \(I_0>0\) since
+\(E<L\). The two omitted caps contribute \(O(\tau I_0)\)
+to the integral of \(u^2|g|\), so \(g\gtrsim I_0\) throughout
+the interval. On any band \(h<\psi<2h\) with
+\(\tau\le h\le1/8\), the radial curl component gives
+\[
+ \int_{\rm band} k\,d\sigma\gtrsim
+ \int_h^{2h}|(ug)'|\,d\psi\gtrsim hI_0
+\]
+by comparing endpoints. Since \(\int_{\rm band}|M|\lesssim
+h^2+\delta\lesssim h^2\), each band contributes at least
+\(c' I_0^2\) to \(R_0\) by Cauchy--Schwarz.
+Summing disjoint dyadic bands gives
+\(I_0^2\log(1/\delta)\lesssim\delta I_0\).
+Now \(L-E\le\delta I_0\).
+\end{proof}
+
+\subsection*{Smooth perturbations}
+
+Let \(\nu_t\) be a smooth family of matrix norms near \(t=0\),
+smooth off the zero matrix, with \(\nu_0(M)=|M|\).
+Let \(\mathbb P\) be the orthogonal projection of tangent fields
+onto the divergence-free fields. On this subspace put
+\[
+ \mathcal H_T=\frac{\omega}{L}
+ \left((\nabla^S)^*\nabla^S+1+(d-1)^2\right),
+\]
+where \(\nabla^S\) is covariant differentiation on the sphere.
+
+\begin{theorem}\label{transition:smooth}
+For small \(t\) the full and radial minimizers \(f_t,f_t^r\)
+are unique and smooth in \(t,\theta\). Every feasible \(f\) of
+bounded cost satisfies, uniformly for small \(t\),
+\[
+ \|f-f_t\|_{BV}^2\lesssim E_{\nu_t}(f)-\gamma(\nu_t),
+\]
+with constant depending on the cost bound and the family.
+Put
+\[
+ W(t)=\mathbb P\Pi J^*\nabla_M\nu_t(Jf_t^r),\qquad
+ W'(0)=\mathbb P\Pi J^*
+ \left.\partial_t\nabla_M\nu_t(C)\right|_{t=0}.
+\]
+Then \(f_t=f_t^r\) if and only if \(W(t)=0\).
+If the first nonzero Taylor term is \(t^j W_j\), then
+\[
+\begin{aligned}
+ f_t-f_t^r&=-t^j\mathcal H_T^{-1}W_j+O(t^{j+1}),\\
+ \gamma_r(\nu_t)-\gamma(\nu_t)
+ &=\tfrac12 t^{2j}\langle W_j,\mathcal H_T^{-1}W_j\rangle_{L^2}
+   +O(t^{2j+1}).
+\end{aligned}
+\]
+The field expansion holds in \(C^2\). For \(t\downarrow0\)
+and fixed \(c>0\), every feasible \(f\) of cost at most
+\(\gamma_r(\nu_t)-ct^{2j}\) satisfies
+\(\int W_j\cdot f\le-ct^j+O(t^{j+1})\).
+\end{theorem}
+\begin{proof}
+Write a variation as \(v=u\theta+Z\), with \(\int u=0\)
+and \(Z\) tangent and divergence-free. Since \(C:Jv=L^2u\),
+the Hessian of \(E_{\nu_0}\) at \(f_0\) on these variations is
+\[
+ \frac{\omega}{L}\int\big(|\nabla_S u|^2+|\nabla^S Z|^2
+                      +(1+(d-1)^2)|Z|^2\big).
+\]
+Indeed \(Jv=uC+\theta\otimes(\nabla_S u-Z)+\nabla^S Z
+-(d-1)Z\otimes\theta\), and \(\int Z\cdot\nabla_S u=0\).
+
+For \(G=J^*\nabla_M\nu_t(Jf)\), require that \(G\cdot\theta\)
+be constant and \(\mathbb P\Pi G=0\). The equations hold at
+\((0,f_0)\). The mean-free radial component and projected tangent
+component define a smooth map from \(C^{2,\alpha}\) variations to
+the corresponding \(C^{0,\alpha}\) spaces, \(0<\alpha<1\),
+since \(Jf\) stays away from zero. The projection subtracts the
+gradient solving the divergence equation and is bounded on these
+spaces by the Schauder estimate for divergence data.
+The derivative is block diagonal by the Hessian. The scalar
+block is \(\omega/L\) times the positive Laplacian on mean-zero
+functions. The tangent block is \(\mathcal H_T\). By the
+Weitzenb\"ock identity the latter equals \(\omega/L\) times
+\(\Delta_{\rm Hodge}+1+(d-1)^2-(d-2)\) on one-forms, with
+positive Hodge Laplacian. It and its inverse preserve co-closed
+forms since the Laplacian commutes with the codifferential.
+Elliptic Schauder theory thus gives both isomorphisms.
+The implicit function theorem gives the full branch and, using
+only the scalar equation with \(Z=0\), the radial branch.
+Including rotations of the norm as smooth parameters makes each
+branch smooth in the angular variables. Indeed the rotated solution
+stays near \(f_0\) uniformly and hence agrees by local uniqueness
+with the solution for the rotated norm. Its rotation orbit is
+smooth in \(C^{2,\alpha}\), and rotations generate all tangent directions.
+
+The supporting inequality at either solution proves global
+minimality in the corresponding class, since a constant radial
+component pairs to zero with flux-zero variations and a tangent
+gradient pairs to zero with divergence-free fields.
+For either solution \(g\) the supporting remainder dominates
+\[
+ c_0\int\frac{\operatorname{dist}(Jf,\mathbb R Jg)^2}{|Jf|},
+\]
+interpreted by polar decomposition. This follows by uniform
+positivity of the transverse Hessian near the positive ray and
+compactness on the rest of the unit matrix sphere.
+Put \(p=(f\cdot g)/|g|^2\). Both \(f-pg\) and \(D_Sp\) are linear
+expressions in \(Jf\) with uniformly bounded coefficients, by
+\(Jf\,\theta=(1-d)f,\ D_Sf=Jf\,\Pi\) and \(|g|\) bounded below.
+They vanish on \(Jg\), as does \(Jf-pJg\).
+Thus their total masses are bounded by a constant times the
+square root of the excess by Cauchy--Schwarz. Poincar\'e controls
+\(p\) up to a constant, which differs from one by at most the same
+order by flux. This gives the \(BV\) bound and uniqueness in both
+classes.
+
+At the radial solution the projected equations have value
+\((0,W(t))\), proving the criterion. The tangent derivative in
+radial directions vanishes at zero by the block formula,
+giving \(W'(0)\). The averaged derivative between the two branches
+differs from the invertible block operator by \(O(t)\).
+Inverting gives the field expansion. Taylor expansion of the
+cost at \(f_t^r\) gives the asserted positive leading coefficient.
+Finally, for \(E_{\nu_t}(f)\le\gamma_r(\nu_t)\) the stability
+estimate gives \(\|\Pi f\|_1=O(t^j)\). Use
+\(E_{\nu_t}(f)\ge\gamma_r(\nu_t)+\int W(t)\cdot f\) to conclude.
+\end{proof}
+
+\subsection*{Diagonal weights}
+
+For integers \(m\ge1\) take the signed-permutation invariant norms
+\[
+ N_{m,t}(M)=\big(|M|^{2m}+t|\operatorname{diag} M|^{2m}\big)^{1/(2m)},
+ \qquad t\ge0 .
+\]
+They extend to small negative \(t\) by positivity of the transverse
+Hessian and homogeneity.
+
+\begin{proposition}\label{transition:sixth}
+For every \(m\ge3\) and \(d\ge3\), the first nonzero term of
+\(W(t)\) for \(N_{m,t}\) has order one. In particular the gap
+from radial optimality has order \(t^2\). With
+\(c_i=1-d\theta_i^2,\ B=\sum c_i^2,\ D=\sum c_i^3\),
+\[
+ W'(0)=-\frac{2(m-1)}{3L^{2m-1}}\,
+             \mathbb P(B^{m-2}\nabla_S D).
+\]
+\end{proposition}
+\begin{proof}
+The derivative of the norm gradient at \(C\) is
+\[
+ L^{1-2m} B^{m-1}\operatorname{diag}(c_i)
+ -\frac{2m-1}{2m}L^{-1-2m}B^m C .
+\]
+After \(J^*\) and tangential projection the second term is a
+gradient. For the first use
+\(\partial_i B=-4d\theta_i(c_i+B/d)\) and
+\(\partial_i c_i=-2d\theta_i(1-\theta_i^2)\) at radius one.
+In the projection of \(-\partial_i(B^{m-1}c_i)\)
+the terms proportional to \(\Pi(\theta_i c_i)_i\) are gradients,
+since the coefficients depend only on \(B\) and
+\(\Pi(\theta_i c_i)_i=-\nabla_S B/(4d)\).
+The rest gives the formula by
+\(\Pi(\theta_i c_i^2)_i=-\nabla_S D/(6d)\).
+On varying three distinct positive squared coordinates with
+fixed sum, \(dB,dD\) are independent by the Vandermonde
+determinant on the corresponding \(c_i\). Thus
+\(B^{m-2}dD\) is not closed.
+\end{proof}
+
+\begin{theorem}\label{transition:powers}
+On \(S^2\) take \(N_{m,t}\), \(m=1,2,3\), and \(t\downarrow0\).
+The first nonzero term of \(W(t)\) has order \(j=4-m\).
+Consequently the tangential field of the unique full minimizer
+first occurs at order \(j\), and the gap from the radial minimum
+has order \(2j\).
+\end{theorem}
+\begin{proof}
+Put \(x_i=\theta_i^2,\ (x,y,z)=(x_1,x_2,x_3)\) and
+\[
+ e=xy+yz+zx,\qquad p=xyz,\qquad V=(x-y)(x-z)(y-z).
+\]
+On \(x+y+z=1\) put \(D_i=\partial_{x_i}-\sum_\ell x_\ell
+\partial_{x_\ell}\). The \(i\)th ambient derivative of a
+degree-zero extension at radius one is \(2\theta_i D_i\).
+Write \(f_t^r=h\theta/\omega\). Signed permutation symmetry
+and uniqueness allow these coordinates on the open octants.
+Set
+\[
+\begin{aligned}
+ n_i&=(1-3x_i)h+2x_iD_i h,&
+ Z&=h^2+\tfrac23\sum_i x_i(D_i h)^2,&
+ U&=\tfrac16\sum_i n_i^2,\\
+ w&=Z^{-1/2}(1+t(U/Z)^m)^{1/(2m)-1},&
+ v&=tw(U/Z)^{m-1},&
+ a_i&=D_i(vn_i).
+\end{aligned}
+\]
+Then \(6Z=|J(h\theta)|^2\), with \(n_i=J(h\theta)_{ii}\). Thus \(\sqrt6\) times the norm
+gradient is \(w(hC+\theta\otimes\nabla_S h)+v\operatorname{diag}(n_i)\).
+Taking negative row divergence yields the radial component and
+the tangent one-form modulo the exact form \(-d(wh)\),
+\[
+\begin{aligned}
+ R&=6wh-\sum_i\big(2(1-x_i)wD_i h+4x_i D_i(wD_i h)+2x_i a_i\big),\\
+ \eta&=-w\,dh-\sum_i a_i\,dx_i .
+\end{aligned}
+\]
+Indeed the first two terms inside the sum give
+\(\operatorname{div}_S(w\nabla_S h)\) on summation.
+
+The coefficients of \(h=1+\sum_{i\ge1} t^i h_{mi}\) are determined
+successively by mean zero and constancy of \(R\), since the
+linearization is the positive scalar Laplacian. Here all series
+denote Taylor coefficients. In \(d\eta\) through order \(j\)
+only \(h_{mi}\) with \(i<j\) enter, since \(w=1,v=0\) at \(t=0\).
+The following rows give these coefficients and \(k_m\) for
+\[
+ [t^i]d\eta=0\quad(i<j),\qquad
+ [t^j]d\eta=V k_m\,dx\wedge dy .
+\]
+A row represents \((A+B e+C p+D e^2)/q\).
+\[
+\begin{array}{c|r|rrrr}
+ &q&A&B&C&D\\\hline
+ h_{11}&100&21&-105&0&0\\
+ h_{12}&490000&-12899&-58380&-445375&605150\\
+ h_{21}&19600&2841&-23730&-2100&40425\\
+ k_1&56000&-229163&0&0&0\\
+ k_2&280&-18021&95715&0&0\\
+ k_3&1&-54&0&0&0
+\end{array}
+\]
+For the substitution use \(F_i=-w\partial_{x_i}h-a_i\).
+The coefficient of \(dx\wedge dy\) is
+\[
+ (\partial_x-\partial_z)(F_2-F_3)
+ -(\partial_y-\partial_z)(F_1-F_3).
+\]
+Expand \((1+q_0)^\alpha\) as \(\sum_{\ell=0}^j
+\binom{\alpha}{\ell}q_0^\ell\) for \(q_0=O(t)\).
+After setting \(z=1-x-y\), the coefficients of \(R\) below
+order \(j\) are constant. For normalization use
+\[
+ \mathbb E\prod_i x_i^{r_i}
+ =\frac{\prod_i (2r_i-1)!!}{(2\sum_i r_i+1)!!},
+\]
+with \((-1)!!=1\), by taking moments of a standard Gaussian in
+polar coordinates. The substitutions and moments are verified in
+\texttt{transition.py}. The coefficient identities extend by
+smoothness. Since every closed one-form on \(S^2\) is exact,
+the first nonzero terms of \(d\eta\) and \(W(t)\) have the same
+order. Apply Theorem~\ref{transition:smooth}.
+\end{proof}
+
+\begin{corollary}\label{transition:harmonic}
+On \(S^2\) put \(x_i=\theta_i^2,\ e=\sum_{i<j}x_ix_j\) and
+\[
+ \varphi_9=\theta_1\theta_2\theta_3\prod_{i<j}(x_i-x_j),
+ \quad \varphi_{13}=(e-5/23)\varphi_9,\quad
+ Z_\ell=\theta\times\nabla_S\varphi_\ell,\quad
+ \lambda_\ell=\ell(\ell+1).
+\]
+In Theorem~\ref{transition:powers}, use row \(m\) of the array
+\[
+ (b_{m,9},b_{m,13})_{m=1}^3=
+ \begin{pmatrix}
+ -229163/56000 & 0\\
+ 2289/230 & 19143/56\\
+ -54 & 0
+ \end{pmatrix}.
+\]
+With \(\ell=9,13\) and \(j=4-m\),
+\[
+\begin{aligned}
+ \Pi f_t&=\frac{4t^j}{\omega}\sum_\ell
+       \frac{b_{m,\ell} Z_\ell}{\lambda_\ell(\lambda_\ell+4)}
+       +O(t^{j+1}),\\
+ \gamma_r-\gamma&=\frac{8t^{2j}}{\sqrt6}\sum_\ell
+       \frac{b_{m,\ell}^2\mathbb E\varphi_\ell^2}
+            {\lambda_\ell(\lambda_\ell+4)}
+       +O(t^{2j+1}),
+ \qquad
+ \mathbb E\varphi_9^2=\frac{32}{4849845},\quad
+ \mathbb E\varphi_{13}^2=\frac{16}{7935}\mathbb E\varphi_9^2 .
+\end{aligned}
+\]
+Every feasible family \(f\) with excess \(o(t^{2j})\) over the
+full optimum satisfies
+\[
+ \int Z_9\cdot f=\frac{4\mathbb E\varphi_9^2}{94}\,
+                    b_{m,9}t^j+o(t^j).
+\]
+\end{corollary}
+\begin{proof}
+Every polynomial transforming by the determinant under signed
+permutations is divisible by \(\theta_1\theta_2\theta_3\) with
+alternating quotient in their squares. It is therefore divisible
+by \(\varphi_9\). The Laplacian preserves the transformation law
+and lowers degree, proving harmonicity and minimality of degree
+nine, with uniqueness up to scale in that degree.
+For \(r=|\theta|\) in ambient space,
+\(\sum_i\theta_i^3\partial_i\varphi_9=5r^2\varphi_9\)
+by differentiating the product. Hence
+\[
+ \Delta(e\varphi_9)=20r^2\varphi_9,\qquad
+ \Delta(r^4\varphi_9)=92r^2\varphi_9 ,
+\]
+so \(\varphi_{13}\) is a spherical harmonic of degree thirteen.
+The moment formula gives the two mean squares. On the sphere
+\(k_m\varphi_9=\sum_\ell b_{m,\ell}\varphi_\ell\).
+
+Write \(\operatorname{curl} Z\,d\sigma=d(Z^\flat)\) for the outward
+orientation. Since \(dx\wedge dy=4\theta_1\theta_2\theta_3\,d\sigma\),
+\(\operatorname{curl} W_j=4\varphi_9 k_m/\sqrt6\).
+Also \(\operatorname{curl} Z_\ell=-\lambda_\ell\varphi_\ell\).
+The curl determines a divergence-free field on \(S^2\), so
+\[
+ W_j=-\frac4{\sqrt6}\sum_\ell
+                 \frac{b_{m,\ell}}{\lambda_\ell}Z_\ell,\qquad
+ \mathcal H_T Z_\ell=\frac{\omega}{\sqrt6}(\lambda_\ell+4)Z_\ell
+\]
+by commutation of the Hodge Laplacian with the differential and
+Hodge star. Use orthogonality and
+\(\int |Z_\ell|^2=\lambda_\ell\omega\mathbb E\varphi_\ell^2\)
+in Theorem~\ref{transition:smooth}. Its stability estimate gives
+the last assertion since \(\lambda_9=90\).
+\end{proof}

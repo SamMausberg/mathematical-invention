@@ -1,0 +1,170 @@
+\section{Revision before extension}\label{sec:revision}
+
+Let \(m\) be a real linear functional on local maps. Suppose
+\(|m(R|_S)|\le H\) for \(\|R\|\le C\) and
+\(|m(D)|\le\epsilon\) for \(\|D\|\le\eta\).
+
+\begin{lemma}[\leanref{Routing/Extensions/Revision}{47}{Two answers}]\label{revision:mixture}
+For \(0\le t\le1\), \(y=(1-t)x+tv\), if
+\(t m(v)>(2-t)(H+\epsilon)\), then
+\(\max(q_\eta(x),q_\eta(y))>C\).
+\end{lemma}
+\begin{proof}
+Both values of \(m\) would otherwise lie in
+\([-H-\epsilon,H+\epsilon]\). Subtract \((1-t)m(x)\) from \(m(y)\).
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Extensions/Revision}{61}{Opposite perturbations}]\label{revision:opposite}
+If \(m(x)-m(y)>2(H+\epsilon)\), then
+\(\max(q_\eta(x),q_\eta(y))>C\).
+\end{lemma}
+\begin{proof}
+The same interval has length \(2(H+\epsilon)\).
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Extensions/Revision}{96}{Vanishing tolerances}]\label{revision:diagonal}
+Let \(X_n\ne\varnothing\) and \(P_n(x,j,r)\) be conditions on
+\(x\in X_n,\ j\in\mathbb N,\ r\ge0\), preserved on decreasing
+\(j\) or \(r\). Suppose for each \(j\) there is \(r>0\) such that
+for all sufficiently large \(n\) some \(x\) satisfies \(P_n(x,j,r)\).
+For every \(\eta_n\ge0\) tending to zero there are \(x_n\in X_n\)
+such that for each fixed \(j\), eventually \(P_n(x_n,j,\eta_n)\).
+\end{lemma}
+\begin{proof}
+At \(n\) choose a witness for the largest feasible \(j\le n\)
+at tolerance \(\eta_n\), arbitrarily if none exists. Every fixed
+\(j\) is eventually feasible.
+\end{proof}
+
+\begin{theorem}\label{revision:radius}
+Use the spaces of Theorem~\ref{measurements:distribution}. On
+these same demands \(p_{\rm loc}(S_N)=O_d(1)\) and
+\(p(S_N;I)=(\gamma_d+o(1))T\).
+For each \(\delta,C>0\) there is \(\rho>0\) such that for all
+large \(N\), every correct local map \(A\) has a correct local
+map \(U\) with
+\[
+ \|U-A\|\le\delta,\qquad q_\rho(U)>CT .
+\]
+In particular for every prescribed \(\eta_N\ge0\) tending to
+zero there are correct \(U_N\), depending on the sequence, with
+\[
+ \|U_N\|=p_{\rm loc}(S_N)+o(1),\qquad
+ q_{\eta_N}(U_N)/T\longrightarrow\infty .
+\]
+\end{theorem}
+\begin{proof}
+For the first two prices use Theorems~\ref{measurements:bounded}
+and~\ref{norms:recovery} with the full section upper bound.
+Let \(V_N\) be the difference of the maps of
+Example~\ref{measurements:lacunary} and those for \(A(\omega)=\omega\)
+in Theorem~\ref{measurements:distribution}. The latter field
+is radial by rotation symmetry. Thus \(BV_N=0\), the norms are
+bounded, and the limiting functional of \(V_N\) is not a measure.
+Fix \(t>0\) with \(t\sup_N\|V_N\|\le\delta\). There is a fixed
+test from the smooth family with entries bounded by one and
+\(t\lim_N M_{N,P}(V_N)>dC+3\). Indeed otherwise density, first
+with strict slack in the entry bounds, gives a bounded functional
+in the uniform norm.
+
+Use Lemma~\ref{measurements:tests} with \(\rho=1/(1+L_P)\).
+Apply Lemma~\ref{revision:opposite} to \(A\pm tV_N\) at budget
+\(CT\), with \(H=dC+1,\ \epsilon=1\). For the last assertion
+take local minimizers. Apply Lemma~\ref{revision:diagonal}
+to the two inequalities at \((\delta,C)=(1/(j+1),j+1)\)
+on the set of correct local maps.
+\end{proof}
+
+\begin{theorem}\label{revision:parabola}
+Adjoin \(2p\) real dimensions to the spaces of
+Theorem~\ref{measurements:bounded}, where \(p\to\infty\) is
+prime and \(p=o(N)\). There is a choice preserving bounded
+local price such that for each correct local map \(A\) on
+the enlarged space and every \(\delta>0\), some correct \(U\)
+agrees with \(A\) on the original space and satisfies
+\[
+ \|U-A\|\le\delta,\qquad q_{c_d\delta}(U)\ge c_d\delta\sqrt p .
+\]
+If \(p\) is at least the original dimension, the enlarged space
+\(S\) satisfies, uniformly for \(\delta>0\),
+\[
+ \inf_{BA=\iota}\ \sup_{\substack{BU=\iota,\ \|U-A\|\le\delta\\
+                   U=A\ \text{on the original space}}}
+       q_{c_d\delta}(U)\asymp_d p(S;I)+\delta\sqrt p .
+\]
+\end{theorem}
+\begin{proof}
+Take \(\xi_r=(\lfloor N/4\rfloor+r,s_r,0,\ldots,0)\) and their
+negatives, where \(0\le r<p,\ s_r=r^2\bmod p\) in \([0,p)\).
+These two blocks are disjoint from the original low frequencies.
+An equality of pair sums within the positive block gives equality
+of integer sums of the two coordinates. Modulo \(p\), sum and
+sum of squares determine the unordered pair. Hence the fourth
+moment bound holds on this block and on its negative. By the
+triangle inequality and orthogonality the union with the original
+spectrum has \(\|u\|_4\le C\|u\|_2\) on vertex probability measure.
+The proof of Theorem~\ref{measurements:bounded} applies with
+changed constants.
+
+Write \(e_p(t)=e^{2\pi\mathrm i t/p}\). On the positive block
+take the multiplier
+\[
+ \widehat K_2=e_p(r^3)/b_1,\qquad
+ \widehat K_1=-b_2\widehat K_2/b_1 ,
+\]
+zero in the other coordinates, conjugate on the negative block
+and zero on the original spectrum. This defines \(V\) with
+\(BV=0,\ \|V\|\le C_d\), since \(|b_1|\) is bounded below.
+Let \(w\in C_c^\infty((0,1)^2)\) be nonnegative and equal to one on
+\([1/8,7/8]^2\). Put
+\[
+ m(D)=\operatorname{Re}\sum_r w(r/p,s_r/p)e_p(-r^3)
+              b_1(\xi_r)(\widehat K_D)_2(\xi_r).
+\]
+Then \(m(V)\ge c p\), since at most \(p/4+O(1)\) first and
+\(p/2+O(1)\) second coordinates fall outside the central interval,
+counted with multiplicity. Also \(|m(D)|\le C_d p\|D\|\).
+
+For a global rule the factors \(b_1(\widehat K_R)_2\) are Fourier
+coefficients in the counting convention of \(U_{21}\), of absolute
+mass at most \(\|R\|\). The trigonometric polynomial with the
+indicated weights has supremum at most \(C\sqrt p\).
+Indeed split each \(pz_i/N\) into integer and fractional parts.
+Apart from a constant phase the fractional parts multiply \(w\)
+by a linear phase of bounded frequency. Its periodization has
+uniformly summable Fourier coefficients by smoothness. Each
+Fourier term leaves a complete sum
+\(\sum_r e_p(-r^3+a r+b r^2)\) of modulus \(O(\sqrt p)\)
+by the Weil bound
+(\href{https://msp.org/ant/2014/8-9/ant-v8-n9-p03-p.pdf\#page=32}{D.\,H. Polymath, Lemma 4.2}).
+The pole order three is prime to \(p>3\).
+Thus \(|m(R|_S)|\le C\sqrt p\|R\|\).
+Apply Lemma~\ref{revision:opposite} to \(A\pm\delta V/C_d\)
+with sufficiently small \(c_d\) in both bounds.
+
+Every perturbation of norm at most \(\delta\) on \(k\) dimensions
+extends at cost at most \(\delta\sqrt k\) by composition with a
+projection of norm at most \(\sqrt k\)
+(\href{https://doi.org/10.1007/BF01106467}{Kadets and Snobar}).
+Taking \(A\) from an optimizer for \(p(S;I)\) therefore gives
+the upper bound since \(k\le3p\). Conversely, correct the restriction
+of any candidate in \(q_{c_d\delta}(U)\) back to \(U\) this way.
+Thus \(p(S;I)\le q_{c_d\delta}(U)+c_d\delta\sqrt{3p}\).
+For the \(U\) just constructed the last term is at most
+\(\sqrt3\,q_{c_d\delta}(U)\).
+\end{proof}
+
+\begin{corollary}\label{revision:scale}
+With any prescribed diverging multiplier on \(D_d^*(T)\) one
+can include the extra block within the dimension budget and take
+\(p/T^2\to\infty\). For any \(\eta_N\to0\) as above,
+the conclusion of Theorem~\ref{revision:radius} for near-minimizers
+then holds with lower bound \(c_d\delta_N\sqrt p\) on the price,
+where \(\delta_N=\max\{\sqrt{\eta_N},(T^2/p)^{1/4}\}\).
+\end{corollary}
+\begin{proof}
+Use a slower multiplier for the original samples and Bertrand's
+postulate for the remaining block, capping its size at a polynomial
+in \(T\) larger than \(D_d^*(T)\). Apply
+Theorem~\ref{revision:parabola} at a local minimizer.
+\end{proof}

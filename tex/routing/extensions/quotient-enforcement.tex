@@ -1,0 +1,171 @@
+\section{Enforcement on a quotient of a sum space}\label{sec:robust-quotient}
+
+Take the quotient in Counterexample~\ref{alternatives:failure}
+on the same base torus. Thus
+\[
+ \Omega=\{\operatorname{sgn}z:z\in Z,\ z_e\ne0\ \forall e\},\qquad
+ n(l)=\max_{\sigma\in\Omega}\langle\sigma,l\rangle,\qquad
+ X_0=(\mathbb R^{E(G)},n)\oplus_\infty (E_G/Z).
+\]
+Use boundary coordinates for the second component.
+The quotient \(B_0:F_0\to X_0\) has one column per antipodal
+vertex pair of the unit ball and designated columns
+\((e,0),(e,\partial e)\) per edge. Write \(S_0=Z\oplus0\),
+identify old inputs with \(Z\), and take \(q\) on extensions
+from \(Z\) to \(E_G\) into \(\ker B_0\).
+One may add an identity summand in the sum norm as in that
+counterexample. At \(b=1\) every old optimum extends at price
+one to every admissible space. We use zero extra coordinates
+throughout.
+
+\begin{lemma}\label{robustness:signs}
+Uniformly, \(n(l)\asymp\|l\|_1\), with equality on \(Z\).
+Every norm-one history has the form \(J|_Z\) for disjoint signed
+unit columns \(J:E_G\to F_0\) with \((B_0Jl)_1=l\).
+For a mesh spacing \(r=3^{2a}\le N/2\), let \(E_r\subset E_G\)
+consist of flows with boundary supported on mesh vertices. Then
+\[
+ n(l)\ge(1-6/\sqrt r)\|l\|_1\qquad(l\in E_r).
+\]
+\end{lemma}
+\begin{proof}
+The upper bound holds with constant one, with equality on \(Z\)
+by density of full-support cycles. Colour the edges in boundedly
+many classes so that endpoints of distinct edges in one class
+are at distance greater than four. For a class \(I\), each edge
+outside it belongs to a face avoiding \(I\), since the two incident
+faces meet only in that edge. A generic combination of avoiding
+faces vanishes precisely on \(I\). Perturb by a face through each
+selected edge, prescribing either the signs of \(l\) on \(I\)
+or their opposites, keeping the other signs. Half the difference
+of the two signs tests \(\sum_{e\in I}|l_e|\), bounded by \(n(l)\).
+Sum over classes.
+
+The old coordinate forms are nonzero and pairwise nonproportional
+by the same two-face property. Lemma~\ref{alternatives:groups}
+gives the disjoint columns. For each full-support cycle \(z\)
+with sign \(\sigma\), equality in
+\[
+ \|z\|_1=\sum_e z_e\langle\sigma,(B_0Je)_1\rangle
+ \le\sum_e |z_e| n((B_0Je)_1)\le\|z\|_1
+\]
+forces \(\langle\sigma,(B_0Je)_1\rangle=\sigma_e\).
+The signs span by norm equivalence.
+
+On \(E_r\), test the boundary against \(r/2\) times its signs
+on the mesh vertices, extended with Lipschitz constant one.
+Thus \(\|\partial l\|_1\le2\|l\|_1/r\).
+Choose a translated grid of spacing \(\sqrt r\) carrying at most
+\(\|l\|_1/\sqrt r\) load by averaging translates.
+Route the boundary to the grid at cost at most
+\(2\|l\|_1/\sqrt r\), completing the routing within the grid.
+Subtract it from \(l\) and perturb the resulting cycle to full
+support preserving nonzero signs. Off the grid any sign mismatch
+on a nonzero coordinate costs at least its load in the first
+routing. On the grid count all original load. Doubling this sum
+bounds the loss in pairing with the resulting signs.
+\end{proof}
+
+\begin{theorem}\label{robustness:coarse}
+Fix \(0<\delta\le1\), \(b=1+\delta\), and take \(r\) as above
+with \(1+\epsilon=b(1-6/\sqrt r)\ge1\).
+For every norm-one history \(J|_Z\) the space \(W_J=B_0J E_r\)
+is admissible, with informed section \(B_0Jl\mapsto Jl\).
+For every correct \(U\),
+\[
+ 1+c_{W_J}(U)\gtrsim q(U-J|_Z)/\log(2r),\qquad
+ c_{W_J}(U)\le b+C_0 q(U-J|_Z).
+\]
+In particular two norm-one histories interchangeable at \(b=1\)
+can require cost of order \(\log N\) to substitute at fixed
+positive \(\delta\).
+
+There is also an admissible \(W\) on which every price-\(K\)
+section with old restriction \(U\) satisfies
+\[
+ \|U\|\ge 1+\epsilon-C_0(1+\epsilon)(K+1)/\log(N/r).
+\]
+Consequently one can force price of order \(\log N\) for every
+exact old optimum, or require old norm at least
+\(1+\delta-O_K(1/\log N)\) for bounded price.
+\end{theorem}
+\begin{proof}
+The first coordinate and Lemma~\ref{robustness:signs} give the
+section bound. For a section \(V\) on \(W_J\) precompose
+\(VB_0J-J\) on \(E_r\) with \(P_r+T_r\), which takes values
+there and fixes \(Z\) by Lemma~\ref{robustness:mesh}.
+This gives the lower estimate. Repair by composing a correction
+with the first coordinate of norm \(O(1)\) into \(E_G\).
+
+Let \(R_0:F_0\to E_G\) lift each column's second component by a
+minimum flow. It is contractive and sends \(\ker B_0\) into \(Z\).
+On any unit lift with second component \(\pm\partial e\)
+it gives \(\pm e\), the unique unit routing by exhaustion of the
+budget at the endpoints. On the two designated groups the
+difference therefore gives \(I_Z\). Thus \(q\) between their
+restrictions is at least the cycle projection constant, of order
+\(L\) by restriction and folding to a square and
+Lemma~\ref{robustness:mesh}. For the upper bound compose their
+difference with \(P_N\). Take \(r\) fixed sufficiently large.
+At \(b=1\) no isometric presentation on all of \(E_G\)
+can extend the given inclusion of \(Z\) for large \(N\).
+Indeed the proof of Counterexample~\ref{alternatives:failure}
+forces its first coordinate to take values in \(Z\), giving a
+contractive cycle projection.
+
+For the second assertion let \(J_1\) use the group
+\((e,\partial e)\). Take a contractive column lift \(G_0\) of
+\((0,\partial e)\). Set \(J'=J_1+\epsilon G_0\).
+Then \(B_0J'l=(l,(1+\epsilon)\partial l)\) and
+\(R_0J'=(1+\epsilon)I\). On \(W=B_0J'E_r\) the lift by \(J'\)
+costs at most \(b\) by Lemma~\ref{robustness:signs}.
+
+Let \(I_r^c\) embed coarse edges by oriented mesh paths divided
+by \(r\) and let \(\pi_r=(I_r^c)^{-1}T_r\).
+Both are contractions preserving cycles. For a section \(V\)
+on \(W\) of norm \(K\),
+\[
+ \pi_r R_0(VB_0J'-J')I_r^c
+\]
+takes values in coarse cycles, costs at most \((1+\epsilon)(K+1)\)
+and there restricts to \(\pi_r R_0 U I_r^c-(1+\epsilon)I\).
+Apply the norming functional of Lemma~\ref{robustness:squares}
+constructed for the coarse torus, whose cycle projection constant
+is at least \(c\log(N/r)\) by the same square argument for
+large side and by the unit bound otherwise.
+This proves the claimed inequality. Choose \(r\) fixed with
+\(\epsilon\ge\delta/2\) for the logarithmic price, attainable up
+to constants by repair with \(P_N\). Choose \(r\asymp L^2\) for
+the old norm bound.
+\end{proof}
+
+\begin{proposition}\label{robustness:coarse-width}
+For the quotient above and fixed \(0<\delta\le1\), bounded cost
+requires \(\Omega_{\delta,K}(N^4)\) continuous readings in either
+model, or as many bits even under the finite-law criterion.
+This holds on a family with norm-one informed restrictions.
+\end{proposition}
+\begin{proof}
+Fix a sufficiently large \(r\) in Theorem~\ref{robustness:coarse}.
+On the coarse torus use the contractions \(D_P\) of
+Theorem~\ref{robustness:transfer} for \(|P|\le1\).
+Lift each \((e,\partial a)\), \(a=I_r^c D_P\pi_r e\), continuously
+by weighting fixed unit lifts of \((e,\pm\partial f)\) by
+\((\pm a_f)_+\) over all fine edges \(f\), and the designated
+\((e,0)\) by \(1-\|a\|_1\).
+This gives \(J_P\) with \(R_0J_P=I_r^cD_P\pi_r\), so \(J_P|_Z\)
+is correct and optimal. The spaces \(W_{J_P}\) vary continuously
+by injectivity on \(E_r\).
+
+Read \(f_Q(\rho_{Q'_j}\pi_r R_0 U I_r^c\iota_{Q_i}|_{Z_Q})\).
+The matrix equals \(P\) on the informed restriction.
+For any price-\(K'\) section \(V\) the error in absolute column
+sum is at most \((K'+1)/\lambda_Q\) by signed sums of folds on
+\(\pi_r R_0(VB_0J_P-J_P)I_r^c\).
+Fix the coarse square side large enough that
+\((K+1)/\lambda_Q<c/2\) for the constant of
+Lemma~\ref{robustness:entropy}, decreased to at most one.
+There are \(m\gtrsim_{\delta,K}N^2\) squares of each type.
+Use the antipodal and finite-law arguments of
+Theorem~\ref{robustness:width} in dimension \(m^2\).
+\end{proof}

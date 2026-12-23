@@ -1,0 +1,89 @@
+\section{Face sums}\label{early:sums}
+
+Let \(r,q\ge 2\) be integers. An outcome assigns a symbol \(x_a\)
+to each \(a\in\{0,1,*\}^r\), from an alphabet of size \(q\) at \(a\).
+In a set \(\Omega\) of outcomes, a set \(S\) of positions determines
+\(t\) if agreement on \(S\) implies agreement at \(t\).
+
+\begin{theorem}[Addition]\label{early:addition}
+Suppose that on each coordinate line any two positions determine
+the third. Then \(|\Omega|\le q^{2^r}\). Equality holds precisely when
+the alphabets can be identified separately with one abelian group \(G\)
+of order \(q\) so that \(\Omega\) consists of all arrays
+\[
+ x_a=\sum_{v\in F_a}x_v,\qquad
+ (x_v)_{v\in\{0,1\}^r}\in G^{2^r},
+\]
+where \(F_a\) is the set of binary words obtained by replacing each
+star in \(a\) by either digit.
+\end{theorem}
+\begin{proof}
+Vertices determine every face recursively. At equality they
+vary freely. Induct on dimension. Two half faces have independent
+full ranges, and reversibility therefore makes their combination
+bijective in either variable. Fix a base assignment. Identify
+each face value with the top value obtained by keeping all outside
+vertices at base. This depends only on that value by successively
+joining the face upwards, and is bijective. The base values thus
+have one common name zero and each combination has two-sided
+identity zero. On a square the two orders of combination agree
+for arbitrary four inputs. Setting just two of them free first
+identifies the two outer operations (use opposite corners), then
+both inner operations in each direction with the outer one.
+Interchange with the other two corners gives commutativity,
+and a single zero gives associativity. Reversibility supplies
+inverses. Parallel lines differing in one fixed coordinate and
+intersecting lines lie in such squares, so all operations coincide.
+The sum construction meets every requirement.
+\end{proof}
+
+\begin{proposition}\label{early:span}
+In the equality case of Theorem~\ref{early:addition}, let
+\(e=\exp G\) and let \(u_a\in\mathbb Z^{2^r}\) be the indicator of
+\(F_a\). The differences of vertex assignments agreeing on \(S\)
+form a group isomorphic to
+\[
+ \operatorname{Hom}\bigl(\mathbb Z^{2^r}/\langle u_a:a\in S\rangle,G\bigr).
+\]
+In particular, \(S\) determines \(t\) if and only if \(u_t\) belongs
+to the span of the \(u_a\), \(a\in S\), modulo \(e\).
+\end{proposition}
+\begin{proof}
+An assignment difference is a homomorphism on the free vertex
+group. Agreement kills the indicated rows. Reduce modulo \(e\).
+Any nonzero class in the remaining finite group survives a map
+to a cyclic factor by cyclic decomposition. This factor embeds
+in \(G\) since its order divides \(e\). Thus a row outside the
+span is detected.
+\end{proof}
+
+\begin{example}\label{early:exponent}
+The groups \((\mathbb Z/4)^2\) and \(\mathbb Z/4\oplus(\mathbb Z/2)^2\)
+give identical determinations for every \(r\).
+\end{example}
+\begin{proof}
+Both exponents equal four, so Proposition~\ref{early:span}
+applies to every set and target.
+\end{proof}
+
+\begin{corollary}[Coordinate lines]\label{early:directions}
+In the equality case, two distinct positions determine a third distinct
+position if and only if they differ in one coordinate. The permutations
+of positions preserving determination form \(S_3^r\rtimes S_r\).
+\end{corollary}
+\begin{proof}
+Reduce modulo a prime dividing \(e\). Each row is a pure tensor
+of choices \(e_0,e_1,e_0+e_1\). If two rows differ twice, flatten
+across one differing coordinate. A combination with both
+coefficients nonzero has rank two since both pairs of factors
+are independent. Distinct rows are never proportional. Conversely
+one difference gives a coordinate line. For the resulting Hamming
+graph, opposite edges in induced squares have the same direction.
+Together with triangles these link all edges of each direction.
+After permuting directions, preservation of each direction forces
+each output coordinate to depend only on its corresponding input.
+All independent symbol permutations preserve determination, since
+on each tensor factor they permute the three vectors up to signs
+by integral basis changes (swap the basis, or send
+\(e_0,e_1\) to \(e_0+e_1,-e_1\)).
+\end{proof}

@@ -1,0 +1,97 @@
+\section{Separate reports at a gate}\label{sec:interaction}
+
+On a product of reached ports let \(g\) be the raw table
+and \(F=Dg\) a required distinction. Write \(I(g)\) for
+the least worst-case bits exchanged deterministically
+until on each transcript \(g(x,y)=e(a(x),b(y))\), with
+\(e\) injective on occurring pairs. All three functions
+may depend on the transcript. The transcript need not
+be recoverable. Its domain is a rectangle by induction.
+Thus \(I=0\) exactly when after collapsing identical rows
+and identical columns no symbol repeats. Relabeling has
+no effect, restriction can only help and sending the smaller
+port always suffices. No algorithm inside a table is assumed.
+
+\begin{proposition}[Row optimization]\label{inter:rows}
+For a feasible width \(W\) on a fixed tree for a finite
+total task, form the table of parent continuation rows on
+the two child row sets. At a nonroot gate minimize \(I\)
+over all colorings with at most \(W\) colors refining this
+table. At the root use the answer. These minima are attained
+simultaneously. In particular zero at a nonroot gate costs
+the product of the child row counts.
+\end{proposition}
+\begin{proof}
+Pick one assignment per child row. The raw gate on these
+representatives is an admissible coloring. Conversely
+each color determines the row. Substitution one child
+at a time makes the next table well-defined, and duplicating
+rows or columns leaves \(I\) unchanged. Distinct child rows
+differ against some sibling and continuation, proving the
+zero criterion. With a promise use whole families as in
+Lemma~\ref{cover:shape}.
+\end{proof}
+
+\begin{lemma}[Ranks and matchings]\label{inter:rank}
+Over the reals
+\[
+ \operatorname{rank}[g=c]\le2^{I(g)},\qquad
+ \operatorname{rank}[F=f]\le\sum_{D(c)=f}\operatorname{rank}[g=c].
+\]
+If each fiber of \(F\) is a matching on \(L\) cells in total,
+put \(\Delta=L/W\). Then \(I(g)\ge\log_2\Delta\).
+At most \(1/K\) of cells have raw multiplicity below
+\(\Delta/K\). On independent uniform ports the conditional
+mutual information given \(g\) is \(\log_2 L-H(g)\).
+For agreement on fraction \(p\) with \(H\) modes of separate
+reports chosen by an omniscient helper,
+\[
+             p\le H/\sqrt\Delta,
+ \qquad p\le\sqrt{H/\Delta}\quad\text{for protocol leaves}.
+\]
+These agreement bounds hold also in expectation with random coins.
+\end{lemma}
+\begin{proof}
+Each raw symbol occupies a rectangle or nothing on each
+transcript. Sum outer products. Indicator rank also bounds
+from below the number of leaves to recognize the symbol.
+A raw matching of size \(b\) gives a permutation minor of
+order \(b\), with decoded value absent off that matching.
+Count the \(W\) symbols for both multiplicity assertions.
+Given the output either input determines the other, yielding
+the entropy identity. Within one mode each correct symbol
+uses just one report pair. Its classes \(A,B\) give at most
+\(\sqrt{|A||B|}\) correct cells. Sum over disjoint report
+rectangles by Cauchy--Schwarz for \(\sqrt{WL}\).
+For transcript rectangles replace \(L\) by their individual
+sizes and apply Cauchy--Schwarz again. Fixing coins suffices.
+\end{proof}
+
+\begin{theorem}[\leanref{Interaction/Diagonals}{12}{The diagonal budget}]\label{inter:join}
+Suppose \(F\) on a square of order \(q\) is commutative
+and idempotent. Let \(b\) be the largest integer satisfying
+\[
+                b^2\le W,\qquad \binom b2\le W-q.
+\]
+Then \(I(g)\ge\lceil\log_2(q/b)\rceil\).
+At \(W=q\) the cost on this square is exactly
+\(\lceil\log_2 q\rceil\).
+\end{theorem}
+\begin{proof}
+On a transcript containing \(t\) diagonal entries, any two
+of their indices must give distinct reports on both sides.
+The cross values agree after decoding and cannot equal both
+diagonal values. Thus all \(t^2\) raw symbols are distinct.
+Each unordered pair gives a disjoint pair of distinct
+symbols decoding alike. These cost at least \(\binom t2\)
+extra symbols beyond the \(q\) required classes, even when
+several pairs have the same decode. Count transcripts
+covering the diagonal and use the sending bound.
+\end{proof}
+
+At bijectively labeled addition gates with operand label
+sets \(P,Q\), one representative per label gives
+\(I\ge\log_2\max_t |P\cap(t-Q)|\) by the matching argument.
+For full group addition on \(q\) letters the cost is exactly
+\(\lceil\log_2 q\rceil\). A binary operand always costs
+at most one bit regardless of the decoded law.

@@ -1,0 +1,91 @@
+\section{Comparison of records}\label{sec:records}
+
+For a procedure \(p\in P\) on a set \(X\), let \(A_p(x)\subseteq X\)
+be the set of inputs compatible with the record at \(x\). Take the
+union over all procedures that can give that visible record.
+Write \(B_q(x)\) for the corresponding sets in a second family \(Q\).
+A task \(R\) is a family of subsets of \(X\). A cell is served if it
+is contained in some member of \(R\). Write \(F_p(R)\) and \(G_q(R)\)
+for the sets of inputs whose cells are unserved.
+
+Fix a family \(\mathcal C\) of sets that must be served.
+Requiring service on the singletons gives the total tasks.
+A marking \(S\subseteq X\) is admissible for \(p\) if no \(A_p(y)\)
+with \(y\in S\) is contained in a member of \(\mathcal C\). Put
+\[
+ N_{pq}(S)=\{x:\exists y\in S,\ A_p(y)\subseteq B_q(x)\}.
+\]
+
+\begin{theorem}[\leanref{Probability/Records/RecordComparison}{51}{Marked inputs}]\label{records:marks}
+Let \(H(S,T)\) be any condition preserved by shrinking \(S\)
+and enlarging \(T\). The following are equivalent.
+\begin{enumerate}
+\item For each task \(R\) serving \(\mathcal C\) and every \(p\) there
+is a \(q\) with \(H(F_p(R),G_q(R))\).
+\item For each \(p\) and every admissible \(S\) there is a \(q\)
+with \(H(S,N_{pq}(S))\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Given the marking, allow as answers all sets containing no marked
+cell in full. This serves \(\mathcal C\), fails throughout \(S\) on
+the left and fails precisely on \(N_{pq}(S)\) on the right.
+Conversely, mark \(F_p(R)\). The marking is admissible and
+\(N_{pq}(F_p(R))\subseteq G_q(R)\).
+\end{proof}
+
+\begin{proposition}[\leanref{Probability/Records/RecordComparison}{76}{Simultaneous witnesses}]\label{records:witnesses}
+For every \(p\) and admissible \(S\) some \(q\) satisfies
+\(S\subseteq N_{pq}(S)\) if and only if there are no \(p\) and
+\((x_q)_{q\in Q}\) with admissible range such that
+\[
+ A_p(x_t)\not\subseteq B_q(x_q)\qquad(q,t\in Q).
+\]
+\end{proposition}
+\begin{proof}
+A violating marking gives \(x_q\in S\setminus N_{pq}(S)\) for
+each \(q\). Conversely mark just the range of the witnesses.
+\end{proof}
+
+Henceforth \(X,P,Q\) are finite and nonempty. For a law \(\mu\)
+on \(X\) let \(V_P(R)=1-\max_p\mu(F_p(R))\) and define \(V_Q\)
+similarly. Correctness is required even at inputs of mass zero.
+Write \(\Delta(Q)\) for the probability simplex on \(Q\).
+
+\begin{theorem}[Variation of the input law]\label{records:laws}
+Over tasks serving \(\mathcal C\), the largest value of
+\(V_Q(R)-V_P(R)\) is
+\[
+ d_\mu=\max_{p,S}\{\mu(S)-\max_q\mu(N_{pq}(S))\},
+\]
+with admissible markings only. Moreover
+\[
+ \sup_{\mu}\,d_\mu
+ =\max_{p,S}\min_{\lambda\in\Delta(Q)}
+    \max_{x\in S}\sum_{q:\,x\notin N_{pq}(S)}\lambda_q ,
+\]
+where the empty marking contributes zero. The supremum is unchanged
+on restricting to full support. It vanishes precisely under the
+condition of Proposition~\ref{records:witnesses}. Otherwise it is
+at least \(1/|Q|\), sharply even for total tasks on partitions.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{records:marks} to \(\mu(S)\le\mu(T)+d\).
+For fixed nonempty \(S\), moving mass from outside \(S\) to a point
+of \(S\) cannot decrease any of the differences. On \(S\), finite
+minimax for the matrix \((1_{x\notin N_{pq}(S)})_{x,q}\) gives
+the formula. Use continuity for full support. Equal mass on the
+witnesses, counting repetitions, proves the lower bound.
+For equality take a single partition into \(|Q|\) pairs. Each right
+partition splits a different pair into singletons and leaves the
+rest intact. A marking missing a pair can be covered pointwise.
+Otherwise its deficit is at most the least pair mass. Marking all
+inputs under the uniform law attains the bound.
+\end{proof}
+
+For \(\mathcal C=\varnothing\) the first formula of
+Theorem~\ref{records:laws} is the one-step condition of
+\href{https://arxiv.org/pdf/1107.1206\#page=5}{Tracol, Desharnais
+and Zhioua (2011), Definition~7}, with one action and containment
+as the relation on successor cells. The choice of \(q\) may depend
+on the event being tested.

@@ -1,0 +1,156 @@
+\section{How much of the hull is compulsory}\label{sec:grid-limits}
+
+\begin{theorem}[The linear limit]\label{grid:limit}
+Minimized over exact tree solvers, the largest number of
+one-color positions free for exact hull recovery at any
+wire, with all its other inputs off, is \(\Theta(n)\).
+\end{theorem}
+\begin{proof}
+For the upper bound pair the two bits at each point and
+accumulate pairs by increasing \(x+\sqrt2 y\), using exact
+rows. At a prefix ending at \(a\) set \(d=a-x-\sqrt2 y\).
+Outside points have negative depth. Of a free set \(S\)
+only \(O(n)\) have depth below one. In a dyadic strip
+\(D\le d<2D\) use coordinates \(u=nd/D,y\). Thus
+\(n\le u<2n\). Write \(p\prec_k q\) if
+\(y_q-y_p>k|u_q-u_p|\).
+
+Every triple \(b\prec_1 p\prec_1 c\) in this strip of \(S\)
+is collinear. Otherwise red \(\{b,c\}\) and \(\{b,p,c\}\)
+give distinct hulls but identical rows. Indeed an intersection
+\(z\) with the outside blue hull has \(u_z<0\).
+If it needs \(p\), write it between \(p\) and a point
+\(r\) of the smaller red hull. The line \(pz\) has absolute
+slope at most one, so \(bc\) crosses it at positive \(u\).
+That crossing and \(r\) already span \(z\). Reverse colors
+if necessary.
+
+Distances in maximum norm are \(\Omega(\sqrt{n/D})\).
+For lattice differences \(i,j\), either
+\(|i+\sqrt2 j|\ge1\) or the conjugate factor is
+\(O(|j|)\) and the product has magnitude at least one.
+Use \(n/D=\Omega(1)\) and the larger coordinate difference.
+Project minimal and maximal elements of \(\prec_4\)
+separately onto \(u\), preserving distances within a factor
+four. For remaining points either \(|\Delta y|\le|\Delta u|\)
+or \(|\Delta y|>4|\Delta u|\). Indeed a \(\prec_1\) pair
+extends backwards by a \(\prec_4\) predecessor, forcing
+collinearity. Hence projection to \(u+y/2\) preserves
+distances up to a constant there. Each range is \(O(n)\),
+giving \(O(1+\sqrt{nD})\) per strip. Sum geometrically.
+Theorem~\ref{grid:bury} gives the other direction.
+\end{proof}
+
+\begin{theorem}[Independent finite patterns]\label{grid:patterns}
+Fix a nonempty finite planar pattern with distinct horizontal
+coordinates and no three collinear. Every tree admits in
+one subtree \(\Omega(T)\) disjoint, independently selectable
+copies of its lower hull rule in one color. Each wire
+decodes the lists for its portions, merging by taking lower
+hulls of unions. With two additional fixed anchors at the
+top, list equality is exactly row equality on the experiment.
+A copy may be split across gates.
+\end{theorem}
+\begin{proof}
+Normalize by translation and positive axis scalings into
+the unit square with all pair slopes in \((-1/128,1/128)\).
+Choose intervals compactly inside every gap between distinct
+slopes, including outer gaps, within \((-1/32,1/32)\).
+One interval suffices for a singleton. Choose a subdivision
+into \(k^2\) squares fine enough that replacing points in
+their cells preserves horizontal order, triple orientations
+and all orders of \(h_s\) on those intervals. These orders
+read every lower vertex of every subset by unique minimization.
+Orientations preserve the lower edges even when disjoint
+pairs originally had equal slopes.
+
+Use the construction of Theorem~\ref{grid:width}, calling
+\(p\) good at \(i\) when every scaled interval
+\(\lambda_i+m^{-2}I\) offers a probe. Each failed index
+costs \(\Omega(n^2/m^2)\) trials, hence half remain good
+by small \(\delta\). In coordinates
+\[
+          (\xi,\zeta)=(x/m,m(y-\lambda_i x))
+\]
+the lattice has covolume one and a bounded fundamental
+parallelogram. Complete \(d_i\) to determinant one, reducing
+the other first coordinate modulo \(a_i\). Its image has
+first coordinate in \([0,2)\) and second \(m/a_i\).
+A square of side \(r\) therefore has \(r^2+O(r+1)\)
+lattice images by boundary strips.
+
+Use offsets in \([0,R)^2\) in these coordinates. Space
+the centers by \(B(d_i+d_{i+1})\), \(B=100R\), shrinking
+the constant in \(m\) last to keep diameter at most \(n\).
+Boxes are horizontally ordered. For
+\(|s-\lambda_i|<1/(32m^2)\) the entire \(i\)-th box beats
+all others for minimum. Indeed with
+\(\Delta=|\lambda_i-\lambda_j|\ge |i-j|/(4m^2)\)
+the center advantage at \(\lambda_i\) is at least
+\(Bm\Delta\) from the last vector. Varying slope costs
+at most \(4Bm|i-j|/(32m^2)\le Bm\Delta/2\).
+Offsets cost at most \(3R/m+Rm\Delta<Bm\Delta/2\).
+
+Credit translations as before, also subtracting each
+possible offset. This gives \(\Omega(|D|KR^2)\) credits
+over \(O(n^2)\) translations with constants independent
+of fixed large \(R\). Each translated box has at most
+\(2R^2\) credits. By averaging, some translation has
+\(\gamma K\) boxes with at least \(\gamma R^2\) good
+points each for a fixed \(\gamma>0\). Each such box contains
+a subsquare with all \(k^2\) children occupied by good points.
+Otherwise after \(h\) subdivisions at most \((k^2-1)^h\)
+squares survive. Choose \(2(1-k^{-2})^h<\gamma\),
+then \(R\) large enough that each final square contains
+at most \(2(R/k^h)^2\) lattice points, a contradiction.
+
+Take the prescribed cells in each successful subsquare.
+At slope \(\lambda_i+m^{-2}\tau\) local height differences
+are those of \(\zeta-\tau\xi\) divided by \(m\).
+The probes read all prefix hits in each order independently
+of the other boxes. Zeroing gives every descendant decoder.
+A winner on a union already wins locally. Finally take
+one fixed point in each extreme successful box as anchors.
+Every remaining selected point is below their chord by its
+box advantage. Local lower vertices are globally exposed
+and every global lower vertex wins locally. The lists and
+anchors give the ordinary hull, hence the row, proving
+the converse.
+\end{proof}
+
+\begin{theorem}[Visibility at saturation]\label{grid:saturation}
+At any cut with \(\log c(A)\ge bT\) for fixed \(b>0\),
+a fixed feasible background admits \(\Omega_b(T)\)
+independent bits of one color read individually by tests
+of at most three outside marks. They are vertices of one
+feasible selection in that color. Every solver optimal
+on its own tree has such a wire with raw symbols in bijection
+with records and the exact merged record at every cell.
+\end{theorem}
+\begin{proof}
+Take smallest generators of rows. Apart from constant
+rejection they are feasible and contain only extreme points
+per color. Lemma~\ref{grid:weight} with small \(z\), then
+\(k=\lfloor\epsilon T\rfloor\) for small \(\epsilon\),
+forces some generator \(X\) to have more than \(k\) points
+of one color. For each such \(p\) take an outside test
+rejecting \(X\) and accepting its deletion. Shrink to a
+four-mark witness. It needs \(p\) and an outside mark,
+so at most two other inside marks. Link \(p\) to those
+of its color. Every induced graph has at most twice as
+many edges as vertices, so greedy removal of a degree
+at most four and its neighbors retains at least a fifth
+as an independent set. Fix the rest of \(X\). Presence
+keeps the witness and absence gives a subset of an
+accepting test. Finally on this tree the maximum row count
+is its optimum by Corollary~\ref{grid:rows}, exponential
+in \(T\) by Theorem~\ref{grid:width}. Saturation gives
+the bijection.
+\end{proof}
+
+The signed closure and bit order agree with the original
+forecast. The positive-density hull prediction fails by
+Theorem~\ref{grid:limit}. A comb has optimal order yet no
+gate with two exponentially large operands. Whether exact
+width minimization over trees forces two large hull operands
+at a single gate remains open.

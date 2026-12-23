@@ -1,0 +1,160 @@
+\section{Three candidates}\label{sec:majority-price}
+
+Use odd \(n\) and strict ballots in cyclic comparison coordinates
+\(X,Y,Z\), hence every triple except \(000,111\). Each withdrawal
+asks for one majority. Put \(c=\min_i t(F_i)\), take \(X\)
+minimizing, and let \(C(n,T)\) minimize total price subject
+to \(c\ge T\).
+
+\begin{proposition}[Linear thresholds]\label{voting:linear}
+With \(x=\max_i p_i\),
+\[
+ \delta\ge\max\{1-3x,\ \min(x,(1-x)/2)\}.
+\]
+In particular \(T/n\to2/3\) implies
+\[
+ 9/4\le\liminf C(n,T)/n\le\limsup C(n,T)/n\le8/3 .
+\]
+At leading optimum one majority costs \(o(n)\), and its partition
+occurs on almost all fully tied lines of any fixed interior type.
+\end{proposition}
+\begin{proof}
+Take the background of complementary pairs shared nearly
+equally among the three types. A move changing just \(X\)
+makes its column constant and leaves two distinct columns
+unchanged. All shifted changes vanish. Thus
+\(\delta\ge\min(x,1-\delta-x)\) by isolating a largest
+saving. At \(x\le1/3\) minimize \(\max(1-3x,x)\) at \(1/4\).
+The general upper construction appears below. The last assertion
+follows by subsequences and Lemma~\ref{neighbor:skip}.
+\end{proof}
+
+\begin{lemma}[Near a free answer]\label{voting:corner}
+If \(2c<(n+1)/2\) then \(h=F_X\oplus g\) with \(D(g)=c\)
+and \(s_Y+s_Z\le c\). For bounded positive \(c\) and large
+\(n\) the inequality is strict.
+\end{lemma}
+\begin{proof}
+Agreement of the two first predictions would certify majority
+on at most \(2c\) slots. Take the zero-reader as correction.
+On any fully tied line count skips by the four prescribed
+readers for \(Y,Z\). Each skip forces that comparison on the
+corresponding bit cell, allowing empty cells. At most two
+skips occur, since opposite cells cannot force different
+comparisons by pairwise fullness. If the correction skips,
+the partition is \(X\), allowing none. Average over a distinguished
+slot and a uniform arrangement of any tied histogram outside it.
+Each padded reader skips with probability \(s_i/n\) by sampling
+without replacement (fill by any letter and distinguish its
+occurrence uniformly). Hence the inequality, with equality
+requiring saturation on every tied line.
+
+For bounded \(c>0\), put \(w=100\) on the bounded union \(D_0\)
+of all possible correction probes. Write \(R\) for its actual
+\(c\) probes. On varying \(a\in R\) denote the correction table
+by \(g_a\). Count the coordinates among \(Y,Z\) fixed on the
+cell of \(w\) in \(X\oplus g_a\) and in \(g_a\), obtaining
+\(l_a,r_a\). The opposite ballot agrees in exactly one table,
+so \(l_a+r_a\le2\).
+
+Both sums over \(R\) are at least \(s_Y+s_Z\).
+Indeed force \(Y\) majority zero by one, and \(X\) majority
+one by one or by three respectively. The actual saved bit
+is known. Outside \(D_0\) give the \(Y\)-reader its required
+\((n-1)/2\) ones first in query order, then zeros. There are
+enough queries since \(s_Y\le c\). Set \(X\) independently by
+pairwise fullness. Every skip is pivotal for \(Y\), hence
+belongs to \(R\), since elsewhere \(Y\) can vary preserving
+\(X\) and the correction path. Its actual bit cell must fix
+\(Y\), giving the stated count. Repeat for \(Z\).
+Equality would require some \(r_a=2\), so \(g_a\) singles
+out \(100\). Then \(X\oplus g_a\) separates \(101,110\)
+from the rest and neither cell fixes either comparison.
+Complete outside \(D_0\) by opposite ballots and complementary
+pairs to tie all columns off \(a\). This contradicts saturation.
+\end{proof}
+
+\begin{lemma}[Growing sublinear correction]\label{voting:offsets}
+If \(c\to\infty,\ c=o(n)\), then \(s_Y+s_Z=o(c)\).
+\end{lemma}
+\begin{proof}
+Suppose \(s_Y\ge\eta c\) on a subsequence. Fix \(j\) with
+\((j+1)\eta/4>1\). Use nearly equally distributed complementary
+pairs plus \(w=100\) and change \(d\) copies of \(001\) to
+\(101\), \(0\le d\le j\). Take uniform arrangements.
+The \(w\)'s read by the correction and skipped by the zero
+\(Y\)-reader form sets \(R,S\) respectively of sizes
+\((1/6+o(1))c,(1/6+o(1))s_Y\) with high probability.
+By the refilling proof of Lemma~\ref{neighbor:skip},
+all but \(o(s_Y)\) of \(S\) belong to \(R\), since the record
+must partition by \(Y\) there. On almost all \(j\)-subsets
+of \(S\) the correction table under all replacements equals,
+up to reversal,
+\[
+ {\bf1}\{\#\text{ new }X\text{-zeros}\le d\}
+ \oplus {\bf1}\{\#\text{ new }Y\text{-ones}\ge1\}.
+\]
+These tables agree on the unchanged input and differ at attainable
+numbers of zeros.
+
+Sample \(M_0\) positions uniformly from \(R\), reporting failure
+if too small. For sufficiently large fixed \(M_0\), with
+probability at least \(1-1/(2(j+1))\) the sampled correction
+table has a subset of size at least \(\eta M_0/4\) witnessing
+this formula on every \(j\)-subset. Indeed \(R\cap S\) occupies
+at least fraction \(\eta/2\) with high probability. Apply
+hypergeometric concentration and the union bound over the
+fixed sample, restoring other entries to \(w\).
+The entire sampled table can be exposed with
+\((1+6^{M_0})c=o(n)\) probes by caching original letters.
+Thus its laws differ by \(o(1)\) across the offsets by sampling
+with fixed coins. Some table has all \(j+1\) witnesses.
+Their pairwise intersections have size below \(j\), impossible
+since
+\((j+1)\eta M_0/4-\binom{j+1}2(j-1)>M_0\)
+for large \(M_0\). Interchange \(Y,Z\).
+\end{proof}
+
+\begin{theorem}[Uniform voting price]\label{voting:price}
+For all sufficiently large odd \(n\), every record pays
+at least \(2n+\kappa c\) for an absolute \(\kappa>0\).
+The only optima store one majority up to reversal. Every proper
+subfamily can be left at full price. Uniformly for \(1\le T\le n\),
+\[
+ C(n,T)=2n+\Theta(T),\qquad
+ C(n,T)=2n+(1+o(1))T\quad(T\to\infty,\ T=o(n)).
+\]
+At \(T=1,n-1,n\) the respective costs are
+\(2n+1,3(n-1),3n\). Replacing the three floors by
+\(\rho_i(u)\le1-T/n\) at the tied background preserves
+both orders, the sublinear equivalent and the unit surcharge.
+\end{theorem}
+\begin{proof}
+If \(c=0\) the record is that majority up to reversal.
+Fixing its entire comparison leaves either other one free,
+requiring all \(n\) probes by balanced replies. Pairwise full
+range also excludes a nonconstant common free answer.
+For positive \(c\) pass to subsequences. Proposition~\ref{voting:linear}
+gives a positive limiting excess fraction if \(c/n\) has positive
+limit. Otherwise use the two preceding lemmas and integrality
+for bounded \(c\). This proves the uniform bound by contradiction.
+
+Up to \(T=n-2\) add to \(F_X\) the \(X\)-parity of \(T\)
+designated ballots. To exclude depth \(T-1\), balance the
+replies of a prescribed reader to within one. At least three
+slots remain including a designated one. Either unanimous
+completion forces its majority even after one designated flip
+to enforce the bit (with three remaining the replies tie).
+Thus the price is \(T\) and the other two pay \(n\).
+For \(T=n-1\) store the XOR of three different comparisons at
+three different slots. Reading all except its own slot suffices
+for each. Fix the three contributions. Each question still
+has a nonconstant threshold on \(n-1\) free bits, requiring
+all by balancing to the last deciding vote. At \(n\) use a
+constant. For growing sublinear \(T\), an optimum satisfies
+\(T\le c\le T/\kappa\), giving the equivalent.
+For the local caps the parity construction gives exactly the
+required frequencies for every \(T\). In the short-reader
+range \(\rho_X(u)\ge1-c/n\) exactly by the correction tree.
+Otherwise \(c\ge n/4\), sufficient for the remaining bounds.
+\end{proof}

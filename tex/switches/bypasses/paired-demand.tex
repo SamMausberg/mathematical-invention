@@ -1,0 +1,135 @@
+\section{Demand at the middle and ends}\label{sec:paired-demand}
+
+Take \(n=2m+1,\ m\ge2,\ D=m+1,\ z=D\).
+Give equal weight \(p_\ell>0\) to \(\ell,D+\ell\)
+for \(1\le\ell\le m\). Write \(P=\sum p_\ell\) and
+give weight \(w\ge0\) to \(z\). Add \(x,v\ge0\)
+at the first and last positions, \(X=x+v\).
+
+\begin{theorem}[\leanref{Switches/Bypasses/PairedDemand}{37}{All minimizing rows}]\label{switch:paired}
+The smallest total is the minimum of the following
+bills. Exactly the minimizing rows give all optimal
+partitions.
+\[
+\begin{array}{c|l}
+ H&D(P+w)+X\\
+ F_1&D(P+w)+P-p_1+2v\\
+ F_n&D(P+w)+P-p_m+2x\\
+ F_z&2DP+DX
+\end{array}
+\]
+With no increments the mean is
+\(D\min((1+\rho)/2,1-\rho)\), \(\rho=w/(2P+w)\).
+At \(\rho=1/3\) exactly \(H,F_z\) tie with no common
+nonconstant answer.
+\end{theorem}
+\begin{proof}
+The bills follow from \S\ref{sec:triples}. Initially
+take no increments. For \(r=D+\ell\) all three distances
+on \(\ell,z,r\) equal \(D\), giving
+\[
+         t_\ell+t_r\ge D,\qquad t_\ell+t_r+t_z\ge2D .
+\]
+For \(w\le P\) apply the second to fraction \(w/P\)
+of each pair weight and the first to the rest. Above
+\(P\) use the second throughout. This gives the stated
+minimum. Strictly above, \(t_z=0\) is necessary.
+Strictly below, every pair must be tight.
+
+Indeed if every pair is tight the prices on the left
+increase strictly by \(d_{\ell+1,D+\ell}=D+1\)
+for \(\ell<m\). On the right they decrease. A zero
+could occur only at an endpoint. But \(F_1\) gives
+\(t_2+t_{D+2}=D+1\), and likewise on reversal.
+The \(m\) increasing integers in \([1,D-1]\) are
+\(1,\ldots,m\). The two endpoint prices one now force
+\(H\) by Proposition~\ref{switch:two}, since saving
+the middle stretch would cost at least three at position two.
+
+With any increments an optimal record cannot split the
+endpoint and middle pair tightly at positive prices.
+By Theorem~\ref{switch:tight} at the first end this forces
+\(F_{1z}\) and \((D-1,1)\). The mixture there weakly
+improves everywhere, strictly on the right. Indeed read
+position one mandatorily and fix it at identity. For
+\(j>z\) the longest gap on the shorter line avoiding
+\(z,j\) is at most \(m-1\), so \(t_j\ge D+1\) against
+both competing prices at most \(D\).
+
+At \(w=P\) with no increments every pair sum must be
+\(2D-s\), \(s=t_z\le D\). At the extremes we have
+\(F_z,H\). If \(0<s<D\), every paired price is in
+\([D-s,D]\). Some reaches \(D\) by minimax. Its partner
+costs \(D-s\). The triples \(\ell+1,z,D+\ell\)
+cost at least \(2D\), forcing left prices nondecreasing
+and right prices nonincreasing. An endpoint thus reaches
+\(D-s\), the excluded split. At this tie the two optimal
+records take every pair of values by varying the middle
+and one other switch.
+
+With increments, zero at any of the three distinguished
+places gives its indicated row. Otherwise for \(w\le P\)
+pay at least \(X\) extra, tying the intact bill only
+with base optimality, hence \(H\). For \(w>P\) put
+\(y=w-P\). By integrality and exclusion of tight splits,
+any such optimum costs at least
+\[
+                2DP+X\max(1,D+1-s)+ys .
+\]
+Above \(s=D\) this loses strictly to \(H\).
+On \([1,D]\) the increment is affine from \(DX+y\)
+to \(X+Dy\). The first strictly exceeds the increment
+for \(F_z\), the second equals that for \(H\).
+Only \(s=D\) can tie, forcing base optimality and \(H\).
+\end{proof}
+
+Put \(B=\min(X,P-p_1+2v,P-p_m+2x)\).
+The middle joins the cheapest other rows at
+\(w=P+X-B/D\). With unit ordinary demand and no increments
+the forecast \(2m/(m+1)\) fails. It takes \(m\), hence
+50 at length 101. Charging acquisition once favors \(F_z\)
+at that reuse tie, saving one initial reading.
+On eleven switches the same most popular request at
+\(240/640\) gives three different unique winners.
+\[
+\begin{array}{rrrr|cr}
+ 1&\text{ordinary interior}&z&n&\text{winner}&\text{bill}\\\hline
+40&40&240&40&F_z&2400\\
+100&25&240&100&H&2340\\
+175&25&240&25&F_1&2290
+\end{array}
+\]
+
+\begin{corollary}[Fractional certificates]\label{switch:cert}
+Split general demand into nonnegative multiples of tight
+singleton, pair and triple indicators for a candidate.
+Any such split certifies optimality. In particular demand
+of at least half at any one request selects its record,
+uniquely above half.
+\end{corollary}
+\begin{proof}
+Sum the corresponding bounds, using zero on singletons.
+For the half test pair all other mass with that request.
+Strict excess forces its price zero.
+
+More generally let off-middle mass be \(A\) in odd length.
+If all can be paired between \(\ell,D+h\) with \(\ell\le h\),
+\(H\) wins for \(w\le A/2\). The distance is
+\(D+\ell-h\), and the pair and triple including the
+middle are tight for \(H\). Assign mass \(w\) to triples.
+If instead mass \(M\) can be matched with \(\ell\ge h\),
+the distance is at least \(D\). Use triples for these
+matches and pairs with \(z\) for the remaining \(A-2M\).
+Then \(F_z\) wins for \(w\ge A-M\), uniquely above.
+\end{proof}
+
+The record budget matters. With at most \(q-1\) values
+all partitions tie at \(n-1\) per request by
+Lemma~\ref{switch:classes}. With \(q\) values minimax
+alone need give no common answer by
+Proposition~\ref{switch:two}.
+
+For general lengths and arbitrary positive demand it
+remains open whether the intact and single-omission
+menu always suffices. Proposition~\ref{sel:cover}
+remains exact without that conjecture.

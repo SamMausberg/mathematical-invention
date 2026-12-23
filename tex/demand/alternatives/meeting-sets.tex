@@ -1,0 +1,134 @@
+\section{Meeting prescribed sets}\label{sec:meeting-sets}
+
+Partition \(X\) into data \(U\) of size \(M=NR\), in disjoint
+blocks \(B_i\) of size \(R\), and two addresses \(V,W\) of
+\(b=\lceil\log_2 N\rceil\) positions each, \(N\ge2,\ R\ge14b\).
+For each nonempty set \(J\) of labels fix a surjection
+\(\rho_J:\{0,1\}^b\to J\). Impose any family of floors
+\[
+ t(F_{Z_J})\ge M,\qquad Z_J=P_{U\setminus B_{\rho_J(x_V)}}.
+\]
+Write \(\tau\) for the fewest labels meeting every imposed \(J\),
+with value one for no floors.
+
+\begin{lemma}[\leanref{Demand/Alternatives/PartnerLeaf}{59}{A second witness}]\label{meeting:partner}
+On separate slots at \(p+q<2m\), for every first leaf on
+\(\sigma\) with probe set \(A\), there is a first leaf on a
+different symbol with probe set \(A'\) satisfying
+\(|A\setminus A'|\le s\).
+\end{lemma}
+\begin{proof}
+Choose signs \(\lambda(\pi z)=-\lambda(z)\).
+The sum of \(\lambda(G_\sigma)\) over the symbols vanishes
+pointwise. On the given cylinder one summand is constant.
+Some other summand therefore has nonzero mean there. Expand it
+by the second tree for that other symbol. On each second leaf
+it is a constant sign times \((-1)^P\). Every intersection missing
+even one variable averages to zero. Thus some second probe set
+\(D\) satisfies \(X\setminus D\subseteq A\). Any first leaf
+on the other symbol meeting that second leaf also contains
+\(X\setminus D\), of size at least \(p-s\).
+\end{proof}
+
+\begin{theorem}[Exact price on both products]\label{meeting:price}
+On separate slots the minimum of \(p+q\) is
+\[
+ m+\min\{s\ge0:(Q/2)B_Q(s)\ge\tau\}.
+\]
+On letters it is \(m+\lceil\log_L\tau\rceil\), provided fixing
+at most \(2(R+5b)\) letters never determines \(H\) and for each
+\(u_W\) one can choose \(u_V\) leaving depth \(M\) on the data.
+For the empty family assume only \(D(H)=m\).
+These formulas hold simultaneously for all subfamilies of the
+same instance. Only logarithmic block length is needed.
+\end{theorem}
+\begin{proof}
+Both proposed excesses are at most \(b\). For no floors save
+the first answer and use Lemma~\ref{switching:correction}.
+Otherwise suppose the price smaller. From the second answer
+reading both addresses and one block suffices for each floor,
+so
+\[
+ q\ge M-2b-R,\qquad p\le R+4b+s<R+5b.
+\]
+Thus Lemma~\ref{switching:correction} supplies the two trees
+of Lemma~\ref{switching:pack}, in particular \(s\ge0\).
+
+Read the first tree, both addresses and the remaining data
+outside the selected block \(B_i\). For first probe set \(A\)
+this costs at most \(m-|B_i\setminus A|+s\), since at most
+\(s\) common probes occur. Hence each floor has a witness
+\(i\in J\) and a first leaf missing at most \(2b+s\) of \(B_i\).
+Keep one leaf per label used. On separate slots add its partner
+by Lemma~\ref{meeting:partner}. Each now misses at most \(2b+2s\).
+For different labels,
+\[
+ |A\setminus A'|\ge 2(R-2b-2s)-p
+                  \ge R-8b-5s>s .
+\]
+On letters the single correction tree therefore gives at most
+\(L^s\) labels. On separate slots each label uses two symbols,
+each symbol at most \(B_Q(s)\) labels. Both contradict minimality
+of the proposed price.
+
+For attainment select a member \(i\) of a minimum meeting list.
+On letters use \(a=\lceil\log_L\tau\rceil\) letters of \(W\)
+surjectively and save \(H\oplus P_{B_i}\). The depths are at
+most \(R+a,m-R\). For a floor fix \(W,x_V\) selecting the same
+\(i\in J\) and choose \(u_V\) as stipulated. On a prescribed
+bit answer data probes keeping \(H\) undecided up to the last
+slot by the depth recurrence, giving arbitrary \(x\)'s.
+Inside \(B_i\) its last \(x\) enforces the bit for either value
+of \(H\). Outside, choose \(H\) to enforce the bit and vary
+that \(x\). Either way opposite answers survive.
+
+On separate slots take maximizing \(i',j'\) in \(B_Q(s)\).
+Select by the pair of \(C\), \(i'\) bits of \(W\) and \(j'\)
+common slots. Save \(\pi^{P_{B_i}} C\), which reveals the pair.
+Every choice occurs by varying another common slot. The address
+costs \(i'+2j'\) extra since the second reader already needs \(W\).
+Fix the addresses and pair for a matching label as above.
+At depth below \(M\), toggle an unread data bit and vary an
+unread common slot outside the address to preserve the symbol.
+The answer changes since the two controls differ by \(P_U\).
+\end{proof}
+
+\begin{corollary}[Harmless families and affine cost]\label{meeting:families}
+For separate bits the excess is \(\lceil\log_2\tau\rceil\).
+Every downward closed family containing all singletons on a
+nonempty finite set is realizable as the subfamilies of zero
+excess. In this realization \(\tau\) for nonempty subfamilies
+is the chromatic number of their minimal forbidden sets.
+For \(\tau>1\) affine records pay at least \(2(R-2b)\) extra.
+\end{corollary}
+\begin{proof}
+Label the maximal harmless sets, duplicating if necessary.
+For each index use all labels containing it. A meeting list
+assigns each index to a harmless class and conversely each
+class extends to a label. Repeated requirements may be
+indexed separately. For all \(r\)-sets of labels,
+\(\tau=N-r+1\), although any \(j\) meet if \(j(N-r)<N\).
+For singleton requirements \(\tau\) is their number.
+For affine \(g=h\oplus C\) with variable support \(A\) and
+\(c\) common bits, the excess below total \(4m\) is \(2c\).
+Reading both addresses gives
+\[
+ t(F_{Z_J})\le c+2b+M-\min_{i\in J}|(A\cap U)\triangle B_i|.
+\]
+At \(c+2b<R\) a unique block must serve all floors.
+Larger total prices already suffice for the lower bound.
+In particular a stored single block parity added to \(C\)
+meets precisely the sets containing its label, by the same
+bound and the data toggle.
+\end{proof}
+
+\begin{example}[Complete routings]\label{meeting:routing}
+For an ordered product of three-track permutations as \(C\)
+and left multiplication by a transposition as \(\pi\),
+three singleton floors cost nothing extra, four cost one,
+and seven or thirteen cost two.
+\end{example}
+\begin{proof}
+Multiplication on either side is bijective. At \(Q=6\)
+the first three capacities are \(3,6,18\).
+\end{proof}

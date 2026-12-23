@@ -1,0 +1,121 @@
+\section{Controls for the square test}\label{sec:square-controls}
+
+\begin{proposition}[Parity and masked answers]\label{neighbor:controls}
+For distinct nonconstant binary one-letter partitions, ask for
+their separate parities across slots. The attainable integer
+savings are precisely \(s_i\ge0,\ \sum s_i\le n\).
+At common cap \(L\) the price is \(kn-\min(n,kL)\).
+\end{proposition}
+\begin{proof}
+For each saving request use a full-support product law making
+its bit fair. Each prescribed reader succeeds on half the
+inputs by an unread letter, hence the correction identity is
+pointwise. Skipped sets of zero-readers are disjoint at every
+word by distinctness of partitions. Assign disjoint blocks
+of the stated lengths and save the sum of each assigned test
+on its block. Correct outside the desired block. At every
+outside position choose a letter admitting a change of the
+desired bit preserving the stored contribution. Such a pair
+exists by distinctness. These simultaneous witnesses force
+all outside probes. The local frequencies are exactly the
+assigned fractions.
+\end{proof}
+
+\begin{example}[Questions absent from the menu]\label{neighbor:hidden}
+On independent attributes at odd lengths ask for XORs of
+majorities on distinct sets of size and pairwise distance at
+least two. One within-letter parity from these sets must occur
+on almost all tied lines at leading optimum. Limiting every
+frequency by a fixed fraction below one costs \(\Theta(n)\)
+extra. In contrast, mask each of two majorities by \(r\)
+different auxiliary column parities, using \(2r\) independent
+masks. The leading uniform saving cap as a fraction of \(n\)
+is then \(1/r\).
+\end{example}
+\begin{proof}
+At an interior complementary tie, moving one attribute removes
+it from every affected partition, retaining distinctness.
+The splits separate all sets. A constant avoids the list.
+More generally adding the selected local parity on \(T\) slots
+to a saved answer reduces its frequency to \(1-T/n\) with
+at most \(T\) extra probes. Saving one unaltered answer leaves
+each other at full price by varying a private column, or,
+for a strict subset, varying a shared and an extra saved column
+identically. In the masked example the two majority moves give
+vectors \(10,01\). Differences within each class are separate
+parities. Apply Corollary~\ref{neighbor:classes}. Neither bare
+majority need be freely recoverable.
+\end{proof}
+
+\begin{proposition}[Matching alphabets]\label{neighbor:plurality}
+For fixed \(K\) values of both requests and record suppose
+every request attains all values at \(u\). At both backgrounds
+require that no cells of distinct requests coincide, including
+empty cells. Assume no request changes on the shifted move.
+Splitting by change at \(u\), put \(a=\min(P_0,P_1)\).
+Then \(\delta\ge0\) and
+\[
+ 2\delta-\delta^2\ge2a(1-a),\qquad \delta\ge P_0P_1.
+\]
+If the splits separate every pair, one full partition occurs
+up to bijection on almost all original lines at leading optimum.
+\end{proposition}
+\begin{proof}
+For a growing saving compare \(K\) nearby histograms of
+different answers. The expected correct counts sum to \(K+o(1)\),
+so typically exactly one prediction succeeds. On typical
+lines for each supplied symbol its record cell therefore
+equals the success cell on every filling. Skips for different
+requests on that symbol are disjoint up to negligible exceptions.
+The concentration in Lemma~\ref{neighbor:skip} is simultaneous
+for all symbols, so applies also to the actual symbol.
+At the initial word the fractions keeping and changing it
+are at least the two masses up to vanishing errors. Disagreement
+of intermediate values has limiting lower probability at least
+\(2a(1-a)\). At the opposite word a fraction at least
+\(1-\delta-o(1)\) preserve its symbol, giving the first bound
+by sampling two without replacement. Since
+\(a(1-a)\ge P_0P_1\), the product follows.
+At zero deficit one request takes all saving. Its \(K\)
+readers skip simultaneously on fraction at least
+\(1-K(1-p_i)-o(1)\) for positive \(p_i\), forcing its partition
+there by surjectivity. Compactness gives linear loss for a fixed
+fractional ban on every such partition if feasible.
+\end{proof}
+
+Independent plurality elections with priority ties give an
+example. At \(K\mid n-1\) use full product cycles and diagonal
+fillers for equal counts. Moving one low-priority vote to the
+first option fixes just that winner. Saving another winner leaves
+cost \(n\) by equal counts through the penultimate probe.
+The correctness count needs matching capacity.
+
+\begin{proposition}[Small elections]\label{voting:small}
+For any two comparisons in the three-candidate problem
+\(t_i+t_j\ge n\). At \(n=3\) the optimum is six, attained
+also with costs \((2,2,2)\).
+\end{proposition}
+\begin{proof}
+Restrict to a representative of each sign pair per ballot.
+With majority signs \(F,G\) and predictions \(u,v\) for
+opposite prescribed bits on the two requests,
+\(FG=Fv+uG-uv\). At total depth below \(n\) every term on
+the right has zero full coefficient on all \(2n\) signs by
+leaf expansion. On the left it is the square of the nonzero
+majority coefficient, by
+\(\sum_{j=0}^r(-1)^j\binom nj=(-1)^r\binom{n-1}r\)
+for \(r=(n-1)/2\).
+
+For three voters the only remaining possibility below six
+without a free answer requires a one-probe comparison with
+another of depth at most two. The following finite enumeration
+excludes it. Put the two prescribed first locations equal or
+distinct up to permutation and enumerate both six-bit tables.
+Reject if both predictions ever fail. This leaves 64 and
+three pairs respectively. Restrict each symbol to words where
+only it succeeds. For each other request, on at least one such
+class depth two fails. The test returns true on constant sets,
+false at zero depth otherwise, and tries each unread position
+requiring success recursively on all six children. The
+three-position XOR attains equality.
+\end{proof}

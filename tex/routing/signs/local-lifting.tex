@@ -1,0 +1,365 @@
+\section{Sign sums and local lifting}\label{sec:signs}
+
+Use the notation of \S\ref{sec:work}. Put \(a_j=\mathbb E|\sum_{i=1}^j
+\varepsilon_i|\), with \(a_0=0\). Choose one sign vector \(\sigma\)
+in each antipodal pair in dimension \(k\). Call the \(m=2^{k-1}\)
+representatives labels.
+
+\begin{lemma}\label{signs:bounds}
+For every list,
+\[
+ \frac{a_k}{k}\sum_i\|x_i\|_X\le W\le
+ p_{\rm loc}(\operatorname{im}T) A.
+\]
+If the \(x_i\) are linearly independent then \(W\le a_k A\).
+\end{lemma}
+\begin{proof}
+The convex function \(b\mapsto\mathbb E|\langle\varepsilon,b\rangle|\)
+is invariant under signs and permutations. Averaging permutations of
+\((|b_i|)_i\) bounds it below by \(a_k\sum_i|b_i|/k\).
+Apply this to each row of \((Ux_i)_i\). A least-norm section gives
+the first upper bound. For independent \(x_i\), choose optimal flows
+\(v_\sigma\) for \(T\sigma\). Orthogonality gives a section
+\[
+ Ux_i=m^{-1}\sum_\sigma\sigma_i v_\sigma .
+\]
+The triangle inequality and
+\(\mathbb E|\langle\varepsilon,\sigma\rangle|=a_k\) give the result.
+\end{proof}
+
+Fix \(d\ge1\). On the coordinate tori \((\mathbb Z/N\mathbb Z)^d\)
+with unit edges take the suprema
+\[
+ h_d(k)=\sup_{N,\,\operatorname{rank}T=k}W/A,\qquad
+ F_d(k)=\sup_{N,\,\dim S\le k}p_{\rm loc}(S),
+\]
+where \(T\) has \(k\) columns. Thus \(h_d(k)\le\min\{a_k,F_d(k)\}\).
+
+\begin{theorem}[A single sign test]\label{signs:cotype}
+If \(h_d(k)<a_k\) for some \(k\ge2\), set
+\(\delta=\log_k(a_k/h_d(k))\). Then \(\mathcal F(\mathbb R^d)\)
+has cotype \(q\) for every \(q>1/\delta\).
+Failure of finite cotype forces \(F_d(k)\ge h_d(k)=a_k\ge\sqrt{k/2}\)
+for every \(k\).
+
+More generally, for any list in \(\mathcal F(\mathbb R^d,\ell_1)\)
+with norms \(s_i\) in decreasing order,
+\[
+ \Big(\sum_{i\le r}s_i^2\Big)^{1/2}\le\sqrt2\,h_d(r) A .
+\]
+Thus \(h_d(r)=O(r^{1/2-\eta})\), \(0<\eta\le1/2\), implies
+\(s_r\lesssim r^{-\eta} A\) and cotype \(q\) for \(q>1/\eta\).
+Bounded \(h_d\) gives cotype \(2\).
+\end{theorem}
+\begin{proof}
+Use the \(\ell_1\) metric, which gives an equivalent free space norm
+to the Euclidean metric by the pair formula. Approximate any tuple
+by demands supported on rational sites, moving finitely many atoms
+after approximation by finite sums. Make these demands independent
+by adding arbitrarily small multiples of differences from a common
+base to distinct fresh rational sites. Clear denominators of the
+sites and place them in a torus of period greater than twice the
+largest coordinate difference. The pair formula preserves all norms
+up to the common scale. Thus inequalities involving only norms of
+linear combinations pass from independent tuples on tori to all tuples
+in the completion. Apply Proposition~\ref{work:signs} to the first
+\(r\) terms and condition away the remaining signs to obtain the
+display. The scalar sign estimate there gives \(a_k\ge\sqrt{k/2}\).
+
+Let \(L(r)\) be the supremum of \(\sum_{i\le r}\|x_i\|/A\) for
+nonzero lists of length \(r\) in the completion.
+Lemma~\ref{signs:bounds} gives \(L(k)\le kh_d(k)/a_k\).
+Also \(L(rs)\le L(r)L(s)\). Apply the length \(s\) inequality to
+each row and the length \(r\) inequality to the random row sums.
+Multiplying entire rows by independent signs preserves the joint
+law of the signs. Under the strict inequality, padding with zeros
+to the next power of \(k\) gives \(L(r)\le k^{1-\delta}r^{1-\delta}\).
+Conditional Jensen now gives \(s_r\le L(r)A/r\). Summing \(q\)-th
+powers proves the cotype bound, as it does for the estimate with
+exponent \(\eta\).
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Signs/PairBounds}{51}{Weighted pairs}]\label{signs:pair}
+Let \(0\le t_i\le M\), \(H=\sum_i t_i\) and \(c\ge0\).
+If \(b_i\le a\) and \(b_i+b_j\le2(a-c)\) for distinct indices, then
+\[
+ \sum_i t_i b_i\le(a-c)H+c(2M-H)_+ .
+\]
+\end{lemma}
+\begin{proof}
+If all \(b_i\le a-c\) the bound holds. Otherwise write
+\(b_j=a-c+u\) with \(0<u\le c\). Every other entry is at most
+\(a-c-u\), so the excess over \((a-c)H\) is at most
+\(u(2t_j-H)\le c(2M-H)_+\).
+\end{proof}
+
+\begin{proposition}[Degree bound]\label{signs:degrees}
+On a finite connected unit graph let \(k\ge2\) and \(x_1,\ldots,x_k\)
+be independent. Put \(r=1\) for odd \(k\), \(r=2\) for even \(k\),
+and \(c=a_k-a_{k-r}>0\). Write \(R(z)=\sum_\sigma |T\sigma(z)|\)
+and \(R_j(z)\) for the sum of the largest \(\min\{j,m\}\) terms.
+Then
+\[
+ \begin{split}
+ a_k A-W
+ &\ge\frac{c}{2m}\sum_z\big(R(z)-R_{r\deg z}(z)\big)\\
+ &\ge\frac{c}{2m}\sum_z(m/2-r\deg z)_+\max_i|x_i(z)|.
+ \end{split}
+\]
+If \(T\) is an isometry from \(\ell_\infty^k\), every vertex in the
+union of the supports has degree at least \(2^{k-2}\)
+(\href{https://arxiv.org/pdf/2112.02689v1\#page=16}{Ostrovska and
+Ostrovskii, Theorem 3.4 and Corollary 3.5}).
+\end{proposition}
+\begin{proof}
+Conditioning on the last sign gives
+\(a_j-a_{j-1}=\Pr(\sum_{i<j}\varepsilon_i=0)\).
+Use the section of Lemma~\ref{signs:bounds}. On one edge orient
+each nonzero term by \(\alpha_\sigma=\operatorname{sgn}(v_\sigma(e))\sigma\)
+and put \(t_\sigma=|v_\sigma(e)|\). For even \(k\) group the terms
+by the product of the coordinates of \(\alpha_\sigma\). For odd
+\(k\) use a single group. In a group of total weight \(H>0\) and
+maximum weight \(L\), write
+\[
+ Y=\sum_{\rm group}t_\sigma\langle\varepsilon,\alpha_\sigma\rangle,
+ \qquad b_\sigma=\mathbb E\big(\operatorname{sgn}(Y)
+                              \langle\varepsilon,\alpha_\sigma\rangle\big).
+\]
+Then \(b_\sigma\le a_k\). Distinct vectors in the group differ in
+at least \(r\) coordinates, so their average is a sign vector on
+at most \(k-r\) coordinates and vanishes elsewhere. Thus
+\(b_\sigma+b_\tau\le2a_{k-r}\) for \(\sigma\ne\tau\).
+Lemma~\ref{signs:pair} gives
+\[
+ a_k H-\mathbb E|Y|=a_k H-\sum_{\rm group} t_\sigma b_\sigma
+ \ge c\min\{H,2(H-L)\}\ge c(H-L).
+\]
+
+Discard a maximizing label in each group on each edge. The resulting
+deficit is at least \(c/m\) times the total undiscarded mass. At
+\(z\) at most \(r\deg z\) labels were discarded on any incident
+edge. Every other label contributes at least \(|T\sigma(z)|\)
+to the incident mass. Each edge has two ends. Flipping an index
+attaining \(\max_i|x_i(z)|\) pairs full signs, with at least one
+in each pair attaining this threshold in absolute value.
+
+For the isometry assertion choose 1-Lipschitz potentials \(f_i\)
+norming \(x_i\). The unit cube bound forces
+\(\langle x_j,f_i\rangle=\delta_{ij}\). Thus every
+\(\sigma_i f_i\) norms \(T\sigma\). On every used edge these
+potentials all increase by one in the same orientation. Hence
+the edge determines the antipodal class. At least \(m/2\) distinct
+labels require an edge at each vertex in the support.
+\end{proof}
+
+\begin{corollary}[Five demands]\label{signs:five}
+For five independent demands on a graph as above of maximum
+degree at most four,
+\[
+ W\le \frac{15}{8}A-\frac7{64}\sum_z\mathbb E|T\varepsilon(z)|
+ \le\left(\frac{15}{8}-\frac7{32\operatorname{diam} M}\right) A .
+\]
+\end{corollary}
+\begin{proof}
+At a vertex write \(u_1\ge\cdots\ge u_5\) for the sorted
+\(|x_i(z)|\), \(P=u_1+u_2+u_3\), \(Q=u_4+u_5\).
+Orient the three largest labels to make their values nonnegative.
+They can agree in at most three coordinates, so \(R_3\le3P+Q\).
+Now
+\[
+ R/16\ge P/2,\qquad
+ R/16\ge (u_1+u_2)/2+(u_3+Q)/4
+       \ge P/2+(Q-P/3)/4.
+\]
+For the first inequality keep three signs by Jensen and use
+\(a_3/3=1/2\) as in Lemma~\ref{signs:bounds}. For the second keep
+the first two signs when equal and the last three otherwise.
+Taking weights \(2/5,3/5\) gives \(R_3\le5R/12\).
+
+Use the edge bound \(c\min\{H,2(H-L)\}/m\) from
+Proposition~\ref{signs:degrees}, with \(c=3/8\).
+If an incident edge pays for all its mass \(H\), at most three
+labels need be discarded on the other edges. Otherwise every
+undiscarded term is counted twice. Thus the sum of the minima at
+the vertex is at least
+\(\min\{R-R_3,2(R-R_4)\}\ge7R/12\), since \(R_4\le4R_3/3\).
+Sum over vertices and divide by two. Finally each cost is at most
+the diameter times the positive mass.
+\end{proof}
+
+\begin{proposition}[Four demands]\label{signs:four}
+On every square torus of side \(N\) divisible by four,
+\(\mathcal F(M)\) contains a linear isometric copy of
+\(\ell_\infty^4\). Thus \(h_2(4)=3/2\), and four is the largest
+dimension attained by a linear isometric cube among finite square tori.
+On the ordinary Manhattan square \(G_N=\{0,\ldots,N-1\}^2\),
+the least linear distortion \(d_4(N)\) of \(\ell_\infty^4\) satisfies
+\[
+ d_4(N)\le1+2/(4\lfloor N/4\rfloor)\qquad(N\ge4).
+\]
+\end{proposition}
+\begin{proof}
+Lift the eight-point example of
+\href{https://arxiv.org/pdf/2007.07949v2\#page=30}{Dilworth,
+Kutzarova and Ostrovskii, \S8, Tables 3--4}. For \(4\mid N\)
+color \((u,v)\) by \((u+v\bmod4,v\bmod2)\). Each unit step
+gives a distinct color increment with odd first coordinate.
+Assign the even colors bijectively to \((\pm1,\pm1,0,0)\)
+and the odd colors to \((0,0,\pm1,\pm1)\), with translation
+by \(h=(2,0)\) negating the assignment \(f\).
+Its coordinates are 1-Lipschitz and
+\(x_i=2f_i/N^2\) satisfy \(\langle x_j,f_i\rangle=\delta_{ij}\).
+
+Each sign sum is positive on one even color \(P\) and one odd
+color \(Q\), negative on \(P+h,Q+h\), and zero elsewhere.
+The nonzero magnitudes are \(4/N^2\). Transport from \(P\) to
+\(Q+h\) and from \(Q\) to \(P+h\) uses two opposite unit steps
+and costs one in total. Thus \(T\) is isometric by convexity and
+the coordinate pairings. Lemma~\ref{signs:bounds} gives \(W=a_4\),
+and Proposition~\ref{signs:degrees} excludes higher dimensions.
+
+Cut the torus open. On the boundary line where \(P\) would leave,
+missing arrivals are at \(P+h\), and likewise for \(Q\) on the
+other line. The colors on either line have period four, with
+translation by \(h\) after two steps. In each consecutive block
+of four any unmatched source can therefore be paired within the
+block at distance two. At most \(N/2\) trips cost one step extra.
+Convexity gives the bound \(1+2/N\). For arbitrary \(N\ge4\)
+use the largest subsquare of side divisible by four. Supported
+norms agree by the pair formula.
+\end{proof}
+
+\begin{theorem}[Square grid]\label{signs:square}
+For four arbitrary demands on \(G_N\), \(N\ge2\), put
+\(B_0=\tfrac14\sum_i\|x_i\|_X\). Then
+\[
+ A-B_0\ge A/(4N),\qquad d_4(N)\ge(1-1/(4N))^{-1}\quad(N\ge4).
+\]
+\end{theorem}
+\begin{proof}
+For each of the eight labels pair the positive and negative masses
+of \(T\sigma\) optimally. Choose 1-Lipschitz \(f_i\) norming \(x_i\).
+A trip from \(s\) to \(t\) of mass \(a\) and length \(\ell\) has slack
+\[
+ D=\sum_i\big(\ell-\sigma_i(f_i(s)-f_i(t))\big)\ge0,\qquad
+ \sum_{\rm trips}aD=32(A-B_0)
+\]
+by sign orthogonality. Put \(h=|s-t|_\infty\). Choose a signed unit
+step \(u\) toward \(t\) along a coordinate of displacement \(h\).
+Record \((w,\rho)=(u,\sigma)\) at \(s\) and
+\((-u,-\sigma)\) at \(t\). At either end \(z\) put
+\[
+ D_z=\sum_i\big(1-\rho_i(f_i(z)-f_i(z+w))\big).
+\]
+Each step begins a shortest path, so \(0\le D_z\le D\).
+If \(h\ge2\) both steps occur from opposite ends of one shortest
+path, so \(D_s+D_t\le D\).
+
+At \(z\) the incident mass of each label is exactly \(|T\sigma(z)|\).
+Any two labels together have mass at most \(R(z)/2\). Indeed orient
+them to have nonnegative values. They agree in at most three
+coordinates, so their mass is at most twice the sum of the three
+largest \(|x_i(z)|\). Keeping just those three signs as in
+Corollary~\ref{signs:five} gives \(R(z)/8\) at least half the sum
+of those three magnitudes.
+
+Let \(b(z)=\sum aw\) over incidences at \(z\). For any
+\(\xi\in\{\pm1\}^2\),
+\[
+ \xi\cdot b(z)\le\sum_{\xi\cdot w=1}aD_z .
+\]
+Indeed there are only two positive directions. In each separately
+replace the vector of potential differences by a vertex of
+\([-1,1]^4\) minimizing total weighted slack there. At most one
+label per direction can then have zero slack. Every other incidence
+costs at least \(2a\). Hence the original right side is at least
+twice the positive mass minus \(R(z)\), as required.
+
+Average with signs of mean
+\(\lambda_z=(1,1)-2z/(N-1)\), then sum over vertices.
+Each trip contributes \(2ah/(N-1)\ge a\ell/(N-1)\) on the left.
+On the right its contribution is
+\[
+ a\frac{1+\lambda_s\cdot u}{2}D_s+
+ a\frac{1-\lambda_t\cdot u}{2}D_t\le \frac{N}{N-1}aD.
+\]
+For \(h\ge2\) use \(D_s+D_t\le D\). For \(h=1\) the two
+probabilities sum to \(N/(N-1)\).
+Thus \(8A\le32N(A-B_0)\). Normalize a linear embedding to dominate
+the sup norm. Then \(B_0\ge1\) and the distortion is at least \(A\).
+\end{proof}
+
+\begin{example}[Growing dimension]\label{signs:dimension}
+For every \(k\ge2\) there is a finite \(M\subset\ell_\infty^k\)
+with \(|M|\le(2^{k-1}+1)^k\) such that \(\mathcal F(M)\)
+contains \(\ell_\infty^k\) isometrically. Here
+\(\log\lambda\asymp k\) while \(\log(1+\log|M|)=O(\log(k+1))\).
+\end{example}
+\begin{proof}
+Use the segment averages of
+\href{https://arxiv.org/pdf/2609.16230v1\#page=2}{Haller, \S2}
+in the \(m\) label directions. Start with
+\(g(x)=\prod_i(1-|x_i|)_+\), whose integer translates sum to
+one. Apply the commuting averages
+\(A_\sigma g(x)=\int_0^1 g(x-t\sigma)\,dt\) to obtain \(\psi\).
+Write \(\phi_\sigma\) for the result omitting \(A_\sigma\).
+Then
+\[
+ D_\sigma\psi(x)=\phi_\sigma(x)-\phi_\sigma(x-\sigma).
+\]
+These derivatives are continuous and the directions span, so
+\(\psi\) is \(C^1\). On integer sites put \(x_i(z)=-\partial_i\psi(z)\).
+For every label, \(T\sigma\) is the boundary of trips from
+\(z+\sigma\) to \(z\) of mass \(\phi_\sigma(z)\), totaling one
+since averaging preserves the sum of translates. Thus each
+\(x_i\) has zero mass. The coordinate functions pair with
+\(T\sigma\) to give \(\sigma\), proving isometry by convexity.
+
+If \(p_i\) labels have positive \(i\)-th coordinate, the trip
+endpoints lie in \([p_i-m,p_i]\) in that coordinate, since the tent
+vanishes at distance one. Take \(M\) to be the integer box of
+these intervals. The doubling estimate follows from
+Corollary~\ref{work:dimension}, since \(C_2(\mathcal F(M))\ge\sqrt k\).
+\end{proof}
+
+For unit demands \(y_j\) with probability weights \(a_j\) use the
+cost \(\min_U\sum_j a_j\|Uy_j\|_1\), with one linear section on
+their span. Let \(P_d(m)\) be its supremum over lists of length
+at most \(m\) on coordinate tori of dimension \(d\).
+
+\begin{theorem}[Compression of weighted lists]\label{signs:compression}
+For \(k\ge1\) and \(0<\epsilon<1\), with an absolute \(C\),
+\[
+ P_d(k)\le F_d(k)\le
+ \frac{1+\epsilon}{1-\epsilon}\,
+ P_d\big(\lceil C(k+1)/\epsilon^2\rceil\big).
+\]
+\end{theorem}
+\begin{proof}
+Restricting a section gives the first bound. On a nonzero
+\(S\) of dimension at most \(k\), Theorem~\ref{prices:dual}
+gives an extremizer \(H:S^*\to X^*\) with
+\(\|Hf\|\le\beta(f)=\sum_j a_j|f(y_j)|\) for a probability
+list of unit vectors in \(S\). Apply
+\href{https://arxiv.org/pdf/2606.28147v2\#page=3}{Reis and
+Rothvoss, Theorem 1} to the matrix with rows \(a_j(y_j,1)\) in
+coordinates. Nonnegative row rescaling preserves all absolute
+column-combination sums within \(1\pm\epsilon\), with at most
+\(C(k+1)/\epsilon^2\) nonzero rows. Thus the new weights have
+sum at most \(1+\epsilon\) and give
+\(\widehat\beta\ge(1-\epsilon)\beta\).
+For fixed accuracy
+\href{https://arxiv.org/pdf/1412.0588v1\#page=6}{Cohen and Peng,
+Theorem 2.3} also gives \(O((k+1)\log(k+2))\) rows by sampling after selecting
+a column basis.
+
+Take an optimal section for the retained list and extend it to
+\(S\) by lifting a complementary basis. With rows \(g_e\) of this
+section and \(b_e=B\delta_e\), the trace identity gives
+\[
+ p_{\rm loc}(S)=\sum_e(Hg_e)(b_e)\le\sum_e\beta(g_e)
+ \le (1-\epsilon)^{-1}\sum_e\widehat\beta(g_e).
+\]
+The last sum is the retained cost before normalization of the
+weights. This proves the bound.
+\end{proof}

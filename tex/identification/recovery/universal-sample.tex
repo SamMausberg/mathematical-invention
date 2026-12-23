@@ -1,0 +1,148 @@
+\section{One draw for all laws}\label{sec:law-simultaneous}
+
+\begin{theorem}[Simultaneous correction]\label{law:simultaneous}
+For \(q=p^s\) with fixed prime \(p\), the threshold for minimum
+distance greater than \(2t\) in one independent draw is
+\[
+                         m_*=\frac{q\log q}{I_p(z)}
+\]
+for each distribution in the corresponding open range of
+Theorem~\ref{law:private}. The lower bound uses only elementary
+abelian laws. The pair may depend on the questions.
+\end{theorem}
+\begin{proof}
+Above threshold, sum over first laws. For agreement probability
+at most \(2\alpha\), the bound \(2^m(2\alpha)^{(1-z)m}\)
+beats the count of all pairs for small fixed \(\alpha\).
+Otherwise the cases \(d\ge2\) of Lemma~\ref{law:score} and
+the residue count in Theorem~\ref{law:private} cost at most
+\(\exp(O_\alpha(q))\) per first law and have rate at least
+\(I_p(z)-o(1)\). In the remaining affine case the event of
+zero total increment has only \(\exp(O_\alpha(\log^2 q))\)
+descriptions even over all first laws. List just the group,
+the exceptional colors and their increments. Its probability
+is at most \(B_p+o(1)\) or \(1/2\), respectively, by the proof
+of Theorem~\ref{law:closest}. Every such frequency is within
+any fixed tolerance with high probability. The output exception
+of probability \(O_\alpha(\log q/q)\) has frequency below that
+tolerance by the first bound. Choose the tolerance less than
+a third of the margin.
+
+Take \(r\le s-1\) maximal even with \(p^r\le q/\log^3 q\).
+For a matrix \(A\) with columns in \(\mathbb F_p^r\), each
+value repeated \(q/p^r\) times, complete its columns to distinct
+names in \(\mathbb F_p^s\). Add to a spare coordinate
+\(Q(v)=\sum_{i=1}^{r/2}v_{2i-1}v_{2i}\) of the displayed part.
+Center each naming at zero. This change is nonaffine. Since
+the coefficients sum to one, agreement means
+\[
+             D_A=Q(Ax)-\sum_i x_i Q(A_i)=0.
+\]
+Write \(W_i^A=(A_i,Q(A_i))\). Each nontrivial character has
+column mean zero or of modulus \(p^{-r/2}\), by summing over
+the pairs. Thus \(W^Ax\) is uniform to \(e^{-\Omega_p(q)}\)
+in total variation. Use the ordinary power or deletion product
+from Lemma~\ref{law:score}. More generally, for deletion the
+modulus is at most \(e^{-q(1-|\bar u|)/4}\) for column phases
+\(u_i\) of mean \(\bar u\), by dividing by the neutral phase
+before applying the product bound. Residues kill every
+nonconstant phase. Thus the close probability for \(A\)
+is \((1+o(1))P_m\) of Theorem~\ref{law:private}
+for \(m=O(q\log q)\).
+
+For two balanced matrices \(A,B\), span the joint characters
+of column mean modulus at least \(1-q^{-1/3}\) in the dual of
+the joint reading space. Write \(L\) for this span, \(j=\dim L\).
+Each basis character chosen among them is constant except on
+\(O_p(q^{2/3})\) columns by root spacing. Off their union every
+member is constant. Both projections of \(L\) are injective
+by the single matrix bound. Adding a uniform vector of \(L^\perp\)
+changes the joint law by at most \(e^{-\Omega_p(q^{2/3})}\),
+by the same bounds on the polynomially many characters outside
+\(L\). Each resulting uniform coset projects uniformly to either
+reading. A combination of both defects with nonzero coefficients
+has polar rank at least \(2r-2j\) there, since restriction
+deletes \(j\) rows and columns in an adapted basis.
+A quadratic character average of polar rank \(a\) has modulus
+at most \(p^{-a/2}\). On squaring, only shifts in the radical
+survive. Each joint defect probability is therefore at most
+\[
+        p^{-2}(1+(p-1)^2p^{-(r-j)})+e^{-\Omega_p(q^{2/3})}.
+\]
+For \(j=0\) drop the second term in parentheses by independence.
+
+Fix \(A\) and take \(B\) uniform balanced. Conditioning independent
+columns on balance costs at most \((q+1)^{p^r}=e^{o(q)}\), since
+the balanced profile maximizes the multinomial mass. Thus
+\[
+ \Pr(j\ge1)\le e^{-\Omega_p(q)},\qquad
+ \Pr(j\ge l)\le p^{-(l-1)q+o(q)}\quad(2\le l\le r+1).
+\]
+Indeed one nonzero relation prescribes a variable with largest
+atom bounded away from one on each ordinary column. From \(l\)
+relations eliminate the quadratic coordinate on side \(B\),
+leaving \(l-1\) independent linear prescriptions. Choosing the
+relations, constants and \(O_p(rq^{2/3})\) exceptional positions
+and ignoring constraints there costs \(e^{o(q)}\).
+
+For \(m\le(1-\epsilon)m_*\) count close matrices.
+In the second moment divided by the squared mean, pairs with
+\(j=0\) contribute \(1+o(1)\). Up to \(j=(1-\epsilon/2)r\)
+the joint to product ratio is at most \(e^{o(q)}\) by multiplying
+the pointwise bounds, so positive \(j\) in this range contribute
+\(o(1)\). Above it the trivial ratio \((1+o(1))/P_m\) suffices
+since \(r\log p\sim\log q\). The count is positive with high
+probability.
+\end{proof}
+
+\begin{proposition}[Necessary ranks]\label{law:masks}
+At the same sizes let any \(m\) questions have minimum distance
+at least \(D\ge1\). Put \(h=\lfloor D/2\rfloor\) and let
+\(R(M)\) denote the largest rank of a submatrix on disjoint
+row and column indices. After any \(h\) deletions some
+\(c\in\mathbb F_p^m\) supported on the remainder with weight
+at least \(D-h\) satisfies
+\[
+ R\left(\sum_j c_j x_j x_j^\mathsf{T}\right)
+       \le 2\big(m\log_p(2p)+p^r\log_p(q+1)\big)/r ,
+\]
+where \(x_j\) denotes question \(j\) as a column.
+For \(q/2\le m=o(q\log q)\) independent residue questions the
+probability of any fixed positive relative distance is at most
+\(e^{-\Omega(q^2)}\).
+\end{proposition}
+\begin{proof}
+For a random vector \(Y\in\mathbb F_p^l\) always of weight
+greater than \(b\), some character of weight greater than \(b\)
+has mean of modulus at least \((2p)^{-l}\).
+Indeed \(P(c)=\prod_{i=1}^b(1-\operatorname{wt}(c)/i)\)
+has Fourier support of weight at most \(b\) by expansion.
+Thus \(\sum_c P(c)\mathbb E e^{2\pi i c^\mathsf{T}Y/p}=0\).
+The zero term is one, and elsewhere \(P\) vanishes through
+weight \(b\) and is bounded by \(2^l\) by the binomial formula.
+
+Apply this to the remaining defects for uniform balanced \(A\),
+with \(b=D-h-1\). Insert balance by count characters modulo
+\(q+1\), hence by averages of products of single-column phases,
+at the preceding conditioning cost. Across disjoint sets attaining
+rank \(R\), fixing other columns, the quadratic phase has
+bilinear cross rank \(rR\) by the paired coordinates of \(Q\).
+The subtracted linear sum of column quadratics contributes
+only single-column phases. With arbitrary phases on each side
+the modulus is at most \(p^{-rR/2}\) by Cauchy--Schwarz in one
+side, since the difference of two independent other arguments
+must lie in the kernel. This proves the inequality.
+A given \(c\) avoids a uniform deletion with probability at
+most \(e^{-h(D-h)/m}\), giving at least \(e^{h(D-h)/m}\)
+such vectors.
+
+For relative distance \(\delta>0\) the required rank is \(o(q)\).
+Fix disjoint sets of \(\ell=\lfloor\delta q/16\rfloor\)
+nonneutral indices. On the selected rows they give independent
+uniform matrices of width \(\ell\) and height at least \(4\ell\).
+The first has rank at least \(\ell/2\), then its transpose times
+the row-scaled second has rank at least \(\ell/4\), except with
+probability \(e^{-\Omega(q^2)}\). In each case choose spanning
+columns in at most \(2^\ell\) ways and require the remaining
+uniform columns to lie in their span. Sum over \(p^m\) choices.
+\end{proof}

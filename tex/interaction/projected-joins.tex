@@ -1,0 +1,160 @@
+\section{Every value of a projected join}\label{sec:inter-joins}
+
+\begin{theorem}[A rank witness for each answer]\label{inter:marks}
+At the gate of Theorem~\ref{inter:product} for one ring,
+take \(r=\lfloor cn\rfloor\) for fixed \(0<c<1/9\), or
+\(r=\lfloor n/\log n\rfloor\). One balanced experiment
+contains the full join on \(r\) marks. In the larger
+experiment for every projected join \(\rho\in\Pi_r\),
+including the connected value, some raw symbol confined
+to that answer has indicator rank at least
+\(n^{s-3r-o(n)}\). For linear \(r\) all but a vanishing
+fraction admit rank at least \(n^{s-2r-o(n)}\).
+\end{theorem}
+\begin{proof}
+Keep the outside pools. Match \(r\) triples \(u_i,v_i,z_i\)
+with both links to \(z_i\) and a usable cross link in
+each child between any two triples. Use the random injections
+of Lemma~\ref{clique:triples} with \(\lceil\sqrt n\rceil\)
+extra indices. Expected diagonal and cross losses are
+\(O(d+d^2)\). Select both links in each triple. Reserve
+another \(k\) disjoint anchor triples with just these links
+by greedy choice. Each other free \(U,V\) name attaches
+to an anchor in its branch in at least \(k-d\) ways.
+This gives \(H_0\ge n^{2(s-r)-o(n)}\) distinguishable
+backgrounds by the visible tests.
+
+Use \(T=Z\) minus anchor names with marks \(z_i\).
+For each unmarked \(w\) let \(J_w\) list the indices
+with both proper links from \(u_i,v_i\) to \(w\).
+Then \(|J_w|\ge r-2d\). Take the family \(\mathcal P\)
+of partitions of \(T\) with each \(w\) together with
+some eligible mark. It is closed under coarsening.
+Implement each argument by a forest on its marks using
+the cross links and one eligible attachment per unmarked
+point, independently on the two sides. All cells can win.
+Visible tests give the restriction of the join to the marks.
+Fixing one common attachment per unmarked name embeds the
+full ordinary join.
+
+Write \(\bar\lambda\) for restriction and
+\(Z_0[\pi,\lambda]=[\pi\le\lambda]\) in refinement order.
+The indicator for projected answer \(\rho\) factors as
+\(Z_0\operatorname{diag}(b_\lambda)Z_0^{\mathsf T}\) with
+\[
+ b_\lambda={\bf1}_{\bar\lambda\le\rho}
+       \prod_{R\in\rho}(-1)^{j_R-1}(j_R-1)!
+\]
+using the product only for refinements, where \(j_R\)
+counts restricted blocks in \(R\). Coarsenings correspond
+bijectively to coarsenings on the marks. Summing above
+the join gives within each target block the signed sum
+of permutations grouped by cycles, zero by transposition
+unless there is just one object. Triangularity therefore
+gives rank exactly the number of refinements in this formula.
+The connected matrix is nonsingular, also proving injection
+on the ports for fixed background. Every rank is at least
+\(\prod_w |J_w|\ge n^{s-r-o(n)}\) by keeping marks separate.
+
+Raw ranges of backgrounds are disjoint. Fix one using at
+most \(W/H_0\le n^{2r+o(n)}\) symbols in total. Apply
+Lemma~\ref{inter:rank} separately to every answer there.
+For linear \(r\), \(B_r=n^{r+o(n)}\) by assigning to
+\(\lfloor r/\log r\rfloor\) representatives and using
+\(B_r\le r^r\). All but fraction \(1/n\) use at most
+\(nW/(H_0B_r)\) symbols each.
+\end{proof}
+
+\begin{theorem}[Maximum over actual gates]\label{inter:sharp}
+For one ring the smallest possible maximum \(I\) to leading
+order among leading-width optimal trees is
+\((1/3+o(1))n\log_2 n\). The upper bound still holds at
+the width of Theorem~\ref{ring:width} through its linear term.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{inter:product} gives necessity. Use the first
+split and sizes of Theorem~\ref{ring:width}, with
+\(U=X_2,V=X_1,Z=X_3\). Accumulate the lower inputs by
+combs, merge, then add the remaining clique card by card,
+finishing each star before starting the next. A nonzero
+forgotten charge fails. A completely forgotten used component
+permits success only if alone and balanced with nothing
+more selected. Use the corresponding two exceptional states.
+Otherwise keep the visible traces, including active singletons,
+and charges. After \(i\) stars the remaining names except
+the current center have processed neighbors only among
+\(z+i\) forgotten names and that center, \(z=|Z|\).
+Count the forgotten names by block in the array argument
+of Theorem~\ref{ring:width}. The center costs a polynomial
+factor. Thus log width here is at most
+\((n-z-i)\log(2(z+i))+o(n)\), decreasing in its main term.
+At \(i=0\) and on the lower combs this gives the stated
+precision by the same size substitution.
+
+Only the merge has two large operands. Send the first
+partition on \(Z\) with unused names singleton, activity
+flags, whether each block meets \(U\), and charges on \(Z\).
+For \(t\) blocks this costs \((z-t)\log_2 n+O(n)\) bits.
+Indeed temporarily specify sizes \(z_i,u_i\) at exponential
+cost. A name assigned to block \(i\) has at most
+\(2(z_i+u_i)+1\) charges. Summing bases and dividing by
+\(t!\) gives the bound since \(\log(t!)\ge t\log n-O(n)\).
+
+All used components touch \(Z\), so the second party can
+detect exceptional cases and otherwise send the joined
+coarsening into \(q\) blocks with least attached \(V\)
+name or absence in each. This costs \(t\log_2 n+O(n)\)
+by \(q^t(n+1)^q/q!\), sending counts first. The parties
+report visible traces and charges on their respective sides,
+the first marking mixed blocks by those least names.
+Joining by the marks recovers the output. Restriction
+and minima recover both reports from it. Exceptional
+transcripts are constant. This proves the bound on the
+entire reached product including unbalanced inputs.
+\end{proof}
+
+\begin{proposition}[Forwarding and refinement]\label{inter:forward}
+The experiment of Corollary~\ref{ring:diagonal} for one
+ring permits forwarding both partitions even on mismatches,
+at width optimal through the linear term. The same is true
+for the fixed positive fraction \(r/s\) in
+Theorem~\ref{ring:gate} on a suitable realization.
+At leading optimality even literal large copies of the
+partition joins up to bijections can all be prevented.
+\end{proposition}
+\begin{proof}
+Use the preceding tree and fix the realizations inside
+its complete classes. Each side recognizes its list by
+the full incoming summaries. On the product emit a tagged
+\(([u=v],(a,\pi),(b,\tau))\). A mismatch fails permanently
+since no remaining card touches \(Z\). Otherwise the next
+gate can reconstruct the ordinary summary from the end
+accounts and the two forests with the charge component
+attached at the first triple. Equal incoming summaries
+outside the experiment give exactly the same ordinary
+behavior. Elsewhere keep the ordinary rule.
+The tag costs at most \(2M^{2p}B_r^2\le n^{(0.51+o(1))n}\)
+additional symbols for the paired test. For the general
+test trim the index set to at most \(n^{\lfloor s-r\rfloor}\)
+without changing its leading log. Then \(2|I|^2B_r^2\)
+also fits with negligible relative overhead since
+\(\log B_r\le r\log r-r\log\log r+O(r)\)
+by summing \(j^r/j!\) (the maximum occurs at
+\(j\asymp r/\log r\) by consecutive ratios).
+The same choice keeps even the full matching diagonal
+on the tagged lists. Membership flags and sending one
+middle index suffice on this branch.
+
+Separately append a fair independent bit per merge cell
+and ignore it later. For a prescribed square of order
+\(q\) with at most \(q\) values the probability that
+any injections preserve equality on each fiber is at most
+\(W^{2q}2^{-q^2+q}\). Sum for the sequence of joins
+\(q=B_r>4\log_2 W+4\), even adding one prescribed product
+of such size. All other gates have a binary port.
+One extra bit therefore defeats literal copies while the
+preceding decoded and multiplicity conclusions persist.
+For unlimited rings one may just keep charge and a failure
+flag on the equal split, constant on balanced selections
+at each gate and leading optimal by Lemma~\ref{inter:split}.
+\end{proof}

@@ -1,0 +1,71 @@
+\section{A limit of the two counts}\label{sec:path-tests}
+
+\begin{counterexample}[A law without paths]\label{paths:law}
+At sixteen values take the 112 binary matrices \(a(1,v)^\top\),
+\(0\ne a\in\mathbb F_2^3,\ v\in\mathbb F_2^4\), with unit weights.
+Columns of this array fix \(v\), rows fix \(a\).
+Here \(M_4=8\), yet the two counts and line bound permit
+apparent saving \(112/13\) per slot. Choose a uniform column, a uniform row,
+or nothing with probabilities \(16,14,9\) divided by 39,
+taking \(y=2,1/2,0\) respectively and \(p=1/16\).
+This law cannot arise at any length.
+\end{counterexample}
+\begin{proof}
+For a part of rank \(r\) with first matrix column of projected
+rank \(l>0\), its size is at most \(2^l+2^{r-l}-2\).
+Subtract one point per occupied row. The nonzero differences
+are distinct kernel elements. This gives eight at rank four,
+attained inside a row.
+The two contributions at each point are \(1/39,2/39\)
+and weighting by \(y\) exchanges them.
+
+Start on the class where every position is nonempty.
+Changing position \(j\) preserves \(J_j\) and all
+\(J_i\cap J_j\), by persistence of paths. If \(J_j\) is a row,
+singleton intersections identify precisely the columns elsewhere,
+even after the change. All row multiplicities are then fixed
+by the point totals. The converse holds for a column.
+Thus every word has all positions nonempty, a contradiction.
+\end{proof}
+
+\begin{proposition}[Thirteen slots]\label{paths:partition}
+Even allowing other line statistics, the 112 requests cannot
+all save one probe at length thirteen.
+\end{proposition}
+\begin{proof}
+Pad to one skip each. Lemma~\ref{counts:paths} gives a
+partition into thirteen parts with
+\(\sum\delta\ge8,\ \delta=s-2^{r-1}\) for size \(s\), rank \(r\).
+Positive parts are column triples of rank two or column subsets
+of size five to seven of rank three. Indeed the projection
+bound forces full projection for these sizes. Addition forces
+one column on each triple. Any five points in a binary
+three-space contain two triples meeting in one point, since
+two omitted points meet just five of the seven triples.
+Rank four gives at most eight, rank five at most ten except
+within a row, rank six at most eighteen. Rank seven gives
+at most 34, rank eight at most 48 by counting rows for
+\(l\le2\) and using the projection bound otherwise.
+Higher ranks have size at most 112. Thus ranks seven and up
+are impossible since twelve others contribute at most 36.
+
+Let \(h\) count rank-five parts larger than ten and \(a_2,a_3\)
+the positive parts by rank, \(a=a_2+a_3\). The former use distinct
+rows, the latter distinct columns since planes intersect.
+Counting those rows in full leaves at most \(7-h\) further
+points per column. Thus their combined \(s+c\delta\) is at most
+\[
+ 16h+((1+c)\min(3,7-h)-2c)a_2+(7-h+c(3-h))a_3 .
+\]
+For \(h=1,2,3,4\) choose \(c=1,3,5,5\) respectively.
+The coefficients are at most eight, as is each remaining
+contribution by the size bounds. This gives
+\(104+8h<112+8c\). For \(h\ge5\) even the combined
+\(\delta\) is nonpositive. For \(h=0\), with \(b,c\)
+counting rank five and six, size and surplus give
+\[
+                 8\le-a+2b+10c,\qquad 8\le3a-6b-14c .
+\]
+Hence \(c\ge2,\ a\ge12\), impossible. Uneven savings remain
+a separate question.
+\end{proof}

@@ -1,0 +1,131 @@
+\section{Arithmetic after two sets of probes}\label{sec:two-stage}
+
+\begin{theorem}[Two-stage inverse]\label{slack:inverse}
+For the independent reversible answers of
+Section~\ref{sec:reversible} and fixed \(K,s\) there is
+a first fixed set of size \(O_{K,s}(d)\), where
+\(d=n-\log|\mathcal C_s|\). After its values are known
+one further set of bounded size suffices. For every fixing
+of this second set both remaining tables are abelian sums
+in bijective names up to output permutations.
+If instead \(\log|\mathcal H^{\rm all}_s|\ge L^sn-D\),
+\(D\ge0\), the conclusion holds with first size
+\(O_{K,s}(D+\log(n+1))\).
+\end{theorem}
+\begin{proof}
+Put \(R=Ks,\ l=3R+3,\ m=1024(R+1)^2,\ w=ml+4s+2\).
+Remove the union of a maximal disjoint collection of
+unshattered sets of size at most \(w\), costing \(wd/c_w\)
+by pattern counts. Fix these letters. If fewer than \(w\)
+remain read them in the second set. Otherwise shatter any tests below,
+reserving \(2s+1\) slots per side as needed. For a split
+with first visible side \(A\) and other side \(B\), freeze
+all second letters. Then
+\[
+ f(a,v)=\pi(a,v)(J(a,v)),\qquad a=x_A,\ v=x_B .
+\]
+The permutation of first predictions costs at most \(R\)
+in \(v\) given \(a\). The symbol costs at most \(R\)
+in \(a\) given \(v\) by unique second success. Likewise
+for the other table.
+
+Fix a background. Suppose \(m\) disjoint \(l\)-sections
+of \(f\) through it fail the sum test. In each choose
+a failing pair by Corollary~\ref{cuts:coherent}. Two
+settings of the pair give equal answers at one setting
+of the rest and unequal answers at another. Put all such
+pairs in \(B\) and their remainders in \(A\) by shattering.
+Wherever a witness persists, one of the four words must
+force a section probe in its block. Otherwise the permutation
+is constant along each row and the symbol down each column.
+
+Mark blocks independently with probability half. In each
+marked block install a random witness corner with probability
+\(\theta=1/(16(R+1))\), leaving it unchanged otherwise.
+Use a second split putting marked blocks on \(A\), unmarked
+on \(B\). At base \(B\) the old and new permutation paths
+meet at most \(2R\) unmarked blocks. Elsewhere each permutation
+applies throughout the corresponding four corners. The
+four original symbol paths for each unmarked witness avoid
+changed slots with probability at least \(1-4R\theta\).
+Thus expected unmarked survivors number at least
+\((m/2)(1-4R\theta)-2R\). Survival depends only on outside
+changes, independent of the block's own mark. In the first
+split each surviving block therefore forces a hit with
+conditional probability at least \(\theta/8\). But
+\((\theta/8)(m(1-4R\theta)-4R)>2R\), impossible.
+
+Freeze at background the union of maximal bad collections
+for both answers, at most \(2ml\) slots. If fewer than
+\(l\) remain freeze them. Otherwise normalized sums agree
+on all changes of at most \(l\) slots by shared pair laws.
+At a smallest larger disagreement put \(R+1\) changed
+positions in \(A\) and \(R+1\) changed pairs in \(B\).
+Allow binary resets to base singly in \(A\), and in each
+pair reset one and adjust the other preserving the proposed
+sum. Every nonempty choice shrinks support. Compare indicators
+of \(J\) and of \(\pi^{-1}\) applied to the proposed sum.
+The first has zero alternating sum over resets in \(A\)
+by path length. The second has zero alternating sum over
+pair choices in \(B\) by the same argument. Full alternating
+sums cannot differ in one corner. This gives certificates
+of width \(C=w+2ml+l\) through every word.
+
+In any remaining nonarithmetic restriction with at least
+three slots some triple section fails by
+Corollary~\ref{cuts:coherent}. Mark its positions and one
+certificate per word of that triple, holding the other
+column fixed. Fewer than \(N=3+CK^3+K^{K^3}\) disjoint
+good certificates can exist. Otherwise install \(K^{K^3}\)
+of them avoiding marks. Each contributes a vector in the
+product of the \(K^3\) groups given by the marked certificates.
+Two partial sums coincide, so installing just the intervening
+nonempty run restores the whole failing section within
+a good certificate. This is impossible. Read a maximal
+disjoint union of certificates of current width. All
+surviving words have certificates shrinking by one.
+After at most \(C\) rounds, reading the last two slots
+if needed, depth is at most \(NC^2+2\). Take the union
+of positions over all branches. This makes the second
+set independent of its own values.
+
+For the adaptive assertion keep a largest abstract selector
+class in Theorem~\ref{slack:count}, losing \(O_{K,s}(\log(n+1))\)
+bits. For any one leaf, its cut name admits at most
+\(2^{R_s}|\mathcal C_{12s}(\text{leaf})|\) subsets where
+\(R_s\) bounds selector depth. Other names have at most
+\(2^n\) choices each. Given all subsets the fixed-split
+count on all leaves costs only \(O_{K,s}(\log(n+1))\)
+bits. Hence on every leaf the free cut deficit is at most
+\(D+O_{K,s}(\log(n+1))\). Unite all selector positions
+and first sets. Each fixing determines its leaf and hence
+a bounded second set.
+\end{proof}
+
+\begin{example}[Three limits on uniformity]\label{slack:switches}
+At fixed-split deficit \(o(\log n)\) one sublinear set
+works for all fixings by taking the union of the bounded
+sets. At logarithmic deficit this can fail. Even one extra
+probe can change the group itself or just the input names.
+\end{example}
+\begin{proof}
+Use the four-letter example of Theorem~\ref{core:sharp}
+with the quadratic term replaced by \(\phi\).
+Take \(\phi=u_0\sum_{0<i<j}u_i u_j\).
+Reading position zero on both sides switches between Klein
+and cyclic addition by binary carry. Every division works
+at total excess one. Choosing independent middle divisions
+at each address gives adaptive log count \(Ln-O(\log n)\).
+With \(\phi=u_0\sum_{i\in I}u_i\) for half the other slots
+the group stays Klein but the shear changes all pair
+partitions straddling \(I\), by flipping both low bits.
+
+Finally use \(\lceil\log m\rceil\) address slots selecting
+any of \(m\) data indices \(i\) and \(\phi=u_i\sum u_j\)
+with the sum over all slots. Put the address on the first
+visible side. Store the ordinary Klein combination and
+probe \(i\) if needed. No fixed removal leaving three data
+slots suffices. Further fix the address to select one
+survivor. Its pair with another is cyclic by the product
+term, whereas the other two give Klein.
+\end{proof}

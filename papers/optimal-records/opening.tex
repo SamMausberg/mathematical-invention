@@ -1,0 +1,143 @@
+\section{An exchange of two slots}\label{sec:intro}
+
+A hundred slots hold pairs \((x_i,y_i)\) of letters from
+\(\{0,1,2,3\}\). You will be asked for the sum of the \(x_i\) or
+the sum of the \(y_i\), both modulo four. Before learning which,
+you may keep one symbol from the same alphabet, computed from the
+entire array. You must answer by reading at most fifty slots.
+Each read gives both letters.
+
+Divide the slots into halves \(B\) and \(B^c\), and keep the difference
+\[
+                h_B=\sum_{i\in B^c}y_i-\sum_{i\in B}x_i .
+\]
+Reading \(B^c\) gives both sums on that half. Subtract \(h_B\) from
+its \(y\)-sum to recover the missing \(x\)-sum, then add the \(x\)-sum
+just read. For the second request, read \(B\). Adding its \(x\)-sum
+to \(h_B\) gives the missing \(y\)-sum, which we add to the \(y\)-sum
+on \(B\).
+
+Exchange \(u\in B\) with \(v\in B^c\) to obtain new halves \(C,C^c\).
+The array stays put. You know both divisions and both recording rules.
+Given only the old symbol, how many slots must you read to produce
+the new one? Two suffice, since
+\[
+                  h_C=h_B+(x_u+y_u)-(x_v+y_v).
+\]
+Both reads are compulsory. Varying \(y_u\) changes \(h_C\) while
+leaving \(h_B\) fixed, and varying \(x_v\) does the same.
+
+Now change only the second request. Write each \(y_i\) in binary
+and sum the two-bit vectors over \(\F_2\). Every division into
+halves still works. Use the \(x\)-sum on \(B\) and the bitwise sum
+on \(B^c\) as row and column of a Latin square of order four.
+The entry at that cell, together with either sum, determines the
+other. Each request still takes fifty reads. Converting the saved
+entry now takes \emph{51 reads} in the worst case, even with the
+best choice of \emph{both} squares.
+
+To see why 49 more reads might be needed, write \(r\) for the \(x\)-sum on the slots that stay
+in \(B\), and \(s\) for the bitwise sum on those that stay outside.
+Try the same subtraction rule, reading bit strings as integers.
+Write \(\oplus\) for bitwise addition. Set \(y_u=1\) and \(x_u=x_v=y_v=0\). Then
+\[
+               h_B=s-r,\qquad h_C=(s\oplus 1)-r\pmod 4.
+\]
+The pairs \((r,s)=(0,0),(1,1)\) give the same old symbol \(0\)
+and different new symbols \(1,3\). On any input realizing the first pair, leaving one slot unread
+in each unchanged set of 49 would let us realize the second pair
+without changing any reply.
+
+This collision rules out subtraction. A different target square
+could undo the bit flip for these letters at \(u,v\), but the same
+rules must work for every choice of those letters.
+
+\subsection*{The general problem}
+Let \(n\ge 1\). Slot \(i\in[n]\) holds letters \(x_i,y_i\) from alphabets of size
+\(K\ge2\). All \(K^{2n}\) inputs are possible. The two requests
+\(f(x),g(y)\) take \(K\) values each and are \emph{reversible},
+meaning bijective in each argument with the others fixed.
+
+Let \(Q,A\) be any finite-valued functions of the input. Given
+only the advice \(A\), a deterministic reader must compute \(Q\)
+exactly by inspecting whole slots, chosen adaptively. Write
+\(\cost{Q}{A}\) for the least worst-case number of reads. A
+\emph{record} \(h\) is restricted to one \(K\)-valued symbol. Its price
+is the sum of two separate worst cases, \(\cost{f}{h}+\cost{g}{h}\).
+Records differing by a fixed permutation of the saved alphabet
+represent the same class.
+
+A \emph{cut} \(B\subseteq[n]\) is \emph{feasible} if some record
+lets the first reader answer from \(B^c\) and the second from \(B\).
+Write \(\Rec_B\) for the classes of such records and \(\Cuts\) for the family
+of feasible cuts. The minimum price is
+\(n\) and each optimal record belongs to exactly one \(\Rec_B\)
+(Theorem~\ref{cuts:exact}).
+
+A cut is \emph{balanced} if \(|B|=n/2\). The \emph{conversion cost}
+from \(h\) to \(h'\) is \(\cost{h'}{h}\). The reader knows both cuts and
+both rules, but starts with only the old symbol.
+Write \(c(B,C)\) for the minimum of \(\cost{h'}{h}\) over
+\(h\in\Rec_B,\ h'\in\Rec_C\). Two cuts \emph{cross} if all four
+intersections of their sides are nonempty.
+
+\begin{theorem}[Balanced conversion]\label{thm:main}
+Let \(n=2m\) and suppose two feasible balanced cuts cross. Choose
+one such crossing and one slot moving each way. Fix all other
+slots at a common base input and form the full \(K\times K\)
+table of each request on these two positions. Name each row by
+its entry in the base column and each column by its entry in the
+base row. In these labels the tables are group laws \(G,H\).
+
+For \emph{every} crossing of feasible balanced cuts \(B,C\), put
+\(a=|B\setminus C|\), so \(0<a<m\). Then
+\[
+ c(B,C)=
+ \begin{cases}
+  2a &\text{if \(G,H\) are abelian and isomorphic},\\
+  m+a &\text{otherwise}.
+ \end{cases}
+\]
+In the first case each isomorphism gives one record class at
+each feasible balanced cut, simultaneously attaining every
+minimum. At each crossing the pairs so obtained form a matching
+of size \(|\Iso(G,H)|\). Every pair outside this matching costs
+\(m+a\). In the second case every pair costs \(m+a\).
+\end{theorem}
+
+A minimum of 51 for one exchange on a hundred slots predicts
+a minimum of 60 for ten slots each way, whenever both cuts are
+feasible. One pair of rules costing 51 is inconclusive. Other rules
+might still cost two.
+Complementary cuts always cost \(2m\). At a fixed balanced cut,
+changing class costs \(m\).
+
+\subsection*{Where the groups enter}
+Nisan, Rudich and Saks study decision trees sharing answers to
+binary questions about several inputs~\cite[\S4, author version]{nrs}.
+Their trees probe individual variables and the cost is the largest
+depth. Here a read reveals a pair, and we add two worst-case depths.
+A single reader fits the query-with-sketch model of Garg et
+al.~\cite[Definition~4 and proof of Lemma~8]{garg} by encoding
+the symbol in bits. We count correct answers on the leaves
+of the tree for each symbol. At minimum price the readers must
+divide the slots the same way on every input (Section~\ref{sec:records}).
+
+A crossing gives two overlapping factorizations of each request.
+The group product in such a factorization is classical
+\cite{belousov1972,chere,zaslavsky2012}. We use the cost of
+conversion to test which Latin squares respect both products.
+Comparing two sections at a shared cut then gives
+Theorem~\ref{thm:main} (Sections~\ref{sec:prices}--\ref{sec:transfer}).
+For arbitrary cuts any failure to attain all pairwise minima at
+once is witnessed by three cuts (Theorem~\ref{transfer:triple}).
+
+A factor may still contain several slots. For \(K\ge4\)
+and \(2m\ge6\), exactly \(\lceil\log_2(2m+2)\rceil\) suitably
+chosen balanced cuts suffice to force individual summands
+everywhere (Section~\ref{sec:tests}). With \(2^{n-d}\) feasible
+cuts of arbitrary sizes and \(d=o(n)\), at most \(2\lceil d\rceil\)
+slots need be excluded for large \(n\). For \(n=2m\ge6\), more
+than \(3\cdot2^m-2\) feasible cuts guarantee a single exchange
+between feasible halves
+(Section~\ref{sec:sharp-inverse}).

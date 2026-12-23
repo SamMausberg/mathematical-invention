@@ -1,0 +1,242 @@
+\section{Sampling after the law is fixed}\label{sec:law-sampling}
+
+Use the questions and corruption model of \S\ref{sec:law-questions}.
+The unknown law is fixed before the private independent draw.
+Success means probability tending to one uniformly in that law,
+against every allowed corruption. A threshold \(m_*\) means
+success above \((1+\epsilon)m_*\) and impossibility below
+\((1-\epsilon)m_*\) for every fixed \(0<\epsilon<1\).
+Below the threshold each fixed law also has a competitor within
+distance \(2t\) with high probability. Decoding may be exhaustive.
+Write \(h(z)=-z\log z-(1-z)\log(1-z)\), with \(0\log0=0\),
+and put
+\[
+ I_d(z)=\log d-z\log(d-1)-h(z),\qquad
+ C_p(z)=\max\left\{\frac1{1-z},\frac{\log(p!)}{pI_p(z)}\right\}.
+\]
+
+\begin{lemma}[Two competing rates]\label{law:rates}
+For integers \(d\ge p\ge2\) and \(0\le z<1-1/p\),
+\(a_d/I_d(z)\le C_p(z)\), with \(a_d=\log(d!)/d\).
+\end{lemma}
+\begin{proof}
+Put \(c_d=\log d-a_d,\ l_d=\log(d/(d-1))\).
+The function \(g_d=I_d-(1-z)a_d=(1-z)c_d+zl_d-h(z)\)
+is convex with opposite endpoint signs on \([0,1-1/d]\).
+Its unique root \(z_d\) increases with \(d\).
+Indeed integrating \(\log x\) on \([1/2,d+1/2]\) and using
+concavity on each unit interval gives
+\(c_d\le1-(1+\log(2d))/(2d)\).
+Hence \(g_d(2/5)<0\) for \(d\ge3\), using \(l_d\le1/(d-1)\).
+Direct substitution gives \(z_2,z_3<1/4\). Also
+\[
+ \frac{c_{d+1}-c_d}{l_d-l_{d+1}}
+ =\frac{d\log(1+1/d)-c_d}{(d+1)\log(1+1/(d^2-1))}
+ \ge\frac{(d-1)\log(2d)}{2d}
+\]
+by \(x-x^2/2\le\log(1+x)\le x\).
+The last ratio exceeds \(1/3\) for \(d=2,3\) and \(2/3\)
+thereafter, so \(g_{d+1}(z_d)\ge0\). This proves the result
+up to \(z_p\). On \([z_p,1-1/p]\) the concave function
+\(I_d-(a_d/a_p)I_p\) is nonnegative at both endpoints.
+\end{proof}
+
+\begin{lemma}[\leanref{Identification/Design/ProtectedLaws}{79}{Protected laws}]\label{law:protected}
+For each draw form an undirected graph on a fixed set of
+presentations. Each edge must join distinct laws at distance
+at most \(2t\). Suppose there are
+\(N\) vertices and for some \(\mu>0\)
+\[
+                 \mathbb E\sum_v|\deg v-\mu|=o(N\mu).
+\]
+No decoder, even with private coins, succeeds uniformly.
+\end{lemma}
+\begin{proof}
+Call a presentation protected when every admissible transcript
+is decoded to its law with probability greater than half.
+Two neighbors admit a common transcript. Hence the protected
+vertices form an independent set. Their degree sum is at most
+that of the complement. Replacing degrees by \(\mu\) gives
+expected protected fraction at most \(1/2+o(1)\). Some fixed
+presentation therefore admits a worst transcript with nonvanishing
+failure probability averaged over the draw.
+\end{proof}
+
+\begin{theorem}[Private questions]\label{law:private}
+The threshold is \(m_*=C_p(z)q\) for fixed \(z=2\rho\)
+in the following ranges, with a fixed positive margin.
+\[
+\begin{array}{c|c}
+ \text{ordinary}&z<1-B_p\\
+ \text{deletion}&z<1/2\\
+ \text{residue}&z<1-1/p
+\end{array}
+\]
+The uniform supremal corruption fraction for linear ordinary
+sampling is \((1-e^{-4})/4\). Along a sequence with \(p\)
+fixed or tending to infinity it is \((1-\lim B_p)/2\).
+For arbitrary identically distributed
+independent questions it is \(1/4\).
+\end{theorem}
+\begin{proof}
+For ordinary and deletion questions use Lemma~\ref{law:score}.
+For \(b<\alpha q\) the probability of a competitor within
+\(2t\) is bounded at each \(b\) by
+\[
+       e^{q\log(q/b)+o(q)}2^m(b/q+q^{-10})^{(1-z)m}.
+\]
+This decays exponentially for small fixed \(\alpha\) since
+\((1-z)m\ge(1+\epsilon)q\).
+For \(b\ge\alpha q,\ d=1\) the fixed gap in
+Theorem~\ref{law:closest} beats the subexponential count.
+For bounded \(d\ge2\) the binomial lower tail costs at most
+\(\exp(-m(I_d(z)-o(1)))\), by exponential Markov at the
+optimizing parameter. Apply Lemma~\ref{law:rates}.
+For residues use the exact subgroup of Proposition~\ref{law:residue}.
+Its projections identify the two quotient groups of order
+\(q/d\), so there are at most \((d!)^{q/d}\exp(O(\log^2 q))\)
+choices at fixed \(d\), by specifying generators. The same rate
+estimate works for every \(d\) since \(I_d(z)\ge I_p(z)\)
+is bounded below.
+
+For any fixed abstract group there are
+\((q-1)!/|\operatorname{Aut}G|=\exp(q\log q-O(q))\)
+laws by the generator bound. After deleting \(2t\) questions
+at most \(q^{m-2t}\) of these can be unique at their words,
+and at most that many can be protected. Symmetry under nonneutral
+renaming gives the same isolation probability for each law.
+Averaging protection proves the first lower bound. This suffices
+when \(p\to\infty\) by Stirling.
+
+For fixed \(p\) use permutations \(T\) preserving each coset
+of a subgroup \(B\) of order \(p\) and fixing zero. Write
+\(e_T(x)=T(x)-x\). Keep those with
+\[
+       |\mathbb E_x\chi(x)\lambda(e_T(x))|\le1/2
+ \qquad(\chi\in\widehat G,\ 1\ne\lambda\in\widehat B)
+\]
+and impose the same on their inverses. A proportion \(1-o(1)\)
+remain. Off the zero coset each term has mean zero over choices
+of permutation, and the independent coset contributions have
+modulus bounded by \(p/q\) after normalization. Use bounded
+tails on both parts and a union bound. No retained permutation
+is an automorphism. Their number is \(\exp(qa_p-O_p(1))\).
+For a question of coefficients \(x_i\), the first sum
+and the increment sum \(\sum x_i e_T(i)\) are exponentially
+close to independent uniforms on \(G,B\), by Fourier inversion.
+Ordinary questions raise each nontrivial mean to power \(q+1\)
+up to phase, deletion uses the product bound, and uniform
+residues kill every nonconstant character product. Thus the
+close-word probability for \(m=O(q)\) is \((1+o(1))P_m\), where
+\[
+ P_m=\Pr(\mathrm{Bin}(m,1-1/p)\le2t)
+             =\exp(-mI_p(z)+O_{p,z}(\log(m+2)))
+\]
+by the last mass and Stirling, including \(z=0\) directly.
+
+For each \(T\) at most \(\exp(o(q))\) partners \(U\) have a
+mixed character \(\chi(x)\lambda(e_T(x))\nu(e_U(x))\) with
+both increment characters nontrivial and mean of modulus
+above \(1-q^{-1/3}\). Indeed off \(O_p(q^{2/3})\) letters
+the phase lies within a third of the spacing of \(p\)-th roots
+of a fixed rounded phase. This determines \(e_U\) there since
+\(\nu\) is injective. For other partners Fourier inversion gives
+product uniformity to \(\exp(-\Omega_p(q^{2/3}))\) on \(G\times B^2\).
+Both disagreements are then independent up to that error,
+by conditioning on the first sum. The joint close probability
+is \((1+o(1))P_m^2\), since all four one-question probabilities
+are bounded below.
+
+The count of close retained permutations has mean
+\(\mu=(1+o(1))P_m\exp(qa_p-O_p(1))\) and relative variance
+at most \(o(1)+\exp(o(q))/\mu=o(1)\) below the second threshold.
+Join each presentation \(a\) to \(T\circ a\) for these close
+permutations. Inversion makes the graph undirected.
+Every degree has this distribution. Cauchy--Schwarz and
+Lemma~\ref{law:protected} prove the lower bound.
+
+Finally on even palettes a fixed transposition of order-two
+difference has disagreement \(1-B_2+O(1/q)\), where
+\(B_2=(1+e^{-4})/2\). At or above this limiting distance
+its two balls meet with probability bounded away from zero
+for \(m=\Theta(q)\) by the binomial central limit theorem.
+For any \(p\), strictly above the corresponding limiting fraction
+the same pair argument with order \(p\) works by concentration.
+For arbitrary independent draws from one distribution average
+over the binary coset family of Proposition~\ref{law:residue}.
+Some fixed pair has disagreement at most \(1/2+\exp(-\Omega(q))\).
+The same argument applies, and deletion questions attain every
+smaller fixed corruption fraction.
+\end{proof}
+
+\begin{theorem}[The ordinary endpoint]\label{law:endpoint}
+Fix \(p\) and an abstract group type at each size. At
+\(z=1-B_p\) the threshold for ordinary questions is
+\[
+            m_*=\frac{2z(1-z)}{K_p^2}\,q^2\log N,\qquad
+            N=\frac q2(|G[p]|-1),\qquad G[p]=\ker(p:G\to G).
+\]
+\end{theorem}
+\begin{proof}
+There are \(N\) transpositions of difference order \(p\),
+including those involving zero, recentering the names afterwards.
+Their disagreement probabilities are \(r=z+K_p/q+O(q^{-2})\).
+All other laws have a fixed gap. With \(V=z(1-z)\),
+\(R=mK_p^2/(2Vq^2)\), exponential Markov and Taylor expansion
+of relative entropy bound the close probability by
+\(\exp(-R+O(m/q^3))\). The union bound proves sufficiency.
+
+For \(q/2\le m\le(1-\epsilon)m_*\) one such event has probability
+\(\exp(-R+o(\log q))\). We give the relative estimates required
+for the second moment. For a sum of \(m\) independent Bernoulli
+variables with parameters bounded away from zero and one,
+mean \(\mu\), variance \(v\), uniformly within
+\(L\sqrt{m\log q}\) of the mean for fixed \(L\),
+\[
+ \Pr(S=j)=(1+o(1))(2\pi v)^{-1/2}e^{-(j-\mu)^2/(2v)} .
+\]
+Indeed tilt to mean \(j\) as in Lemma~\ref{balanced:counts}.
+The tilt is \((j-\mu)/v+O_L(\log q/m)\) by the bounded third
+derivatives per trial. The logarithmic remainder is
+\(O_L((\log q)^{3/2}/\sqrt m)\), the variance changes relatively
+by \(o(1)\), and the centered inversion has only the zero peak,
+by the squared modulus \(1-4a(1-a)\sin^2(t/2)\) for parameter
+\(a\). Summing over the last \(\lfloor\sqrt m\rfloor\) admissible
+counts proves the probability estimate.
+
+The disagreement indicator differs with probability \(O(1/q)\)
+from inequality of the two affected counts modulo \(p\).
+Any four counts differ in TV by \(O(1/q)\) from independent
+Poisson variables of mean one. Replace their indicators per
+draw by independent Poisson counts of mean \(1/q\) at cost
+\(O(q^{-2})\), then adjust means. Disjoint transpositions thus
+have covariance \(O(1/q)\). Conditional on the first count of
+disagreements being \(k\), the second is a sum of Bernoullis
+in two classes of sizes \(k,m-k\). Their parameters differ from
+its marginal \(r'\) by \(O(1/q)\). The conditional mean is
+\(mr'+O(|k-mr|/q)\) and variance \(mr'(1-r')+O(m/q)\).
+Within the displayed windows this changes the exponent by
+\(O_L(\log q/q)\). Outside them the marginal tails are at most
+\(2q^{-2L^2}\), negligible for large \(L\). Thus the joint close
+probability is \(1+o(1)\) times the product.
+
+For pairs sharing one letter the limiting correlation is
+\[
+ \frac{\sum u_j^3-B_p^2}{B_p(1-B_p)}
+ \le\frac{\max u_j-B_p}{1-B_p}<1/4,
+\]
+where \(u_j\) are Poisson probabilities modulo \(p\), so
+\(\sum u_j^2=B_p\). Use \((1+e^{-2})/2\) for the maximum at
+two and \(1-3/(2e)\) as upper bound otherwise, separating
+counts below three from the tail. For the sum of the two
+indicators the variance is at most \(2V(5/4+o(1))\) and the
+required downward shift at least \(2K_p/q+O(q^{-2})\).
+Exponential Markov with tilt minus this shift divided by the
+variance bound gives \(\exp(-8R/5+o(\log q))\), since the
+cubic cost is \(O(m/q^3)\).
+Such pairs are an \(O(1/q)\) fraction, so their relative
+second moment contribution is \(O(q^{-1})e^{2R/5+o(\log q)}=o(1)\).
+The mean \(Ne^{-R+o(\log q)}\) diverges. Apply
+Lemma~\ref{law:protected} on all raw bijections, centering
+after each transposition. For \(m<q/2\) use the deletion count.
+\end{proof}

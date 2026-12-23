@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[width=154mm,height=238mm,centering]{geometry}
+\usepackage[hidelinks,pdftitle={Collected results},pdfauthor={}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\ifdefined\WithProofs\else
+  \RenewDocumentEnvironment{proof}{o +b}{}{}
+\fi
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\leanref}[3]{%
+  \href{https://github.com/SamMausberg/mathematical-invention/blob/main/MathematicalInvention/#1.lean\#L#2}{#3}}

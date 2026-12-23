@@ -1,0 +1,81 @@
+\section{Compressing a chain}\label{sec:chain-compression}
+
+For this and the next two sections assume the last case
+of Theorem~\ref{price:log}. A template starts at one step.
+Use at most the height bound of Lemma~\ref{price:forest}
+for the type semigroup in the following operations.
+Require matching supports.
+\begin{enumerate}
+\item Attach fixed connectors on either side, possibly
+empty. Use shortest witnesses. Preserve the full charge.
+For each nontrivial conditional test take the maximum
+of one and the charges passed through live connectors.
+\item Repeat an idempotent type as in
+Proposition~\ref{price:repeat} with shortest buffers
+and its indicated charges.
+\end{enumerate}
+Start with one for full and nontrivial conditional charges,
+zero throughout for trivial tests. Shapes and fixed
+witness choices are finite. Charges bound the corresponding
+actual costs up to uniform factors by bounded height.
+
+\begin{lemma}[\leanref{Reading/Exponents/SimultaneousExtraction}{32}{Simultaneous extraction}]\label{price:extract}
+If the surrounding joint sum costs at most \(T\ge1\)
+to read, any chain of \(l\) steps has a template of
+the same type with length \(l'\) and charges satisfying
+\[
+         l\lesssim l'\le l,\qquad c\lesssim T,\qquad
+                  d_s\lesssim D_s
+\]
+for every conditional test simultaneously. Here \(D_s\)
+is its actual optimum on the original chain. One may
+take the entering support of a whole subtree.
+\end{lemma}
+\begin{proof}
+Factor the step word by Lemma~\ref{price:forest}.
+At a binary split choose a longer child and use the
+other type as a connector. Likewise keep an end child
+at an idempotent split if it has at least a quarter
+of the length. Lemma~\ref{price:pass} pays the conditional
+costs. Throughout use the global \(T\) directly for
+the inner full bound by realizing prefixes and blanking
+suffixes.
+
+Otherwise choose a parity of interior children with
+at least a quarter of the length. On this collection
+list the charge one and actual conditional costs of
+every nontrivial test repeated in any outer list or
+on the full list. Write \(p_j\) for child length divided
+by collection length, and \(q\) for the number of
+charges. Normalize each charge by its sum. Some child
+\(j\) has sum of normalized charges at most \(qp_j\)
+by addition over children. Use its extracted template
+with multiplicity \(k=\lfloor1/p_j\rfloor\). Before
+recursive losses this recovers at least half the
+collection length. It never exceeds that length,
+and the two buffers fit within the two omitted ends.
+Thus the upper length bound is exact, and the lower
+loses only fixed factors.
+
+Every selected charge times \(k\) is at most \(q\)
+times its sum, including the constant charge so
+\(k\le qK\) for arity \(K\). Use the separated sums
+of Lemma~\ref{price:pass} for repeated charges, its
+individual bounds for passed ones and its logarithm
+for the extra term of Proposition~\ref{price:repeat}.
+For a full-list sum use \(T\). Induction gives all
+inequalities with constants depending only on height
+and the fixed data. In particular an erasing suffix
+need never transmit an inner full result.
+\end{proof}
+
+\begin{corollary}[Preserving depth]\label{price:shorten}
+Replacing a chain by its template preserves the relation
+between boundary symbols and added sum, without increasing
+the depth of the tree.
+\end{corollary}
+\begin{proof}
+For a chain with one fresh letter per step, the height
+above an incoming subtree of height \(b\) is \(b+l\).
+Use the upper length bound and equality of types.
+\end{proof}

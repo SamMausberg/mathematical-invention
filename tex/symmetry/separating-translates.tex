@@ -1,0 +1,138 @@
+\section{Separating translates}\label{repair:translates}
+
+Let \(T\) be a finite vector space over \(\mathbb F_2\) and let
+\(h:T\to\mathbb F_2\) be nonconstant. Write
+\[
+ P_h=\{v\in T:h(x+v)=h(x)\ \text{for all }x\in T\}.
+\]
+Let \(w(h)\) be the least size of a set \(Q\subset T\) for which
+\(x\mapsto(h(x+q))_{q\in Q}\) separates the cosets of \(P_h\).
+On the group algebra \(\mathbb F_2[T]\) put \(L_h([x])=h(x)\), extended
+linearly. Let \(A_h\) be the quotient by the radical of the pairing
+\((a,b)\mapsto L_h(ab)\). Write \(L_h\) also for the induced functional
+and \(U_h\) for the image of the group basis.
+
+\begin{proposition}\label{repair:span}
+The map \(x\mapsto[x]\in A_h\) identifies \(T/P_h\) with \(U_h\).
+A set \(Q\) separates the cosets if and only if
+\[
+   \langle [q]:q\in Q\rangle^\perp\cap(U_h+U_h)=\{0\}.
+\]
+In particular,
+\[
+  \dim(T/P_h)\le w(h)\le \dim A_h-1 .
+\]
+\end{proposition}
+
+\begin{proof}
+The radical tests equality against every translate. Two states agree on
+\(Q\) precisely when their sum annihilates the indicated span. Counting
+binary words gives the lower bound. Every element of augmentation one
+squares to the unit, so the proper radical lies in the augmentation ideal.
+Complete the induced augmentation to a dual basis by functionals
+\(a\mapsto L_h(a[q])\). Augmentation is constant on the states.
+\end{proof}
+
+\begin{theorem}\label{repair:odd}
+Let \(V=\mathbb F_2^n\), \(n\ge 3\), and \(h_f(x,z)=z+f(x)\) on
+\(V\times\mathbb F_2\), where \(f\) has odd weight. Then \(P_{h_f}=0\)
+and \((A_{h_f},L_{h_f})\cong(\mathbb F_2[V],L_f)\).
+The isomorphism class of this pair depends only on \(n\) and \(f(0)\).
+The translates of \(h_f\) span the space
+\[
+  \left\{(x,z)\longmapsto g(x)+z\sum_{v\in V}g(v):
+          g:V\to\mathbb F_2\right\}.
+\]
+Moreover \(n+2\le w(h_f)\le 2^n-1\).
+\end{theorem}
+
+\begin{proof}
+Put \(J=\sum_{v\in V}[v]\). The homomorphism
+\([x,z]\mapsto[x]+zJ\) is surjective, preserves the functional and is
+injective on the group basis. The pairing for \(L_f\) is nondegenerate
+since \(\sum_v f(v)[v]\) is a unit. In particular the translates of
+\(f\) form a basis, giving the stated span.
+
+Write \(u_i=1+[e_i]\) and \(u_S=\prod_{i\in S}u_i\). These monomials form
+a basis with \(u_i^2=0\) and \(u_{\{1,\dots,n\}}=J\).
+Two such functionals agreeing on \(1\) also agree on \(J\).
+For each nonempty proper \(S\) in decreasing order of size, a discrepancy
+at \(u_S\) is removed by substituting
+\(u_i\mapsto u_i+u_i u_{S^c}\) for one \(i\in S\). This involution adds
+\(J\) to \(u_S\) and fixes every other monomial of at least that degree.
+
+A separating list of length \(n+1\) would realize every binary word.
+Two entries with the same shift in \(V\) have constant sum.
+For different shifts their sum, up to a constant, is a derivative of \(f\).
+Its weight on \(V\) is \(2\bmod 4\), since translation pairs the points
+in the intersection of the two supports. Neither sum is balanced.
+The upper bound follows from Proposition~\ref{repair:span}.
+\end{proof}
+
+\begin{example}\label{repair:extremes}
+For even \(n\ge4\) both bounds in Theorem~\ref{repair:odd} occur with
+\(f(0)=1\). With \(\delta_0\) the indicator of the origin,
+\[
+ w(h_{\delta_0})=2^n-1,\qquad
+ w(h_{\delta_0+Q})=n+2,\qquad
+ Q(x)=\sum_{i=1}^{n-1}x_ix_{i+1}.
+\]
+\end{example}
+\begin{proof}
+For \(\delta_0\), two untested indices are indistinguishable at fixed \(z\).
+For \(\delta_0+Q\) use the shifts \(0,e_1,\ldots,e_n,\mathbf1\) in \(V\),
+with last coordinate zero. The polar matrix \(M\) of \(Q\) is the path
+adjacency matrix, invertible by expansion along an end vertex.
+After subtracting \(Q(q)\), the reading at \(q\) is
+\[
+ z+Q(x)+q^\top Mx+\mathbf1_{\{x=q\}} .
+\]
+Before the exceptional bits are added the words are distinct and even.
+A collision would therefore require two exceptional indices. Comparing
+the entries at \(0,e_1,\ldots,e_n\) gives, for the four possible pair types,
+\[
+ Me_i=\mathbf1+e_i,\quad M\mathbf1=\mathbf1,\quad
+ M(e_i+e_j)=e_i+e_j,\quad M(\mathbf1+e_i)=e_i .
+\]
+The first two fail by weight. The third requires adjacent vertices with
+no outside neighbor. The last fails at \(i\) for an interior vertex and
+at the opposite end for an end vertex.
+\end{proof}
+
+\begin{theorem}\label{repair:permutation}
+Let \(n\ge6\) be even and \(\pi\) a permutation of \(V=\mathbb F_2^n\).
+For \(q\in V\) put
+\[
+  p_q(x,b)=b+q^\top x+\mathbf1_{\{x=\pi(q)\}}
+  \qquad ((x,b)\in V\times\mathbb F_2).
+\]
+The least number of these functions separating all points is \(n+1\)
+or \(n+2\). It is \(n+1\) precisely when there exists an affine basis
+\(q_0,\ldots,q_n\) satisfying
+\[
+ \{\pi(q_i)+v_i:0\le i\le n\}=\{\pi(q_i):0\le i\le n\},
+ \qquad (q_j^\top v_i)_{j=0}^n\equiv e_i\pmod{\langle\mathbf1\rangle},
+\]
+where \(e_i\) is the coordinate vector indexed by \(i\).
+\end{theorem}
+
+\begin{proof}
+Identify words differing by the constant word. A list of \(n+1\) indices
+must span affinely, since otherwise the unmodified words have at most
+\(2^{n-1}\) classes and more than \(2^{n-1}\) points of \(V\) are unchanged.
+An affine basis identifies the unmodified classes bijectively with \(V\).
+The modification moves exactly the labels \(\pi(q_i)\) by \(v_i\).
+
+For the upper bound take a uniformly random invertible affine image
+of \((0,e_1,\ldots,e_n,\mathbf1)\). The unmodified words run through the
+even words bijectively. A collision requires two modified positions
+\(i,j\) and
+\[
+  (q_\ell^\top v)_\ell\equiv e_i+e_j\pmod{\langle\mathbf1\rangle},
+  \qquad v=\pi(q_i)+\pi(q_j).
+\]
+Conditional on \(q_i,q_j\), the unique solution of the congruence is
+uniform among nonzero vectors perpendicular to \(q_i+q_j\), by transitivity
+of the dual action of the stabilizer of the pair. The probability of
+any collision is at most \(\binom{n+2}{2}/(2^{n-1}-1)<1\).
+\end{proof}

@@ -1,0 +1,137 @@
+\section{Six binary matrices}\label{sec:differences}
+
+Take six maps \(A_i:W\to V\) and a common \(B:V\to W\) on
+finite-dimensional binary spaces. Put \(D_{ij}=(A_i+A_j)B\)
+and \(L=\operatorname{span}\{D_{ij}\}\).
+Mark \(ij\) if some \(Q\in L\) satisfies
+\[
+ \operatorname{tr}(D_{ij}^2Q)+\operatorname{tr}(D_{ij})
+ \operatorname{tr}(D_{ij}Q)=1 .
+\]
+
+\begin{theorem}\label{diff:triangles}
+Suppose the marked edges contain two disjoint triangles and at least
+eight pairs have \(\operatorname{rank}(A_i+A_j)\le1\).
+The nine cross pairs have rank one and the six other pairs rank two,
+both before and after composition with \(B\).
+For any marked edge \(ij\), the map \(e=D_{ij}^6\) is a rank-two
+idempotent and \(L=e\operatorname{End}(V)e\).
+The triangles and the traces of the differences determine all
+\(\operatorname{tr}(D_{ij}D_{kl})\).
+\end{theorem}
+\begin{proof}
+A map \(D\) of rank at most one satisfies \(D^2=\operatorname{tr}(D)D\).
+Each triangle edge has rank at least two. It is a sum of two cross
+edges of rank at most one by passage through a common neighbour.
+Thus it has rank two, and the two summands span its column and row
+spaces. This holds on both sides of composition with \(B\).
+
+On each side of the bipartition choose two vertices incident only
+to cross differences of rank at most one. The chord between them determines a
+two-dimensional column space and a two-dimensional row space for
+all six incident cross differences. The two resulting rectangles
+of maps coincide since their intersection contains a rank-two chord.
+All remaining differences are sums along paths. Composition with
+\(B\) preserves rank on the rectangle since it preserves rank on
+one rank-two chord.
+
+Write the resulting maps as \(CXR\), with \(C\) injective,
+\(R\) surjective and \(X\in M_2(\mathbb F_2)\). If \(RC\) were singular,
+then \((RCX)^2=\operatorname{tr}(RCX)RCX\), contradicting the marking
+condition by cyclicity. The rectangle is therefore a corner. Every
+invertible binary two-by-two matrix has sixth power one.
+
+For the rank calculation translate the six points in the corner and
+multiply on the left by an invertible matrix to put one triangle at
+\(0,I,H\), the first two vertices having all cross differences of rank at most one.
+Both \(H,H+I\) are invertible, so \(H^2=H+I\).
+Each opposite point \(Y=uf\) has \(fu=1\) since \(Y,Y+I\) have
+rank one. At least two also satisfy \(fHu=0\), equivalently
+\(\det(H+Y)=0\). Each nonzero \(u\) determines exactly one such row,
+and the three rows are distinct. Pairwise differences of rank two
+force the remaining column and row, hence the third equality.
+For \(H=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\)
+the three points in row order are \(1000,0101,0011\). With \(I,H\)
+they span dimension four.
+
+Undo the normalization. On the corner
+\[
+ \operatorname{tr}(DE)=\operatorname{tr}(D)\operatorname{tr}(E)
+  +\det D+\det E+\det(D+E).
+\]
+For differences sharing an endpoint all determinants are known.
+Expand other pairs through one base vertex.
+\end{proof}
+
+\begin{counterexample}[Seven pairs]\label{diff:seven}
+Take the six maps \(X\oplus I_2\), \(X\in GL_2(\mathbb F_2)\), and
+\(B=I_4\). Add \(e_{13}\) to the map indexed by \(I_2\) alone.
+Every word trace is unchanged. The two parity classes of \(GL_2\)
+acting on the three nonzero vectors are marked triangles. Exactly
+seven differences now have rank one. No full matrix subalgebra of
+the generated algebra contains all the differences.
+\end{counterexample}
+\begin{proof}
+The diagonal blocks are unchanged. In the first block a difference
+is invertible exactly within a parity class, and any difference of
+trace one serves as \(Q\) there by Cayley--Hamilton.
+Of the three cross differences incident to the modified vertex
+only one originally had image \(\langle e_1\rangle\). The sum of
+the six maps is \(e_{13}\), a sum of differences. Projection onto
+the first block kills this sum and is nonzero on other differences,
+contradicting simplicity.
+\end{proof}
+
+\begin{counterexample}[Eight prescribed differences]\label{diff:eight}
+Index \(GL_2(\mathbb F_2)\) by the following matrices in row order,
+starting with \(X_0\).
+\[
+ 1001,\quad1011,\quad0110,\quad0111,\quad1110,\quad1101.
+\]
+Let four lists \(A_i,P_i,Q_i,S_i\) of endomorphisms satisfy
+\[
+ \operatorname{tr}(A_iP_jQ_kS_l)=\operatorname{tr}(X_i X_j X_k X_l)
+ \qquad(0\le i,j,k,l\le5).
+\]
+Take \(B=P_0Q_0S_0\). For the eight pairs in order
+\[
+ 24,\quad05,\quad13,\quad01,\quad23,\quad45,\quad35,\quad14
+\]
+assume \(\operatorname{rank}(A_i+A_j)\le1\) and denote the corresponding
+\(D_{ij}\) by \(R_0,\ldots,R_7\).
+Put \(U=R_1,V'=R_3\) and assume in addition that
+\(\operatorname{tr}(UV')=1\).
+Then \(e=UV'+V'U\) is a rank-two idempotent. All \(R_i\) except
+possibly \(R_0,R_4\) lie in its corner. In dimension fourteen both
+exceptions can occur together.
+\end{counterexample}
+\begin{proof}
+The two maps \(U,V'\) have rank one and trace zero, with
+\(UV'U=U\), \(V'UV'=V'\). Each decomposition
+\(U+V'=R_2+R_6=R_5+R_7\) has the same joint row and column spaces
+by rank two.
+
+For the example put \(d_t=X_i+X_j\) on pair \(t\).
+Embed the \(d_t\) in the upper left of \(M_3\), interchange \(d_5,d_7\),
+and replace entries \(0,4\) of the list by
+\[
+ (1,1,0)^\top(1,0,1),\qquad(1,1,0)^\top(0,1,1).
+\]
+Write \(Y_t\) for the resulting matrices.
+Take \(Z_0=0,\ Z_1=Y_3,\ Z_5=Y_1,\ Z_3=Z_1+Y_2,\ Z_4=Z_1+Y_7,\ Z_2=Z_4+Y_0\).
+Then \(Z_i+Z_j=Y_t\) on each listed pair. The five nonzero \(Z_i\)
+span the upper left block and one further direction.
+By nondegeneracy of the trace pairing choose a linear map
+\(T:M_2\to M_3\) with \(T(I)=I\) and
+\(\operatorname{tr}(Z_i T(g))=\operatorname{tr}((X_i+I)g)\).
+The equations at \(I\) hold by inspection.
+
+Set \(h(v)=I\otimes v,\ r(g\otimes v)=T(g)v\).
+On \((M_2\otimes\mathbb F_2^3)\oplus\mathbb F_2^2\) take
+\(A_i=(I+hZ_i r)\oplus I\) and
+\(P_j=Q_j=S_j=(L_{X_j}\otimes I)\oplus X_j\), with \(L\) left
+multiplication. Since \(rh=I\), the differences are \(hY_t r\oplus0\).
+For \(g=X_j X_k X_l\) the trace is
+\(\operatorname{tr}(Z_iT(g))+\operatorname{tr}(g)\), as required.
+The two replacements have nonzero third columns, so neither lies in the corner.
+\end{proof}

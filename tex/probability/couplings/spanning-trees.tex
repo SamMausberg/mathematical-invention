@@ -1,0 +1,97 @@
+\section{Couplings of spanning trees}\label{sec:trees}
+
+Let \(G\) be a finite connected multigraph with positive edge weights.
+Let \(\mathcal H\) be a nonempty family of connected spanning subgraphs
+with a largest member under inclusion. For \(H\in\mathcal H\), let
+\(\mu_H\) assign each spanning tree of \(H\) probability proportional
+to the product of its edge weights. A tuple of trees is
+\emph{coherent} if
+\[
+ T_H\cap K\subseteq T_K\qquad(K,H\in\mathcal H,\ K\subseteq H),
+\]
+with trees and graphs identified with their edge sets.
+Write \(C\) for the coherent tuples and \(p\) for the largest
+probability of coherence in a coupling of the laws \(\mu_H\).
+
+\begin{example}\label{later:diamond}
+In a triangle let the three sides consist of edges \(a,a'\) of weight
+\(1\), edges \(b,b'\) of weight \(3\), and \(c\) of weight \(3\),
+respectively. Keep \(a,b,c\) and let \(i,j\in\{0,1\}\) indicate
+the presence of \(a',b'\). For these four subgraphs \(p=1259/1260\).
+Write \(f\) for the probability of failure and \(z\) for the
+expected sum of \(|(T_H\cap K)\setminus T_K|\) over the four
+inclusions \(K\subset H\) differing by one edge.
+Then
+\[
+ f\ge1/1260,\qquad z\ge2/1260,\qquad f+z\ge4/1260 .
+\]
+Every point on the segment joining \((1,3)/1260\) to
+\((2,2)/1260\) occurs as \((f,z)\).
+\end{example}
+\begin{proof}
+Let \(X_{ij}\) indicate that the tree uses \(a\) and an edge of the
+second side. Coherence implies
+\(X_{00}-X_{10}\le X_{01}-X_{11}\).
+On a coherent tuple both differences are nonnegative. If the first is one, the trees
+at \(00,10\) must be \(ab,a'b\), respectively. Thus the tree at \(01\)
+cannot contain \(c\), and that at \(11\) cannot contain \(a\).
+The expected differences are \(1/5-1/7=2/35\) and \(2/9-1/6=1/18\).
+Their difference is \(1/630\), while the pointwise excess is at most two.
+Thus a failure has probability at least \(1/1260\).
+
+Number \(ab,ac,bc,a'b,a'c,ab',b'c,a'b'\) from one to eight.
+In the order \(00,10,01,11\) take the following tuples with the indicated
+masses in units of \(1/1260\).
+\[
+\begin{array}{c|rrrrrrrrr}
+ T&1111&1166&1414&1426&1468&2222&2266&2277&2525\\
+ \text{mass}&105&75&35&1&36&105&29&46&34\\[1pt]\hline\noalign{\vskip 2pt}
+ T&2577&2578&3333&3377&3434&3478&3535&3575&3577\\
+ \text{mass}&7&31&315&225&70&38&35&36&37
+\end{array}
+\]
+Summing by digit gives the tree weights multiplied by \(84,60,140/3,35\),
+respectively. Only \(1426\) fails coherence, with three losses.
+Replacing one unit each of \(1426,2266\) by one each of
+\(2226,1466\) preserves all marginals. The latter two tuples
+have one loss each. Mix the two laws to obtain the segment.
+
+An excess \(X_{00}-X_{10}-X_{01}+X_{11}=2\) forces \(T_{00}=ab\),
+\(c\in T_{01}\) and \(T_{11}\in\{ab,ab'\}\).
+Thus \(c\) is lost from \(01\) to \(00\). Both edges of \(T_{11}\)
+are available at \(01\), where at least one is lost.
+Either \(a\) is lost from \(11\) to \(10\), or \(T_{10}=ac\)
+loses \(c\) at \(00\). Hence an excess of two costs at least
+three losses. An excess of one costs at least one.
+The loss therefore dominates both the excess and twice the excess
+minus the failure indicator. Taking expectations proves the bounds.
+\end{proof}
+
+\begin{theorem}\label{later:power}
+Join \(N\) disjoint copies of \(G\) by identifying one corresponding
+vertex in all copies. For the family \(\mathcal H^N\) of all choices
+of one subgraph per copy, the maximum probability of coherence
+is \(p^N\).
+\end{theorem}
+\begin{proof}
+The tree law at a tuple of subgraphs is the product of their tree
+laws. Independent couplings give the lower bound.
+
+The number \(p\) is the largest mass of a nonnegative measure on
+\(C\) whose marginals are bounded above by \(\mu_H\). Indeed a coupling
+restricts to such a measure, and the residual marginals of equal mass
+can always be coupled. By finite linear programming duality,
+\[
+ p=\min_{y\ge0}\left\{
+ \sum_H\mathbb E_{\mu_H} y_H :
+ \sum_H y_H(T_H)\ge1\ \text{for every }T\in C\right\}.
+\]
+On a coherent outcome for the joined graph, the tree in copy \(j\)
+depends only on \(H_j\). Enlarge the other coordinates to the largest
+member of \(\mathcal H\). The tree in copy \(j\) at that larger
+choice must survive intact, and hence is unchanged. Each copy thus
+gives a coherent tuple. For a minimizing \(y\), the product of the
+\(N\) weights \(y_{H_j}(T_{H_j})\) is feasible in the joined dual,
+since its sum over mixed choices factors into \(N\) sums each at
+least one. Its objective is \(p^N\).
+\end{proof}

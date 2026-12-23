@@ -1,0 +1,22 @@
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.pdf
+# Keep the finished standalone paper beside its editable sources.
+!/papers/optimal-records/paper.pdf
+*.zip
+*.tar*
+*.gz
+*.7z
+*.bak
+*~
+.DS_Store

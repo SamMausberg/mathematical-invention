@@ -1,0 +1,199 @@
+\section{Adaptive recovery by translations}\label{sec:translations}
+
+Use \S\ref{sec:edit-law}, without subsequent alterations.
+No independence between errors along a run of the algorithm
+is assumed. The probability \(\nu\) averages over distinct
+triples and their shuffles. Each actual query uses a fresh shuffle.
+
+\begin{theorem}[One fewer question]\label{learn:budget}
+For any fixed oracle, at most \(q-1\) adaptive questions suffice
+to recover the entire operation \(T\) in polynomial time except
+with probability \(O(q\nu)\). In particular, in
+Theorem~\ref{tree:prediction} the failure bound is
+\(O(q\epsilon+q^{-2})\). Even prediction on independent inputs
+with vanishing error and probability bounded away from zero
+requires at least \(q-q/\log q-O(1)\) questions in that class.
+\end{theorem}
+
+Here the full operation determines the named binary table after
+choosing any origin. The nonadaptive and two-batch conclusions
+of \S\ref{sec:recover-tree} continue to apply with their respective
+budgets. The proof uses two facts about a random translation.
+Its repeated use has bounded total weight in expectation.
+A relation learned outside the current subgroup can be used
+to omit a later translation.
+
+\begin{lemma}[Weight of a difference]\label{learn:weight}
+Start with \(H=0\) in an abelian group \(G\) of order \(q\).
+Adjoin independent uniform nonzero differences, stopping on
+reaching \(G\). For any fixed \(d\ne0\), writing \(H_j\) for the
+subgroup before each active draw,
+\[
+ \mathbb E\sum_j (|H_j+\langle d\rangle|-|H_j|+1)\le 5q.
+\]
+After \(L=16\lceil\log_2 q\rceil\) draws the probability of
+incomplete generation is \(O(q^{-5})\).
+\end{lemma}
+\begin{proof}
+Put \(K_j=H_j+\langle d\rangle\). While proper it at least
+doubles with conditional probability at least half. The sum of
+its sizes just before strict growth is at most \(q\), giving
+expected cost at most \(2q\) before reaching \(G\).
+At the first remaining stage \(G/H_j\) is cyclic. Failure after
+\(k\) more draws requires all \(k\) to lie over a common
+prime-index subgroup, one per prime divisor of the order.
+The probability per draw for index \(p\) is at most \(1/p\).
+The expected remaining duration is thus at most
+\(2+\sum_{k\ge2}\sum_{a\ge2}a^{-k}=3\).
+For the last assertion couple growth of \(H_j\) before completion
+to independent fair coins. For their success count \(N\) use
+\(\Pr(N<\lceil\log_2 q\rceil)\le 2q\,\mathbb E 2^{-N}
+=2q(3/4)^L\).
+\end{proof}
+
+\begin{lemma}[\leanref{Identification/Recovery/DeferredPairs}{64}{Deferred translations}]\label{learn:defer}
+Maintain the named coset \(o+H\) and the addition table relative
+to \(o\). Outside this coset keep disjoint pairs of names whose
+differences in \(H\) are known. Choose different \(b,c\) outside
+all kept pairs, at least one outside \(o+H\), both outside if
+\(H=0\). Orient so \(b\) is outside. For \(d=b-c\) put
+\(H'=H+\langle d\rangle\). With correct answers one can pass to
+\(H'\), retiring \(r\) kept pairs and storing \(a\in\{0,1\}\)
+new ones, using at most
+\[
+                      |H'|-|H|+a-r
+\]
+questions. Retire precisely the pairs entering the enlarged
+coset. Store the new pair if it remains outside.
+\end{lemma}
+\begin{proof}
+Translate by \(d\) one layer at a time, starting each layer
+\(o+id+H\) by translating its representative \(o+id\).
+If the result is in the original coset, stop. Otherwise translate
+the rest. At the first return, say after \(D\) advances,
+\(Dd\in H\) is known. The learned array indexed by
+\(0\le i<D,h\in H\) is the new table of names. Reduce layer
+indices modulo \(D\), adding the carry \(Dd\) on overflow.
+
+There are \((D-1)|H|+1\) planned starts, each used at most
+once. Each old pair entering the array lies within a single
+new layer since its difference belongs to \(H\). Learn one
+endpoint, keeping the representative first, and infer the
+other for free. To implement a translation use \(T(X,b,c)\).
+At \(X=c\) the answer \(b\) is free. If the new pair enters,
+\(c\) cannot be in the last layer since \(b\) is outside
+the original coset. Thus this saves one further query, distinct
+from the savings on old pairs. Even a stage with \(D=1\)
+supplies the difference of the two outside names.
+
+At \(X=b\), the first new layer has already been learned.
+Choose \(w=o\) unless \(c=o\), in which case take a second
+known member of \(o+H\). Ask \(T(b,w+d,w)\). These three names
+are distinct since \(w\ne c\) and \(b\notin o+H\).
+This works also at the closing step. The count follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{learn:budget}]
+Choose a uniform origin \(o\). Draw fresh uniform ordered
+distinct pairs, rejecting pairs touching a stored endpoint
+and, at the initial stage, pairs containing the origin.
+Count stages after this conditioning, skipping the work on a
+pair wholly in the old coset. Sample directly from the allowed
+set. After \(L\) stages, or if the allowed set is exhausted,
+finish deterministically. Always cap at \(q-1\) queries and
+return a default on inconsistency or incomplete recovery.
+
+To finish, take \(c=o\) and any outside \(b\), even in a stored
+pair. Now \(H\ne0\). The first new representative is \(b\),
+obtained for free, so its stored partner if present can still
+be inferred. This preserves the count in Lemma~\ref{learn:defer}
+and gives strict growth.
+The count in Lemma~\ref{learn:defer} telescopes to \(q-1\)
+on every complete ideal path since all stored pairs have
+then been retired. When \(c=o\) take \(w=o+d_1\) with \(d_1\)
+the first drawn difference in its original orientation.
+
+To estimate failure, run on ideal answers up to the cap.
+Compared with independent unconditioned pairs the density of
+any allowed prefix of the design, including the origin, is at
+most \((1-O(L/q))^{-L}=1+o(1)\), since at most \(2L+1\)
+names are excluded at a stage. On allowed paths the subgroup
+depends only on the original differences, irrespective of signs
+and skipped work. Lemma~\ref{learn:weight} therefore controls
+the duration. To bound errors use the following larger tests
+under the unconditioned design.
+
+For each active pair include both orientations. For a given
+orientation include every planned ordinary start, even those
+later saved, except \(b,c\). Before these exclusions the starts
+are \(o+z\) with the list of \(z\)'s determined by the subgroup
+and the oriented difference alone. Each is uniform given all
+pairs. Write \(p_d\) for the error averaged over a uniform pair
+of difference \(d\), independent uniform start and shuffle,
+counting excluded starts as zero. Its average over \(d\ne0\)
+is \((1-2/q)\nu\). Thus in one orientation the expected number
+of ordinary errors is at most
+\[
+ \frac1{q-1}\sum_{d\ne0}p_d\,
+   \mathbb E\sum_{j\ {\rm active}}
+    (|H_j+\langle d\rangle|-|H_j|+1)\le 5q\nu .
+\]
+Here activity precedes the new draw. For the alternative at
+\(b\) test both possible \(w\)'s in each orientation whenever
+the triple is distinct. Given the pairs, each \(w\) is uniform
+by the independent origin. Thus \((b,w+d,w)\) conditional on
+distinctness is a uniform distinct triple, by inversion for
+\(c\). These tests cost at most \(4L\nu\) in expected errors.
+Give prospective tests independent shuffles. Until the first
+error the true run uses just such ideal tests. The density
+bound and a union bound give \(O(q\nu)\) error here.
+For large \(q\) exhaustion is impossible before \(L\). The
+deterministic finish is needed with probability \(O(q^{-5})\)
+on the ideal design. Even there each query has shuffle error
+at most \((q)_3\nu\), so this costs \(O(q^{-1}\nu)\).
+The table and
+the stored relations require only polynomial work.
+
+For trees use part 3 of Theorem~\ref{tree:prediction}. In
+its proof one may move a copied color at the root to designated
+positions by swapping within each canonical background. Only the
+set of other letters is used there. Raw gates need no symmetry.
+For the lower bound use cyclic names, giving at least \(q!/q^2\)
+affine classes. Their independent predictions have uniformly
+positive separation by Proposition~\ref{tree:unique}. Even a
+randomized predictor can be close to at most one class by the
+triangle inequality for expected disagreement. With coins fixed,
+\(m\) questions give at most \(q^m\) transcripts. Thus under
+uniform classes success at one third of the separation is at
+most \(q^{m+2}/q!\). Integrate \(\log x\) to conclude.
+\end{proof}
+
+\begin{proposition}[An implementation without stored pairs]\label{learn:plain}
+With failure probability \(O(q\nu+q^{-2})\), \(q-1+2L\) questions suffice without
+recording outside relations.
+\end{proposition}
+\begin{proof}
+Use unconditioned ordered pairs. Translate every planned start,
+using the free case at \(c\). At \(b\) take uniform
+\(u\notin\{b,c\}\), ask \(v=T(u,b,c)\) then \(T(b,v,u)\).
+Both prospective triples are uniform distinct by inversion.
+This costs at most one extra query per stage, with expected
+helper errors at most \(2L\nu\). The same weight bound applies.
+\end{proof}
+
+\begin{example}[Two bottom pairs]\label{learn:sharp}
+In the equality-shift construction of \S\ref{sec:meet} use a
+common cyclic shift of one on equality at \(1\le m=o(q)\)
+disjoint pairs. The one-edit error is exactly
+\[
+ \frac{2m}{\binom n2}-\frac{m(m-1)}{\binom n2\binom{n-2}2}
+ \sim 2\epsilon .
+\]
+\end{example}
+\begin{proof}
+Each doubled color occupies a uniform pair. Conditional on its
+positions the other occupies a uniform disjoint pair. Subtract
+the intersection since two shifts cannot cancel for \(q>2\).
+The shifted fours of \S\ref{sec:meet} require the other term
+\(q^{-3}\) already at zero legal error.
+\end{proof}

@@ -1,0 +1,149 @@
+\section{Ranks of incidence tables}\label{sec:incidence}
+
+Let \(h\) be a nondecreasing submodular integer function on the
+subsets of \(E=\{A,B,C,D\}\), with \(h(\varnothing)=0\).
+Use juxtaposition for union and write
+\[
+\begin{aligned}
+ I_h(X;Y\mid Z)&=h(XZ)+h(YZ)-h(Z)-h(XYZ),\\
+ \kappa(h)&=I_h(A;B)-I_h(A;B\mid C)-I_h(A;B\mid D)-I_h(C;D),
+\end{aligned}
+\]
+omitting empty conditioning sets. Replace \(i\) by a set \(E_i\)
+of \(h(i)\) distinct elements, all sets disjoint. On their union take
+the matroid of rank
+\[
+ r(X)=\min_{S\subseteq E}\left(h(S)+
+ \left|X\setminus\bigcup_{i\in S}E_i\right|\right).
+\]
+Index block rows by hyperplanes and block columns by elements.
+At width \(b\ge1\) use rational \(b\times b\) blocks, zero on
+incidence and invertible elsewhere.
+
+\begin{theorem}\label{rank:width}
+If \(k=\kappa(h)>0\), the least matrix rank at width \(b\) is
+\[
+ b h(E)+\lceil bk/3\rceil .
+\]
+For \(3\mid bk\), the four column spans grouped by \(E_i\) in every
+minimizer are isomorphic as labelled arrangements in their joint span.
+Their sum ranks are \(bh+(bk/3)\beta\), where \(\beta\) is one on
+pairs other than \(CD\) and on all larger sets, and zero elsewhere.
+\end{theorem}
+\begin{proof}
+Write \(E_S=\bigcup_{i\in S}E_i\). The rank formula is
+submodular by using intersection and union of minimizing sets,
+since each clone's contribution is submodular jointly in selection
+and label set. It is normalized, increasing and bounded by cardinality,
+with \(r(E_S)=h(S)\) by the singleton increment bounds.
+In a rank factorization an outside-closure clone increases dimension
+by \(b\), using a hyperplane row separating it. Thus grouped excess
+\(e=y-bh\) is increasing, by basis extension, and zero on singletons.
+
+Conversely given rational spaces \(W_i\) with increasing excess,
+give each clone \(b\) generic vectors in \(W_i\). The rank on
+\(X\) is \(\min_S(y(S)+b|X\setminus E_S|)\).
+Indeed track all sublists enlarged by sums over arbitrary \(T\).
+Avoid the finitely many previous spans failing to contain \(W_i\).
+Adding a vector of type \(i\) updates the enlarged dimension
+\(g_T\) to \(\min(g_T+1,g_{T\cup\{i\}})\), proving the formula
+by induction. If a clone of type \(i\) lies outside closure,
+no minimizer \(S_0\) for the original objective \(f\) contains
+\(i\). For \(S\ni i\), \(f(S)-f(S\cap S_0)\ge
+f(S\cup S_0)-f(S_0)\ge1\). The new objective difference is
+at least \(b\). Thus the clone adds \(b\) dimensions. Generic
+\(b\) forms killing each hyperplane span now give a table since
+each required determinant is a nonzero polynomial.
+
+Put \(d=e(E)\), \(g=-\kappa(y)\ge0\) by the calculation below.
+Expansion gives
+\[
+ bk+g=\sum_{p\ne CD} e(p)-e(ABC)-e(ABD)-e(CD)
+\]
+summing over pairs. Cancel two distinct pairs against containing
+triples, avoiding any specified ordinary pair \(p\). Thus
+\(g+e(CD)+d-e(p)\le3d-bk\). This gives the lower bound,
+and forces the claimed ranks and equality when unrounded.
+
+Put \(U_j(T)(S)=\min(j,|T\cap S|)\). Write \(V\) for the
+vector with singletons two, ordinary pairs three, other nonempty
+sets four. In the following list the functions on the left and
+vectors on the right have evaluation matrix the identity, by
+substitution. Thus they give the coefficients of \(h\).
+\[
+\begin{array}{ll}
+ \kappa & V\\
+ I(C;D)&U_1(E)\\
+ I(A;B\mid D), I(A;B\mid C)&U_1(ABC),U_1(ABD)\\
+ I(A;B\mid CD)&U_3(E)\\
+ I(C;D\mid B),I(C;D\mid A)&U_2(BCD),U_2(ACD)\\
+ I(i;j\mid AB\setminus i),\quad i\in AB,j\in CD&U_1(ij)\\
+ h(E)-h(E\setminus i)&U_1(i)
+\end{array}
+\]
+All coefficients are nonnegative. Realize the uniform ranks
+by generic lines. For \(bk\) copies of \(V\) use triples and
+the remainder. The vector \(3V+\beta\) is the sum of the nine
+uniform types in the middle four rows, from \(U_1(ABC)\)
+through the four cross pairs. Four generic planes in dimension
+five give \(V+\beta\). For \(2V+\beta\) give each ordinary
+pair a private shared line, all independent. Add respectively
+\(1,1,2,2\) generic vectors in a complementary four-space.
+Every triple spans all nine dimensions. The combined excess
+\(\lceil bk/3\rceil\beta\) is increasing, so the construction
+above applies.
+
+For rigidity put \(P=A\cap B,\ Q=C\cap D,\ W=A+B\),
+\(P_X=P\cap X,\ S_X=(X\cap A)+(X\cap B)\) and
+\(x_X=\dim(X\cap W)-\dim S_X\). Expansion gives
+\[
+ g=\dim Q-\dim(P\cap Q)+\dim P-\dim(P_C+P_D)+x_C+x_D.
+\]
+At zero split off \(Q\subseteq P\) by retraction, then the
+remaining \(P_C,P_D\) killing \(D,C\) respectively. Slack
+is additive, so each remainder stays at equality. Now \(P=Q=0\).
+Since \((A+D)\cap(B+D)=D\) by \(x_D=0\),
+retract onto \(A\cap C\) killing \(B+D\), and similarly split
+off all cross intersections. Remove private complements of
+the intersections with the other three groups' sum. Every triple
+now spans. The ambient space is \(A\oplus B\oplus C\) and \(D\)
+is the graph from \(C\) of an injection \((T_A,T_B)\) with
+each component onto. Split \(C\) into the two kernels and a
+complement to their sum. Their bases with their nonzero images
+give the two three-label plane types and the four-label
+three-space type. Each type has unique labeled form, and the
+dual coefficients fix its multiplicity.
+\end{proof}
+
+\begin{proposition}[Ingleton equality]\label{rank:deletion}
+Let \(y\) be the sum ranks of four finite-dimensional subspaces
+over any field. Each can be replaced by a subspace so that the
+new ranks \(y'\) satisfy \(\kappa(y')=0\), at total codimension
+at most \(-\kappa(y)\). The coefficient one is sharp.
+For the grouped columns of a table of rank \(bh(E)+d\) in
+Theorem~\ref{rank:width}, the bound is at most \(3d-bk\).
+\end{proposition}
+\begin{proof}
+Use the preceding notation. First retain \(Q_0=P\cap Q\)
+in \(C\) and lift a basis of \(C/Q\) adapted successively to
+the images of \(P_C,S_C,C\cap W\). Lift in the respective
+spaces, at the second stage from the two individual intersections
+spanning \(S_C\). Together with \(Q_0\) this loses
+\(\dim Q-\dim Q_0\), preserves \(P_C\), leaves intersection
+\(Q_0\) with \(D\) and cannot increase \(x_C\), since only
+the third stage can contribute to it. In both current \(C,D\)
+delete complements of \(S_X\) in \(X\cap W\), keeping complements
+of \(X\cap W\) in \(X\). Both defects now vanish.
+
+Write \(P'=P_C+P_D\) and \(L_A=(A\cap C)+(A\cap D)\)
+using the reduced spaces, and similarly \(L_B\).
+Then \(L_A\cap L_B=P'\), since decompositions differ by
+a vector of \(Q_0\subseteq P\). Extend the images of
+\(L_A\cap P,L_B\cap P\) to complementary spaces in \(P/P'\).
+Retain their inverse images in \(P\) on the respective sides,
+and lift bases of \(A/P,B/P\) starting with the images of
+\(L_A,L_B\) and lifting those inside them. This costs
+\(\dim P-\dim P'\), preserves \(W,L_A,L_B\) and leaves
+intersection \(P'\). All slack terms vanish. Taking
+\(A=B,\ C=D=0\) forces loss at least \(\dim A=g\).
+\end{proof}

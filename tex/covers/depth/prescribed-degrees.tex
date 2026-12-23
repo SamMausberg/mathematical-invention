@@ -1,0 +1,107 @@
+\section{Prescribing successive degrees}\label{sec:prescribed-degrees}
+
+\begin{theorem}[One width per part]\label{cap:prescribe}
+For any \(1\le h_1\le\cdots\le h_g\) there is a finite
+partial multiset question of first-cover price \(W_0\)
+and tower price
+\[
+       W_0+\#\{i:h_i<j\}\quad\text{at height }j\ge1
+\]
+and self-merge price \(W_0+g\). Thus the finite positive
+degrees at successive widths can be prescribed, including
+repetitions.
+\end{theorem}
+\begin{proof}
+Use one part per height with disjoint letters and nonempty
+answers. Empty has a common answer. Mixing parts is free.
+For height \(h\) take \(m>(\max_i h_i-1)(g-1)\) copies
+of a perfect binary tree of vertex heights one through
+\(h\), sharing only their root \(R\). Each vertex \(v\)
+has a marker \(A_v\). Each leaf occurrence has a distinct
+data letter. Write \(B_v\) for the data under \(v\) once
+each in one copy. At internal vertices use letters \(D_v,Z_v\)
+and write \(C_v\) for the two child markers. At the root
+use all versions, even at height one for data.
+Prescribe the following and no other answers.
+\begin{itemize}
+\item \(A_v,B_v\), and \(C_v,D_v\) where present, answer
+\(v\). Doubled \(B_R\) from one copy answers yes and
+\(2A_R\) answers no. Every remaining nonempty submultiset
+of a doubled \(B_R\) has its own private answer.
+\item \(Z_v+A_v,Z_v+C_v\) have one common answer specific
+to this test, \(Z_v+D_v\) a different one. Give private
+answers to \(Z_v\) alone and to \(Z_v\) with one child marker.
+\end{itemize}
+The legal family is downward closed. Ignore illegal sums
+by admitting permanently illegal histories in every set.
+Let \(W_0\) count answers plus internal vertices.
+At every level \(Z_v\) separates \(D_v\) from \(A_v\)
+and all \(C_v\). Thus at least two records are needed at
+each internal vertex. With exactly two, all \(A_v,C_v\)
+are together.
+
+An ambiguity between \(A_v,B_v\) in one record persists
+up the tower by inclusion. With only base allocations
+it starts at the leaves at level one. At height \(t>1\)
+use child ambiguities at levels \(t-1,t\). The sum
+contains \(C_v,B_v\), forcing the parent ambiguity by
+level \(t\). For a tower of height \(j>h\) with fewer
+than \(g\) spare states choose a copy untouched by extras
+at proper vertices in levels one through \(h-1\), possible
+by the choice of \(m\). Unless paid extra at the root
+at level \(j-1\), combine its children at \(j-2,j-1\)
+to force the root ambiguity there, directly for height
+one. Repeating it across the last two levels contradicts
+yes versus no. All shorter parts must therefore be paid
+simultaneously at level \(j-1\).
+
+For \(j\le h\) use one record per nonvertex answer.
+Keep leaf alternatives together. At internal height \(t\)
+use \(\{A_v,C_v\}\) and \(\{D_v,B_v\}\), adding \(B_v\)
+also to the first at levels \(i\ge t\), with all versions
+understood. Empty promotes by inclusion. For two nonempty
+operands producing data the copy is fixed by a nonroot
+operand, with a unique data option, or two shared roots
+give only doubled full versions. Pure marker sums can only
+be sibling pairs or doubled root markers. A cell permitting
+both kinds can yield \(C_v,B_v\) only with both child
+ambiguities, hence \(i-1\ge t-1\), when both fit the
+first parent record. The conflicting doubled roots would
+need the earlier level already at height \(h\). A bare
+test sees \(A_v,C_v\) together and \(D_v\) separately.
+A single child marker identifies the partial test, completable
+only by its sibling. Completed tests admit no further
+nonempty operand. These checks include raw earlier letters
+at the first level.
+
+For \(h<j\) fully enlarge proper vertex records at every
+level and separate the root as
+\(\{A_R\},\{D_R\},\{C_R,B_R\}\), omitting absent
+symbols and empty records. This costs one extra and permits
+self-merge by the same check. Paying for all parts gives
+the final price.
+\end{proof}
+
+\begin{example}[Two sizes]\label{cap:sizes}
+The predicted four parts of heights one through four
+with 13 copies per part give \(W_0=87073\) and 700 input letters. Successive widths from this base
+give linear, square-root, cube-root, fourth-root and
+logarithmic depth orders.
+A single height-three part with one copy gives cube-root
+depth at 100 and minimum binary depth at 101 with 18 letters.
+\end{example}
+\begin{proof}
+For height \(h\) let \(l=2^{h-1}\). The nonempty data
+answers number \(m(3^l-3)+2\), sharing the single and
+doubled full versions. Markers add only the doubled root
+answer. Each proper internal vertex adds five test answers,
+the internal root if present \(3+2m\). Add empty and
+one extra per internal vertex. This gives local widths
+\(4,112,1204,85756\) including the shared empty answer.
+With one copy at height three there are 80 data answers,
+empty, doubled marker and 15 test answers, plus three
+internal splits. Count letters directly as markers, data,
+two per internal vertex and the common blank. The forecast
+specified the four-part test after designing the obstruction.
+No minimality of the construction size is claimed.
+\end{proof}

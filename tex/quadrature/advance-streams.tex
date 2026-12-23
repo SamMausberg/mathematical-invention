@@ -1,0 +1,214 @@
+\section{Advance selection of quadrature streams}\label{sec:quadrature-streams}
+
+A stream is a fixed infinite sequence of distinct circle sites.
+At stage \(m\) pay for the shortest prefix of length \(n(m)\)
+supporting a probability \(\mu\) with
+\[
+ (1-\epsilon_m)\|P\|_2^2\le\int |P|^2\,d\mu
+       \le(1+\epsilon_m)\|P\|_2^2\qquad(\deg P<m).
+\]
+The polynomials are analytic and the norm uses \(\sigma\).
+Allow \(n(m)=\infty\). The tolerances \(0\le\epsilon_m<1\)
+are nonincreasing, so \(n(m)\) is nondecreasing. Sites may go
+unused and weights may change. Rank gives \(n(m)\ge m\).
+Zero tolerance gives the exact stages of Section~\ref{sec:quadrature}.
+
+From a list of \(k\ge1\) streams select one before starting,
+knowing the final stage \(m\). Only this stream is paid for.
+Write \(C(m)=\min_i n_i(m)/m\) and
+\(\rho_k[\epsilon_\bullet]=\inf\limsup_m C(m)\) over fixed lists,
+using \(\rho_k(\epsilon)\) for constant tolerance. Put
+\[
+ a=\ln2,\quad \ell=a/k,\quad D_k=(\ell+e^{a-\ell}-1)^{-1},
+ \qquad R_k=(e^\ell-1)/\ell .
+\]
+
+\begin{lemma}[\leanref{Quadrature/PrefixProduct}{37}{Coefficient persistence}]\label{quadrature:persistence}
+On a prescribed prefix of length \(n<2m\) at most one rule
+is exact at stage \(m\). If one exists, let \(q\) be the first
+nonzero coefficient index at or above \(\lceil n/2\rceil\)
+of \(P_n=\prod_{i\le n}(z-x_i)\). Then \(m\le q\le n\),
+the rule is exact through stage \(q\), and exactness at any stage
+above \(q\) requires a prefix
+of length at least \(2q\).
+\end{lemma}
+\begin{proof}
+The moments from \(1-m\) through \(m-1\) determine the masses
+by shifted Vandermonde. For \(n-m<j<m\), integrating \(z^{-j}P_n\)
+kills coefficient \(a_j\). Reversal gives \(|a_{n-j}|=|a_j|\),
+so all coefficients with \(n-q<j<q\) vanish. For \(m\le j\le q\),
+integrating \(z^{-j}P_n\) successively gives
+\(a_0\int z^{-j}\,d\mu=-a_j\), since \(n-j<m\) and all smaller
+nonzero orders vanish up to that step. Multiplication by
+a polynomial \(B\) of degree \(d<2q-n\) leaves coefficient \(q\)
+equal to \(a_q B(0)\) by convolution. Additional site factors
+have nonzero constant term, whereas exactness at \(q+1\) would
+kill this coefficient. Earlier prefixes are also excluded by
+inclusion.
+\end{proof}
+
+\begin{lemma}[Empty arcs]\label{quadrature:gaps}
+At stage \(m\ge2\) with tolerance \(\epsilon\) each gap of the
+paid prefix, measured in turns, has length \(d\) satisfying
+\[
+ \sin(\pi d/2)\le\kappa\sin(\pi/(2m)),\qquad
+ \kappa=\sqrt{(1+\epsilon)/(1-\epsilon)} .
+\]
+\end{lemma}
+\begin{proof}
+Center the gap at \(1\) and put
+\(Q=\sum_{j=0}^{m-2}\sin((j+1)\pi/m)z^j\).
+Taking differences with zero endpoints gives
+\(\|(1-z)Q\|_2^2=4\sin^2(\pi/(2m))\|Q\|_2^2\)
+by the sine addition formula. Apply the upper inequality to
+\((1-z)Q\), the lower one to \(Q\), and use
+\(|1-z|\ge2\sin(\pi d/2)\) throughout the prefix.
+\end{proof}
+
+For \(v,t\in\mathbb R/a\mathbb Z\) put
+\(g_v(t)=\exp((v-t)\bmod a)\) with residue in \([0,a)\).
+Write \(G(t)=\int g_v(t)\,d\pi(v)\) for a probability mixture.
+
+\begin{lemma}[Doubling intervals]\label{quadrature:profile}
+Fix \(M\ge2\), \(m_t=\lceil Me^t\rceil\), \(0\le t<a\).
+Suppose each finite shortest prefix at \(M\le m\le2M\)
+has gaps at most \(K/m\), \(K\ge1\).
+For each stream there is one mixture satisfying
+\[
+ \frac{n(m_t)}{m_t}\ge\frac{G(t)}{K(1+1/M)} .
+\]
+At exactness one phase suffices with \(K=1\).
+For any mixture and measurable set \(A\) of length \(d\)
+on which \(G\le c\),
+\[
+ \int_A(c-G)\le c(d+e^{a-d}-1)-1\qquad(d>0).
+\]
+\end{lemma}
+\begin{proof}
+For \(n(M)<\infty\), give each initial gap of length \(d_i\)
+mass \(d_i\) at \(v_i=\ln q_i\), where
+\(q_i=\min(2,K/(Md_i))\). At stage \(m_t\) that gap must split
+if \(t>v_i\), using raw \(v_i\in[0,a]\). Its number of intervals
+is at least
+\[
+ (Md_i/K) q_i(1+\mathbf1_{v_i<t})
+       \ge (Me^t/K)d_i g_{v_i}(t).
+\]
+Sum and round. The infinite case is immediate.
+At exactness, \(n(M)\ge2M\) permits phase zero. Otherwise use
+Lemma~\ref{quadrature:persistence} with phase \(\ln(q/M)\),
+since the cost in sites is at least \(q\) through \(q\) and
+at least \(2q\) thereafter.
+
+Each mixture has integral one, is lower semicontinuous by Fatou
+and satisfies \(G(t)\le e^u G(t+u)\) for \(u\ge0\).
+On the closure of \(A\) use the bound \(c\), subtracting the
+displayed deficit. Each complementary interval of length \(b\)
+has integral at most \(c(e^b-1)\), working backwards from its
+right endpoint. Combine intervals by superadditivity of
+\(e^b-1\) and use that \(d+e^{a-d}-1\) decreases on \([0,a]\).
+\end{proof}
+
+\begin{theorem}[Stopping costs]\label{quadrature:stopping}
+At constant tolerance,
+\[
+ \rho_k(0)=e^\ell,\qquad
+ \max(1,D_k/\kappa)\le\rho_k(\epsilon)\le D_k<e^\ell
+ \quad(0<\epsilon<1).
+\]
+In particular \(1.42833<\rho_1(0.01)\le1/\ln2\).
+For a random list independent of the stop, visible when selecting,
+the infimum of \(\limsup_m\mathbb E C(m)\) lies in
+\([\max(1,R_k/\kappa),R_k]\) for \(0\le\epsilon<1\).
+For every schedule tending to zero the deterministic lower bound
+is \(D_k\) and the random infimum is \(R_k\).
+\end{theorem}
+\begin{proof}
+Use \(K=\kappa+O_\epsilon(M^{-2})\) from
+Lemma~\ref{quadrature:gaps}. At least one of \(k\) mixtures
+is at most \(c=\sup_t\min_i G_i(t)\) on a set of length at
+least \(\ell\). Lemma~\ref{quadrature:profile} gives \(c\ge D_k\).
+A single phase covers length \(\ln c\) for \(1\le c\le2\),
+giving \(c\ge e^\ell\) at exactness. For random lists, couple
+the phases of the mixtures arbitrarily. The minimum of their means
+dominates the mean of their minimum. For fixed phases with cyclic
+spacings \(d_i\) the integral of that minimum is
+\(\sum_i(e^{d_i}-1)\ge k(e^\ell-1)\). Average over the list,
+divide by \(a K(1+1/M)\) and let \(M\) grow. For vanishing
+tolerances one may take \(K=1+o(1)\).
+
+For exact upper bounds start at regular polygons of sizes
+\(\lceil H e^{i\ell+\theta}\rceil\), \(i=0,\ldots,k-1\),
+doubling within each stream. The combined ideal sizes before
+rounding have ratio \(e^\ell\). Use the next size, with extra
+factor at most \(1+1/H\) from rounding. For \(\theta\) uniform
+on \([0,\ell)\) the ideal logarithmic excess is uniform there
+for every sufficiently large stop. Let \(H\to\infty\).
+
+For positive tolerance the upper bound follows from
+Theorem~\ref{quadrature:lists} below. The strict inequality follows
+from \(\ell+e^{-\ell}>1\).
+\end{proof}
+
+\begin{theorem}[Harmonic stopping]\label{quadrature:harmonic}
+Give the stop \(m\le L\) probabilities \(1/(mH_L)\), where
+\(H_L=\sum_{j\le L}1/j\). A finite observation of mutual information
+at most \(b\) bits about \(m\), with independent randomization,
+selects one stream. Let \(V_L\) be the infimum expected ratio.
+Put
+\[
+ Z(\lambda)=a^{-1}\int_0^a e^{-\lambda e^u}\,du,\qquad
+ V(b)=\sup_{\lambda>0}\frac{-ba-\ln Z(\lambda)}{\lambda}.
+\]
+For constant tolerance \(0\le\epsilon<1\),
+\[
+ V(b)/\kappa\le\liminf_L V_L\le\limsup_L V_L\le V(b).
+\]
+For any schedule tending to zero the limit is \(V(b)\).
+The least asymptotic information in bits for ratio \(1+\delta\)
+in this case is
+\(\log_2(a/(e\delta))+o(1)\) as \(\delta\downarrow0\).
+\end{theorem}
+\begin{proof}
+For every stream and fixed \(\lambda>0\),
+\[
+ H_L^{-1}\sum_{m\le L}\frac{\exp(-\lambda n(m)/m)}m
+       \le Z(\lambda/\kappa)+O_{\lambda,\epsilon}(1/H_L).
+\]
+Indeed on \(M<m\le2M\) use Lemma~\ref{quadrature:profile} and
+convexity of the negative exponential. Integration in \(t\)
+gives weights \(\ln(m/(m-1))\ge1/m\), and pure phases have
+the same integral. The error \(O_{\lambda,\epsilon}(1/M)\)
+is summable over dyadic \(M\). The last incomplete interval costs
+bounded mass. For vanishing tolerances take any fixed positive
+bound sufficiently late and then send it to zero.
+
+For the product \(Q\) of stop and selected stream marginals and
+their joint law \(P\), the ratio \(C\) satisfies
+\[
+ \lambda\mathbb E_P C\ge -ba-\ln\mathbb E_Q e^{-\lambda C}
+\]
+by nonnegative relative entropy against the tilted product and
+data processing. Apply the uniform estimate and optimize.
+
+Conversely take \(U\in[0,a)\) independent of the stop with density
+\(e^{-\lambda e^u}/Z(\lambda)\) relative to uniform probability.
+Its relative entropy from uniform is
+\(-\lambda\mathbb E e^U-\ln Z(\lambda)\), increasing from zero
+to infinity by the derivative \(\lambda\operatorname{Var}(e^U)\)
+and concentration on arbitrarily short initial intervals.
+Set this entropy to \(ba\). Transmit \((\ln m+U)\bmod a\) rounded
+up modulo \(a\) to a mesh of \(J\) intervals. The conditional
+divergence before rounding is \(ba\), so subtracting the marginal
+divergence and rounding gives at most \(b\) bits. Use the doubling
+stream at this phase with \(H\) a power of two. For \(m\ge2H\)
+the next ideal size after rounding the phase can be chosen between
+\(m e^U\) and \(m e^{U+a/J}\). Smaller stops contribute \(o(1)\)
+for fixed \(H,J\). Then let \(H,J\to\infty\).
+The resulting \(\mathbb E e^U\) equals \(V(b)\) by the matching
+tilt at exactness, taking the limit at zero for \(b=0\).
+Finally substituting \(y=\lambda(e^u-1)\) gives
+\(Z=e^{-\lambda}(1+O(1/\lambda))/(a\lambda)\) and tilted mean
+\(1+1/\lambda+O(1/\lambda^2)\). The entropy formula gives the
+stated inverse.
+\end{proof}

@@ -1,0 +1,185 @@
+\section{How the questions are chosen}\label{sec:edit-limits}
+
+\begin{theorem}[Counting and feedback]\label{edit:lower}
+No fixed leading constant below one times \(q\) suffices for
+vanishing fresh error, even adaptively with perfect replies,
+the group announced and a prescribed neutral name. With error-free
+answers \(q\) adaptive distinct triples suffice for the entire
+operation for every \(q\ge3\).
+\end{theorem}
+\begin{proof}
+Give the group uniform random names and center at the prescribed
+name. For small constant \(\delta\), at most
+\[
+ q^{1+\log_2 q}\sum_{j\le\delta q+1}\binom qj j!
+ \le q^{\delta q+O(\log q)}
+\]
+of the \(q!\) raw namings lie within \(\delta\) of any given law
+by Lemma~\ref{edit:align}. Each generator outside the current
+subgroup at least doubles its size. For arbitrary predictions
+choose a law within \(\delta\) if possible and double the radius.
+After fixing coins there are at most \(q^m\) transcripts of
+\(m\) replies. Divide by \(q!\) and take twice the radius smaller
+than the gap in the leading constant. This counting argument
+even allows arbitrary lists queried of exact sum trees.
+
+For the upper bound grow a known subgroup \(H\) from zero. Pick
+\(g\) outside and fill \(g+H\) by \(T(g,h,0)\) for \(h\ne0\)
+in \(H\). Advance to \(2g\) by \(T(g+h,g,h)\) using one such
+\(h\). Initially compute \(g+h\) separately for any \(h\ne0,g\).
+For each subsequent new coset \(ig+H\) fill similarly and advance
+by \(T(ig,g,0)\). Arguments are distinct until the first
+\(dg\in H\), which supplies the carry. Each new coset costs
+its size, plus one extra question in the first stage only.
+\end{proof}
+
+\begin{proposition}[Identifiability]\label{edit:limits}
+The average promise alone need not identify every name even
+with all replies. Two admissible operations may induce binary
+tables at the same announced neutral name disagreeing almost
+everywhere. At \(m=\Theta(q)\), \(16m/q\le t=o(q)\), even
+adaptive designs can lose order \(t/m\) in fresh accuracy with
+probability bounded away from zero. Fixed linear lists of triples
+or one canonical ordering per multiset need not give consistency.
+\end{proposition}
+\begin{proof}
+Derange \(s=o(q)\) names. The same exact oracle fits both laws
+to vanishing error by Lemma~\ref{edit:align}, at distance
+\((4+o(1))s/q\). Exchanging \(0,u\) and centering at the original
+neutral name gives \(x+y-u\) except when an input or this output
+is one of the exchanged letters.
+
+Take a uniform exceptional set of size \(\lfloor tq/(8m)\rfloor\)
+on an original exact adaptive path. The expected number of changed
+answers is at most \(4ms/q\le t/2\). Some fixed alternative can
+therefore imitate the original path within budget with probability
+at least half over the coins. On identical transcripts one world
+must lose at least a third of the distance, with probability at
+least a quarter in one fixed world.
+
+For fixed triples fake a distant law just there for every shuffle,
+costing \(O(m/q^3)\) including swaps of the positive roles.
+This works also along a deterministic adaptive dummy path. One
+canonical ordering per multiset costs only \(4/(q+1)!\).
+\end{proof}
+
+\begin{theorem}[Independent triples]\label{edit:iid}
+For independent uniform questions \(m/q\to\infty\) is necessary
+and sufficient for vanishing fresh error, allowing \(o(m)\)
+changes. With exact replies put \(\lambda=m/q\to\infty\),
+\(u=q e^{-4\lambda}\). Let \(U\) count names unseen among
+inputs to the ternary operation and its replies.
+\begin{enumerate}
+\item For \(u\to\infty\) all consistent laws have error at most
+\((4+o(1))u/q\) with high probability. For any fixed smaller
+positive coefficient, every law estimator has success tending
+to zero on some sequence of laws.
+\item For bounded \(u\), with high probability exactly \(U!\)
+operations remain. If \(4\lambda-\log q\to w\) finite, uniqueness
+has limiting probability \((1+e^{-w})\exp(-e^{-w})\).
+Above this window by a diverging amount uniqueness holds with
+high probability.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For sufficiency use Lemma~\ref{edit:rows} directly on true rows
+with \(r=q,L=4\), deleting \(o(m)\) discrepancies as before.
+The log number of cuts is \(o(m)\). For \(m\le Cq\),
+\(\mathbb E U\ge q(1-4/q)^m\) and changing a trial moves \(U\)
+by at most eight. The exposure variance is at most \(64m\).
+Thus \(U\gg q\) with high probability. Under the uniform prior,
+even revealing all marked names leaves the others uniformly
+permuted, as all displayed equations survive. Divide the counting
+bound of Theorem~\ref{edit:lower} by \(U!\).
+
+For \(\lambda=O(\log q)\), the four-role bounds of
+Lemma~\ref{edit:align} give for fixed \(j\)
+\[
+ \mathbb E(U)_j=(q)_j(1-4j/q+O(j^2/q^2))^m\sim u^j.
+\]
+Thus \(U/u\to1\) in probability for diverging \(u\), and the
+Poisson limit holds for convergent bounded \(u\) by inclusion
+and exclusion truncated at successive even and odd orders.
+Larger samples may be truncated at \(\lceil q\log q\rceil\).
+
+Align every consistent law within \(q/1000\) exceptions by
+sufficiency. Its marked exceptions form a set with no single hit
+and every member hit. For fixed size \(s\), single and multiple
+hit probabilities satisfy \(p_1\ge4s/q-12s^2/(q(q-2))\),
+\(p_2\le6s^2/(q(q-2))\). For \(s\ge q/\lambda^2\) the union
+bound is at most \(\exp(s(1+2\log\lambda-3\lambda))\), summable
+with vanishing sum. Below that cutoff at least \(k=\lceil s/4\rceil\)
+multiple hits are needed. The bound becomes
+\[
+ \binom qs\binom mk p_2^k(1-p_1)^{m-k}
+ \le [C(u/s)(\lambda s/q)^{1/4}]^s ,
+\]
+using \(emp_2/k=O(\lambda s/q)<1\) and
+\((m-k)p_1\ge4\lambda s-O(s)\).
+The bracket vanishes uniformly for bounded \(u\), or for
+\(s\ge\rho u\) with any fixed \(\rho>0\). Hence no marked
+exceptions remain in the bounded case, and only \(o(u)\) in the
+other. Permutations of unseen names give distinct operations
+since an affine map fixing a majority is identity. This yields
+the upper bounds and the window from \(U\le1\).
+
+For diverging \(u\), reveal marked assignments again. An alignment
+achieving the proposed smaller error must match more than
+\(3q/4\) marked assignments, determining it uniquely before the
+remaining permutation. Its expected further matches are at most
+one. Thus at least \((1-o(1))u\) exceptions remain with high
+probability, contradicting the claimed accuracy by
+Lemma~\ref{edit:align}. Average over the prior.
+\end{proof}
+
+\section{From final answers to independent inputs}\label{sec:recover-tree}
+
+\begin{corollary}[Two batches at minimum size]\label{edit:tree}
+In Theorem~\ref{tree:prediction}, \(q+O(q^{3/4}\log^{3/2}q)\) questions in
+two batches suffice for exact recovery with high probability.
+The first batch can be shared with the approximate recovery
+procedure. The computation is polynomial with high probability.
+\end{corollary}
+\begin{proof}[Proof and completion of Theorem~\ref{tree:prediction}]
+Proposition~\ref{tree:unique} proves uniqueness. Part 3 gives
+\(o(1/q)\) average error, so the entire balanced sample is clean
+with high probability by summing error probabilities. Apply
+Theorem~\ref{edit:balanced} and Proposition~\ref{edit:decoder}.
+This gives the nonadaptive assertion.
+
+Alternatively use the anchor design with \(m=\lceil q^{3/4}\log^{3/2}q\rceil\)
+checks. It too is clean with high probability. In the quantitative
+bound use \(u=0,\ w=\log q,\ J\le\sqrt q\log^2 q\).
+The certified class misses at most \(s=O(q^{3/4}\log^{3/2}q)\)
+names. Abort above a sufficiently large fixed multiple of this
+bound. For each missing \(x\) ask five independent questions
+\(T(a,b,x)\). Use any trial with \(a,b,y\) certified, recovering
+\(x\) as \(f(a)+f(b)-f(y)\) in the chosen coordinates.
+
+Indeed, imagine drawing five trials for every \(x\) independently
+of the first batch. Their expected total errors are again \(o(1)\),
+by balance in the negative role. Conditional on the first batch,
+the chance all five ideal trials at some required name miss a
+certificate is at most \(s(3s/(q-2))^5=o(1)\), by fixing \(a\)
+to bound the answer atom. The two failure bounds are added without
+conditioning on future cleanliness. No searches past the empty
+deletion are needed on success. A polynomial time cap can return
+a default on failure. Decode the sum minus the palette sum in the
+recovered coordinates. Theorem~\ref{edit:lower} gives the matching
+leading lower bound.
+\end{proof}
+
+\begin{proposition}[Uniform error at a missing color]\label{edit:vote}
+For an arbitrary fixed oracle, vanishing maximum one-edit error
+over missing colors suffices for full affine recovery with
+\(O(q\log q)\) nonadaptive questions and unaltered replies.
+\end{proposition}
+\begin{proof}
+First recover \(f\) with \(s=o(q)\) exceptions by
+Theorem~\ref{edit:anchors}. Prepare independently
+\(m=\lceil4\log_2 q\rceil\) trials per missing color. Each vote
+as above errs with probability at most the maximum error plus
+\(2s/(q-1)+s/(q-2)\), conditional on the first batch. This is
+eventually below \(1/16\) with high probability. The chance of
+at least half wrong is at most \(2^m16^{-m/2}=2^{-m}\) per color.
+\end{proof}

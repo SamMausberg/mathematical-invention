@@ -1,0 +1,122 @@
+\section{Nine finite observations}\label{sec:recovery}
+
+For finite-valued maps on a common nonempty set, write \(PQ\to R\)
+if \(R\) is a function of \((P,Q)\). A triple is reversible if each pair
+has full product range and determines the remaining map. For an abelian
+group \(G\) write
+\[
+ \Phi_G(x,y,z)=(x,y,z,x+y,x+z,y+z,x+y+z,x+2y+z,x+2y-z).
+\]
+
+\begin{theorem}[Recombination]\label{recovery:rectangle}
+Let \(A,B,C,D,E,F,L,U,V\) be finite-valued maps. Suppose \(A,B,C\)
+have full product range, \(A\) is nonconstant, and
+\[
+ ABD,\quad ACE,\quad BCF,\quad DCL,\quad AFL,\quad EBL
+\]
+are reversible. Suppose also that
+\[
+ DF\to U,\quad LB\to U,\quad UB\to L,\quad
+ DE\to V,\quad UC\to V,\quad VC\to U,\quad UA\to V.
+\]
+Up to separate bijections of the ranges, the joint range is
+\(\Phi_G(G^3)\) for a finite abelian group \(G\) with \(4G=0\).
+The range of \((A,C)\) in each nonempty fibre of \((U,V)\) is a
+Cartesian product if and only if \(G\simeq(\mathbb Z/4)^m\)
+for some \(m\ge1\).
+\end{theorem}
+\begin{proof}
+Choose a base triple and call its \(L\)-value zero. Identify the three
+input ranges with that of \(L\) by varying one input at a time.
+Identify \(D,E,F\) with \(L\) by fixing the missing input at its base
+value. Reversibility gives bijections throughout. For \(T(x,y,z)=L\)
+put \(P=T(x,y,0)\), \(Q=T(0,y,z)\), \(J=T(x,0,z)\), considered as binary
+operations with identity zero. Evaluation through \(D,F,E\) gives
+\[
+ T(x,y,z)=J(P(x,y),z)=P(x,Q(y,z))=P(J(x,z),y).
+\]
+Setting \(x=0\) and \(y=0\) in turn identifies the three operations.
+The identities give associativity and commutativity. Reversibility
+supplies inverses.
+
+At \(y=0\), every pair \(D,F\) occurs and \(U\) is a bijective
+relabeling of \(D+F\) by the two recoveries involving \(B\).
+At \(z=0\), every \(D,E\) occurs and \(V\) is a bijective relabeling of
+\(2D-E\). These formulas therefore hold everywhere. At fixed \(x,U\)
+the expression \(V=2x+4y-U\) is constant, so \(4G=0\).
+
+For \(t\in G[2]=\ker(2:G\to G)\), the inputs \((0,0,0)\) and
+\((t,0,-t)\) have \(U=V=0\). Recombining \(x=t,z=0\) requires
+\(2y=-t\). Conversely if \(G[2]=2G\), any change of \(x\) in this
+fibre or any other lies in \(G[2]\) and can be offset by changing
+\(y\) alone. The equality excludes exactly the order-two cyclic
+summands.
+\end{proof}
+
+\begin{theorem}[Entropy]\label{recovery:law}
+Let \(h\) be the entropy vector in bits of
+\(\Phi_{\mathbb Z/4}(x,y,z)\) for independent uniform inputs.
+If a finite joint law has entropy vector \(mh\) for a real \(m>0\),
+then \(m\) is an integer. Up to separate bijections of the supports
+the law is that of \(m\) independent copies.
+\end{theorem}
+\begin{proof}
+The entropy equalities give independence of the three inputs,
+pairwise independence and reversibility in each displayed triple, and
+all seven functional dependencies of Theorem~\ref{recovery:rectangle}.
+Thus the inputs are uniform on \(G\) by Lemma~\ref{middle:latin}.
+In \(G\simeq(\mathbb Z/4)^a\oplus(\mathbb Z/2)^b\) one has
+\(m=H(U\mid A,C)=a\) and \(2m=H(A)=2a+b\).
+\end{proof}
+
+\begin{corollary}\label{recovery:all}
+Assume the hypotheses and the Cartesian product condition of
+Theorem~\ref{recovery:rectangle}. Given two records agreeing on
+\(U,V\), require a \(B\)-value completing the first \(A\) and the
+second \(C\) at those same \(U,V\).
+For \(r\ge1\) independent requests, let a relation on the input records
+and returned values be defined by conjunctions of record constraints,
+same-sort equalities and constants, with existential quantification.
+If it returns a nonempty set of valid tuples at every promised input,
+then it returns all \(|G|^{r/2}\) valid tuples at every such input.
+\end{corollary}
+\begin{proof}
+In the coordinates of the theorem each valid \(B\)-set is a coset of
+\(G[2]=2G\), of size \(|G|^{1/2}\).
+The operation \(w+2(u-v)\) on three satisfying assignments preserves
+every constraint, since the record coordinates are linear and the
+operation fixes constants.
+
+Take \(v\) over the all-zero requests. For \(t\in G[2]\) take \(u\)
+over the same requests except that in one slot the first record
+has triple \((t,0,-t)\). Its \(U,V\) are still zero.
+Twice the difference of all input entries vanishes. Twice the
+difference of the returned tuples is zero off the chosen slot and
+equals \(-t\) there, by the equation for \(U\).
+Applying the operation to arbitrary \(w\) thus translates one answer
+by \(-t\) without changing any input.
+\end{proof}
+
+\begin{counterexample}[Joint observation]\label{recovery:bundle}
+Replace \(U,V\) in Theorem~\ref{recovery:law} by one entry \((U,V)\).
+Twice the resulting entropy vector has two realizations inequivalent
+under separate symbol permutations.
+\end{counterexample}
+\begin{proof}
+Use two independent copies for one. For the other take independent
+uniform \(x,y,z\) in \(G=\mathbb Z/8\oplus\mathbb Z/2\).
+Keep the first seven sums. Use least nonnegative representatives
+and lexicographic order. Write \(j(s)\) for the index of \(s\)
+among the solutions of \(2w=2s\) and \(k(t)\) for the index of \(t\)
+in \(2G\), starting at zero. Take the last entry to be
+\[
+ (2x,2z,j(x+z)+k(2y)\bmod4).
+\]
+The two indices respectively number \(E\) in its \(K\)-coset
+and the coset of \(B\) in \(G/K\), where \(K=G[2]\).
+Thus addition of the indices gives a Latin square in every block
+and Lemma~\ref{retract:rows} gives the entropy claim.
+A relabelling of \(A,B,D\) would give
+\(h(x+y)=f(x)+g(y)\) for bijections. Setting one input to zero
+at a time makes \(h-h(0)\) an isomorphism, contrary to the exponents.
+\end{proof}

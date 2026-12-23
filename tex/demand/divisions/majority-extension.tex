@@ -1,0 +1,118 @@
+\section{Majority without an ordinary correction}\label{sec:majority-extension}
+
+\begin{theorem}[All odd lengths]\label{majority:all}
+In Proposition~\ref{middlefloor:majority} write \(n=2m+1\)
+for the length, \(H\) for majority, \(P_S\) for \(x\)-parity.
+With no condition on either reader the minimum excess for
+\(H,H\oplus P_{[n]}\) satisfies
+\[
+ (1/6-o(1))\log_4 n\le s_{\min}\le\log_4 n+O(1).
+\]
+\end{theorem}
+\begin{proof}
+Write \(p,q\) for the two depths, \(g=h\oplus H\).
+Let \(T\) be the first prediction supplied zero,
+\(U\) an ordinary tree for \(g\oplus P_{[n]}\) by balance.
+Pad to the budgets. If \(p+q<n\), flip an unread \(x\)
+to force either symbol with unchanged majority. Then \(T\)
+computes majority everywhere, impossible by keeping votes
+tied. Let \(s=p+q-n\). Computing the second answer first
+gives \(q\ge\lfloor\sqrt n/3\rfloor-1\).
+Suppose \(s\le(1/6-\epsilon)\log_4 n\) for fixed
+\(\epsilon>0\), and set
+\[
+ N=4^s,\quad M=4N,\quad J=(3s+2)N,\quad b=4sN.
+\]
+All are \(o(q)\).
+
+If \(p>s\), call a first path good when each vote count
+through depth \(p-s-1\) is at most \(m-M\).
+Fix this prefix and all votes. The symbol is fair over the
+remaining \(q+1\) parity bits since each \(U\)-leaf misses
+one. Keep only the further votes inspected anywhere in
+the depth-\((s+1)\) remaining first tree, fewer than \(M\).
+Either majority can still be imposed with the same distribution
+of first guesses. Each guess must therefore occur half
+the time and correctness coincides with symbol zero.
+Thus \(T=g\) on good leaves. If \(p=s\) both supplied first
+predictions must be opposite since fixing \(2p\) letters
+cannot decide majority. Use all leaves.
+
+Each good path and compatible second path cover by parity.
+Pack good sets at distances greater than \(s\), hence with
+at most \(N\) centers by Theorem~\ref{path:select}'s mass
+argument. Alternating votes gives a good path. Choose votes
+\(y^*\) bisecting each center within \(N\) by preserving
+the sums from all halves until at most \(N\) fractional
+coordinates remain, then rounding.
+
+Fix any second path on \(B\), in order. Allow arbitrary
+outside letters with at most \(2b\) outside votes different
+from \(y^*\). We claim the true first path is good.
+Simulate \(T\), retaining centers missing at most \(s\)
+probes so far. On \(B\) give true answers if some retained
+center excludes the probe or counts it among its first
+\(2s+1\) members in the second order. Otherwise give
+\(y^*\) and zero parity bit. At most \(J\) answers on
+\(B\) are charged, at most \(s+1+2s+1\) per center.
+Through any step starting with a center each vote count
+is at most
+\[
+ p/2+N+2b+J+s+1\le m-M.
+\]
+A last center cannot disappear, since balancing subsequent
+votes would give a good leaf with no center. Thus the
+simulated leaf is good. Using a final center, the first
+\(s+1\) shared positions in second order, or all if fewer,
+have true letters. If that many existed, the second prefix
+ending there would extend jointly with the good leaf,
+violating overlap \(s\). Hence all shared replies were true.
+
+Join good first leaves within distance \(s\). Each component
+has diameter at most \(2sN\) by alternate vertices of a
+shortest path. Each second leaf has a good mate and all
+mates in one component. Choose a second set \(B_i\) per
+component. Assigned second sets are within \(b\) of \(B_i\)
+since their complements lie in good sets with only \(s\)
+extra members. Good first sets in it meet \(B_i\) in at
+most \(s+b\) positions.
+
+Take \(Z_i=(-1)^{U\oplus P_{B_i}}\) on the assigned leaves
+and zero elsewhere. Its degree outside \(B_i\) is at most
+\(b\) by leaf expansion. With at most \(b\) outside votes
+different from \(y^*\), the simulation identifies it with
+\((-1)^{T\oplus P_{B_i^c}}\) on good first leaves of this
+component and zero elsewhere. Indeed outside the actual
+second set there are then at most \(2b\) deviations.
+The latter expression has inside degree at most \(s+b\).
+Each higher inside coefficient has outside degree at most
+\(b\) and vanishes on a full outside ball of radius \(b\).
+In the basis of indicators away from its center, evaluation
+in increasing support size makes all coefficients zero.
+
+Thus the component and sign have indicators
+\((Z_i^2\pm Z_i)/2\) of slot degree at most \(2(s+2b)\).
+Read them as one output by Lemma~\ref{path:sections} in
+\(O((s+b)^3)=o(\sqrt n)\) probes. This converts to
+\(H\oplus P_{B_i^c}\). Bisect the at most \(N\) complements
+by the same rounding, preserving also total until the final
+round and choosing exactly \(m\) ones. Their support lies
+within symmetric distance \(n/2+2(N+1)\) of each complement.
+This contradicts the imposed floor.
+
+For the upper bound take an odd \(a=\log_4 n+O(1)\) and
+\(l=n-a\). A random data half-set meets any fixed target
+of data size \(t=l/2+O(a)\) in the interval
+\([t/2-\sqrt l,t/2-\sqrt l/2]\) with probability bounded
+below. For each integer there the mass is
+\(\binom tj\binom{l-t}{l/2-j}/\binom l{l/2}=\Theta(l^{-1/2})\)
+by central binomial estimates and consecutive ratios.
+Thus \(Cn\) independent choices suffice by a union bound.
+Use both bits of each address letter to select among them
+and save \(H\) plus the selected parity. Each extreme costs
+at most \(a+l/2\). At a witnessing address the difference
+set has size at least \(l/2+\sqrt l\). Even with the address
+votes fixed one can balance the remaining outside votes
+to leave a nonconstant threshold there. Now use the last
+slot argument of Proposition~\ref{middlefloor:majority}.
+\end{proof}

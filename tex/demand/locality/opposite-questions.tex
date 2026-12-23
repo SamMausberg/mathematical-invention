@@ -1,0 +1,114 @@
+\section{Opposite questions and their prices}\label{sec:local-price}
+
+Take line-balanced paid bits \(F,G\) with difference \(K\)
+nonconstant on every line. Save one bit and use slots of
+\(L=2^d\) letters. At depths \(p,q\) put \(s=p+q-n\).
+By corrections \(s\ge0\), with equality exactly for
+complementary decompositions of \(K\), up to constant flips,
+by Theorem~\ref{path:recover}. Their sides are precisely
+unions of components of the graph joining slots with nonzero
+mixed XOR on some rectangle. Indeed each change then has
+a difference independent of other components, so telescope
+from base.
+
+\begin{proposition}[Packing and covering]\label{local:packing}
+For such decompositions \(K=K_S\oplus K_{S^c}\) with
+\(|S|=k\), require \(t_{F\oplus K_{S^c}}\ge n-u\).
+Any subfamily at symmetric distances greater than \(6u+4s\)
+has at most \(L^s\) members. For \(j\) imposed sets at
+distances greater than \(6u+4a\), \(a=\lceil\log_L j\rceil\),
+the optimum is \(n+a\) if \(u\ge a\) and \(a\) common
+outside slots exist. Without common slots \(n+2a\) suffices
+under the same tolerance.
+\end{proposition}
+\begin{proof}
+Reading \(G\) then \(S\) gives \(q\ge n-u-k\).
+Finishing the first correction by reading the rest of
+\(S^c\) forces some first path \(U\) missing at most \(u\)
+of \(S\). If a second set has complement \(Z\) compatible
+with two witnesses then \(Z\) lies in each with \(s\)
+slots to spare, \(|Z|\le k+u\), so the union of the two
+targets has size at most \(k+3u+2s\). Disjoint compatible
+neighborhoods cost mass \(L^{-s}\) each by conditioning.
+Use an address of \(a\) slots selecting among
+\(F\oplus K_S\). Each opposite question is balanced on
+lines, agreeing there up to sign with a paid answer.
+Fix its address. The correction \(K\) requires every free
+slot. The second reader already uses a common outside address.
+\end{proof}
+
+For single-slot summands, \(k+s\le n,\ u\ge2s\), a cover
+by \(L^s\) equal-size centers of radius \(u-2s\) suffices
+for excess \(s\). Replace selected address slots of each
+center by unused nonaddress slots, losing at most \(s\)
+further free terms. Conversely a maximal packing gives a
+cover at radius \(6u+4s\). On \(n-s\) data slots different
+lists of \(L^s\) middle sets at mutual distances greater
+than \(s+r\) differ in later prices by more than \(r\).
+A present center forces at least \(n-s\), an absent one
+costs at most \(n\) minus its nearest distance. Greedy ball
+deletion thus gives log count \(nL^s-o(n)\) for fixed
+\(s,L\) and \(r=o(n)\), with logarithmic loss for fixed \(r\).
+
+\begin{proposition}[Quadratic cuts]\label{local:quadratic}
+Let \(F=P_z,\ K=P_x\oplus Q(y)\) on full columns,
+\(Q\) quadratic over the binary field. For every nonzero
+\(x\)-Fourier index \(T\) of the first correction sign,
+\(n-q\le |T|\le p\) and crossing edges have a vertex cover
+of size at most \((2+\sqrt2)s\). If deleting \(\lambda\)
+vertices is minimally sufficient to leave two equal parts
+without crossing edges, then
+\[
+ \lambda/(5+2\sqrt2)\le2\min_h\max(p,q)-n\le\lambda .
+\]
+\end{proposition}
+\begin{proof}
+Normalize the coefficient \(v\) to unit norm. Its outside
+slot degree is at most \(p-|T|\) and that of
+\(Wv,\ W=(-1)^Q\), inside at most \(q-|T^c|\), by
+leaf expansion since the second index is complementary.
+Use as weights the squared masses containing \(y_j\)
+outside in \(v\) and \(y_i\) inside in \(Wv\).
+Their sum is at most \(s\). For an edge the flip of \(y_j\)
+and the flip of \(y_i\) conjugated by \(W\) anticommute.
+Their images of \(v\) are orthogonal unit vectors. Inner
+products with \(v\) are one minus twice the respective
+weights. Thus the two weights sum to at least
+\(c=1-1/\sqrt2\). Threshold them at a uniform point in
+\([0,c]\) and its complement to \(c\) respectively.
+Expected cover size is at most \(s/c\). Trim both remaining
+parts to the smaller size to obtain the first bound.
+Conversely read the separator twice, assigning each term
+to a side containing it and saving \(F\) plus one part.
+\end{proof}
+
+On the complete graph with \(n=3m\), \(\lambda=n\), yet
+\(2m\) probes each suffice. Partition into \(A,B_1,B_2\)
+of size \(m\), \(B=B_1\cup B_2\). Give the first correction
+its internal terms on \(A\) and
+\(Y_A Y_B\oplus Y_{B_1}\) with capitals denoting parities.
+It reads just one half of \(B\) after \(A\).
+
+\begin{example}[The same mixed graph]\label{local:dense}
+Use equal halves \(A,B\) of size a large power of two.
+To full \(x\)-parity and all quadratic edges in a fourth
+bit on \(A\), add either \(y_{J(y_A)}\) or \(Y_A Y_B\).
+Use parities of nearly equal groups to address \(B\).
+Both graphs are a clique on \(A\) with every cross edge.
+With \(F=P_z\) and floors \(p,q\ge n/3\), the prices are
+\(n+1\) and \(n+\Theta(n)\).
+\end{example}
+\begin{proof}
+Connectivity excludes equality. Give the addressed term
+to the first side for one extra probe. For the second,
+at a fixed word orient each active mixed square between
+exclusive first and second probes toward a position queried
+on changing the opposite position alone. Otherwise both
+corrections have zero mixed difference there. With a fixed
+alternative per slot the unchanged opposite path limits
+outdegree to \(s\). For \(s<n/16\) the larger half-intersection
+of the first set and the opposite half outside it both
+have size at least \(n/8\). Remove overlap from the former.
+Toggling \(y\) activates every cross edge, so \(sn\ge n^2/128\).
+A constant record supplies the upper bound.
+\end{proof}

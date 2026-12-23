@@ -1,0 +1,147 @@
+\section{Prices of prescribed linear maps}\label{sec:prices}
+
+Let \(B:\ell^1(E)\to X\) be a finite real quotient, \(b_e=B\delta_e\),
+\(S\subset X\) a subspace and \(\iota:S\to X\) the inclusion.
+Use operator norms, with the inherited norm on \(S\). Put
+\[
+ \begin{split}
+ p(S;I)&=\min_{BR\iota=\iota}\|R:X\to\ell^1(E)\|,\qquad
+ p_{\rm loc}(S)=\min_{BU=\iota}\|U:S\to\ell^1(E)\|,\\
+ q_\eta(U)&=\min_{\|R\iota-U\|\le\eta}\|R\|,\qquad q(U)=q_0(U).
+ \end{split}
+\]
+In \(q_\eta\) no boundary equation is imposed on \(R\).
+Thus \(p(S;I)=\min_{BU=\iota}q(U)\). A full section satisfies \(BR=I\).
+Write \(p_k(I)=\max_{\dim S\le k}p(S;I)\).
+
+\begin{theorem}\label{prices:dual}
+For \(A:Z^*\to X^*\) let
+\[
+ \pi_1(A)=\sup\left\{\sum_i\|Af_i\|:
+    \sup_{z\in B_Z}\sum_i|f_i(z)|\le1\right\},
+\]
+over finite lists. With \(H:S^*\to X^*\),
+\[
+ \begin{aligned}
+ p(S;I)&=\max_{\pi_1(H\iota^*)\le1}\operatorname{tr}(\iota^*H),
+ &p_{\rm loc}(S)&=\max_{\pi_1(H)\le1}\operatorname{tr}(\iota^*H),\\
+ p_k(I)&=\max_{\substack{\pi_1(D)\le1\\\operatorname{rank}D\le k}}
+              \operatorname{tr}D\le\sqrt k,\qquad & D&:X^*\to X^* .
+ \end{aligned}
+\]
+The two constraints on \(H\) say that
+\(\|H\iota^*f\|\le\int |f(x)|\,d\mu(x)\) for every \(f\in X^*\),
+for some probability on \(B_X\) and \(B_S\), respectively.
+For a maximizing \(D\), a basis of \(\operatorname{im}D^*\)
+attains \(p_k(I)\). If \(S\) is the range of a contractive
+projection then \(p(S;I)=p_{\rm loc}(S)\).
+\end{theorem}
+\begin{proof}
+Take \(Z=X,S\) in turn and write \(j:S\to Z\) for inclusion.
+The body of maps \(BRj\) with \(\|R:Z\to\ell^1(E)\|\le1\)
+has interior by extension and lifting of bases. Its support at \(H^*\)
+under the trace pairing is \(\pi_1(Hj^*)\). Indeed writing
+\(R=(f_e)_e\) gives the sum of \((Hj^*f_e)(b_e)\).
+Conversely, for each member of any admissible list choose a signed
+\(b_e\) norming the image and group the functionals with these signs
+by \(e\). The denominator cannot increase. Take the gauge of
+\(\iota\). The factorization \(D=H\iota^*\) is equivalent to
+\(\operatorname{im}D^*\subset S\). The proof of
+Proposition~\ref{routing:price} applies to every such quotient.
+For related projection duality see
+\href{https://arxiv.org/pdf/2001.08698\#page=5}{Basso, Lemma 2.1}.
+
+For the domination assertion the vector \((\|Af_i\|)_i\) must
+lie below a convex combination of \((|f_i(z)|)_i\) at vertices
+of \(B_Z\). Otherwise separation from the downward closure gives
+nonnegative weights contradicting \(\pi_1(A)\le1\) on rescaling
+the list. Compactness gives one probability for all lists.
+The converse follows by summation. Use surjectivity of \(\iota^*\)
+for the local assertion. Compose any local lift with the projection
+for the last assertion.
+\end{proof}
+
+\begin{proposition}[Approximate extension]\label{prices:distance}
+For a linear map \(A:\mathcal R\to W\) of finite-dimensional real
+normed spaces, \(y\in\operatorname{im}A\) and \(\eta\ge0\),
+\[
+ \min_{\|AR-y\|\le\eta}\|R\|=
+ \max_{\|A^*v\|\le1}\big(v(y)-\eta\|v\|\big).
+\]
+For \(l\in\mathcal R^*\), \(d_A(l)=\min_v\|l-A^*v\|\), the radius
+of the range of \(l\) on \(AR=AR_0,\ \|R\|\le C\) lies between
+\((C-\|R_0\|)d_A(l)\) and \(Cd_A(l)\) if \(C\ge\|R_0\|\).
+More precisely for \(C,\eta\ge0\),
+\[
+ \sup_{\|R\|\le C,\ \|AR\|\le\eta}|l(R)|
+ =\min_v\big(C\|l-A^*v\|+\eta\|v\|\big).
+\]
+For restriction \(R\mapsto R\iota\), the first formula gives
+\(q_\eta(U)\). The best \(d_A(l)\) over \(\dim S\le k\) is the
+distance of the trace representative of \(l\) to matrices of rank
+at most \(k\) in the dual operator norm. A list of observables
+requires a common image space for the approximants.
+\end{proposition}
+\begin{proof}
+Separate \(y\) from \(aA(B_{\mathcal R})+\eta B_W\) for each
+\(a\) below the minimum. Normalize by \(\|A^*v\|\), nonzero since
+\(y\) is in the image. The reverse bound follows by evaluation.
+Choose minimum norm representatives modulo \(\ker A^*\) for
+attainment. Hahn--Banach gives \(d_A(l)=\|l|_{\ker A}\|\).
+Take half differences for the upper estimate and perturb \(R_0\)
+in opposite kernel directions for the lower. For the supremum
+with two positive bounds extend \(l\) from the graph
+\((R/C,AR/\eta)\) by Hahn--Banach in the maximum norm.
+The two dual terms have sum norm. The cases \(C=0\) and
+\(\eta=0\) follow directly and by restriction to \(\ker A\),
+respectively. The adjoint image for restriction consists of trace representatives with image in \(S\).
+\end{proof}
+
+\subsection*{Fourier tests}
+
+Use the coordinate torus of Section~\ref{sec:routing}, now
+\(G=(\mathbb Z/N)^d,\ N\ge3,\ n=N^d,\ T=\log N\).
+Put \(E=\{1,\ldots,d\}\times G,\ b_{j,x}=\Delta_j\delta_x\).
+Use centered frequency representatives, \(e_\xi(z)=e^{2\pi\mathrm i\xi\cdot z/N}\)
+and \(b_j(\xi)=1-e^{-2\pi\mathrm i\xi_j/N}\).
+Write \(a_\xi(H)=n^{-1}\sum H\overline{e_\xi}\) for test coefficients
+and \(\widehat K(\xi)=n a_\xi(K)\) for kernel symbols.
+For \(R:X\to\ell^1(E)\) put \(V(z,x)_{ij}=(Rb_{j,x})_i(z)\).
+Extend \(R\) by zero on constants. Its translation average has kernel
+\(K\) of mean zero, and
+\[
+ U_{ij}(z)=n^{-1}\sum_x V(z+x,x)_{ij}=\Delta_j K_i(z),\quad
+ g=\operatorname{tr}U=BK,\quad
+ \widehat K(\xi)=\sum_z\overline{e_\xi(z)}R(e_\xi/n)(z).
+\]
+For a Fourier subspace \(S\), the spectrum includes both signs.
+The last formula also defines the measured symbols of a local map
+on that spectrum, using complex linear extension.
+
+\begin{proposition}\label{prices:pressure}
+Define seminorms on real scalar tests by
+\[
+ \|H\|_\partial=\max_j\sup_{\sum_l\|\Delta_l u\|_1\le1}
+           |\langle H,\Delta_j u\rangle|,\qquad
+ \|H\|_{\rm pres}=\sup_{\max_j\sum_i\|\Delta_jK_i\|_1\le1}
+           |\langle H,BK\rangle|
+\]
+with counting pairings. Then
+\[
+ \|H\|_\partial\le\|H\|_{\rm pres}\le d\|H\|_\partial,\qquad
+ p(S;I)=\max_{P\in S,\ \|P\|_{\rm pres}\le1}P(0)
+ \quad(S\text{ Fourier}).
+\]
+For restriction to such \(S\) and \(l(R)=\langle H,g\rangle\),
+\(d_A(l)\) equals the second supremum with \(\widehat K=0\)
+on the spectrum of \(S\).
+\end{proposition}
+\begin{proof}
+Use one component, then sum the gradient estimates over components.
+Translation averaging preserves both correctness and vanishing on
+\(S\) and contracts the operator norm. On convolutions that norm
+is precisely the maximum column sum in the second supremum. Dualize
+the prescription \(\widehat g=1\) on the spectrum by separation,
+pairing against \(P\in S\). The prescribed value is \(P(0)\).
+Apply Proposition~\ref{prices:distance} to the kernel of restriction.
+\end{proof}

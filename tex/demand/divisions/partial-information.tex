@@ -1,0 +1,75 @@
+\section{Limits of partial information}\label{sec:partial-info}
+
+Let \(n=2m\). Use capitals for parities of the corresponding
+lower-case bits, and subscripts for halves. A partial bit
+permits either or both symbols at each word. Require every
+completion to cost at most \(n+\sigma\) in total and every
+optimal record to supply some one partial bit from a fixed
+family in \(r\) probes uniformly. Put
+\(T_L(r)=L^r+(L^r-1)\log n/(L-1)\).
+
+\begin{theorem}[Two independent failures]\label{path:partial}
+For \(2r+\sigma<n\) families may need binary logarithmic
+size at least \(2^{m-2}-2T_8(r)\) even with line-balanced
+answers and full raw depth of their difference, or
+\(2^{m-1}-2T_{16}(r)\) even with full joint range on lines.
+\end{theorem}
+\begin{proof}
+In both cases if a common partial bit and decoder serve two
+different indices, we give a promise where at least one
+of the two records supplies zero at each word. Use the
+zero-supplied decoder there and extend arbitrarily to a
+completion. Each paid answer will need \(n\) probes on
+the promise, costing at least \(n-r\) with this completion.
+A decoder pair has at most \(2T_L(r)\) bits of counting
+cost by full trees.
+
+First use \(x,y\) and flags \(a,b\) on designated slots
+of \(A,B\) respectively. Put \(S=X_B\oplus Y_A\). In order
+\(00,10,01,11\) ask for
+\[
+ (X,Y),\ (S,Y),\ (X,S),\ (Y,Y\oplus x_a)
+\]
+where \(x_a\) uses the first flag slot. Save \(S\) except
+at \(11\), then \(Y\oplus\psi\) with \(\psi\) arbitrary on
+\(m-2\) fixed unflagged \(x\)'s. Each reader starts at
+its flag, finishing its half for zero or checking the other
+flag and if necessary reading these \(m-2\) slots.
+At \(00\) parity forces cost \(n\) by corrections. At
+\(11\) fix all \(x\)'s at a disagreement and leave \(y\) free.
+
+Next use \(x,y,z,u\) everywhere. Return the parity pair
+\((X_A,Y_A)\) when \(U_A=0,Z_A=Z_B\), otherwise
+\(\beta=(X_B,Y_B)\). Either case can be activated in the
+corresponding half on a line. Opposite supplied symbols for
+different answers force coverage, since otherwise the pair
+opposite both guesses occurs. Save zero in the first case
+and also when \(U_A=1,\beta=(\psi,\psi)\) for an arbitrary
+function of the first \(m-1\) first-half \(x\)'s. Save one
+elsewhere. Zero calls for reading \(A\), one for \(B\).
+At a disagreement arrange first pair \(00,\beta=11\),
+\(U_A=1,Z_A=Z_B\). Include as neighbors one flip of \(u\)
+at each first slot or of both \(x,y\) at each second slot.
+Both answers change at every neighbor. The center and all
+neighbors permit the decoder argument.
+\end{proof}
+
+\begin{example}[When a partial bit suffices]\label{path:guards}
+For \(F=X_B\oplus Z_B X_A,\ G=Y_A\oplus Z_A Y_B\)
+all fillings of \(X_A\oplus Y_B\) on \(Z_A=Z_B=0\)
+are optimal. For large \(n\) some such filling requires
+at least \(\lceil n/4\rceil\) probes to supply any member
+of a prescribed family of total records of price at most
+\(3n/2\) and log size at most \(8^{n/2}/8\).
+\end{example}
+\begin{proof}
+Read the half containing the appropriate guard and use
+the bit only when needed. Both guards one force price \(n\)
+and raw depths \(n\). Every proposed total record therefore
+has raw depth at least \(n/4\) by composition. Two decoder
+trees of depth \(r=\lceil n/4\rceil-1\) must disagree somewhere.
+On their common path cylinder at least \(8^{n-2r}/4\) free
+filling values are then prescribed. Choose independent
+fair values and union bound over the family and at most
+\(2^{2T_8(r)}\) decoder pairs.
+\end{proof}

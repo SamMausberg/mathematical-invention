@@ -1,0 +1,183 @@
+\section{Measurements at intermediate scales}\label{sec:windows}
+
+Use the coordinate problem of \S\ref{sec:routing} with a real comparison
+matrix of generic rank \(d-1\). Suppose
+\(E_N(U)\le(\gamma_d+o(1))\log N\).
+For a uniform centre \(O\) on the continuous torus of side \(N\)
+and independent \(s=\log R\) uniform on
+\(J_N=[\log\log N,\log(N/\log N)]\), put
+\[
+\begin{gathered}
+ z=\lfloor O+Rw\rfloor,\quad x=\lfloor O+R(w-r)\rfloor,\qquad
+ U^R_{ij}(w,r)=R^d u_{ij}(z,x),\\
+ \mathcal P^R(w,r)=-U^R(w,r)r/(d-1).
+\end{gathered}
+\]
+Indices are periodic. Let \(\mathcal M_d\) be the set of minimizing
+fields for \(\gamma_d\). When all squares are imposed take \(Q\) to subtract the
+mean. Otherwise take the filter of Lemma~\ref{routing:filter}.
+In both cases write \(UQ=KB\) with \(K\) zero-mean in its input.
+Set \(k^R(w,r)=R^{d-1}K(z,x)\).
+
+\begin{lemma}[Local limits]\label{windows:limits}
+The pair \((k^R,U^R)\) is tight for local weak convergence of
+measures, the second component taken off \(r=0\). Each limit
+\((k,V)\) has law invariant under translations in \(w\) and under
+\[
+ D_t(k,V)=\big(t^{d-1}k(tw,tr),\,t^d V(tw,tr)\big),\qquad t>0 ,
+\]
+in density notation. Almost surely
+\[
+ (\nabla_w+\nabla_r)\cdot k=dw\,\delta_0(dr),\qquad
+ V=D_r k\quad(r\ne0).
+\]
+One has \(\mathbb E k=dw\,F(r)\,dr\) for some \(F\in\mathcal M_d\)
+and \(\mathbb E|V_{ij}|=dw\,|D_j F_i|\).
+The entrywise variations of \(U^R\) converge jointly along the
+same subsequence to \(|V_{ij}|\) off zero. Their masses on compact
+sets there are uniformly integrable, as are the local masses of
+\(k^R\) and \(\mathcal P^R\) including at zero.
+\end{lemma}
+\begin{proof}
+Apply the multiplier in the input alone. At a surviving frequency
+every output row is a multiple of \(b\), since it kills the comparison
+columns. This gives the stated factorization with zero constant mode.
+As \(BUQ=QB\), surjectivity onto mean-zero demands gives \(BK=Q\).
+In the all-square case this reads
+\[
+ u_{ij}(z,x)=K_i(z,x)-K_i(z,x+e_j)+W_{ij}(z),\qquad
+ W_{ij}(z)=N^{-d}\sum_y u_{ij}(z,y).
+\]
+For general \(Q\), the shift count in Lemma~\ref{routing:filter}
+applies separately at every \(z\) to input positions near \(z\),
+reversing the shifts. In either case
+\[
+ \sum_{z,x,i,j}|\Delta_{x_j} K_i(z,x)|\le C N^d E_N,\quad
+ \frac1{N^d}\sum_{|z-x|<bN}\sum_{ij}|(UQ-U)_{ij}(z,x)|
+ \le C(b+N^{-1})E_N
+\]
+for \(E_N=E_N(U)\) and small \(b>0\), using shortest distances.
+For a mean-zero row \(h=K_i(z,\cdot)\),
+\[
+ \sum_x\frac{|h(x)|}{1+|z-x|}\le C_d\sum_{x,j}|\Delta_j h(x)|.
+\]
+Indeed extend by constants on unit cells and use Poincar\'e to bound
+the integral of \(|h|\) by \(CN\) times its variation. Inside radius
+\(N/4\) integrate \(\operatorname{div}(v/|v|)=(d-1)/|v|\)
+against \(|h|\) with a cutoff about \(z\) of gradient \(O(1/N)\)
+supported inside radius \(N/3\), regularizing at zero. The exterior
+follows directly from Poincar\'e.
+
+For an open bounded box \(\Gamma\) and \(A_{a,b}=\{a<|r|<b\}\),
+\(0<a<b\), these estimates give
+\[
+\begin{split}
+ \limsup\mathbb E\int_{\Gamma\times\{|r|<b\}}|k^R|
+    &\le C|\Gamma| b,\\
+ \limsup\mathbb E\int_{\Gamma\times A_{a,b}}\sum_{ij}|U^R_{ij}|
+    &\le d\gamma_d|\Gamma|\log(b/a).
+\end{split}
+\]
+Indeed averaging \(O\) and integrating the source cell gives each
+pair weight \(|\Gamma|/(RN^d)\) for \(K\). Integration of \(R^{-1}\)
+in \(s\) under \(|z-x|\le bR+O_d(1)\) costs at most
+\(Cb/(1+|z-x|)\) for large \(N\). For \(U\) the weight is
+\(|\Gamma|/N^d\), and a pair appears for logarithmic length at most
+\(\log(b/a)+o(1)\). Thus replacing \(U\) by \(UQ\) costs \(o(1)\)
+here by the second estimate with radius \(O_b(N/\log N)\).
+The jumps of \(k^R\) in \(r\) across source cell faces have
+the same weight, since the face area is \(R^{1-d}\).
+In particular \(\mathbb E|D_r k^R|\) is locally bounded off zero.
+For any \(\beta>0\), integration of \(|r|^\beta\) over \(|r|<b\)
+in the second estimate costs at most \(C_\beta b^\beta\) in place
+of the logarithm. Indeed integrate
+\(((|z-x|+C_d)/R)^\beta\) over the allowed scales.
+
+Extract positive and negative parts on a compact exhaustion.
+Uniformity of \(O,s\) gives the two invariances, since shifting
+\(s\) by a constant changes its law by \(o(1)\) in total variation.
+For \(BK=Q\) take backward differences of step \(1/R\) in \(w,r\)
+simultaneously. The diagonal cell has volume \(R^{-d}\) in \(r\)
+and shrinks to zero. The other shifts escape, or the subtracted
+mean contributes \(O((R/N)^d)\). Backward differences in \(r\)
+alone give the rescaled \(UQ\). Transferring differences to smooth
+tests makes an error bounded in expectation by \(O(1/\log N)\)
+times the first local bound. This proves the distributional identities.
+The first bound also excludes mass of \(k\) at \(r=0\).
+
+Translation invariance factors \(dw\) out of the means. The remaining
+measure for \(k\) has measure derivatives off zero, hence a locally
+\(BV\) density there by mollification and compactness. Dilation
+invariance makes it homogeneous of degree \(1-d\), with angular
+data in \(BV\). The source identity gives flux one. On every
+\(\Gamma\times A_{a,b}\) the sum of the variations of the mean
+derivatives is thus at least \(d\gamma_d|\Gamma|\log(b/a)\).
+It is bounded above by the expected variations of the signed limits,
+then by the expected sums of the limiting positive and negative
+parts, finally by the same constant by lower semicontinuity.
+Equality throughout gives the assertion for each entry, with no
+cancellation of the two limiting parts.
+
+For the total mass \(Y_N\) on such a window and its limiting
+counterpart \(Y\), lower semicontinuity gives
+\(\liminf\mathbb E\min(Y_N,M)\ge\mathbb E\min(Y,M)\).
+Since \(\limsup\mathbb E Y_N\le\mathbb E Y\), the excess tails
+vanish uniformly as \(M\to\infty\). This proves uniform integrability.
+For \(\mathcal P^R\) also use the weighted estimate with \(\beta=1\)
+and let \(b\downarrow0\).
+
+For \(k^R\), on \(A_{a,b}\) subtract its mean in \(r\) over
+\(A_{B,2B}\), \(B>b\). Poincar\'e on \(A_{a,2B}\) bounds the
+integral of the difference by \(C_{a,B}\) times the variation
+in \(r\). The latter is uniformly integrable since the jumps
+are bounded in integral by the mass of the rescaled \(UQ\)
+on a slightly enlarged window, and substitution of \(U\) costs
+\(o(1)\) in mean. The subtracted term contributes in expectation
+at most \(C|\Gamma|b^d B^{1-d}\) in the limit. Let \(B\to\infty\)
+and use the first local bound at zero.
+\end{proof}
+
+\begin{theorem}[Averages over scales]\label{windows:measure}
+Partition \(J_N\) into equal intervals of length tending to infinity.
+Choose one interval \(I\) uniformly and independently of \(O\).
+For each fixed finite list of continuous compactly supported vector
+tests \(\phi_j(w,r)\), the expected distance of
+\[
+ Z_N=\left(\frac1{|I|}\int_I\int
+      \phi_j(w,r)\cdot\mathcal P^{e^s}(w,r)\,dw\,dr\,ds\right)_j
+\]
+from the compact set
+\(\{(\int\phi_j(w,r)\cdot F(r)\,dw\,dr)_j:F\in\mathcal M_d\}\)
+tends to zero.
+\end{theorem}
+\begin{proof}
+Sample \(s\) uniformly within \(I\), retaining \(O,I\) in the
+average. The single-scale tests and hence their conditional averages
+are uniformly integrable by Lemma~\ref{windows:limits}.
+Pass to a joint limit \(Z,X\), where \(X=(k,V)\).
+The law of \((Z,D_tX)\) is unchanged since shifting \(s\)
+within the interval costs at most \(2|\log t|/|I|\) in total
+variation and leaves \(Z_N\) fixed.
+
+For each Borel event in \(Z\) its conditional probability \(h(X)\)
+is therefore dilation invariant. If \(T_v\) translates \(w\),
+conjugation gives
+\[
+ \|h\circ T_v-h\|_2=\|h\circ T_{v/t}-h\|_2\longrightarrow0 .
+\]
+Here the marginal law is invariant under both actions. Strong
+continuity follows by dominated convergence on bounded continuous
+functions of test integrals, then by density.
+Thus the conditional means given \(Z\) have both invariances.
+One may first take countable dense families of tests and parameters.
+The same mean and variation argument as in the lemma gives a
+minimizer \(F_Z\) almost surely, since the expected variation
+cannot exceed the minimum.
+
+For bounded continuous \(h\), the expectation of \(h(Z_N)Z_N\)
+equals the expectation with the last factor replaced by the
+single-scale tests. Pass to the limit by uniform integrability,
+truncating near zero by the weighted estimate. Thus \(Z\) is the
+test vector of \(-(DF_Z)r/(d-1)=F_Z\) by homogeneity.
+Compactness and uniform integrability give the claimed convergence.
+\end{proof}

@@ -1,0 +1,512 @@
+\section{Forcing addition by legal examples}\label{sec:examples}
+
+In the model of \S\ref{sec:color-circuits} take \(q=2^d\ge2\),
+\(n\) odd, and at most \(n-1+s\) gates. Put
+\[
+ t=\max(2,s+1),\qquad H=\max(5,2s+3),\qquad n\ge H .
+\]
+A family of legal lists is forcing if every circuit correct on
+the family computes an elementary abelian sum on all inputs.
+The law may depend on the circuit. Normalize its identity to
+the reference color \(0\), which does not affect odd sums.
+Write \(T\) for the least size of a forcing family and \(T_w\)
+for the minimum with support size at most \(w\) per list.
+
+\begin{theorem}[Disjoint sums]\label{examples:blocks}
+In every binary vector labeling a forcing family realizes
+every prescription of sums on any \(t\) disjoint nonempty blocks.
+In particular the sums on \(t-1\) blocks and the total can be
+prescribed jointly if the complement is nonempty. With
+\[
+ L=\max\{q,1+\lceil(n-t+1)/d\rceil\}
+\]
+one has
+\[
+ T\ge q^{t-1} L,\qquad
+ T_w\ge L(q-1)^{t-1}\binom n{t-1}\big/\binom w{t-1}
+ \quad(w\ge t).
+\]
+If \(q\ge t+1\), some list must have support at least \(2t-1\).
+\end{theorem}
+\begin{proof}
+Translating labels shifts each block sum by a fixed vector,
+so we may fix zero. First consider any partition into \(h\ge2\) blocks with assigned
+sums, where \(n\ge2h-1\). There is a legal realization.
+Give each singleton its prescribed value. Reserve two ports per
+nonsingleton and order these blocks in a chain. For \(u\)
+singletons there are \(n-u-2(h-u)+1\ge u\) other slots
+including the first port. Match the singletons there and fill
+the surplus with zeros. Solve each block for its second port
+and repeat that color at the next first port. Only the final
+port remains besides pairs and zeros, giving legality since
+\(n\) is odd. For the \(t\) prescribed blocks adjoin the unused
+positions as one further block of sum zero if necessary.
+
+Bracket the sum with these block sums available. For \(s=0\)
+join the two first and change the specified table entry by a
+nonzero vector. For \(s\ge1\) compute the conjunction of the
+first \(s\) equalities in \(s-1\) gates, using the sum itself
+for one block. With one more gate change the last block sum by
+a fixed nonzero vector exactly on the prescription. Finish the
+ordinary sum. A missed prescription would give a circuit correct
+on the family and wrong on a legal list.
+
+In the slice fixing \(t-1\) positions arbitrarily, every nonempty
+subset sum of the other \(n-t+1\) positions takes all \(q\)
+values. Subtract the first row of the slice from the rest and
+stack their bit rows. The columns are independent over
+\(\mathbb F_2\), since a dependence gives a constant subset sum.
+Thus each slice has size at least \(L\). Count all slices on
+fixed positions, or count nonzero prescriptions on all choices
+of \(t-1\) positions, to obtain the two bounds. Prescribing
+\(t\) distinct nonzero singleton colors requires at least
+\(2t-1\) nonzero entries by legality.
+\end{proof}
+
+\begin{counterexample}[Position tests]\label{examples:positions}
+For \(1\le r\le(n-3)/2\), all assignments to any \(r\)
+positions can occur in a nonforcing family.
+\end{counterexample}
+\begin{proof}
+Keep the legal lists of sum zero on a fixed block of size \(r+1\).
+Given the \(r\) positions as singletons, prescribe the sum on
+the rest of the block to enforce the constraint. The remaining
+positions form at most one further block. Apply the partition
+construction above with \(h\le r+2\). Yet a nonzero sum on the
+fixed block is absent, and there is room for \(t-1\) more blocks.
+\end{proof}
+
+\begin{proposition}[Support of legal tests]\label{examples:support}
+All legal lists of support at most \(H\) force addition.
+More precisely, after the test of order one let \(m\) count the
+nonempty trees. Order \(\max(5,2m+1)\) suffices.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{colors:operation} uses order five. In the proof of
+Lemma~\ref{colors:latin} with \(i\) earlier nonsingleton trees
+and \(d_1\) earlier singletons, fill all paired surplus with
+zeros. The earlier singleton colors and their mates cost at
+most \(2d_1\) positions. The solved ports and their matches
+cost at most \(2i\), besides the one free input. In the final
+one-position case the chain starts with that input and ends
+with its unmatched image, within the same bound.
+For Lemma~\ref{colors:context} three free inputs instead give
+at most \(2(i+d_1)+3\le2m+1\), also when the chain starts with
+the third color. Thus these lemmas apply at every context.
+
+In Lemma~\ref{colors:fibre} fill the even surplus by zeros.
+The arbitrary initial run only fixes messages. Correctness is
+used on the threaded lists, with two ports per nonsingleton,
+the singletons and their mates and one extra slot, at most
+\(2m+1\) entries. The final legal representative in the proof
+of Theorem~\ref{colors:extension} uses the same count.
+Thus the unrestricted answer follows, and \(m\le s+1\).
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Stability/TranslatedJoin}{20}{One translation}]\label{examples:translations}
+Suppose maps on an elementary abelian \(2\)-group satisfy
+\[
+ W(U(x)+V(0))=x+c,\qquad W(U(0)+V(y))=y+c .
+\]
+If any one of \(U,V,W\) is a translation, then
+\(W(U(x)+V(y))=x+y+c\).
+\end{lemma}
+\begin{proof}
+If \(U\) or \(V\) is a translation, the corresponding identity
+makes \(W\) a translation. Both identities then make \(U,V\)
+translations. Set \(x=y=0\) to identify the constant.
+\end{proof}
+
+\begin{theorem}[Interpolation]\label{examples:interpolation}
+Fix a binary vector labeling with identity zero. Agreement with
+its sum on all lists of support at most \(t\), including illegal
+lists, forces agreement everywhere. The support bound \(t\) cannot
+be decreased. For \(q=2\) the least sufficient support bound
+on legal tests is therefore exactly \(t\), and
+\[
+               \binom nt\le T_t\le\sum_{j=0}^t\binom nj.
+\]
+\end{theorem}
+\begin{proof}
+Every input is essential. Cut at the forks and proceed in tree
+order. We show that for fixed earlier messages each nonempty
+tree sends a permutation of its own sum. By induction any given
+earlier messages can be realized with at most one nonzero position
+per earlier nonempty tree. Empty exits are determined.
+
+It suffices to test single positions and pairs in the current
+tree, with other own and later positions zero, obtaining their
+sum plus the earlier total. Indeed each child with own positions
+then passes through a bijective decoder when the rest are zero,
+since all \(q\) answers occur. Inducting from the leaves, a
+one-position subtree thus sends a permutation of that input.
+A unary step preserves the conclusion by bijectivity. For a
+binary join of two such subtrees, one varying position on each
+side ranges over all pairs of child sums, determining the table
+up to the output bijection.
+
+There is room for a pair unless there are \(s=t-1\) earlier
+nonempty trees and \(s\ge1\). Then all \(s\) forks are nonempty
+and have outdegree two, and the current tree ends at the output.
+A single position can still be tested. For a pair \(x,y\)
+write the response at their first common gate \(g\) as
+\[
+                  D(g(A(x),B(y))).
+\]
+The two leg maps and the decoder are bijections by the single
+tests. Replace the last earlier fork's own inputs by zeros,
+keeping its predecessors fixed. Now the pair test fits the
+budget. Writing the new maps with subscript zero, we have
+\[
+                  D_0(g(A_0(x),B_0(y)))=x+y+c_0 .
+\]
+Thus the old response is \(W(U(x)+V(y))\), with
+\(U=A_0^{-1}A,\ V=B_0^{-1}B,\ W(z)=D(D_0^{-1}(z+c_0))\).
+The last fork has only two uses, both in the output tree.
+Each lies in one of the two branches or in the remainder above
+the join. At least one of the three maps is unchanged, giving
+a translation. Lemma~\ref{examples:translations} proves the
+pair assertion.
+
+Finally reproduce any transcript with one possibly nonzero input
+per nonempty tree. This preserves all own sums and costs at most
+\(s+1\) positions. Sharpness follows by disturbing the sum on
+one nonzero prescription on \(t\) singleton blocks as in
+Theorem~\ref{examples:blocks}. For binary colors every list is
+legal and each \(t\)-set must occur as a support under this cap.
+\end{proof}
+
+\begin{theorem}[Batches]\label{examples:batches}
+On each of a family of odd sets of positions of size at least
+\(H\), ask all legal lists padded by zeros elsewhere.
+For \(s\ge2\) this forces addition exactly when the sets cover
+every \(t\)-subset. The same holds for \(s=0,1\) if \(q\le4\).
+For \(s=0,1\) and \(q\ge8\) pair coverage alone need not suffice.
+\end{theorem}
+\begin{proof}
+Necessity follows by prescribing nonzero singleton colors.
+For sufficiency one may use any forcing family at each set size,
+adding the baseline and single changes. The padding has even
+length and all full-circuit inputs are essential.
+
+Fixing outside inputs to zero saves at least one gate per such
+input. Indeed in each connected component of these inputs and
+gates fed entirely from them, \(p\) inputs and \(g\) gates give
+\(2g\ge p+g-1\). There is an outgoing use since the output
+varies. Its gate becomes unary and may be absorbed, and distinct
+components give distinct such gates. Thus \(g+1\ge p\) gates
+are saved. The restricted circuit meets the same excess bound.
+
+On each set, arbitrary two-position responses now determine
+the local binary law. Sets sharing a pair give the same law.
+For \(t\ge3\) every triple lies in some set, so the laws agree
+on any two pairs sharing a position and hence on all pairs.
+For \(q=2,4\) the law with zero fixed is unique. A common pair
+in all sets also suffices for alignment at any \(q\).
+Coverage gives agreement on all inputs of support at most \(t\),
+so Theorem~\ref{examples:interpolation} applies.
+
+For the exception take \(n\ge2H+1\), one set of size \(H\)
+and all \(H\)-sets meeting it at most once. Sum the first set
+in one law and combine its sum with the other positions in
+another law with the same identity. This uses \(n-1\) gates
+and passes every batch. For \(q\ge8\) one can move the sum
+of two distinct nonzero colors while fixing both and zero.
+The two-position responses then preclude a common law.
+\end{proof}
+
+\begin{proposition}[Five binary inputs]\label{examples:five}
+For \(n=5,\ q=2,\ s=0,1\) the minimum is \(T=12\).
+Encode \(a,b,c,d,e\) by \(a+2b+4c+8d+16e\). A forcing family
+and a minimum family for just the disjoint sums condition are,
+respectively,
+\[
+ W=\{0,1,3,4,10,12,21,22,23,25,26,29\},\qquad
+ B=\{0,1,6,11,14,21,23,24,27,28\}.
+\]
+\end{proposition}
+\begin{proof}
+All rows are legal, with label their parity.
+We give the finite enumerations checked by
+\texttt{checks/five\_inputs.py}. The \(90\) unordered disjoint
+pairs of nonempty blocks give \(360\) prescriptions, all hit by
+\(B\). The slice bound gives \(2L=10\) even for this condition.
+On \(B\) the indicators \((\neg a)b\) and \(c(\neg e)\)
+agree. Perturb the XOR gates on these pairs by their respective
+indicators and sum the outputs with \(d\). This four-gate circuit
+fails at row \(2\).
+
+For the lower bound pad any smaller family to eleven.
+On fixing the last bit each slice needs at least five rows.
+Translations of the input cube and permutations of the positions
+preserve the problem, since the parity change is constant and
+bit flips can be absorbed into tables. Thus take five rows
+below \(16\), including zero, and six others. Of the
+\(\binom{15}4\binom{16}6\) choices exactly \(660\) hit all
+prescriptions. To count, for each prescription tabulate the
+six-row choices hitting it. For each five-row choice intersect
+the tables of the prescriptions it misses. The resulting families
+are images of
+\[
+\begin{aligned}
+ R_1&=\{0,4,9,14,15,16,18,21,23,25,26\},\\
+ R_2&=\{0,4,9,14,15,18,19,21,23,25,26\},\\
+ R_3&=\{0,1,10,13,15,19,20,23,25,26,28\}.
+\end{aligned}
+\]
+Permuting coordinates and translating a chosen row to zero
+gives \(300,300,60\) normalized families respectively.
+On the first two, parity agrees with
+\(a\oplus(c\lor d)\oplus(e\land\neg b)\).
+On the third it agrees with \((a\oplus bc)\lor de\).
+Both four-gate formulas differ from parity elsewhere.
+
+For the upper bound \(W\) contains a pair differing only at
+each given position, so all inputs are essential. Choose a
+smallest circuit for its total answer. Suppress any gate ignoring
+an argument, absorbing unary functions. Complement internal
+wires as needed to make them zero at row zero. The output already
+has that value. The remaining binary tables on inputs \(u,v\)
+are
+\[
+ u\oplus v,\quad u\land v,\quad u\lor v,\quad
+ u\land\neg v,\quad v\land\neg u .
+\]
+For any list of leaves form all truth tables recursively, splitting
+the leaves into two nonempty sets in every way, taking the final
+leaf on the right. Combine the distinct tables on each side
+by these five operations. The five input leaves give \(28473\)
+tables. With five gates there is one fork of outdegree two.
+Choose its nonempty input subset, form its tree tables and for
+each append two copies to the remaining leaves. Count the copies
+as distinct leaves. This gives \(5621315\) final gate outputs
+counting repetitions at the final join only within each tree
+calculation. In both enumerations every output agreeing on
+\(W\) is parity.
+\end{proof}
+
+\section{Uniform legal samples}\label{sec:legal-samples}
+
+Keep the hypotheses of \S\ref{sec:examples}. Constants may
+depend on the fixed \(q\). For uniform independent raw inputs,
+legality has probability at least \(2^{-q}\), since the first
+\(n-1\) positions split into two halves whose multiplicity parity
+vectors coincide with probability at least \(2^{-q}\).
+
+\begin{lemma}[Positive atoms]\label{examples:atoms}
+In a tree of independent variables joined by Latin tables on
+alphabets of a common size, allow unary permutations.
+If positive leaf atoms are at least \(p>0\), a node with support
+size \(r\) has every positive atom at least \(p^{2^{r-1}}\).
+\end{lemma}
+\begin{proof}
+The support contains a bijective image of either child support
+for every fixed value of the other child. If one size is unchanged
+these images fill the support, so averaging preserves that child's
+lower bound. Otherwise a realizing pair gives the product of
+two bounds with support sizes at most \(r-1\).
+\end{proof}
+
+\begin{theorem}[Minimum error]\label{examples:error}
+Among circuits failing to compute a single elementary abelian
+sum everywhere, the smallest error probability under the
+uniform legal law is \(\Theta_q(q^{-s})\).
+\end{theorem}
+\begin{proof}
+It suffices to consider error below \(q^{-6}\).
+By Theorem~\ref{colors:errors} and its proof all inputs are
+essential and the marked tables Latin. On fixed earlier
+messages a tree with only unary permutations between Latin
+joins has uniform exit for independent uniform own inputs.
+Record also the parity vector of own colors in
+\(\mathbb F_2^C\). The enlarged joins are Latin on \(q2^q\)
+symbols, adding parity vectors. Each attainable parity conditional
+on the exit has probability bounded below in terms of \(q\)
+by Lemma~\ref{examples:atoms}, applied first to the joint law.
+
+Given a consistent prefix of such exits, the restrictions on
+the disjoint own inputs are independent since each earlier
+message is fixed. Empty trees add no conditions. Applying the
+lemma again on \(2^q\) symbols to the sum of the conditional
+parities and any remaining independent raw color parities
+gives a bound \(a_q>0\) for every attainable total parity,
+independent of the number of groups.
+
+Induct through nonempty trees with at least two positions left
+in the current and later trees together. If at some context a
+unary step on an own path is not bijective, varying one position
+below it cannot give all final answers at any fixed other inputs.
+The preceding \(h\le s\) nonempty exits have the prescribed
+values with probability \(q^{-h}\) by induction. Conditional
+on those messages, the other \(n-1\) inputs can have even
+multiplicities by the chain in Lemma~\ref{colors:latin} with
+one free input and at least two remaining. This event therefore
+costs probability at least \(a_q\). The free input is independent
+and is the required answer, so legal failures have raw probability
+at least \(a_q q^{-h-1}\). Otherwise all these trees are
+conditionally Latin.
+
+There is a failing legal list by Theorem~\ref{colors:extension}.
+Prescribe its nonempty exits, prescribing instead the raw input
+in a final singleton if present. This costs probability
+\(q^{-m}\) for \(m\le s+1\) nonempty trees. Its parity vector
+then costs a factor at least \(a_q\), with a deterministic term
+for the prescribed singleton. This fixes both the legal label
+and the incorrect answer. Conditioning on legality only increases
+the probability of these failures.
+
+Conversely for \(s\ge1\) compute a flag for \(s\) specified
+positions all zero in \(s-1\) gates, using the input itself
+when \(s=1\). One further gate changes the total by a fixed
+nonzero vector exactly there. The all-zero row witnesses failure
+and the conditional error is at most \(2^q q^{-s}\).
+For \(s=0\) a constant circuit suffices.
+\end{proof}
+
+\begin{theorem}[Random examples]\label{examples:random}
+For fixed \(q\) put
+\[
+                   D=n\big(\log n+q^s\log(s+2)\big).
+\]
+Let \(P_N\) be the probability that \(N\) independent uniform
+legal lists force addition. For some \(c_q,C_q>0\), as \(n\to\infty\)
+along any allowed sequence,
+\[
+ N\le c_qD\ \Longrightarrow\ P_N\to0,\qquad
+ N\ge C_qD\ \Longrightarrow\ P_N\to1.
+\]
+\end{theorem}
+\begin{proof}
+There are at most \(\exp(O_q(n\log n))\) circuits, naming symbols
+in a fixed alphabet and listing predecessors and tables in order.
+Hence \(O_q(n\log n)\) samples eliminate all circuits of error
+at least \(q^{-6}\) by a union bound.
+
+For smaller errors count functions. By Theorem~\ref{colors:errors}
+the marked gates have compatible additive labels. Cut at forks
+and unmarked gates, of which there are at most \(s\) and \(2s\)
+respectively. Each remaining connected tree of additions reduces
+to one sum. It ends at a fork, an input of an unmarked gate or
+the output, giving \(O(s+1)\) sums. There are at most \(2s\)
+outgoing fork uses in total. Specify the sources and destinations
+of the exceptional wires, their port labels and all unmarked
+tables in \(O_q((s+1)\log(s+2))\) bits. For each original input
+one first destination among \(O(s+1)\) and at most \(q!\)
+labelings suffice, since the order within a sum is immaterial.
+This gives at most \(\exp(O_q(n\log(s+2)))\) functions.
+Theorem~\ref{examples:error} and a second union bound give the
+upper bound, with failure probability exponentially small in \(n\).
+
+For the lower bound use \(N\) independent uniform raw lists.
+With high probability at least \(2^{-q-1}N\) are legal when
+\(N\to\infty\), and the accepted sequence has the uniform legal
+law. A circuit agreeing with a fixed sum throughout the raw
+sample agrees on every accepted row. In each family below the
+event of disagreement contains a legal list. For independent
+uniform family members \(U,V\), let \(p\) be the common probability
+of agreement on a raw draw and \(p_{UV}\) their joint probability.
+If \(Z\) counts members agreeing throughout, independence gives
+\[
+ \frac{\mathbb E Z^2}{(\mathbb E Z)^2}
+       =\mathbb E_{U,V}(p_{UV}/p^2)^N .
+\]
+It suffices to bound this by \(1+o(1)\).
+
+Take two sets of \(l=(n-1)/2\) positions and a spare.
+Match the sets by a permutation \(\pi\). For a nonzero linear
+bit \(b\) and nonzero vector \(w\), combine each matched pair by
+\(x+y+w b(x)b(y)\), then sum these results and the spare.
+This takes \(n-1\) gates. A single equal pair with bit one and
+all else zero is a legal failure. The error bit on a draw is
+\(X^\top P_\pi Y\) for independent uniform binary vectors of
+length \(l\). For every binary matrix \(A\),
+\(\mathbb E(-1)^{X^\top A Y}=2^{-\operatorname{rank} A}\)
+by averaging first over \(X\). Thus \(p=(1+2^{-l})/2\), and
+for two matchings
+\[
+ \frac{p_{\pi\sigma}}{p^2}
+ =\frac{1+2^{1-l}+2^{-r}}{(1+2^{-l})^2}\le1+2^{-r},
+ \qquad r=\operatorname{rank}(P_\pi+P_\sigma).
+\]
+The kernel consists of vectors constant on cycles of the relative
+permutation. Its cycle count \(J=l-r\) has
+\(\mathbb E z^J=z(z+1)\cdots(z+l-1)/l!\) by insertion of each
+new letter. At \(z=l\) this is at most \(4^l\).
+Hence the second moment ratio is at most
+\[
+          \exp(N2^{-l/2})+2^N4^l l^{-l/2}=1+o(1)
+\]
+for \(N\le c n\log n\) with sufficiently small \(c>0\).
+
+Next let \(s\ge1,\ k=s+1\). Give bins \(1,\ldots,s\) one
+anchor position each and assign the remaining \(u=n-s\)
+positions independently to the \(k\) bins \(0,\ldots,s\).
+Change the sum by \(w\) if all positive-index bin sums vanish,
+using the same flag construction as in Theorem~\ref{examples:error}
+with the bin sums available. The zero list witnesses failure.
+The event has probability \(a=q^{-s}\) by the anchors.
+
+Join the two bin choices of each nonanchor for \(U,V\) by an
+edge, allowing loops. Write \(r=k-\#\text{components}\).
+Subtracting the two systems on the nonanchors gives columns
+\(e_i+e_j\) for the edges, with \(e_0=0\). The rank is \(r\)
+since left kernel vectors extended by zero at bin zero are
+constant on components. Both events thus occur with probability
+\(a q^{-r}\), solving the anchors last. For \(N\le c n q^s\log k\)
+we obtain
+\[
+ (p_{UV}/p^2)^N
+ =\left(1+\frac{a q^{-r}-a^2}{(1-a)^2}\right)^N
+ \le\exp(4c n\log k\,q^{-r}),
+\]
+with the left side one for \(r=s\).
+
+A union bound over cuts gives
+\(\Pr(r<s)\le2^k\exp(-u/k)\), since each nontrivial cut
+separates a random edge with probability at least \(1/k\).
+For large \(k\), if \(r\le\sqrt k\) at most \(2\sqrt k\)
+vertices belong to nonsingleton components. Every edge must be
+a loop or have both ends in this set. The probability is at most
+\(2^k(5/k)^u\), which absorbs the exponential bound even at
+\(r=0\) for small \(c\), since \(u\ge n/2\).
+For \(\sqrt k<r<s\) the bound is \(1+o(1)\) if \(n\le k^3\)
+as \(k\to\infty\). If \(n>k^3\) its exponent is \(o(n/k)\)
+and the cut probability is at most \(\exp(-n/(3k))\) for large
+\(k\). Fix a sufficiently large cutoff and reduce \(c\) for
+the finitely many smaller \(k\) using the cut estimate.
+This proves the second moment bound.
+
+Taking the larger of the two lower bounds and retaining the
+first required number of legal draws proves the assertion.
+\end{proof}
+
+\begin{corollary}[Prescribed examples]\label{examples:deliberate}
+For fixed \(q\), with constants depending only on \(q\),
+\[
+ c_q n q^s\le T\le C_q n\big(\log n+q^s\log(s+2)\big).
+\]
+For fixed \(q,s\) and \(H\le w\le n\),
+\[
+ c_{q,s}\,n(n/w)^{t-1}\le T_w\le
+ C_{q,s}\,n(n/w)^{t-1}\log(w+1).
+\]
+In particular \(T_w=\Theta_{q,s,w}(n^t)\) for fixed such \(w\).
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{examples:blocks} for both lower bounds.
+Theorem~\ref{examples:random} gives existence for \(T\), enlarging
+the constant at bounded lengths. For \(T_w\) take the largest
+odd \(w'\le w\) and reserve two common positions. Partition
+the rest into groups of size \(\lfloor(w'-2)/t\rfloor\)
+with possibly one smaller group. Take unions of at most \(t\)
+groups with the common pair and extend each to size \(w'\).
+The \(O_s((n/w)^t)\) sets cover all \(t\)-subsets.
+Use a forcing family of length \(w'\) on each set, with
+the baseline and single changes added, at cost
+\(O_{q,s}(w\log(w+1))\). Apply the common-pair argument of
+Theorem~\ref{examples:batches}.
+\end{proof}
+
+\begin{question}\label{examples:linear}
+Is \(T=O_q(nq^s)\) uniformly in \(n,s\)?
+\end{question}

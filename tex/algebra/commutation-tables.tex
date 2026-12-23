@@ -1,0 +1,73 @@
+\section{Commutation tables}\label{sec:commutation}
+
+For a group \(G\), write \(C(S)\) for the centralizer of \(S\subseteq G\).
+The centralizer dimension counts strict inclusions in a longest descending
+chain of centralizers, starting with \(G\).
+
+\begin{theorem}\label{middle:chain}
+For any field \(F\) and \(n\ge 1\),
+\[
+ \operatorname{cdim}\mathrm{SL}_n(F)
+ =\operatorname{cdim}\mathrm{GL}_n(F)=2n-2.
+\]
+\end{theorem}
+\begin{proof}
+For a chain of length \(m\), choose \(B_i\) in the preceding
+centralizer but outside the next, and \(A_i\) in the defining set
+of the next centralizer with \([A_i,B_i]\ne0\). Here
+\([A,B]=AB-BA\). For \(j<i\) one has \([A_j,B_i]=0\).
+Over an infinite extension of \(F\), choose a row \(h\) and column \(u\)
+with \(hu=1\) and all \(h[A_i,B_i]u\ne0\). This is possible by avoiding
+finitely many polynomial zero sets and rescaling.
+The triangular matrix \((h[A_j,B_i]u)_{j,i}\) has rank \(m\).
+In coordinates with \(h=e_1^*\) and \(u=e_1\), the pairing is
+\[
+ h[A,B]u=\sum_{k=2}^n(A_{1k}B_{k1}-B_{1k}A_{k1}),
+\]
+so \(m\le 2n-2\).
+
+For \(n\ge3\) impose commutation successively with \(I+E_{1j}\),
+\(2\le j\le n\). Each step is strict, witnessed by \(I+E_{jk}\) with
+\(k\notin\{1,j\}\). Next impose commutation with these witnesses
+in the same order, using the original transvections as witnesses.
+For \(n=2\) take the two opposite transvections. The case \(n=1\) is immediate.
+\end{proof}
+
+For \(n\ge 1\) and an extension \(K/\mathbb Q\) let \(r_K(n)\) be the least rank of a
+\(K\)-valued table indexed in both directions by \(M_n(\mathbb Q)\) with
+entry zero precisely on commuting pairs. Rank means the supremum of the
+ranks of finite submatrices.
+
+\begin{proposition}\label{middle:table}
+The supremum of the minimum ranks of finite restrictions is \(2n-2\).
+For the entire table,
+\[
+ 2n-2\le r_K(n)\le 2(n^2-1).
+\]
+\end{proposition}
+\begin{proof}
+The witnesses in Theorem~\ref{middle:chain} force a triangular submatrix.
+For each finite restriction a single generic rational pair \(h,u\)
+suffices. For the whole table enumerate the matrices and choose
+\(F_A\in M_n(\mathbb Q)\) in order so that
+\[
+ T(A,B)=\operatorname{tr}((F_A+F_B)[A,B])
+\]
+is nonzero at all earlier noncommuting \(B\). Each excludes one proper
+affine hyperplane. By cyclicity of trace,
+\(T(A,B)=\operatorname{tr}([F_A,A]B)-\operatorname{tr}(A[F_B,B])\).
+Both terms factor through the traceless matrices.
+\end{proof}
+
+\begin{proposition}\label{middle:excess}
+The excess \(e_K(n)=r_K(n)-(2n-2)\) is superadditive.
+\end{proposition}
+\begin{proof}
+Restrict a minimal table of size parameter \(a+b\) to the two
+diagonal block algebras, each extended by zero on the other block.
+The restricted table has rank at least \(r_K(a)+r_K(b)\).
+The row and column of the first block identity vanish on this restriction.
+Adjoin one off-diagonal matrix unit as a row and a column.
+Both pairings with that identity are nonzero, increasing the rank
+by at least two.
+\end{proof}

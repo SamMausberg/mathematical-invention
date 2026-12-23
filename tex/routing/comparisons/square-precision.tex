@@ -1,0 +1,195 @@
+\section{Precision of square comparisons}\label{sec:precision}
+
+Use coordinate edges as in \S\ref{sec:routing}, with \(BU=B\).
+For translation invariant answers put
+\(D_{jk}=\Delta_j u_{\cdot k}-\Delta_k u_{\cdot j}\).
+Its \(\ell^1\) norm sums over all output channels and locations.
+For general answers measure the mean of these norms over all
+translates of the comparison. Translation averaging contracts
+each such bound, including for differences of comparisons.
+Set \(0^{-1/q}=+\infty\).
+
+\begin{theorem}\label{precision:order}
+Fix nonzero \(v_2,\ldots,v_q\in\mathbb Z^d\), \(q\ge1\), and put
+\(P=\prod_{\ell=2}^q(I-\tau_{v_\ell})\), with empty product \(I\).
+Under \(\sum_j\|P D_{j1}\|_1\le\eta\), uniformly for \(0\le\eta\le1\),
+\[
+ \min E_N=\gamma_d\log\min(N,\eta^{-1/q})+O(1).
+\]
+The same holds for the sum over all unordered pairs.
+\end{theorem}
+\begin{proof}
+Set \(v_1=e_1\). Reverse signs of \(v_\ell\) for \(\ell>1\)
+if needed so a common linear functional is positive on all vectors.
+This merely translates and changes the sign of the tested product.
+For \(R\) a small fixed multiple of \(\min(N,\eta^{-1/q})\),
+average over integers \(R\le n\le2R\). Write
+\[
+ M_\ell=\operatorname{avg}_n\tau_{n v_\ell},\qquad
+ H_\ell=\operatorname{avg}_n\sum_{j=0}^{n-1}\tau_{jv_\ell},
+ \qquad I-M_\ell=H_\ell(I-\tau_{v_\ell}).
+\]
+Put \(H=\prod H_\ell,\ Q=\prod(I-M_\ell),\ K=HPu_{\cdot1}\).
+Then
+\[
+ BK=Q\delta_0,\qquad \Delta_j K=Q u_{\cdot j}+HPD_{j1}.
+\]
+All nonempty sums of shifts have lengths between \(cR\) and \(CR\)
+without wraparound. As in Lemma~\ref{routing:filter}, on
+\(D=B(0,\epsilon R)\) their total contribution costs at most
+\(C(\epsilon+1/R)E_{B(0,C'R)\setminus D}(u)\).
+Thus for fixed small \(\epsilon\) and large \(R\),
+\[
+ \gamma_d\log R-O(1)\le E_D(Kb)
+ \le E_{B(0,C'R)}(u)+O(R^q\eta)
+\]
+by Theorem~\ref{routing:transfer}. For bounded \(R\) the lower
+bound is immediate.
+
+For the upper bound take the compact construction of
+Theorem~\ref{routing:transfer} with smooth outer density at scale
+\(T=C_0\eta^{-1/q}\) and periodize. Use \(u=Kb+p_T I_d\).
+It has the required boundary, extra cost at most one, and defects
+of order \(O(T^{-q})\) even summing over all pairs. Choose \(C_0\)
+large enough. When \(T\ge N\) use the exact section.
+\end{proof}
+
+\begin{theorem}\label{precision:cubic}
+On \(X_N\) in dimension three assume \(\|D_{jk}\|_1\le\eta_{jk}\),
+where \(0\le\eta_{12}\le\eta_{13}\le\eta_{23}\le1\) after
+relabelling. With \(S=\min(N,1/\eta_{13})\),
+\(L=\min(N,1/\eta_{12})\), uniformly in the bounds,
+\[
+ \min E_N=\gamma_3\log S+\tfrac23\gamma_2\log(L/S)+O(1).
+\]
+\end{theorem}
+\begin{proof}
+Use the preceding lower bound with \(q=1,\ R=S/20\).
+The ball of radius \(3R\) pays at least \(\gamma_3\log S-O(1)\)
+since both defects involving the first coordinate are at most
+\(\eta_{13}\). Project onto the first two coordinates as in
+Corollary~\ref{routing:components}. Apply the same construction
+at \(T=L/20\) in the plane, using the annular bound of
+Theorem~\ref{routing:transfer} between radii \(4(R+1)\) and
+\(\epsilon T\). For a nonempty annulus \(T>4(R+1)/\epsilon\).
+The unshifted entries are outside the preceding
+ball, as are all terms from the shifted average since their planar
+radii lie between \((1-\epsilon)T\) and \(3T\). These latter
+terms cost at most the actual cost there by the counting estimate.
+The defect term costs \(O(T\eta_{12})\). Thus the remaining
+entries pay at least \((2/3)\gamma_2\log(L/S)-O(1)\) in the
+original normalization. An empty annulus requires no estimate.
+
+For the upper bound use scales
+\(R=C_0/\eta_{13}\) and \(T=\min(C_0/\eta_{12},N/20)\)
+with \(C_0\) sufficiently large. If \(R\ge N/20\), use the full
+section. Otherwise these scales replace \(S,L\) at a bounded
+change in the logarithms. Write \((x,z)\in\mathbb R^2\times\mathbb R\),
+\(r=|x|\), and let \(F\) be the optimal planar field of
+Theorem~\ref{planar:profile}, with transition ratio \(a\). For a smooth
+nondecreasing cutoff \(\chi\), zero below one and one above two,
+put \(\chi_D=\chi(r/D)\) and
+\[
+ p_D(x)=\nabla\chi_D\cdot F,\qquad
+ P_D(x,z)=p_D(x)D^{-1}k(z/D),
+\]
+where \(k\) is a smooth probability density supported in \((-1,1)\).
+The \(p_D\) are Lipschitz probability densities by positive radial
+flux. We construct an integrable \(G\) with
+\[
+ \operatorname{div}G=P_R-P_T,\qquad
+ \sum_{j=1}^2\|\partial_jG\|_1\le 2\gamma_2\log(T/R)+O(1),
+ \qquad \sum_{j=1}^2\|\partial_z\partial_jG\|_1=O(1/R),
+\]
+where norms include total variations of derivative measures.
+
+For \(i=1,2\), let \(j\) be the other horizontal index. Define
+\begin{align*}
+ s_i&=\max(|x_i|,|x_j|/a),& w_i&=R(s_i/R)^{1/4},\\
+ h_w(z)&=\frac{2}{\pi w}(1+z^2/w^2)^{-2},&
+ G_i&=(\chi_R-\chi_T)F_i h_{w_i}.
+\end{align*}
+Use zero near \(x=0\). In the three regions separated by
+\(|x_j|=a|x_i|,|x_i|/a\), respectively,
+\[
+ |F_i|/c=1/|x_i|,\qquad a/|x_j|,\qquad |x_i|/x_j^2
+\]
+with the same positive constant \(c\).
+In the coordinate determining \(s_i\), \(|F_i|\) decreases with
+exponent one or two. Since \(\partial_{\log w}\log h_w\in[-1,3]\),
+the corresponding derivative of \(F_i h_{w_i}\) has constant sign
+in \(z\). In the other coordinate \(w_i\) is fixed. Thus integrating
+absolute horizontal derivatives in \(z\) recovers those of \(F_i\)
+exactly. Continuity prevents interface measures in first derivatives.
+The cutoff derivatives cost \(O(1)\) on the end annuli. This proves
+the first bound for the two horizontal components.
+
+On a dyadic annulus \(v<r<2v\) meeting the support put
+\(W=R(v/R)^{1/4}\). In each sector, for \(p\le2,\ b\le1\),
+\[
+ |\nabla_x^p\partial_z^bG_i|\le C v^{-1-p}W^{-b}h_W(z)
+\]
+by homogeneity and differentiation of the scaled densities.
+Second horizontal derivatives have additional interface variation
+bounded by \(Cv^{-2}h_W\) per unit length and per \(dz\), by the
+traces of the first derivatives. The mixed derivatives with one
+horizontal derivative cost \(O(1/W)\) on this annulus, summable
+to \(O(1/R)\).
+
+Put \(q=P_R-P_T-\partial_1G_1-\partial_2G_2\) and
+\(G_3(x,z)=\int_{-\infty}^z q(x,t)\,dt\).
+The integral of \(q\) in \(z\) is zero by planar divergence.
+Thus \(\|\partial_j G_3\|_1\le\int |z|\,d|\partial_j q|\)
+for \(j=1,2\), by replacing the primitive kernel by
+\(\mathbf1_{t\le z}-\mathbf1_{0\le z}\) and using Fubini.
+On each annulus the horizontal terms in \(\partial_j q\)
+cost \(O(1/v)\) in variation and \(O(W/v)\) in first vertical
+moment, including the interfaces of length \(O(v)\).
+Summing gives \(O(1/R)\) and \(O(1)\) respectively, also valid
+for the endpoint densities by scaling. This proves both remaining
+bounds. The same primitive estimate on \(q\) gives integrability.
+
+Periodize without increasing these bounds. If \(T=N/20\),
+replace \(P_T\) on the torus by \(N^{-2}T^{-1}k(z/T)\),
+adding \(Y(x)T^{-1}k(z/T)\) horizontally with
+\(\operatorname{div}_xY=p_T-N^{-2}\). Lemma~\ref{routing:divergence}
+at unit scale and dilation give \(\|DY\|_1=O(1)\).
+This changes the bounds by \(O(1)\) and \(O(1/T)\) respectively.
+
+Write \(p,t\) for the samples of the two endpoint densities
+after convolution with \(P*\rho\) of Theorem~\ref{routing:transfer}.
+Their first differences cost \(O(1/R)\) and \(O(1/T)\) by
+variation and the partition of unity. In the capped case horizontal
+differences of \(t\) vanish. Take \(K\) from the compact construction
+with \(BK=\delta_0-p\), and sample \(G\) by the same reverse
+interpolation to obtain \(J\) with \(BJ=p-t\). The two derivative
+bounds carry over to \(\Delta_jJ,\Delta_3\Delta_jJ\), using an
+additional segment in direction three for the mixed derivatives.
+Take the columns
+\[
+ u_{\cdot j}=\Delta_j(K+J)+te_j\quad(j=1,2),\qquad
+ u_{\cdot3}=\Delta_3K+pe_3.
+\]
+Boundaries are exact. The first square costs \(O(1/T)\) or zero
+in the capped case. The others cost \(O(1/R)\). This meets all
+tolerances for large enough \(C_0\), and the derivative bounds
+give the claimed upper bound.
+\end{proof}
+
+\begin{corollary}\label{precision:profiles}
+In Theorem~\ref{precision:cubic}, suppose \(\log S\) and
+\(\log(L/S)\) are each at least a fixed positive fraction of
+\(\log N\), and the additive excess is \(o(\log N)\).
+The filtered three-dimensional and projected planar interpolants
+in the lower bound recover minimizing profiles on their respective
+ranges in the sense of Proposition~\ref{routing:profiles}.
+For bounded excess it suffices that both lengths diverge.
+\end{corollary}
+\begin{proof}
+The two annuli have the stated logarithmic lengths up to \(O(1)\).
+The sum of their energies, with the planar term weighted by
+\(2/3\), is bounded by the original charge plus \(O(1)\) since
+the charged sets are disjoint. The individual excesses are
+bounded below by Lemma~\ref{routing:annulus}, so each has the
+required upper bound.
+\end{proof}

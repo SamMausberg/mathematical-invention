@@ -1,0 +1,76 @@
+\section{Affine tests for the graph of a square}\label{sec:square-tests}
+
+Write \(\mathrm{Sq}(z)\) for membership in the squares of
+the indicated ring, including zero.
+
+\begin{proposition}[Separate density]\label{square:density}
+Over \(\prod_p\mathbb Z_p\), the tests
+\(\mathrm{Sq}(y+2ix+i^2)\) for \(i\in S\subseteq\mathbb Z\)
+define \(y=x^2\) exactly when \(S\) meets every residue class
+modulo every prime power. Thus \(2\mathbb Z\cup3\mathbb Z\)
+suffices although it misses one modulo six.
+\end{proposition}
+\begin{proof}
+Put \(c=y-x^2\). By compactness the squares are closed in
+each factor. Density makes \(z^2+c_p\) a square for every \(z\).
+At zero this forces \(c_p\) to be a square. If nonzero write it
+as \(p^{2j}u\) with \(u\) a square unit. Taking \(z=p^js\)
+forces \(s^2+u\) square for every \(s\). At two take \(s=1\)
+and reduce modulo four. At an odd prime translation by \(u\)
+would preserve the nonempty proper set of squares modulo \(p\)
+and generate all translations.
+
+If \(S\) misses \(r\bmod p^h\), take \(x=-r\) and \(c\)
+supported at \(p\) with value \(p^{2h+1}\). At this prime
+\(1+c_p/(x+i)^2\) is one modulo \(p^3\), hence square.
+Indeed an odd-prime unit square lifts one digit at a time
+by varying the next root digit, since twice the root is a
+unit. At two, to change the digit of order \(j\ge3\) add
+\(2^{j-1}\) to the odd root. The successive roots converge.
+\end{proof}
+
+\begin{theorem}[Fixed affine questions]\label{square:cost}
+Let \(R=\mathbb Z/p^{2h}\) for an odd prime \(p\) and \(h\ge1\).
+A Boolean combination of tests of affine forms for equality
+to zero or membership in the squares defines \(y=x^2\) at
+minimum cost \(p^h\) tests. With an existential block of
+auxiliary variables the minimum lies between
+\(\lceil h/2\rceil\log_2 p\) and \(4\lceil\log_2 |R|\rceil+2\).
+In a positive conjunction the latter lower bound counts square
+tests alone.
+\end{theorem}
+\begin{proof}
+Use one translation per class modulo \(p^h\). Making
+\(x+i=0\bmod p^h\) forces \(c\) square. A nonzero square has
+valuation \(2j<2h\). Now make \(x+i=p^js\bmod p^{j+1}\)
+for each residue \(s\) and argue as above.
+
+Compare the graph with \(y=x^2+p^{2h-1}t\) for a unit \(t\).
+A distinguishing test \(ax+by+d\) needs \(b\) a unit and
+\(Q(x)=bx^2+ax+d=0\bmod p^{2h-1}\), since otherwise valuation
+and leading unit determine the same answer by lifting.
+Such roots occupy at most two classes modulo \(p^h\).
+For two in different classes subtraction gives
+\(b(x_1+x_2)+a=0\bmod p^h\), so the first fixes the other class.
+
+Every class must be covered. If its only test also covers
+a second class then \(j=v_p(Q'(x_1))<h\), since
+\(Q'(x_1)=b(x_1-x_2)\bmod p^h\). Varying \(x_1\) by
+\(p^{2h-1-j}s\) keeps the class and sets the top digit
+arbitrarily. Make it nonzero and choose \(t\) keeping it
+nonzero after the change in \(y\). Both valuations are now
+odd, a contradiction. Thus every class without a dedicated
+test is covered twice, proving the cost by counting incidences.
+
+For each \(x\) take an accepting tuple beginning with \(x,x^2\).
+Record one bit per test indicating divisibility of the argument
+by \(p^h\). For equal records at \(v,w\) the tuple
+\(v+p^h(w-v)\) also passes. Divisible arguments do not change,
+and the others keep valuation and leading unit. Required equations
+between affine forms persist even without bits. The graph forces
+\(p^h(1-p^h)(x'-x)^2=0\), where \(x,x'\) are the first entries.
+Thus records distinguish classes modulo \(p^{\lceil h/2\rceil}\).
+Conversely for each of \(\lceil\log_2|R|\rceil\) binary places
+allow either \(d_i=w_i=0\) or \(d_i=1,w_i=x\). Require
+\(x=\sum2^id_i\) and \(y=\sum2^iw_i\). This uses disjunction.
+\end{proof}

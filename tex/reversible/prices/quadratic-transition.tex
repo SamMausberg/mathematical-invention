@@ -1,0 +1,161 @@
+\section{Identical cuts with different transition prices}\label{sec:transition-price}
+
+Take \(x_i,y_i=(u_i,v_i)\) two-bit letters, \(F=\sum x_i\)
+and \(G=(P_u,P_v+Q(u))\) in binary arithmetic, where \(Q\)
+sums edge products in a simple graph. First visible sides
+are exactly graph modules, sets whose members have identical
+outside neighbors. Indeed the exterior then acts through
+the known low parity. Otherwise flip two distinguished
+inside low bits and compensate internal change by one
+high bit. The exterior distinguishes this equality.
+
+\begin{lemma}[One second path]\label{price:leaf}
+Let \(p+q=n+e,\ e\le s<\min(n-p,n-q)\).
+For every prescribed second path \(V\) there is a partition
+\(I,J,W\) and nonnegative integers \(\alpha,\beta\) with
+\[
+ V^c\subseteq I,\quad |I\cap V|=\beta,\quad
+ |W|+\alpha+\beta=e,\quad p=|I|+|W|+\alpha .
+\]
+For the adjacency matrix \(H\) on \(I\times J\) some
+nonzero real polynomial of degree at most \(\alpha\)
+on \(z=u_J\) is supported where, for some fixed \(\lambda\),
+\[
+ \min(|\lambda+Hz|,|\lambda+Hz+\mathbf1|)\le\beta .
+\]
+This conclusion holds on any submatrix with fresh polynomial
+and center.
+\end{lemma}
+\begin{proof}
+For the prescribed symbol \(b\), expand the identical tests
+\(4[h=b]\) as sums of characters of \(F+\widehat F\) and
+\(G+\widehat G\) using the supplied predictions. Extract
+a nonzero coefficient in \(x,v\) with frequencies
+\(\xi,M\) where \(\xi=0\) on \(V^c\) and \(M\supseteq V^c\).
+Indeed on the leaf arrange the first bit of \(G\) by free
+low bits. Success is then one full free high parity class.
+
+A contributing first character \(\gamma\) is nonzero and
+its prediction uses
+\(U_*=M\cup\{i:\xi_i\ne\gamma\}\) in the contributing term.
+Two choices would require \(n-|M|\le2(p-|M|)\), impossible
+since \(|M|\ge p-e\). A second character omitting the high
+bit requires at least \(n-e>q\) slots since outside \(M\)
+all but at most \(e\) frequencies are \(\gamma\).
+The others require \(V_*=M^c\cup\{i:\xi_i\ne0\}\).
+Take \(I=V_*^c,J=U_*^c,W=U_*\cap V_*\) and unused
+degrees \(\alpha=p-|U_*|,\beta=q-|V_*|\).
+
+Freeze \(W\) retaining a nonzero coefficient. Absorb
+one-sided signs from \(Q\) on the opposite sides of the
+identity. With \(w=u_I\) it reads
+\[
+ P(w,z)=(-1)^{w^THz}(R(w,z)+(-1)^{\sum w_i}S(w,z)),
+\]
+with left \(z\)-degree at most \(\alpha\) and \(R,S\)
+of \(w\)-degree at most \(\beta\). Take a nonzero
+\(w\)-coefficient. Further fixings preserving nonvanishing
+only introduce one-sided factors dealt with as before.
+\end{proof}
+
+\begin{lemma}[Three consequences]\label{price:images}
+The binary rank is at most \(8(s+1)\). A subvector of
+\(z\) whose distinct values give images separated by
+more than \(2\beta\) even modulo complement has size at
+most \(\alpha\). If every nonempty row sum has weight
+greater than \(2\alpha\), then \(|I|\le2\beta+1\).
+\end{lemma}
+\begin{proof}
+A nonzero polynomial has support fraction at least
+\(2^{-\alpha}\) by a maximum term. On \(h\) independent
+rows this is at most \(2^{1-h}\sum_{i\le\beta}\binom hi\).
+For \(h>8(s+1)\) weight by powers of \(1/7\) to bound
+the sum by \(2^{0.6h}\), impossible. Separation fixes
+the subvector on the support. In the last case deleting
+\(2\alpha\) columns preserves full rank, so the polynomial's
+mean square on every image fiber is its original mean
+square. All images occur and the maximum distance modulo
+complement is \(\lfloor|I|/2\rfloor\).
+\end{proof}
+
+\begin{theorem}[The transition]\label{price:transition}
+On equal halves \(A,B\) take independent fair graphs and
+add the cross term \(P_u(A)P_u(D)\) for nested \(D\subset B\)
+of sizes \(1\le d\le m/2\). With probability tending to
+one simultaneously the cuts are the endpoints, singletons
+and \(A\). The balanced questions are identical. Moreover
+\[
+ T(s)=
+ \begin{cases}
+ m+2s+1&2s<d,\quad s\le10^{-6}m,\\
+ n&2s\ge d .
+ \end{cases}
+\]
+In the first range every maximizer has \(p=2s+1,\ q=n-s-1\)
+and can be obtained from \(F\) in at most \(4p\) probes.
+\end{theorem}
+\begin{proof}
+Internal modules of size \(2\le l<m\) have expected count
+\(\binom ml2^{-(l-1)(m-l)}\), summably negligible by splitting
+at half. No vertex in \(A\) has constant internal adjacency
+and none in \(B\) has internal adjacency equal to any
+restricted \(D\), except with exponentially small probability.
+Intersect a module with each half. The intersections must
+be trivial modules. A mixed pair requires constant adjacency
+in \(A\), adjoining a vertex to \(A\) requires the excluded
+pattern, and an exterior \(A\) vertex distinguishes \(B\).
+Thus all questions use the internal \(Y_A\) and \(X_B\).
+
+For \(U\subseteq B\) store a Latin combination of its
+internal label with \(X_{U^c}\). Given the complement,
+the linear crossing term costs at most \(\lfloor |U|/2\rfloor\)
+by using the known parity to complement its support.
+Every question needs all \(A\) and \(U\) slots. Take
+\(|U|=2s+1\). Alternatively take \(B\), shifting its high
+bit by parity on half of \(D\). Read that part or the
+other according to \(P_u(A)\), giving the second range.
+This \(\lceil d/2\rceil\) is also the exact price of
+encoding the exceptional half in four values before the
+other internal label is known. If \(2r<d\), run its two
+readers for other labels \(00,10\) on the actual symbol.
+Flip unread lows in \(D\) and outside and compensate an
+unread high bit to preserve the first output. Unique success
+forces the same symbol while the other output changes.
+
+Write \(\epsilon=1/100\). In either half disjoint sets
+of size \(b=\lfloor\epsilon m\rfloor\) have crossing rank
+above \(b/4\) with high probability. Factorization counts
+at most \(2^{b^2/2}\) bad matrices per choice among at most
+\(3^m\). Also any nonempty sum of at most \(2\epsilon m\)
+rows off their positions has distance above \(m/8\) from
+zero, ones and in \(B\) each \(D\) and its complement.
+Off the rows the bits are independent. There are at most
+\(2^{0.2m}\) row choices and \(2^{0.6m}\) strings per bad
+ball by binomial weights \(1/49,1/7\), against dimension
+at least \(0.98m\).
+
+If either depth is within \(s\) of \(n\), the other gives
+finishing cost at most \(m+2s\). Otherwise apply
+Lemma~\ref{price:leaf} to each second path. In each half
+one of its \(I,J\) parts is small (below \(\epsilon m\))
+by rank. Write subscripts for intersections.
+If \(J_A\) is small, its settings have separated images
+on \(I_A\), losing at most \(s\) deleted rows. Thus
+\(|V\cap A|\le\alpha+|W|+\beta\le s\).
+If both inside parts are small, every nonempty row sum
+has weight above \(2\alpha\) on a contributing half.
+Cross terms only add ones or \(D\) there. Thus
+\(p\le2\beta+1+|W|+\alpha\le2s+1\).
+
+Finally if \(I_A,J_B\) are small retain \(I_B\) against
+all columns. Distinct settings on \(J_B\) remain separated
+even after adding either parity multiple of \(D\).
+A nonzero coefficient fixes them, so \(|J_B|\le\alpha\).
+Both parities on \(J_A\) still occur by mean squares as
+\(|J_A|>2\alpha\). The two images within the same ball
+give \(d-|J_B|-|W|\le2\beta\), impossible. Thus either
+one leaf bounds \(p\) globally or every second path finishes
+within \(m+s\). Equality requires \(p=2s+1\) and full
+excess by strict increase. All first predictions permute
+by \(2p<n\), giving the stated reverse computation.
+\end{proof}

@@ -1,0 +1,901 @@
+\section{Planar Fourier demands}\label{sec:design}
+
+\subsection*{Independent sampling}
+
+In dimension two first use unit torus coordinates \(x=z/N\).
+In \(\|\cdot\|_\partial\) restrict functions to the grid.
+Let \(L_1<\cdots<L_J\) be the powers of two in
+\([e^{\sqrt T},Ne^{-\sqrt T}/4]\), so \(J\asymp T\).
+Take a smooth nonincreasing cutoff \(\rho\) equal to one through
+radius one and zero from radius two. Put
+\[
+ b(u)=\frac{\rho(|u|/2)-\rho(|u|)}{2\pi|u|^2},\qquad
+ H_j(x)=\sum_{\xi\in\mathbb Z^2}\frac{b(\xi/L_j)}{L_j^2}
+                 \cos(2\pi\xi\cdot x),\qquad H=\sum_j H_j ,
+\]
+with \(b(0)=0\). Choose \(w(u)=1\) or \(w(u)=(1+|u|)^2\).
+In band \(j\) sample \(\xi\) with probabilities
+\(b(\xi/L_j)w(\xi/L_j)/(L_j^2 A_j)\), where \(A_j\) normalizes
+the sum. Average \(m\) independent copies of
+\[
+ \frac{A_j}{w(\xi/L_j)}\cos(2\pi\xi\cdot x)
+\]
+to get \(P_j\), and let \(P=\sum_jP_j\), using independent bands.
+
+\begin{theorem}\label{design:noise}
+One has \(H(0)=J\log2+o(1)\) and \(\|H\|_\partial=O(1)\).
+For \(\sqrt T\le m\le T^A\), \(A\) fixed, with probability at least
+\(1-\exp(-c\sqrt T)\),
+\[
+ \|P-H\|_\partial\ge c T^{3/4}/\sqrt m .
+\]
+For fixed positive accuracy the required number of draws for this
+estimator is of order \(T^{5/2}\) total draws in the stated range,
+provided \(A\) is sufficiently large.
+\end{theorem}
+\begin{proof}
+Radial integration gives \(\int b=\log2\). Riemann sums have
+error \(O(1/L_j)\) and \(A_j\asymp1\).
+Three summations by parts in a largest coordinate of a shortest
+lift of \(x\) give
+\(|\nabla H_j|\le C L_j(1+L_j|x|)^{-3}\).
+Thus grid differences of \(H\) are bounded by \(C/(1+|z|)\).
+Subtract the mean from the test row, sum by parts, and use
+the row estimate in Lemma~\ref{windows:limits}.
+
+We record a strip estimate. For a periodic Lipschitz function \(G\)
+and a graph \(y=f(x)\) on an interval \(I_*\) of length at most
+\(1/2\), with \(0<f<1\) and length bounded by a fixed constant,
+\[
+ \left|\int_{I_*}(G(x,f(x))-G(x,0))\,dx\right|
+ \le C\|G\|_\partial+C N^{-1}(\|G\|_\infty+\operatorname{Lip}G).
+\]
+It also holds for any translate of the strip, with the same right
+side. Round both heights in each column on a lift. The strip
+indicator has variation \(O(N)\) since successive heights have
+bounded total variation before rounding. Pair the vertical
+difference with \(G\) and divide by \(N\). The two endpoint
+errors and the Riemann sum error obey the displayed bound.
+
+Take \(I_*=[1/8,3/8]\), \(f_0=1/4\), \(a=1/100\), and \(Q\)
+the least power of two at least \(\sqrt J\). At step \(j\)
+partition \(I_*\) into intervals \(I\) of length \(Q/L_j\).
+On each add \(\epsilon_I a\tau_I/L_j\) to the graph,
+where \(\epsilon_I=\pm1\) and \(\tau_I\) is linear on each half
+with endpoint values zero and midpoint value one.
+Each old graph is affine on \(I\). The derivatives of the
+increments are orthogonal across steps by zero integral on \(I\).
+Thus the squared slope integral is at most
+\(4a^2 J|I_*|/Q^2\). The graphs stay in \((1/8,3/8)\), have
+bounded length, and at every step at least half the interval
+length has previous slope of modulus at most one.
+
+Let \(I_k(x)\) be the interval at step \(k\) containing \(x\).
+When later signs at this point are conditionally fair given the
+past, the multiplier for the mean of a wave after later steps is
+\[
+ D_j(\xi,x)=\prod_{k>j}
+ \cos(2\pi \xi_2 a\tau_{I_k(x)}(x)/L_k).
+\]
+It lies between \(1/2\) and one by \(|\xi_2|\le4L_j\) and the
+geometric bound on the sum of squared arguments.
+Given the previous graph \(f\), the difference of the two
+normalized integrals of one sampled wave over \(I\), with this
+multiplier, is
+\[
+ X_I(\xi)=\frac{-2A_j}{w(\xi/L_j)|I|}
+ \int_I D_j(\xi,x)\sin(2\pi(\xi_1x+\xi_2 f(x)))
+                  \sin(2\pi \xi_2 a\tau_I(x)/L_j)\,dx .
+\]
+Write \(Y,Y'\) for the averages of \(X_I\) on the actual draws
+and on an independent copy of the band. Choose the sign of
+\(Y-Y'\), breaking ties fairly. Exchangeability gives the required
+conditional fairness at each point, so successive conditioning
+justifies \(D_j\). The conditional expected integral of
+\(P_j-H_j\) on the final graph, divided by \(|I|\), is
+\[
+ \tfrac12\mathbb E[\epsilon_I(Y-\mathbb E Y)]
+ =\tfrac14\mathbb E|Y-Y'|.
+\]
+Indeed the half sum of the two choices has mean zero by centering.
+
+If the old slope \(s\) has \(|s|\le1\), then
+\(\operatorname{Var} X_I\ge c/Q\). To see this restrict to
+\[
+ |\xi_2\sqrt{1+s^2}/L_j-2|\le c_0,\qquad
+ |\xi_1+s\xi_2|\le c_0 L_j/Q .
+\]
+For small fixed \(c_0>0\) this gives at least \(cL_j^2/Q\)
+disjoint triples of consecutive first coordinates at fixed
+second coordinate. Each frequency has probability at least
+\(c/L_j^2\), since \(b>0\) near radius two.
+The first sine can be replaced by its midpoint value with error
+\(O(c_0)\). The remaining integral divided by \(|I|\) is
+bounded below by a positive constant and is common to the triple.
+The prefactor apart from \(|I|^{-1}\) varies by \(O(1/L_j)\).
+The three midpoint phases are spaced by \(2\pi x_0\), with
+\(x_0\) the midpoint in \([1/8,3/8]\). Their sines have uniformly
+positive range by compactness, since three distinct points of the
+circle cannot have the same sine. Take \(c_0\) small and sum squared
+deviations from any constant over the triples.
+
+For \(V=Y-Y'\), boundedness and independence give
+\[
+ \mathbb E V^2\ge c/(mQ),\qquad
+ \mathbb E V^4\le 3(\mathbb E V^2)^2+C\operatorname{Var}(X_I)/m^3
+ \le C'(\mathbb E V^2)^2
+\]
+since \(m\gtrsim Q\). Thus \(\mathbb E|V|\ge c/\sqrt{mQ}\).
+The other intervals give nonnegative gain. Summing over bands,
+the expected maximum of the top minus bottom integral of \(P-H\)
+is at least \(cJ/\sqrt{mQ}\), as the fixed bottom has mean zero.
+This maximum over signs depends only on the original draws.
+Changing one draw costs at most \(C/m\). Bounded differences
+therefore preserve half the gain except on a set of probability
+\(\exp(-cJ/Q)\). The strip estimate costs \(O((J+L_J)/N)\)
+in rounding, negligible for polynomial \(m\).
+For sufficiency apply Theorem~\ref{gradients:curves} with
+\(R_j=N/L_j\) and \(m\) a sufficiently large constant times
+\(T^{3/2}\). The coefficient bounds hold on \(1\le|\xi|/L_j\le4\)
+since the weights are bounded above and below there.
+\end{proof}
+
+\begin{theorem}\label{design:independent}
+Let \(S\) be the real Fourier span of the draws, \(1\le m\le T^A\).
+For each fixed \(0<\eta<1/4\), with probability tending to one,
+\[
+ p(S;I)\le C\eta T+C_{\eta,A}
+ \left(\sqrt m\, T^{1/4}(\log T)^{3/4}+\sqrt T\log T\right).
+\]
+Thus \(m=o((T/\log T)^{3/2})\) gives \(p(S;I)=o(T)\) in probability.
+
+The bound holds also for independent draws in dyadic bands
+\(L\le|\xi|\le4L\), \(1\le L\le N e^{-\sqrt T}\), with
+\(O(m)\) draws per band. Assume each atom has probability
+\(O(T^A/L^2)\) and the expected count in each arc of directions
+of length \(u\) in a band is \(O(m(u+1/L))\).
+The constants may depend on these bounds.
+More precisely let \(F=\lfloor cT/\log T\rfloor\) for fixed
+\(c>0\) and let \(Q\) be the least power of two at least \(\sqrt F\).
+For a deterministic list in the indicated bands with polynomially
+many modes, discard bands lying below or at \(N^\eta\).
+If the remaining list has no nonzero integer relation of coefficient
+absolute sum at most \(2F+2\), and each arc of length \(10/Q\)
+has at most \(B\) modes per remaining band, then
+\[
+ p(S;I)\le C(1+\eta T)+C(T/F)Q\sqrt B
+\]
+on the original list, for large \(N\).
+\end{theorem}
+\begin{proof}
+The original draws satisfy both conditions by counting unit
+squares meeting a sector. By the Fourier polar formula
+in Proposition~\ref{prices:pressure} take a real mean-zero test \(P\)
+on the selected modes and their negatives with
+\(P(0)=p(S;I)\), \(\|P\|_\partial\le1\).
+Subtract its smooth low-frequency cutoff, one through \(N^\eta\)
+and zero above \(2N^\eta\), leaving \(P_h\). Then
+\[
+ \|P_h\|_\partial\le C,\qquad
+ |P(0)-P_h(0)|\le C(1+\eta T).
+\]
+Indeed the low-pass kernel has bounded absolute sum by summation
+by parts. On a dyadic annulus at scale \(L\) a smooth multiplier
+\(a(\xi/L)\) has kernel \(Bu\) with
+\[
+ \widehat u_i(\xi)=
+ \frac{a(\xi/L)\overline{b_i(\xi)}}{\sum_j|b_j(\xi)|^2},
+ \qquad b_j(\xi)=1-\exp(-2\pi\mathrm i\xi_j/N),
+\]
+set to zero at the origin. The rescaled difference multipliers
+have uniformly bounded derivatives. Three summations by parts
+give \(|\Delta_j u_i(z)|\le C(L/N)^2(1+L|z|/N)^{-3}\).
+Each annulus therefore costs \(O(1)\) against \(P\).
+Sum the smooth dyadic partition over \(O(1+\eta T)\) annuli.
+
+Retain bands reaching above \(N^\eta\). Put
+\(F=\lfloor c_{\eta,A}T/\log T\rfloor\) and let \(Q\) be the
+least power of two at least \(\sqrt F\).
+With probability tending to one there is no nonzero integer
+relation among the retained draws in \(\mathbb Z^2\) of coefficient
+absolute sum at most \(2F+2\). Indeed there are at most
+\((C T^{A+1})^{2F+2}\) patterns. Conditioning on all draws but one
+of nonzero coefficient leaves at most one possible value, of
+probability \(O(T^A N^{-2\eta})\). Take \(c_{\eta,A}\) small.
+Also every arc of length \(C_0/Q\) in each retained band contains
+\(O(m/Q+\log T)\) draws, for any required fixed \(C_0\).
+Use a mesh of \(O(Q)\) arcs, the expectation bound and the
+exponential tail bound for sums of independent indicators.
+We now use only the absence of these relations and the arc bound
+with \(B\) in place of \(O(m/Q+\log T)\), taking \(C_0=10\).
+The frequencies are distinct up to sign before adjoining negatives.
+
+Write \(P_h=\sum_\nu c_\nu\cos(2\pi\xi_\nu\cdot x+\phi_\nu)\)
+with \(c_\nu\ge0\), and \(M=\sum c_\nu>0\), the zero case being
+immediate. After interchanging axes at least half the mass has
+\(|\xi_1|\le|\xi_2|\). Choose at most \(F\) bands carrying the
+most mass of this type. They carry at least \(c FM/T\).
+Repeat the graph construction of Theorem~\ref{design:noise}
+at the chosen radii in increasing order, on \([0,1/8]\) with
+\(f_0(x)=1/2+s_0x\), \(s_0\) uniform on \([-2,2]\).
+The lengths remain bounded and the graphs lie strictly between
+zero and one.
+
+First replace the phases by independent uniform angles.
+On an interval \(I\) let \(X_I\) be the difference of the two
+normalized integrals for the current band, including the cosine
+product for subsequent chosen bands. Conditional on earlier stages
+and \(s_0\), this is a sum of first harmonics in the new phases.
+Let \(\sigma_I^2=\mathbb E X_I^2\), \(Z_I=X_I/\sigma_I\), using
+zero for a zero denominator. For a small fixed \(b>0\) choose
+sign \(\epsilon\) with probability
+\[
+ \tfrac12(1+\epsilon\sin(b Z_I))
+\]
+using fresh randomness. Conditional fairness follows by symmetry,
+so the expected normalized gain on the final graph is
+\(\frac12\mathbb E X_I\sin(bZ_I)\ge c b\sigma_I\).
+Indeed \(\mathbb E\exp(t Z_I)\le \exp(Ct^2)\) by independence and
+the sum of squared amplitudes. Use the bounded fourth moment and
+\(|\sin u-u|\le |u|^3/6\). The omitted bands and the bottom graph
+have zero expected contribution.
+
+For previous slope \(s\) consider the modes with
+\[
+ |\xi_1|\le|\xi_2|,\qquad |\xi_1+s\xi_2|\le c_0 L_j/Q .
+\]
+The complex integral for each such mode in \(X_I\) has modulus
+at least \(c c_\nu\), since its linear phase varies by at most
+\(2\pi c_0\), the displacement sine has constant sign and
+absolute average bounded below, and \(D_j\ge1/2\).
+Orthogonality and the arc bound therefore give
+\[
+ \sigma_I\ge
+ c\left(\sum_{\rm indicated}c_\nu^2\right)^{1/2}
+ \ge c\frac{\sum_{\rm indicated}c_\nu}{\sqrt B} .
+\]
+At a fixed point the previous slope increments are independent
+fair signs times \(2a/Q\), independent of \(s_0\).
+Their sum has modulus at most \(1/2\) with probability at least
+\(1/2\) by the variance bound. Each mode of the first type
+therefore satisfies the second inequality with probability at
+least \(c/Q\). The expected top minus bottom integral is at least
+\[
+ c b FM/(T Q\sqrt B).
+\]
+
+It suffices to translate the strip uniformly on the continuous
+torus in place of randomizing the phases independently.
+Fix a point of the base outside subdivision endpoints, \(s_0\),
+and a sign path through its nested intervals.
+The old graph on each such interval uses only earlier signs
+of this path. Conditional on phases the path probability is
+therefore the product of the displayed probabilities.
+Expand the sine terms. The product is a linear combination, with
+absolute coefficient sum at most one, of
+\[
+ \exp(\mathrm i b Z),\qquad Z=\sum_I t_I Z_I,\qquad
+ t_I\in\{-1,0,1\}.
+\]
+With the path fixed, the \(Z_I\) in the independent experiment
+use disjoint phase sets, so \(\mathbb E\exp(t Z)\le\exp(CFt^2)\).
+In particular \(\mathbb E Z^{2F}\le (CF)^{2F}\) by adding the
+bounds at \(t=\pm1\) and retaining the term of degree \(2F\).
+All trigonometric polynomials of total phase degree at most
+\(2F+2\) have the same expectation under both laws by absence
+of short relations. This applies to \(Z^{2F}\), and to the
+Taylor polynomial of the exponential through order \(2F-1\)
+times the fixed-path integrand, a first harmonic sum bounded by
+\(2M\). For real \(Z\) the remainder has expectation at most
+\[
+ b^{2F}\mathbb E Z^{2F}/(2F)!\le (C'b)^{2F}
+\]
+in either experiment. Choose \(b\) sufficiently small.
+Summing the errors over at most \(2^F\) paths and integrating
+costs \(O(M e^{-cF})\), negligible compared with the gain.
+
+Some translated strip attains at least half this gain. Its
+grid error is \(O(M e^{-\sqrt T})\) by the frequency cutoff.
+The strip estimate now gives
+\(M\le C(T/F)Q\sqrt B\).
+This proves the deterministic inequality by \(|P_h(0)|\le M\).
+For the random estimate take \(B=C(m/Q+\log T)\) and substitute
+the chosen \(F,Q\). For convergence in probability let
+\(\eta\) be arbitrarily small.
+\end{proof}
+
+\subsection*{Nested periods}
+
+Return to the torus of side \(N\). For an integer \(T\le q\le T^2\)
+take all the radii
+\[
+ R_j=N/(q2^j),\qquad e^{\sqrt T}\le R_j\le Ne^{-\sqrt T}.
+\]
+For a real Schwartz function \(h\) on \(\mathbb R^2\) put
+\[
+ [h]_N(z)=\sum_j\sum_{u\in qR_j\mathbb Z^2} h((z-u)/R_j).
+\]
+The periods \(qR_j\) divide \(N\) as real lengths. There are
+\(T/\log 2+O(\sqrt T)\) radii.
+
+\begin{lemma}\label{design:centres}
+Let \(\Gamma\) be a simple closed polygon of length \(D\) on the
+torus, \(A\ge2\) fixed. Up to error \(O_h(D(A^{-1}+T/q))\),
+the integral of \([h]_N\,dz_i\) around \(\Gamma\) equals that of
+\[
+ \sum_{j\in I}h((z-u)/R_j)\,dz_i
+\]
+on a lift, with a single centre \(u\) and a subset of
+\(D/A\le R_j\le AD\). The choices depend only on the polygon
+and the scales, for both coordinates and all \(h\).
+The subset is empty for noncontractible polygons.
+\end{lemma}
+\begin{proof}
+For a closed lift, one bump of radius \(R\) contributes at most
+\(C_h R(1+\operatorname{dist}(u,\Gamma)/R)^{-6}\), using distance
+to that lift. Apply Green's formula on the side excluding the
+centre and integrate the derivative tail. For a noncontractible
+polygon the periodically continued lift is a proper simple line
+separating the plane, by adjoining the point at infinity.
+Group centres by translation along the period vector of this line.
+The integral for one orbit over a period equals that of one bump
+along the full line. Green's formula with compact cutoffs gives
+the same estimate using distance to the full line.
+
+Cover one lifted period by \(O(1+D/(qR))\) balls of radius \(qR\).
+At most \(C(1+D/(qR))(1+t/q)^2\) centres or orbits are within
+\(tR\) of the curve. Summing the decay costs \(O_h(R+D/q)\)
+per radius. Summing for \(R<D/A\) gives the allowed error.
+This includes all radii in the noncontractible case since \(D\ge N\).
+
+For \(R>AD\) subtract the initial value of the periodized function
+on the closed lift. Its gradient is \(O_h(1/R)\), so the sum costs
+\(O_h(D/A)\). At intermediate radii discard centres farther than
+\(AR\) from the lift. The same count and decay give total
+\(O_h(D/A)\). All remaining centres lie within \(A^2D\) of the
+lift on nested lattices of spacing at least \(qD/A\).
+Thus at most one distinct centre remains for large \(N\).
+\end{proof}
+
+\begin{lemma}\label{design:rows}
+Suppose \(\widehat h\) is smooth and supported in a compact annulus
+in \(\mathbb R^2\), with Fourier synthesis using
+\(e^{2\pi\mathrm i \omega\cdot x}\).
+For fixed \(\delta>0\) there is a real trigonometric polynomial
+\(P\) using \(O_{h,\delta}(Tq(1+\log T)^3)\) real dimensions with
+\[
+ |P(0)-[h]_N(0)|=o(T),\qquad
+ \left|\int_\Gamma (P-[h]_N)\,dz_i\right|\le\delta D
+\]
+on every closed polygonal path of length \(D\), including winding.
+Its frequencies have lengths between \(c_h e^{\sqrt T}\) and
+\(C_h Ne^{-\sqrt T}\), its coefficient absolute sum is at most
+\(C T\|\widehat h\|_1\) for an absolute \(C\), and
+\(\|\nabla P\|_\infty=o(1)\).
+\end{lemma}
+\begin{proof}
+Use a nonnegative even smooth partition on the spectral support
+into two pieces, supported respectively away from \(\omega_2=0\)
+and \(\omega_1=0\). For the first piece \(a\), in coordinates
+\((X,Y)=z/R_j\), the sum at one radius is
+\[
+ q^{-2}\sum_{k,l\in\mathbb Z}a(k/q,l/q)
+              e^{2\pi\mathrm i(kX+lY)/q},
+\]
+by unfolding the period square. Select \(l\) uniformly among
+\(b_q=O_h(q)\) integers with \(c\le |l/q|\le C\) covering the
+support. Keep the entire row multiplied by \(b_q\), take the
+real part, and average \(m\) independent draws.
+Reuse the draws at all radii. Interchange the coordinates for
+the other piece. Each draw uses \(O_h(q)\) frequencies per scale
+of the form \((k,l)N/(qR_j)\), in the stated range.
+The expected coefficient absolute sum per radius is bounded by
+\(q^{-2}\sum_{k,l}|\widehat h(k/q,l/q)|\), tending to
+\(\|\widehat h\|_1\). Hence the claimed mass bound holds with
+probability at least \(3/4\) for large \(N\) by Markov's inequality.
+
+Write \(E\) for the sampling error of the first piece on the
+period-\(q\) square and \(G\) for the error using the same rows
+with \(a\) replaced by \(a/(2\pi\mathrm i\omega_2)\). Thus
+\(\partial_YG=E\). Let \(w_q(X)=(1+\operatorname{dist}(X,q\mathbb Z))^{-2}\).
+For \(0<\eta<1\), with probability tending to one,
+\[
+ |E|+|\partial_XG|\le\eta w_q(X)
+\]
+everywhere if \(m=\lceil C_h\eta^{-2}(1+\log(q/\eta))\rceil\).
+Indeed each sampled row in these two expressions and its first
+derivatives are bounded by \(C_h w_q(X)\). Besides the trivial
+bound use two summations by parts in \(k\), with \(O(q)\) terms,
+second differences \(O_h(q^{-2})\) before the factor \(b_q/q^2\),
+and \(|1-e^{2\pi\mathrm i X/q}|\ge4|X|/q\) on \(|X|\le q/2\).
+Dividing by \(w_q\) leaves uniformly bounded Lipschitz functions,
+since \(|w_q'|\le2w_q\) almost everywhere.
+Apply Hoeffding's inequality on a mesh of spacing \(c_h\eta\).
+The other piece has the same estimate with the axes exchanged.
+After rescaling, first derivatives sum to \(O_h(e^{-\sqrt T})\).
+For closed paths,
+\[
+ \int_\Gamma E(z/R_j)\,dz_2
+       =-\int_\Gamma(\partial_XG)(z/R_j)\,dz_1
+\]
+by periodicity of \(R_jG(z/R_j)\).
+Thus both errors from this piece can be bounded using \(|dz_1|\).
+
+Lift a nonconstant path and interpolate it by chords on \(2^k\)
+equal arclength intervals of length \(\ell_k=D2^{-k}\), giving
+\(\Gamma_k\). Start at the first \(k_0\) with \(\ell_{k_0}\le N\).
+Use the first \(k_j\ge k_0\) with \(\ell_{k_j}\le R_j/T^2\)
+at radius \(R_j\). Replacing the path by \(\Gamma_{k_j}\)
+costs \(O_h(D/T^2)\) per radius, by subtracting the initial
+value on each interval and using the \(O_h(1/R_j)\) Lipschitz
+bound. There are \(O(T)\) levels from \(k_0\) through \(\max k_j\).
+
+Projected onto coordinate one, the unsigned crossing count as
+a function of position increases under subdivision. Inserting
+a point outside a projected interval adds two copies of the
+interval to the nearer endpoint. Otherwise the count is unchanged
+almost everywhere. Count the initial intervals and all additions
+with multiplicity. For intervals of positive length \(u\) first
+counted at level \(i\),
+\[
+ u\le 2\ell_i,\qquad \sum u\le D,\qquad \sum\ell_i\le C TD .
+\]
+The second bound uses the final projected variation and the third
+counts at most \(2^i\) intervals per level.
+Such an interval \(I\) contributes only if \(k_j\ge i\), hence
+\(R_j\le 2T^2\ell_i\). This also holds at \(k_0\), since either
+\(\ell_{k_0}>N/2\) or the initial chord is constant.
+Integrating over complete and partial periods gives
+\[
+ \int_I w_q(t/R_j)\,dt\le C(u/q+\min(u,R_j)).
+\]
+Sum geometrically below \(u\) and count the larger radii.
+The result is at most \(Cu(1+T/q+\log(2T^2\ell_i/u))\).
+Writing \(U=\sum u\), Jensen's inequality bounds the sum of the
+logarithmic terms by \(U\log(C T^3D/U)=O(D(1+\log T))\),
+with zero contribution for \(U=0\).
+Consequently the sum of both errors is
+\(O_h(D(\eta(1+\log T)+1/T))\).
+Choose \(\eta=c_h\min(1,\delta)/(1+\log T)\) sufficiently small.
+Then \(m=O_{h,\delta}((1+\log T)^3)\), and the error at zero
+is \(O_h(\eta T)=o(T)\).
+\end{proof}
+
+Call a row \(u=(u_1,u_2)\) closed if \(\Delta_2u_1=\Delta_1u_2\).
+Place \(u_i(z)\) as normal component on the unit face centred at
+\(z-e_i/2\) between the cells of \(z-e_i\) and \(z\).
+After rotating the normals by a right angle the resulting edge
+flow on the cell boundaries has zero imbalance at each corner.
+It decomposes into positive multiples of directed simple cycles,
+by removing the least weight along a cycle until no edges remain.
+Total weighted length equals \(\sum_{i,z}|u_i(z)|\).
+Thus a bound \(bD\) on the integrals of \(H\,dz_i\) over simple
+coordinate polygons gives
+\[
+ \left|\sum_z H(z)u_i(z)\right|
+ \le (b+C\|\nabla H\|_\infty)\sum_{j,z}|u_j(z)|.
+\]
+The gradient term accounts for replacing face integrals by values
+at \(z\). More generally a vector test pairs by its normal flux
+on these cycles.
+
+\begin{lemma}\label{design:transfer}
+For a finite list of real smooth compactly supported \(h\) and
+\(\delta>0\), take \(C_\delta T\le q\le T^2\), with \(C_\delta\)
+large enough for the list. On a common set of
+\(O_\delta(Tq(1+\log T)^3)\) real Fourier dimensions, each
+\([h]_N\) admits a polynomial \(P\) with
+\[
+ |P(0)-[h]_N(0)|\le\delta T,\qquad
+ \left|\sum_z (P-[h]_N)(z)u_i(z)\right|
+ \le\delta\sum_{j,z}|u_j(z)|
+\]
+for all closed rows \(u\). In particular
+\(\|P-[h]_N\|_\partial\le\delta\).
+The bounds on frequencies, coefficient mass and gradient in
+Lemma~\ref{design:rows} hold with frequency constants depending
+also on \(\delta\). The error on closed coordinate polygons is
+at most \(\delta\) times length for either differential.
+\end{lemma}
+\begin{proof}
+Truncate \(\widehat h\) smoothly at a large radius and remove a
+small ball at zero, using multipliers between zero and one.
+For the resulting \(\widetilde h\), the difference \(g=h-\widetilde h\)
+satisfies
+\[
+ |g(0)|\le\eta,\qquad |\nabla g(x)|\le\eta(1+|x|)^{-2}
+\]
+for any fixed \(\eta>0\). The outer truncation has arbitrarily
+small Schwartz error. The inner removal at radius \(\sigma\)
+costs \(O_h(\sigma^2)\) in value and
+\(O_h(\sigma^3(1+\sigma|x|)^{-3})\) in gradient by rescaling.
+On any subset of the dyadic radii at a single centre \(u\) the
+gradient errors sum to \(O(\eta/|x-u|)\). Its integral over the
+interior of a simple planar polygon is \(O(\eta D)\) by splitting
+at radius \(D\) and using area \(O(D^2)\).
+Apply Green's formula and Lemma~\ref{design:centres} to \(g\),
+choosing first \(\eta\) small, then \(A\) large, then \(q/T\)
+large. At zero the error is \(O(\eta T)+o(1)\) by rapid decay
+of noncentral copies. Apply Lemma~\ref{design:rows} to each
+\(\widetilde h\) with a smaller tolerance and take the union.
+Since \(\|\nabla[h]_N\|_\infty=O_h(e^{-\sqrt T})\), the closed
+row estimate follows by the face construction.
+\end{proof}
+
+\begin{theorem}\label{design:pressure}
+For any \(\epsilon>0\) and large \(N\) there is a planar Fourier
+space of dimension \(O_\epsilon(T^2(1+\log T)^3)\) with
+\(p(S;I)\ge(\lambda-\epsilon)T\), where
+\(\lambda=\gamma_2\) as in Theorem~\ref{planar:profile}.
+\end{theorem}
+\begin{proof}
+Set \(c=2\lambda\), \(b=\log c\), so \(cb=2\).
+Denote clipping to \([-1,1]\) by brackets. For \(i\ne j\) put
+\[
+ \begin{split}
+ p(x)&=\log\max(|x_1|,|x_2|,\sqrt{c|x_1x_2|}),\\
+ S_{ii}&=-[\log|x_i/x_j|/b],\qquad S_{ij}=-[c x_j/x_i].
+ \end{split}
+\]
+Then \(-\operatorname{div}_{\rm row}S=c\nabla p\) off the origin.
+Indeed the \(i\)-th component is \(c/x_i,c/(2x_i),0\)
+as \(|x_i/x_j|\) descends through \(c,1/c\).
+The jump of \(S_{ij}\) across \(x_i=0\) is tangential in row \(i\),
+so gives no singular divergence. Average by small rotations,
+conjugating \(S\), to smooth the angular data while retaining
+the equation. Each matrix entry is now bounded by \(1+\delta\),
+\(p-\log|x|\) is homogeneous of degree zero and
+\(|\nabla p|\le C/|x|\) uniformly in the smoothing.
+
+Fix a smooth nonincreasing \(\psi\) equal to one near zero and
+zero from radius one. Convolve \(\mathbf1_{[0,\log2]}\) with a
+smooth compactly supported probability density of derivative
+absolute integral at most \(\delta\), obtaining \(v\). Put
+\[
+ h(x)=\int v(s)\psi(\exp(p(x)-s))\,ds .
+\]
+This smooth compactly supported function is \(\log2\) near zero.
+For any subset of radii at the origin,
+\[
+ \sum_{j\in I}\nabla_x h(x/R_j)
+ =-\chi(p(x))\nabla p(x)
+ =c^{-1}\operatorname{div}_{\rm row}(\chi(p(x))S(x))
+     +O(\delta/|x|),
+\]
+where \(0\le\chi\le1\) and \(|\chi'|\le\delta\).
+Indeed the translated intervals have disjoint interiors, and
+their sum is convolved with the chosen density and the probability
+density \(-e^s\psi'(e^s)\). The weight vanishes near zero.
+By Green's formula the integral of the sum of bumps on either
+coordinate differential around a simple planar coordinate polygon
+is bounded by \((1/c+C\delta)D\), since normals are signed
+coordinate vectors.
+
+Apply Lemmas~\ref{design:centres} and \ref{design:transfer} with
+\(A\) sufficiently large and \(q=\lceil C_\delta T\rceil\).
+Only central copies affect the value at zero. Thus
+\(P(0)\ge (1-C\delta)T-O(\sqrt T)\) and
+\(\|P\|_\partial\le1/c+C\delta+o(1)\).
+By Proposition~\ref{prices:pressure} the price on its Fourier span
+is at least \(P(0)/(2\|P\|_\partial)\). Let \(\delta\) be
+sufficiently small.
+\end{proof}
+
+\subsection*{Coupled matrix costs}
+
+Use Frobenius length and the associated duality pairing on matrices.
+
+\begin{lemma}\label{design:localization}
+Let \(W\) be a norm on real \(2\)-square matrices, smooth off zero.
+For \(0<r<R/2\) and any matrix \(M\) there is a smooth vector
+field \(\phi\) supported in \(|x|<R\) with \(D\phi=M\) for
+\(|x|\le r\). For \(x\ne0\), \(b=\min(1,r/|x|)\) and every
+matrix \(E\),
+\[
+ \begin{split}
+ W(M+E-D\phi)&\le W(M+E)+C_W(|M|r/R+b|E|),\\
+ |D\phi|+|x||D^2\phi|&\le C_W b|M|.
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+Assume \(W(M)=1\) by homogeneity, the zero case being immediate.
+Let \(J=DW(M)\), so \(J:M=1\). For a largest singular value
+\(\sigma\) of \(J\) take unit vectors \(u,v\) with
+\(Jv=\sigma u,\ J^t u=\sigma v\). Then \(\sigma\ge c_W>0\)
+and \(A=u\otimes v/\sigma\) satisfies
+\(J^t A=v\otimes v,\ J:A=1,\ |A|\le C_W\).
+
+Write \(s=\log(|x|/r)\), \(\theta=x/|x|\).
+First construct \(\phi_0(x)=\chi(s)D(s)x\), with
+\(\chi'=-a\chi\), starting at \(\chi=1,\ D=M,\ a=0\)
+for \(s\le0\). Its derivative is
+\[
+ U=\chi\big(D+((D'-aD)\theta)\otimes\theta\big).
+\]
+We maintain \(W(M-U)\le1\). Increase \(a\) smoothly to a small
+fixed \(a_*>0\), keeping \(D=M\). The bound follows from
+\(1-\chi+C_W a_*\chi\le1\).
+Hold these values until \(\chi\) is sufficiently small.
+Then interpolate \(D\) smoothly from \(M\) to \(A\) on the segment
+between them over a long fixed interval, keeping \(a=a_*\).
+Since \(J:D=1\), small \(a_*,|D'|\) give \(J:U\ge\chi/2\).
+Use \(W(M-U)\le1-J:U+C_W|U|^2\), uniformly for small \(U\).
+
+Now keep \(D=A\), so \(J:U\ge(1-a)\chi\) for \(0\le a\le1\).
+For a large fixed \(K\) the Taylor bound suffices whenever
+\(a\le1-K\chi\). Start this step with \(1-K\chi>a_*\).
+In the equation for \(\chi\) interpolate smoothly over one unit
+of time from \(a_*\) to \(1-K\chi\), by a convex combination.
+Thereafter \((1/\chi)'=1/\chi-K\), hence
+\(\chi=O_W(e^{-s})\). All transition lengths are bounded in terms
+of \(W\), the first two derivatives of \(\chi\) are \(O_W(\chi)\)
+and those of \(D\) are bounded. Thus
+\(|U|+|x||\nabla U|\le C_W b\) and \(|\phi_0|\le C_W r\).
+
+If \(|E|\) is bounded below use \(W(U)\le C_W b\).
+If \(b\) is bounded below use \(W(M-U)\le W(M)\) and the triangle
+inequality twice. When both are small the mixed difference of
+\(W\) at \(M\) with increments \(E,-U\) is \(O_W(|E||U|)\)
+by the bounded Hessian. These give the first estimate before
+cutoff. Multiply by a smooth cutoff equal to one through \(R/2\)
+and supported inside \(R\). The change in the derivative is
+\(O_W(r/R)\), and the second estimate persists by the product rule.
+\end{proof}
+
+\begin{proposition}\label{design:coupling}
+At each centre \(u\) of each scale \(R_j\) place a smooth matrix
+field \(P_{u,j}\) supported on \(cR_j<|x-u|<C R_j\), with
+\(|P_{u,j}|+R_j|\nabla P_{u,j}|\le C\), for fixed \(0<c<C\).
+For a matrix norm \(\nu\) suppose
+\(\sup_{u,x}\nu^*(\sum_jP_{u,j}(x))\le1\).
+Write \(P=\sum_{u,j}P_{u,j}\) on the torus.
+For \(0<\epsilon<1\) one can add a rotated periodic row gradient
+to \(P\) so that the resulting field has dual norm at most
+\(1+\epsilon+C_{\nu,c,C,\epsilon} T/q\) everywhere.
+Consequently, if \(W\) is a lattice matrix with closed rows,
+\[
+ \left|\sum_z P(z):W(z)\right|
+ \le (1+\epsilon+C_{\nu,c,C,\epsilon}T/q+o(1))
+       \sum_z\nu(W(z)).
+\]
+\end{proposition}
+\begin{proof}
+For a right-angle rotation \(O\) replace each field by
+\(P_{u,j}O^t\), with norm \(W_0(M)=\nu^*(MO)\).
+Choose a smooth norm off zero between \(W_0\) and
+\((1+\epsilon)W_0\). Indeed finitely many absolute dual
+functionals approximate the norm from below by their maximum
+on the unit sphere. Use a sufficiently high even power norm of
+these functionals and rescale.
+
+Group the rotated fields by centre, with \(r_u\) the largest
+radius there. Each group has gradient \(O(1/|x-u|)\) by dyadic
+overlap. Distinct centres satisfy
+\(\operatorname{dist}(u,v)\ge q\min(r_u,r_v)\).
+Starting with zero, insert the groups in decreasing order of
+\(r_u\). For current field \(F\), first subtract the gradient in
+Lemma~\ref{design:localization} for the smooth norm at \(u\)
+with \(M=F(u),\ r=C r_u,\ R=q r_u/10\). Then add the group.
+Changes within a level have disjoint supports.
+
+Let \(B\) be the largest of \(1+\epsilon\) and all previous
+supremum norms in the smooth norm. On the ball of radius \(R\)
+about \(u\),
+\[
+ |\nabla F|\le C' B/(q r_u).
+\]
+Indeed a previous insertion at \(v\) contributes at most
+\(C' B/|x-v|\), with \(|x-v|\ge 9q r_u/10\).
+Those contributing at distances in \([D,2D)\) have
+\(r_v\ge10D/q\), hence mutual distances at least \(10D\).
+Sum over dyadic \(D\).
+On the inner ball the remainder from \(F\) is now \(F(x)-F(u)\)
+of size \(O(B/q)\), while the new group costs at most \(1+\epsilon\).
+Outside it take \(E=F(x)-F(u)\) in the lemma. Since
+\(|E|\le C'B|x-u|/(q r_u)\), the increase is \(O(B/q)\).
+After \(O(T)\) levels the bound is at most
+\((1+\epsilon)(1+C'/q)^{O(T)}\), as required since \(q\ge T\).
+Rotate back.
+
+The normal face measures of each closed row are curl free
+distributionally, by the corner identity. Smooth them by a
+probability bump of radius \(L=e^{\sqrt T/2}\).
+They still pair to zero with the rotated gradient by integration
+by parts, even for rows of nonzero mean.
+Replacing the unit faces by point masses at \(z\) before smoothing
+costs \(O_\nu(L^{-1})\sum_z\nu(W(z))\) in integrated norm by
+the translation estimate for the bump. The common convolution
+of the point masses costs at most \(\sum_z\nu(W(z))\).
+Testing the smoothed face measures against the original \(P\)
+instead of the discrete pairing costs at most
+\(C_\nu(L+1)\|\nabla P\|_\infty\sum_z\nu(W(z))\).
+The gradient is \(O(e^{-\sqrt T})\) by geometric summation.
+\end{proof}
+
+\begin{theorem}\label{design:recovery}
+Let \(a_N\to\infty\). For large \(N\) there are Fourier spaces
+\(S_N\) of real dimension at most \(a_N T^2(1+\log T)^3\)
+with the following property. Let \(W\) be a real lattice matrix
+with closed rows, \(\sum_z|W(z)|=O(T)\), and
+\(\operatorname{tr}\widehat W(\xi)=1+o(1)\) uniformly on
+the selected modes. From \(\widehat W\) on those modes, even with
+uniform \(o(1)\) errors, one can form linear measurements indexed by a
+fixed countable dense family of smooth angular tests.
+Every subsequence admits a further subsequence on which they
+converge pointwise on the family.
+Each limiting functional extends to a matrix measure \(Q=Jf\)
+on the circle with \(f=-Q\theta\) feasible. Along the same
+subsequence, simultaneously for every matrix norm,
+\[
+ \gamma(\nu)\le\int\nu(Jf)
+       \le\liminf_N T^{-1}\sum_z\nu(W(z)).
+\]
+
+In particular this holds for \(W=U\) from a rule correct on
+\(S_N\) with \(\mathcal E_{\nu_1}=O(T)\).
+Among all rules correct on \(S_N\), the infimum of
+\(\mathcal E_\nu/T\) tends to \(\gamma(\nu)\)
+uniformly on \(c|M|\le\nu(M)\le C|M|\) for fixed \(0<c<C\).
+For fixed accuracy on this family one may use
+\(O_{c,C,\epsilon}(T^2(1+\log T)^3)\) dimensions.
+These conclusions for rules hold also with the ternary demands
+of Proposition~\ref{norms:rounding}.
+\end{theorem}
+\begin{proof}
+At stage \(l\) let \(\delta=1/l\) and use \(v,\psi\) from
+Theorem~\ref{design:pressure}, now with the Euclidean radius.
+Form the smooth radial bumps
+\[
+ p(r)=\int v(s)\psi(e^{-s}r)\,ds,\qquad c(r)=-r p'(r).
+\]
+For every subset of radii,
+\[
+ C_I(r)=\sum_{j\in I}c(r/R_j),\qquad
+ 0\le C_I\le1,\qquad |rC_I'|\le\delta
+\]
+by the same convolution argument. For a smooth matrix \(A(\theta)\)
+write \(cA\) for the annular bump \(c(|x|)A(x/|x|)\).
+Consider the pairings
+\[
+ L_N=T^{-1}\sum_z[p]_N(z)\operatorname{tr}W(z),\qquad
+ Q_N(A)=T^{-1}\sum_z[cA]_N(z):W(z).
+\]
+
+Use a countable rational vector space of smooth matrix tests
+dense in \(C^1\), including \(\theta\otimes\theta\), the scalar
+matrices from a dense scalar family, and
+\(a\otimes\theta\) for each member \(A\), where \(a\) is the row
+divergence of the degree-zero extension at radius one.
+At each stage approximate the pressure and the first \(l\)
+tests entrywise by Lemma~\ref{design:transfer} at tolerance
+\(\delta\). Pair their polynomials with the observed symbols,
+using opposite frequencies and dividing by \(T\).
+These are the asserted linear measurements.
+For each fixed test they differ from the displayed pairings
+by \(o(1)\) as the stages increase sufficiently slowly.
+Indeed the closed row error costs \(O(\delta)\) by the mass hypothesis.
+The coefficient absolute sum is \(O_A(T)\) uniformly in the
+stage since \(p,cA\) are mixtures of dilates of fixed smooth
+compactly supported functions with total weight \(\log2\).
+The Fourier \(L^1\) norm is invariant under such dilation.
+Thus symbol errors also cost \(o(1)\).
+In particular
+\[
+ L_N\to1,\qquad Q_N(hI_2)\to0
+\]
+by the trace assumption, since the polynomial values at zero
+approximate \(T+O(\sqrt T)\) and zero respectively to within
+\(O(\delta T)\).
+
+For fixed \(A\), Proposition~\ref{design:coupling} applies to
+the copies of \(cA\) divided by \(\sup_\theta\nu^*(A(\theta))\)
+when nonzero, since the weights at any one centre sum to at most
+one. At each stage require its error to be \(O(\delta)\) for
+the first \(l\) tests and first \(l\) norms of a countable dense
+family, including Frobenius length. Choose \(q=\lceil C_l T\rceil\)
+with \(C_l\) sufficiently large, then \(N\) sufficiently large
+for these bounds and the centre estimates below.
+The resulting dimension bound is \(O_l(T^2(1+\log T)^3)\).
+Increase \(l\) sufficiently slowly to meet the stated budget.
+We can likewise require all selected frequencies to have length
+at most \(Ne^{-\sqrt T/2}\).
+
+By diagonal selection the measured values have subsequential
+limits. Since \(Q_N\) is linear, these limits are linear on the
+rational space, and the Frobenius bound extends them to a matrix
+measure \(Q\). The same argument for the other norms gives
+\[
+ |Q(A)|\le\sup_\theta\nu^*(A(\theta))
+                  \liminf_N T^{-1}\sum_z\nu(W(z)).
+\]
+Density and multiplicative comparison extend this to every
+continuous test and every fixed matrix norm. Taking the dual
+supremum bounds the variation. This argument requires no uniform
+variation bound for measures counting all copies before taking
+the limit.
+
+To identify the limit, consider the two matrix tests
+\[
+ [c(A-a\otimes\theta)]_N,\qquad
+ [p]_N I_2+[c\,\theta\otimes\theta]_N .
+\]
+On each cycle of each closed row apply Lemma~\ref{design:centres}
+with the same centre and subset for all entries. Require the
+error per unit length to be at most \(\delta\) at each stage for
+the finitely many tests in use. For the first test, the retained
+matrix about that centre is \(C_I(A-a\otimes\theta)\).
+The row divergence of \(a\otimes\theta\) is \(a/r\), so the
+remaining divergence is \(O_A(\delta/r)\).
+For the second test the gradient of the retained scalar sum
+is \(-C_I\theta/r\), cancelling the term \(C_I\theta/r\)
+in the row divergence of \(C_I\theta\otimes\theta\).
+Again the error is \(O(\delta/r)\).
+The retained normal fluxes are therefore \(O_A(\delta D)\)
+by Green's formula, and zero for an empty subset.
+The face approximation costs \(o(1)\) per unit length by the
+gradient bounds. Sum over the cycles, using \(\sum_z|W(z)|=O(T)\).
+This gives
+\[
+ Q(A)=Q(a\otimes\theta),\qquad Q(\theta\otimes\theta)=-1,\qquad
+ \operatorname{tr}Q=0 .
+\]
+The first identity holds for all smooth \(A\) by \(C^1\) density.
+For \(f=-Q\theta\) it reads \(Q(A)=-f(a)\), hence \(Q=Jf\)
+by surface integration by parts. The distributional derivatives
+of \(f\) are measures, so mollification and compactness yield
+a \(BV\) density. The other identities give flux one and
+\(\operatorname{div}_S(\Pi f)=0\).
+
+For rules take the translation average and use
+\(\sum_z\nu(U(z))\le\mathcal E_\nu(R)\).
+The symbol error argument of Proposition~\ref{norms:rounding}
+still applies with \(e^{-\sqrt T/2}\) in place of \(e^{-\sqrt T}\).
+The upper bound uses Theorem~\ref{norms:full}.
+Uniformity and the fixed-stage claim follow as in
+Theorem~\ref{norms:recovery}, by taking a convergent subsequence
+of violating norms if arbitrarily late stages were insufficient.
+\end{proof}
+
+\begin{corollary}\label{design:realization}
+The measurements in Theorem~\ref{design:recovery} may be chosen
+so that every feasible \(f\) occurs for full sections \(R_N\) with
+\(\mathcal E_\nu(R_N)/T\to\int\nu(Jf)\) for all fixed matrix norms.
+Given a \(k\)-dimensional \(S'_N\subset X\) and linear
+\(U_N:S'_N\to\ell^1(E)\) with \(BU_N=\iota\) and
+\((1+\|U_N\|)\sqrt k=o(T)\), the same sections can satisfy
+\(R_N\iota=U_N\) and the conclusions of
+Theorem~\ref{preservation:overwrite}.
+\end{corollary}
+\begin{proof}
+Use the construction of Theorem~\ref{preservation:overwrite}.
+First fix smooth \(f\) and consider the uncorrected convolution
+section there. Its difference matrix agrees with \(DF\),
+\(F(r\theta)=r^{-1}f(\theta)\), up to
+\(O_f(|z|^{-3}+N^{-2})\) away from a fixed central ball, by the
+bounded sampling range and the smooth outer correction.
+
+At a fixed stage \(l\) each central copy of \(cA\) is supported on
+an annulus comparable to \(R_j\) with constants depending on \(l\).
+Its pairing equals
+\[
+ (\log 2)\int_{S^1} A:Jf+
+ O_{l,A,f}(R_j^{-1}+R_j^2/N^2)
+\]
+by unit-cell integration and \(\int c(r)\,dr/r=\log2\).
+A copy at \(qR_j n\ne0\) in centred coordinates costs at most
+\(C_{l,A,f}/(q^2|n|^2)\), since it occupies \(O_l(R_j^2)\)
+cells at distance comparable to \(qR_j|n|\).
+This also covers copies crossing the period boundary.
+Their total at one scale is \(O_{l,A,f}(T/q^2)\).
+Sum over the scales and divide by \(T\).
+
+The stages can be fixed independently of \(f\), since the constants
+for the smooth construction are bounded by constants of the stage
+and test times a fixed smooth norm of \(f\). For \(BV\) data take
+the rotation smoothing in Theorem~\ref{preservation:overwrite}
+sufficiently slowly. The change for prescribed answers has mean
+cost \(o(T)\). Its translation average has closed rows, so its
+normalized pairings change by \(o(1)\) by
+Proposition~\ref{design:coupling} and Lemma~\ref{design:transfer}.
+\end{proof}

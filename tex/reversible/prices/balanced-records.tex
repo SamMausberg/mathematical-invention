@@ -1,0 +1,167 @@
+\section{The easiest balanced record}\label{sec:easiest}
+
+Return to independent reversible letters, \(n=2m,L=K^2\).
+Here name the cut by the first \emph{visible} set \(U\),
+the complement of \(B\) in Section~\ref{sec:reversible}.
+Thus a balanced question is any \(Q=M(Y_C,X_{C^c})\)
+on a feasible \(m\)-set \(C\), with \(Y,X\) the respective
+isolated block labels of \(g,f\) and \(M\) Latin. Assume
+some such cut exists. Write
+\[
+ T(s)=\max_{h:\,p+q\le n+s}\min_Q t_Q(h),\quad
+ \tau=\lceil3n/4+\sqrt n\rceil,\quad s_*=\min\{s:T(s)\ge\tau\}.
+\]
+
+\begin{lemma}[A cube without group identification]\label{price:cube}
+At exact cut deficit \(\Delta=o(n)\) fixing
+\(w=O(\Delta+1)\) membership bits leaves all other choices
+feasible, including \(2^{n-o(n)}\) half-cuts.
+\end{lemma}
+\begin{proof}
+Keep cuts containing one anchor and excluding another.
+Some ordered pair retains a constant fraction by averaging,
+since the tails outside \([n/4,3n/4]\) are exponentially
+smaller by binomial estimates. This family is closed under
+union and intersection by block closure. Directly, on an
+intersection change exterior letters singly, each outside
+one block. For a union, changing the exterior permutes the
+output given either exclusive part. Varying one common
+letter realizes all outputs, so those permutations coincide.
+The anchors give overlap on both sides.
+
+The retained family is specified by pins and implications.
+Intersect all members containing each possible position
+and take unions of these minimum sets. Disjoint implications
+between free positions each cost \(\log(4/3)\) bits.
+Freeze the endpoints of a maximal matching at their most
+frequent joint setting. Only pins remain and the count is
+still \(2^{n-O(\Delta+1)}\). Correct the half size on at most
+\(w+1\) further free positions, leaving a central layer.
+Theorem~\ref{core:sharp} gives the sharper size with names.
+\end{proof}
+
+\begin{theorem}[Leading jump and threshold]\label{price:jump}
+For fixed \(K\ge3,\ \Delta=o(n),\ 1\le s=o(n)\),
+\[
+\begin{split}
+ m&\le T(0)\le m+O(w),\\
+ 3n/4-O(w+1)&\le T(s)\le3n/4+
+ O_K(w+s+\min\{\sqrt{n(s+1)},L^{s/2}\}).
+\end{split}
+\]
+If \(\Delta=o(\sqrt n)\), then \(s_*=\log_L n+O_K(1)\).
+For \(K=2\), \(T(s)=m+O_s(1)\) at fixed slack.
+\end{theorem}
+\begin{proof}
+Given a rival, run either paid reader and finish the
+corresponding target side, inverting that decoder. On
+respective paths \(U,V\) this costs
+\(m+|U\setminus C|\) or \(m+|V\cap C|\). Choose the
+reader in advance. At zero nest the smaller side inside
+a corresponding half and repair the pins at cost \(O(w)\).
+Saving \(F\) forces all \(m\) relevant second letters.
+
+For the cheaper reader pack paths at symmetric distances
+above \(2s\). There are at most \(KL^s\) centers by the
+compatible mass count per prescribed symbol. Bisect their
+sets and the total within \(O_K(\sqrt{n(s+1)})\) by fair
+bits and a union bound using
+\(\cosh(t/2)\le\exp(t^2/8)\) in the exponential moment.
+Repair cardinality and pins. The cheaper depth is at most
+\(m+s/2\), giving the first upper estimate. No selector
+is run. The same argument gives \(3n/4+o(n)\) as an upper
+bound for jointly uniform answers with \(2^{n-o(n)}\)
+feasible halves, since exponentially few subsets violate
+a fixed linear tolerance.
+
+For \(D\) tests including total, error \(O(\sqrt D)\)
+also suffices. Preserve sums until at most \(D\) entries
+are fractional. On any \(b\le D\) remaining columns take
+uniform signs and round signed row sums to multiples of
+\(H=16\sqrt{b\ln(2D/b)}\). The absolute rounded index
+has tail at \(j\ge1\) at most \(2(2D/b)^{-32j}\) by the
+same exponential bound. Its entropy, including sign, is
+at most \(b/(20D)\) bits by bounding the zero term by twice
+tail probability and each other term by twice the square
+root of its mass. Subadditivity gives a joint fiber of
+size at least \(2^{19b/20}\). A radius-\(b/4\) ball has
+size at most \(2^{0.9b}\) by weighting with powers of
+\(1/3\). Half the difference of two distant preimages
+colors at least a quarter of the columns with error at
+most \(H\). Iterate. The errors sum to \(O(\sqrt D)\)
+since \(x\ln(2/x)=O(\sqrt x)\). Approximate fractions by
+dyadics within total error one, rounding odd numerators
+at each step by this signing. The scaled errors sum
+geometrically. This proves the second upper estimate,
+and rules out reaching \(\tau\) below \(\log_L n-O_K(1)\).
+For binary letters all reversible answers are parities up
+to sign. Use Theorem~\ref{path:recover} and bisect the
+bounded list. Only mismatches remain after conversion.
+
+For the lower bound set aside \(a\) free address slots.
+On the data choose first sets \(U\) of equal size obeying
+pins and store a Latin combination of \(Y_U,X_{\rm data\setminus U}\).
+These are blocks since \(U\) and its union with the address
+are feasible. Both readers read the address and their
+data side, paying \(n+a\). For each chosen set use three
+addresses in an L shape on one slot. At the corner use
+cyclic addition, at the neighbors swap two rows. They
+are inequivalent up to output naming by a fixed third row.
+The target uses just one coordinate there, so one neighbor
+keeps it unchanged. At fixed base mismatches the two common
+labels have the same partitions for save and target by
+comparison to the full answers. Hence one address forces
+cost at least
+\[
+ n-a-\max\{|U\cap C|,|{\rm data}\setminus(U\cup C)|\}
+\]
+by the collision argument of Theorem~\ref{transfer:price}.
+Empty common parts use just mismatches.
+
+With one address use opposite corners in a three-by-three
+array with their two inward neighbors. Choose two nearly
+disjoint \((m-1)\)-sets by correcting disjoint ones for the
+pins. One intersection is at most \(n/4+O(w+1)\) and
+the two common sizes there differ by at most one.
+For the threshold use \(a=\log_L n+O_K(1)\) giving at
+least \(Cn\) triples. Random data halves before pin repair
+meet any given target in \([n/4-5\sqrt n,n/4-4\sqrt n]\)
+with constant positive probability by the hypergeometric
+estimate in Theorem~\ref{majority:all}. Repair costs
+\(o(\sqrt n)\). The common sizes differ by \(O(a)\).
+A union bound over \(2^n\) targets suffices.
+\end{proof}
+
+Alternatively in group names use two laws in different
+orbits under independent input translations and output
+renaming. Cyclic addition and a row swap work at three.
+Cyclic addition with arbitrary row and column permutations
+gives \((K-1)!^2/|\operatorname{Aut}(\mathbb Z/K)|\)
+partitions, since a stabilizer after subtracting translations
+is a common automorphism. This is \(18>16\) at four and
+exceeds \(K^2\) thereafter, more than one orbit.
+
+\begin{proposition}[Ordered nonabelian products]\label{price:ordered}
+For ordered products in any two nonabelian groups in the
+same position order, \(m\ge2\), the prices at excess
+zero, one and two are \(m,n-1,n\).
+\end{proposition}
+\begin{proof}
+Blocks are intervals by cancellation and the witness
+\(a,a^{-1}\) separated by a noncommuting letter. Feasible
+sides are prefixes and suffixes, so nesting proves the
+first assertion. To force \(n\) on opposite halves each
+reader needs paths containing both halves separately by
+finishing. At excess one some depth must be \(m\).
+Its complementary paths are compatible even on different
+prescribed symbols, forcing an opposite path covering both.
+
+Use slot one as address. Take the first or last \(m\)
+remaining slots with the corresponding data products,
+using for each choice two addresses differing in both
+letters. Opposite orientation forces \(n-2\) data mismatches
+at least and changing to the partner forces the address.
+With both end slots as addresses use opposite remaining
+halves, ignoring the last slot in storage. All data and
+both addresses are mandatory on the witnessing branch.
+\end{proof}

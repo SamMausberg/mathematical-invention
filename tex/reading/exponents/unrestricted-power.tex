@@ -1,0 +1,67 @@
+\section{The unrestricted power}\label{sec:reading-power}
+
+\begin{theorem}[Finite linear programs]\label{price:power}
+A computable rational \(\rho\ge1\) gives
+\[
+        (n/\log n)^{1/\rho}\lesssim t(n)
+                       \lesssim n^{1/\rho}\log n
+\]
+without a depth restriction.
+\end{theorem}
+\begin{proof}
+Use each template starting just after one original
+letter. Put a nonnegative variable \(x_i\) on each
+repetition and \(y\) on the number of independent
+chains. Read all charge rules in exponents. Start at
+zero, take maxima including zero, omit logarithms and
+replace multiplication by \(k_i\) by addition of
+\(x_i\) only on nontrivial tests. Denote the full
+expression by \(C\). Let \(B\) maximize the conditional
+expressions for all tests and endpoints whose initial
+letter has live value for that test. Maximize
+\[
+                 y+\sum_i x_i,\qquad C\le1,\quad y+B\le1.
+\]
+Expand maxima to linear inequalities. Each \(x_i\le1\)
+by a nontrivial full-list test. Use the greatest
+optimum over shapes, rational and at least one by
+using constant chains.
+
+Take multiplicities \(\lceil T^{x_i}\rceil\) and
+\(\lceil T^y\rceil\) chains. Each actual cost is
+bounded by \(T\) to its exponent times \(O(\log(2+T))\)
+by induction. The logarithm enters by a maximum.
+Combine primary outputs in balance. Read first letters
+and reconstruct chain exits from last operands.
+Compute \(G\) on every chain, using live cancellation
+or immediate failure for the initial letter. Sum large
+equal groups as in Theorem~\ref{read:stable}, valid
+by Lemma~\ref{price:stable}. Only boundedly many chains
+remain for full reading. Thus at least \(T^\rho\)
+letters cost \(O(T\log(2+T))\), allowing blank pruning.
+
+For the converse put \(T\) a large constant times \(t+1\).
+In the middle subtree group vertices of size at least
+\(h\) by dyadic \(b\le B(v)<2b\). The minimal vertices
+of each bin form an antichain of size \(O(T/b)\)
+by Theorem~\ref{price:depth}. Paths from them up to
+the highest vertices in that bin cover it. Extend
+each down to an original leaf, retaining one letter
+per side subtree. The standalone group budget is
+\(O(b)\) by simulation. Each top conditional test
+counted in \(B\) costs \(O(b)\) by fixing a live
+initial letter, conditioning on the exit and canceling.
+
+Apply Lemma~\ref{price:extract}. For \(x_i=\log_T k_i\)
+the expressions satisfy \(C\le1+O(1/\log T)\),
+\(B\le\log_T b+O(1/\log T)\), since omitting logs
+can only reduce charges. Put \(y=\log_T(T/b)\)
+and divide all variables by a common
+\(1+O(1/\log T)\) to get feasibility by homogeneity.
+A chain with \(l\) steps has
+\(1+l\lesssim\prod_i k_i\) by extraction and bounded
+witness sizes. Hence \((T/b)(1+l)\lesssim T^\rho\).
+Sum over \(O(\log T)\) bins and allow boundedly many
+discarded letters per retained vertex. This proves
+\(n\lesssim T^\rho\log T\), as required.
+\end{proof}

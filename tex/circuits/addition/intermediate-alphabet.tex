@@ -1,0 +1,180 @@
+\section{The intermediate alphabet}\label{sec:width}
+
+Use the full promise of \S\ref{sec:color-circuits}, with \(q\ge3\)
+and at most \(n-1+s\) gates. Allow \(W\) symbols per intermediate
+wire. Identify the colors with \(X=\{0,e_1,\ldots,e_p\}\) in
+\(G=\mathbb F_2^p\), where
+\[
+ p=q-1,\qquad m=2^{\lceil\log_2 q\rceil},\qquad D=|G|/m,\qquad
+ J=\lfloor |G|/q\rfloor,\qquad h=2p-2.
+\]
+Write \(\sigma\) for the sum of the indicated inputs. A list of odd
+length is legal precisely when its sum belongs to \(X\), in which
+case the sum is the answer. Any \(p\) positions realize every sum.
+
+\begin{lemma}[Separation]\label{width:separation}
+Suppose the influence of some positions passes through fixed messages
+and \(p\) independent positions remain for completion. The set \(A\)
+of possible sums at those messages is separated, i.e.
+\[
+ (A+A)\cap(X+X)=\{0\},\qquad |A|\le J<2D .
+\]
+A separated subgroup has order at most \(D\). For one of order
+\(D\) write \(\pi:G\to G/H\) and \(Y=\pi X\). A separated set
+containing an \(H\)-coset equals that coset. Moreover \(Y+Y=G/H\),
+and for any \(v,w\in G/H\) some \(y\) satisfies
+\(y,y+v,y+w\in Y\).
+\end{lemma}
+\begin{proof}
+If \(a+x=a'+x'\) with distinct colors, the remaining positions can
+supply this sum plus any fixed outside contribution. This would force
+two different answers. The \(q\) translates of \(A\) are disjoint.
+The subgroup bound follows by rounding down to a power of two.
+Since \(Y\) occupies more than half the quotient, it meets each
+translate. Thus any point outside a full coset has a nonzero color
+difference with some point inside. For independent \(v,w\), some
+coset of their plane contains three points of \(Y\). These form a
+translate of \(\{0,v,w\}\). Dependence requires at most two points.
+\end{proof}
+
+\begin{lemma}[Growth in a binary space]\label{width:growth}
+Let \(A\) contain zero and span a finite binary space \(L\). If \(e\) is a
+power of two and \(|A|>e\), then for every nonempty \(F\subset L\)
+\[
+                  F+A=L\quad\text{or}\quad |F+A|\ge |F|+e .
+\]
+\end{lemma}
+\begin{proof}
+Among sets with incomplete sum minimize the increase \(\lambda\),
+taking a smallest minimizer \(P\) containing zero after translation.
+The complement \(Z\) of \(P+A\) has \(Z+A\) disjoint from \(P\),
+so also minimizes. Hence \(2|P|+\lambda\le |L|\).
+For a translate \(P'\) meeting \(P\), the intersection grows by
+at least \(\lambda\). Thus
+\[
+ |(P\cup P')+A|\le 2|P|+\lambda-|P\cap P'|<|L|.
+\]
+The increases of union and intersection sum to at most \(2\lambda\).
+Minimality of \(|P|\) now gives \(P'=P\). Thus \(P\) is a subgroup,
+and \(P+A\) contains at least two cosets since \(A\) spans.
+If \(|P|\ge e\) this suffices. Otherwise \(|P|\) divides \(e\) and
+\(|P+A|>e\) is a multiple of \(|P|\).
+\end{proof}
+
+In a tree with other data fixed, a symbol is full for a coset if it
+realizes every sum in it. A complete family has one such symbol for
+each coset of a separated \(H\) of order \(D\). With \(p\) independent
+positions outside, each such symbol realizes exactly its coset.
+At fixed settings and \(W<2m\) the subgroup of a complete family is
+unique, since two families must share a symbol. Put
+\[
+          B=4h+2\quad(q\ne5),\qquad B=8\quad(q=5).
+\]
+
+\begin{lemma}[Four blocks]\label{width:blocks}
+Suppose \(W<2m\). In a tree with a single exit and \(p\)
+independent positions outside, prescribe an attained symbol in
+one subtree, or prescribe nothing. Given \(B\) further free positions
+in the tree, the exit has a complete family and the prescribed
+symbol determines its subtree sum modulo the same subgroup.
+\end{lemma}
+\begin{proof}
+Contract fixed subtrees to their symbols. Choose a lowest vertex
+with at least \(p\) fresh positions. It has at most \(h\). The
+sets of fresh sums at its symbols cover \(G\), so one such set \(A\)
+has size \(>D/2\). Fix the symbol and repeat. If \(S\) was the set
+of sums maintained so far, starting with the prescribed sums or
+\(\{0\}\), we may maintain \(S+A\). Earlier choices can vary
+independently even in nested blocks since their messages are fixed.
+Every resulting set is separated.
+
+Translate \(A\) to contain zero and take its span \(L\). If one
+occupied \(L\)-coset fills, then \(L\) is separated and \(|L|=D\).
+The whole sumset is that coset up to translation. Otherwise
+Lemma~\ref{width:growth} gives increase at least \(D/2\) in one
+occupied coset. For \(D=1\) a coset fills at once. The first size
+exceeds \(D/2\), so four blocks suffice by \(J<2D\). For \(q=5\)
+a separated set has at most two elements, since after translation
+each nonzero member has weight at least three in four coordinates.
+Thus the first block already gives a full pair.
+
+The coset contains a translate of the prescribed sums. Two fresh
+positions translate it to all quotient values at the exit, by
+Lemma~\ref{width:separation}.
+\end{proof}
+
+\begin{theorem}[Minimum width]\label{width:minimum}
+If \(n>(2h+p-1)(s+1)\), the least width is \(m\).
+At width \(m\) in a tree, a proper subtree of size at least \(B\)
+with at least \(p\) positions outside suffices to force addition
+modulo a single \(H\) at every nonfinal gate. The symbols there
+correspond bijectively to the quotient sums.
+\end{theorem}
+\begin{proof}
+Cut at forks as in Lemma~\ref{colors:calibration}. One tree has at
+least \(2h+p\) positions of its own. Fix all earlier inputs. If
+\(W<m\), two successive blocks give sets of size \(>D\) each.
+A filled coset is impossible and the second increase is at least
+\(D\), a contradiction. Conversely add any injective names in the
+binary space of size \(m\), taking zero to zero, and decode named
+values at the last gate.
+
+In the tree assertion the complete family exhausts the alphabet.
+Every descendant reads its own projected sum by fixing the other
+inputs. So does a disjoint subtree. Indeed, for confused sums
+\(a,a'\) of different projections choose colors \(x,y\) with
+\(\pi(x+y)=\pi(a+a')\). Give the complete family the sums
+\(a+x,a'+y\) respectively, with all other inputs zero. Its symbol
+can be the same, contradicting the distinct answers.
+
+At the next proper ancestor each pair of incoming symbols permits a
+full coset. Two different projections \(v,w\) cannot give the same
+output. Put the color of label \(y\) from
+Lemma~\ref{width:separation} in one outside position and zero
+elsewhere. The two full cosets give different legal answers.
+All \(m\) labels occur, so the argument repeats. Each incoming
+pair at such joins occurs legally by the same construction with
+\(v=w\). At descendants and disjoint joins \(p\) free positions
+suffice. The final table must decode every named sum since one
+child realizes full cosets.
+\end{proof}
+
+\begin{proposition}[Fixed incoming values]\label{width:fixed}
+Put \(r=\min(3,J-D+2)\), \(K_0=p+(r+1)h\), taking \(K_0=16\)
+for \(q=5\). At width \(m\), with incoming copies in each cut
+tree fixed to their all-zero-run values, at least
+\(n-(K_0-1)(s+1)\) joins add the same quotient sums of their own
+positions. Port labels are bijective on the attained ranges, of
+sizes \(q\) for one position and \(m\) for two or more.
+\end{proposition}
+\begin{proof}
+Take the first tree with at least \(K_0\) own positions, if any.
+Any rooted block with at least \(p\) own positions leaving
+\((r-1)h+p\) outside has exactly \(m\) disjoint symbol sets of
+size \(D\), each a coset. Indeed start with a largest set, then
+choose \(r-1\) blocks as above. Each fresh set has size at least
+\(D\). Before a coset fills the increase is at least \(D/2\)
+and at least one. Thus some coset fills by step \(r\).
+The largest first set has size exactly \(D\), so covering forces
+equality throughout the first partition. Repeat with each first
+symbol. For five colors one block leaving four outside suffices.
+
+Take two lowest blocks successively. Both original subtrees qualify.
+If disjoint, any two of their cosets have separated sum by the
+spare positions. Unequal subgroups would give size at least \(2D\).
+If nested, translate the zero coset of the first by every fresh sum
+at the second. These exhaust its partition. Fixing the fresh inputs
+to zero then forces the same subgroup at the first.
+
+Descendants and disjoint wires read as in
+Theorem~\ref{width:minimum}. At an ancestor confusing \(a,a'\)
+as there, use two spare positions for a common sum \(c\) with
+\(\pi c=\pi(x+a)=\pi(y+a')\). Adjust the first block by
+\(x+a+c,y+a'+c\) respectively without changing its symbol.
+The answers must differ. For a later tree make the same adjustments
+in the earlier zero coset, keeping all incoming copies at reference.
+Hence each tree from the first large one on loses at most the
+two joins leaving fewer than two own positions outside. It contributes
+at least \(k-3\) joins for \(k\) own positions. Each preceding tree
+costs at most \(K_0-1\) positions.
+\end{proof}

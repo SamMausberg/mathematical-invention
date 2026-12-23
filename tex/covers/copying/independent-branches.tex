@@ -1,0 +1,115 @@
+\section{The price of independent branches}\label{sec:cover-order}
+
+Fix odd \(k\ge3\), \(m=(k+1)/2\). A letter is blank or
+\((i,x)\in[k]\times\{0,1\}^k\). Report empty, the sole
+address, or for two letters \((i,x),(j,y)\) with
+\(x_j=y_i\) the common bit. These \(k+3\) answers are
+distinct. All other words are free. A cherry has two
+original inputs.
+
+\begin{theorem}[One tournament]\label{cover:orientation}
+On any tree with \(t\) cherries, \(n\ge3\), the exact price is
+\[
+ W(1)=k+3,\qquad W(t)=3+k2^m-\lfloor k/t\rfloor 2^{m-1}
+                 \quad(t\ge2).
+\]
+The endpoint prices are \(k+3\) and \(3+k2^m\). At the latter
+width for \(t>k+2\), all but at most \(k\) cherries encode
+singletons bijectively by address and bits at that address
+and its outgoing neighbors in one common regular tournament.
+\end{theorem}
+\begin{proof}
+A chain keeps the answer, since the next letter supplies
+the queried bit. The same record suffices on one isolated
+cut. At cherry \(a\) write \(D_i^a\) for the coordinates
+determined by the symbol at address \(i\), allowing both
+singleton placements, and \(d_i^a=|D_i^a|\). Blanking the
+outside gives the lower bound \(3+\sum_i2^{d_i^a}\),
+and for distinct \(a,b\)
+\[
+                 j\in D_i^a\quad\text{or}\quad i\in D_j^b.
+\]
+Otherwise one fiber on each side offers both queried bits.
+Pair zeros and pair ones to force a contradiction.
+
+Each diagonal can be omitted at most once. For each unordered
+pair one direction occurs everywhere or both omissions occur
+only at one cherry. Thus the pair costs at least \(t\)
+entries since \(2(t-1)\ge t\) for \(t\ge2\).
+Consequently \(\sum_{a,i}d_i^a\ge tkm-k\). Some cherry
+has sum at least \(km-\lfloor k/t\rfloor\), and
+\(2^d\ge2^m+(d-m)2^{m-1}\) gives the price.
+
+Orient toward the next \((k-1)/2\) addresses cyclically.
+Give each cherry a disjoint allotment of \(\lfloor k/t\rfloor\)
+diagonal exemptions. Store the indicated outgoing bits
+and the diagonal unless exempted anywhere below.
+Passing up a singleton can forget additional bits. For
+two singletons one direction is present or one diagonal
+is available. Raw leaves supply every bit. Carry empty
+and finished answers unchanged past blanks. Permanently
+illegal words allow any state. With no exemptions these
+records give a self-merging cover. Chains and arbitrarily
+large complete trees give the endpoint claims.
+
+At the second price every row sum \(\sum_i d_i^a\le km\).
+A pair without common direction costs \(t-2>k\) extra,
+impossible even with all diagonal savings. Fix one common
+direction per pair. At least \(t-k\) cherries have full
+diagonal, hence exactly those entries and diagonals.
+Strict convexity forces all sizes \(m\), and saturation
+gives exactly one symbol per record there.
+\end{proof}
+
+\begin{lemma}[Independent tests after copying]\label{cover:independent}
+Order gates by reachability before cutting copies. At
+incomparable joins any experiments on their respective
+own leaves below them give independent encodings when
+other inputs are fixed. Joint equality of those symbols
+preserves the answer.
+\end{lemma}
+\begin{proof}
+Each chosen input has a single route up to its join in
+the cut forest. A route to another tested join would make
+them comparable. Thus no influence escapes before the
+tested symbol, even when that symbol is copied later.
+The same argument applies to incomparable operand wires
+with this single-route property.
+\end{proof}
+
+\begin{corollary}[Linear paths]\label{cover:order-depth}
+Depth is at least \(n-s-1\) at the first price and
+\((n-s-1)/k\) strictly below the second.
+\end{corollary}
+\begin{proof}
+At least \(n-s-1\) joins remain. At each of \(t\ge2\)
+incomparable joins use two own leaves.
+Lemma~\ref{cover:independent} gives the same lower bound
+\(W(t)\). Group by longest path ending at a join.
+Each level has size at most one or \(k\), respectively.
+On a tree the unrestricted optimum therefore forces a chain.
+\end{proof}
+
+\begin{proposition}[Including the ports]\label{cover:residues}
+Label blanks by residues modulo \(L=2^k\), adding only
+these labels. On previously legal words with nonzero sum
+require a new rejection answer. Both endpoint prices multiply
+by \(L\), even charging all ports. Below the new second
+price \(d\ge(n/2-s-1)/(Lk2^{m-1})\).
+\end{proposition}
+\begin{proof}
+Carry the residue. There are \((k+1)L\) input letters
+and \(k+4\) answers. In a sequential reader every old answer
+at every residue needs a distinct state by appending a
+correcting blank. Take \(t\ge3\) independent joins with
+three own leaves each, reserving one leaf for residue.
+Correct in another join to separate residues and old answers,
+and in a third for the two-singleton tests. At each fixed
+residue the preceding sum bound charges at least
+\(t(3+k2^m)-k2^{m-1}\) symbols across the joins.
+Sum over residues and let \(t\) grow on complete trees.
+One symbol below this price forces \(t\le Lk2^{m-1}\).
+At most \(n/2\) joins have just two own leaves.
+Counting levels proves the bound. The exponential ratio
+is in \(k\).
+\end{proof}

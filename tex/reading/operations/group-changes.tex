@@ -1,0 +1,78 @@
+\section{Forgetting a change of group}\label{sec:group-jumps}
+
+\begin{proposition}[Individual avoidance]\label{runs:avoid}
+At \(H+r\) symbols each unlisted extra quotient can be
+limited to a constant with \(O(\sqrt{n\log(2+n)})\) probes,
+or \(O(\log n)\) for \(S=G\). In these constructions every
+symmetric function decoded from a whole intermediate wire
+factors through count alone.
+\end{proposition}
+\begin{proof}
+Use a chain ignoring the marks of the first \(H\) active
+letters, including the saturating one. Find them by binary
+search on counts. Start at the identity at saturation.
+Implement the first pair together and simulate any hidden
+last update from operands. In fixed blocks of length \(B\)
+reset the saturated state before processing the first letter.
+Ordinary \(g\)-sums then give cost \(O(\log n+n/B+B)\),
+omitting \(B\) when \(S=G\). Indeed among more than
+\(\omega|S|\) blocks with equal projection one can replace
+lifts one by one, since \(\omega\) identical other lifts
+supply their common idempotent, absorbing the projection.
+Read the bounded number of small groups directly.
+A reset destroys an earlier mark distinction. Thus \(B=L\)
+works for a listed quotient when \(S=G\).
+
+An unsaturated seed equates all active letters, impossible
+for an extra quotient since A generates the counts.
+A saturated seed equates A with blank, so padding with A
+reduces any surviving quotient to one of \(S\).
+If it fails to factor through \(g\), two bounded words
+with equal projection defeat it in any long block.
+It remains to handle \(q:G\to Q\).
+
+Order levels by a linear extension. At \(u\in G_p\) add
+normally when \(\ell(x)\le p\). Otherwise jump to a strictly
+later \(p'\le p+\ell(x)\), initializing arbitrarily in
+\(G_{p'}\). By binary search find the boundedly many jumps,
+reading their letters and both adjacent states. If the true
+sum so far is \(z\), then \(p\le\ell(z)\). On a constant
+stretch the group difference is \(p+\sum x\), which adds
+correctly to \(z\). This reads a block in \(O(\log(2+B))\).
+Use one block for \(S=G\), otherwise
+\(B=\lceil\sqrt{n\log(2+n)}\rceil\).
+
+Let \(K\) join all levels mapped to the identity.
+At \(q(p)\ne0\) a word for \(p\) acts like blanks but differs
+in image. Otherwise prefix a word for \(K\) to reach level
+\(K\) with neutral image. Default jumps go to the join and
+initialize at its identity. The modifications below leave
+this prefix unchanged.
+
+With at least three image levels choose generators \(x,y\)
+with distinct nonzero image levels and let
+\(a=K+\ell(x), b=K+\ell(y)\). If \(a<b\) send both
+from \(K\) to \(a\), exchanging names if necessary.
+If incomparable arrange \(q(a)+q(b)\ne q(b)\), put \(a\)
+earlier in the extension and send \(y\) from \(a\) to \(b\).
+Then \(xy\) collides with blank followed by \(y\).
+
+With two levels let \(d\) be the upper image identity.
+If its group is trivial, \(q\) factors through \(F_K\).
+If some lower letter \(z\) has \(d+q(z)\ne d\), a higher
+letter after \(z\) or blank erases the difference.
+Otherwise some higher generator \(x\) has \(q(x)\ne d\).
+Initialize its jump from \(K\) to \(b=K+\ell(x)\) at \(b\)
+on even steps and \(b+x\) on odd ones. Starting even, \(xx\)
+collides with blank then \(x\) though \(2q(x)\ne q(x)\).
+A blank adjusts parity. With one level \(q\) factors through
+the test at the largest original idempotent.
+All collisions have bounded length and work within any
+sufficiently long reset-free stretch.
+
+Finally replace the ignored letters by A. Swap a later
+marked letter into an ignored position, preserving the
+multiset, then erase its mark, preserving the raw state.
+Repeat to reach only blanks and A, with saturated state
+always identity. Below saturation the count suffices already.
+\end{proof}

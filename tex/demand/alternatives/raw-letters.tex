@@ -1,0 +1,46 @@
+\section{Raw letters in a majority experiment}\label{sec:raw-letters}
+
+\begin{theorem}[Identical copies]\label{letters:copies}
+Let \(N\ge5\) be odd, \(R\ge20b+1\) odd, and on letters
+\((x,y)\) take \(H=\operatorname{Maj}(y)\).
+Adding one freely variable bit ignored by every request reduces
+the singleton price by
+\[
+ \lceil\log_4 N\rceil-\lceil\log_8 N\rceil
+      =(\log_2 N)/6+O(1).
+\]
+In every optimum on the larger product, under any fixed local
+substitutions \(z_j=f_j(x_j,y_j)\) at most \(4N^{2/3}\)
+singleton floors survive. The two priced requests are anonymous.
+\end{theorem}
+\begin{proof}
+Fewer than half the votes cannot settle majority. Balance the
+address votes and then balance data replies to the last.
+Theorem~\ref{meeting:price} applies before and after copying.
+A restricted record permits both readers at no increase since
+one probe reconstructs the whole letter. If \(k>0\) floors
+survive then \(k\le4^{\lceil\log_8 N\rceil}\).
+More generally, for arbitrary requests all simultaneous upper
+budgets survive copying in both directions by ignoring copies
+or fixing representatives. The proof for the floors uses locality
+of the substitution.
+\end{proof}
+
+\begin{example}[Five blocks and two spare positions]\label{letters:five}
+Use just two spare letters beyond five odd blocks of length
+\(R\ge21\) and impose the five singleton floors. The two excesses
+are \(2,1\), respectively. The second remains one for
+\(H=\operatorname{Maj}(y)\oplus\bigoplus_j z_j\), even though the
+priced sections now distinguish every two raw letters.
+\end{example}
+\begin{proof}
+The lower argument needs no address to specify a singleton.
+Use \(b=1\) for the spare regions and \(s\le1\) in a purported
+improvement. Then \(p\le R+5\) and the separation estimate
+remains strict. With four letters use both spare slots to choose
+a block, assigning all five among the eight settings with opposite
+votes. With eight use just the first, balancing with the second.
+The last-slot argument applies also with the extra parity.
+The difference detects \(x\), a settled majority detects \(z\)
+and a tie then detects \(y\).
+\end{proof}

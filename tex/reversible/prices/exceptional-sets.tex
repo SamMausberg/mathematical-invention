@@ -1,0 +1,151 @@
+\section{Exceptional positions and finer prices}\label{sec:exceptional-prices}
+
+\begin{theorem}[Abundant identical cuts]\label{price:abundant}
+In Theorem~\ref{price:transition} replace \(A,B\) by
+\(R,H\) of sizes \(N=n-b,b\), omit internal edges on \(R\)
+and take \(\sqrt{n\ln n}\ll b\ll n\) with both ratios
+tending to zero. Compare one exceptional neighbor and
+\(\lfloor b/2\rfloor\) neighbors with the same graph on
+\(H\). With high probability the cuts in both systems
+are all subsets of \(R\), singletons of \(H\) and the
+whole set, giving identical questions. Yet
+\[
+\begin{array}{c|cc}
+ & T(1)&s_*\\ \hline
+ \text{one}&\ge3n/4-O(1)&\le\log_{16}n+O(1)\\
+ \text{many}&\le3n/4-(1-o(1))b/4&
+ (1+o(1))b^2/(2n\ln16)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Intersect modules with \(H\) as before. A singleton
+there joined to any ordinary slot would require its
+internal adjacency to equal the restricted neighbor set.
+An exterior ordinary slot distinguishes the full \(H\).
+
+For one neighbor use it as address. This leaves \(H\)
+minus that position as one summand and individual ordinary
+slots with known shear of their high bit. Take the exceptional
+summand and either of two disjoint ordinary half-sets.
+Within each choice use two address letters differing only
+in their high second bit to switch Latin laws. Against
+every target the shear and target remain fixed and one
+choice has both common sizes at most \(m/2+O(1)\).
+Use Theorem~\ref{price:jump}'s collision argument.
+For \(a=\log_{16} n+O(1)\) addresses including that neighbor,
+take random data halves containing all remaining exceptional
+positions. Target intersection has mean
+\((m-b+O(a))(m+O(a))/(n-b+O(a))=n/4-b/4+o(b)\)
+and variance at most \(n\) by nonpositive covariances.
+The other intersection differs by \(O(a)\). Thus a linear
+number of choices suffices by union bound, with address
+triples on an ordinary slot.
+
+For many neighbors use \(s=O(b^2/n+1)=o(b)\). If a depth
+is below \(n/5\) use it directly. Otherwise both ordinary
+parts \(I_R,J_R\) in Lemma~\ref{price:leaf} are linear in
+\(n\). Inside \(H\) one part is small by rank. Small \(J_H\)
+would force \(\lfloor b/2\rfloor\le2s\) by the reversed
+case in Theorem~\ref{price:transition}, using the parity
+on \(J_R\). Hence \(I_H\) is small and by full variation
+on the internal submatrix has size at most \(2\beta+1\).
+Every second path misses at most \(2s+1\) exceptional slots,
+every first path uses at most \(3s+1\) by compatibility.
+
+Choose a uniform target half in \(R\). Expected finishing
+costs up to \(O(s+1)\) are \(m+p(1-m/N)\) and
+\(m+(N-p)m/N\). Use the first for \(p\le m\), the second
+otherwise. Their smaller value peaks at
+\(n-m^2/N=3n/4-b/4+o(b)\). With one extra probe use
+variance on the bounded list of centers. In general,
+at proportions \(\rho,\theta\) of drawn and marked elements
+bounded away from zero and one, the log mass at displacement
+\(z=o(N)\) from the mean is
+\[
+ -z^2/(2N\rho(1-\rho)\theta(1-\theta))
+       +O(|z|^3/N^2+\ln N).
+\]
+Expand the three binomial entropies to second order,
+using that the modal binomial probability at the empirical
+parameter lies between the reciprocal of row length plus
+one and one. The linear terms cancel. Consecutive mass
+ratios decrease with mode within one of the mean, so
+the one-sided tail at distance \((1-o(1))b/4\) is at
+most \(\exp(-(1-o(1))b^2/(2n))\). The error is negligible
+by the lower growth assumption on \(b\). Union bound over
+\(K16^s\) centers proves the necessary threshold.
+
+Conversely take \(a=\lceil(1+\epsilon)b^2/(2n\ln16)\rceil\)
+ordinary addresses for fixed \(\epsilon>0\). Take random
+data half-sized sets entirely among remaining ordinary
+positions. The intersection mean is \(n/4+b/4+o(b)\).
+At the integer just below \(n/4-3a-2\sqrt n-3\) the same
+expansion gives probability at least
+\(\exp(-(1+o(1))b^2/(2n))\), and both common sizes suffice.
+With \(16^{a-1}\) triples the expected hits per target
+grow faster than \(n\). Union bound proves sufficiency.
+\end{proof}
+
+\ifdefined\WithProofs\newpage\fi
+\begin{example}[Sixteen slots, finite certificate]\label{price:sixteen}
+Use the equal halves in Theorem~\ref{price:transition}
+with internal adjacency rows, low bit first,
+\[
+ (108,48,17,81,206,67,57,16),\qquad
+ (108,140,107,167,96,93,53,10).
+\]
+Take the first one or four positions of \(B\). There are
+19 cuts each. The prices at zero, one and two are respectively
+\(9,16,16\) and \(9,11,16\).
+\end{example}
+\begin{proof}
+The finite enumeration in
+\texttt{checks/reversible/prices/sixteen\_slots.py}
+tests all \(2^{16}\) subsets for identical exterior neighborhoods.
+In each graph only the endpoints, singletons and \(A\) pass.
+At zero excess finish from the nearer side at cost at most
+nine. A singleton of \(B\) attains nine by mandatory
+mismatches. The two constructions in
+Theorem~\ref{price:transition} give all remaining lower
+bounds, using respectively three slots and the entire
+exceptional half for the second graph.
+
+It remains to certify the upper bound eleven at one extra
+probe in the second graph. Omit budgets with minimum at most
+three by finishing. Take every nonempty proper \(I\),
+every \((\alpha,\beta,|W|)\) of sum \(e\le1\), and every
+\(W\subseteq I^c\) of the indicated size. Set
+\(J=(I\cup W)^c,\ p=|I|+|W|+\alpha,\ q=16+e-p\).
+Apply Lemma~\ref{price:leaf} as follows.
+\begin{enumerate}
+\item At \(\beta=0\) the column span modulo ones
+has rank at most \(\alpha\) by support density. For rank
+one at most two columns are nonzero in this quotient.
+Otherwise the parity selecting the image involves at least
+three bits, so the square of a degree-one polynomial has
+the same average on both parity classes.
+\item At \(\beta=1\) the polynomial is constant. The
+entire span must fit one translated unit ball modulo ones.
+Test centers in the unit ball since zero belongs to the span.
+\end{enumerate}
+For each budget pair take separate maxima \(u,v\) of
+\(|I\cap B|+e\) and \(|J\cap A|+|W|+\beta\) over survivors.
+Indeed a first path compatible with \(V\) contains \(V^c\)
+and only \(e\) more slots, while \(V\) itself has only
+\(\beta\) slots in \(I\). Every path has a mate. Hence
+the first and second finishing costs are at most
+\(8+u,8+v\), respectively.
+Of \(713\,962\) cases the following \(55\) survive.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ p &4&5&6&7&8&8&9&10&12&13\\
+ q &13&12&11&10&8&9&8&7&5&4\\ \hline
+ u &1&1&1&1&0&1&2&2&5&5\\
+ v &5&4&3&2&0&1&1&0&1&0\\
+ \text{count}&6&1&1&6&1&17&17&4&1&1
+\end{array}
+\]
+Choose the cheaper route for the budget pair before any
+probe. The enumeration is part of the proof.
+\end{proof}

@@ -1,0 +1,365 @@
+\section{Connectivity of the six-cycle}\label{sec:six-cycle}
+
+For a finite simple graph \(G\), a random spanning subgraph is
+\(1\)-independent if the restrictions to any two edge sets with
+disjoint vertex supports are independent. Call retained edges open.
+Write \(f_G(p)\) for the minimum probability of connectivity if
+each edge is open with probability at least \(p\), and \(f_G^s(p)\)
+for the minimum under invariance by every automorphism of \(G\).
+Write \(m(S)\) for the probability that all edges of \(S\) are closed.
+
+\begin{lemma}[\leanref{Probability/Percolation/InclusionMoments}{65}{Inclusion moments}]\label{cycle:moments}
+It suffices to require \(m(S\cup T)=m(S)m(T)\) for all pairs
+with disjoint vertex supports.
+\end{lemma}
+\begin{proof}
+Expand each required opening as one minus the indicator of closure.
+Every mixed term factors, and the two sums then multiply.
+\end{proof}
+
+The feasible sets are compact by Lemma~\ref{cycle:moments} and
+contain product laws. For either minimum one can take every open
+marginal equal to \(p\). Independently retain an open edge of
+marginal \(r>0\) with probability \(p/r\), leaving absent edges
+absent. This preserves independence and any symmetry and cannot
+increase connectivity.
+
+\begin{example}[\leanref{Probability/Percolation/SixCycle}{41}{Two paths}]\label{cycle:paths}
+For \(p\le(\sqrt5-1)/2\), \(f_{C_6}(p)=0\).
+\end{example}
+\begin{proof}
+Use the two-path construction of Badakhshian, Falgas-Ravry and
+Sharifzadeh, \href{https://doi.org/10.37236/12463}{Proposition 5.11},
+at length six. Split the cycle into two three-edge paths.
+Independently on each path open its outer edges independently with
+probability \(p\). Open the middle unless both outer edges open.
+Its marginal is \(1-p^2\ge p\). Within a path only the two outer
+edges can belong to different nonempty separated restrictions.
+The independent paths therefore give full \(1\)-independence.
+Each misses an edge.
+\end{proof}
+
+\begin{theorem}[\leanref{Probability/Percolation/SixCycle}{202}{Adjacent pairs}]\label{cycle:positive}
+On \(C_6\), suppose the single-edge closure probabilities have a
+common value \(q\le2/5\), and the adjacent-pair closure probabilities
+a common value \(v\). Every \(1\)-independent law with these
+properties has positive probability of connectivity.
+\end{theorem}
+\begin{proof}
+Count closed edges \(N\) and put \(M=\binom N2\).
+Let \(B,H,K,G',Z\) count contained subsets with respective run
+lengths \((2,1),(1,1,1),(3),(3,1),(2,2)\).
+Runs are taken in the subset. Their expectations are
+\(12qv,2q^3,t,qt,3v^2\), where \(t=\mathbb E K\).
+Also \(\mathbb E M=6v+9q^2\).
+If connectivity vanishes, \(N\ge2\) almost surely. Then
+\[
+ F=2M-4N+6,\quad J=B-F,\quad
+ L=4M-2N-6(B+H)+5G'-2K+8Z
+\]
+are nonnegative. By run lengths their only nonzero values are
+\[
+\begin{array}{c|rrrrrrr}
+ &3&2,1&4&3,1&2,2&5&6\\\hline
+ F&0&0&2&2&2&6&12\\
+ J&0&1&0&0&2&0&0\\
+ L&4&0&0&1&0&0&6
+\end{array}
+\]
+Taking expectations of \(J,F\) gives
+\(0\le b=3q-1-2v\le q(3q-1)\le2/25\).
+Yet
+\[
+ 0\le\mathbb E L
+ =6\bigl(b^2-(2q^3+3q^2-4q+1)\bigr)+(5q-2)t<0 .
+\]
+Indeed the cubic decreases to \(1/125\) on \([0,2/5]\).
+\end{proof}
+
+\begin{corollary}[Symmetric minima]\label{cycle:answer}
+One has \(f_{C_6}(3/5)=0<f_{C_6}^s(3/5)\).
+Six is the least number of vertices permitting unequal minima
+in \href{https://doi.org/10.1002/rsa.20972}{Day, Falgas-Ravry
+and Hancock, Question 66}.
+\end{corollary}
+\begin{proof}
+Apply Example~\ref{cycle:paths} and Theorem~\ref{cycle:positive}.
+On at most five vertices every nonempty separated pair has a
+single-edge side. At equal marginals the moment equations are
+linear, so averaging over automorphisms preserves feasibility and
+the objective (loc.\ cit., Theorem 68).
+\end{proof}
+
+\subsection*{The effect of averaging}
+
+Now require exact marginals \(p=1-q\). Number the edges cyclically
+from zero. Put
+\[
+ a_i=m(\{i,i+1\}),\qquad x=\sum_{i=0}^5a_i,\qquad
+ z=\sum_{i=0}^2a_i a_{i+3},\qquad D=z-x^2/12.
+\]
+
+\begin{proposition}[Opposite arcs]\label{cycle:arcs}
+The dihedral average of a \(1\)-independent law is \(1\)-independent
+exactly when \(D=0\). For two opposite two-edge arcs at a uniform
+location, compare the joint law of the four closures with the
+product of the two averaged arc laws. In either direction the
+least unmatched mass under inclusion is \(|D|\).
+\end{proposition}
+\begin{proof}
+The arc vector is \((1-2q+a_i,q-a_i,q-a_i,a_i)\).
+At each location opposite arcs are independent. On an atom of
+\(k\) closures the joint probability minus the product of averages
+is \((-1)^kD/3\). Reversal preserves the arc vector.
+These are the only separated pairs having at least two edges on
+both sides. All single-edge tests survive averaging.
+
+Match common mass as in Theorem~\ref{records:matching}.
+In units \(|D|/3\) the residual laws for \(D\ne0\) are the eight
+even and eight odd subsets. From even to odd distribute the empty
+set uniformly to singletons and fill each triple equally from its
+three pairs. This matches five units. Complement and reverse for
+the other direction. The events \(k\le1\) and \(k\le2\) give the
+two lower bounds.
+\end{proof}
+
+Put
+\[
+\begin{gathered}
+ h=1-6q+9q^2-2q^3,\quad d=1-9q^2+4q^3,\quad
+ \ell=1-2q,\quad u=4q-1,\\
+ A(X)=h+\ell X+X^2/4,\qquad B_0(X)=h+\ell X+X^2/12,
+ \qquad V(X)=d+3h+2pX .
+\end{gathered}
+\]
+For \(.37\le q\le.403\) let \(a,b\) be the positive roots of
+\(A,B_0\), respectively. Put \(q_*=(3-\sqrt5)/2\).
+Let \(q_s\) be the unique zero in this interval of
+\[
+ P(q)=q^6-18q^5+3q^4+74q^3-99q^2+48q-8 .
+\]
+
+\begin{theorem}[Minimum probabilities]\label{cycle:minima}
+For \(q\ge.37\),
+\[
+ f_{C_6}(p)=
+ \begin{cases}V(a)&q\le q_*,\\0&q>q_*,\end{cases}
+ \qquad
+ f_{C_6}^s(p)=
+ \begin{cases}V(b)&q\le q_s,\\0&q>q_s.\end{cases}
+\]
+The minima are positive precisely for \(q<q_*\) and \(q<q_s\),
+respectively. On the two closed intervals of the formulas
+\(V(a),V(b)\) the respective minimizing laws are unique up to rotation.
+
+For exact marginals and \(.37\le q\le q_*\), imposing \(D\le w\)
+or \(|D|\le w\) gives the same minimum. It equals \(V(X)\) for
+\(0\le w\le a^2/6\), where \(B_0(X)+w=0,\ a\le X\le b\).
+For larger \(w\) it equals \(V(a)\). The zero-budget formula
+continues to \(q_s\).
+\end{theorem}
+\begin{proof}
+Write \(r=\Pr(N=0)\), \(c=\Pr(N\le1)\), and use the counts of
+Theorem~\ref{cycle:positive}. Now
+\(\mathbb EM=x+9q^2,\ \mathbb EB=2qx,\ \mathbb EZ=z\).
+Put \(\alpha=(7q-2)/4,\ \beta=(2-3q)/4,\ e=1-4q+3q^2\).
+Then
+\[
+\begin{aligned}
+ r&\le h+\ell x+z-\beta t,&
+ c&\ge d+ux-3z-\alpha t,\\
+ c&\ge e+px/3,&
+ c&\ge d+(3.8q-1)x-3.5z+(3-7q)t/5 .
+\end{aligned}
+\]
+Indeed an upper bound on \(1_{N=0}\) followed by three lower
+bounds on \(1_{N\le1}\) is given by
+\[
+\begin{gathered}
+ 1-N+M-H-B+Z-K/2+3G'/4,\\
+ 1-M+2H+2B-3Z+K/2-7G'/4,\qquad
+ 1-2N/3+M/3-B/6,\\
+ 1-M+2H+1.9B-3.5Z+.6K-1.4G'.
+\end{gathered}
+\]
+The nonzero slacks, scaled by \(4,4,6,10\), are
+\[
+\begin{array}{c|rrrrrrr}
+ &1&3&2,1&3,1&2,2&5&6\\\hline
+ &0&2&0&1&0&0&2\\
+ &0&6&0&1&0&0&10\\
+ &4&0&1&0&2&0&0\\
+ &0&14&1&0&9&1&25
+\end{array}
+\]
+Thus the first two bounds are tight if \(t=0\).
+The last term of the fourth may be dropped for \(q\le3/7\).
+Eliminating \(t\) on \([.37,.403]\) gives
+\[
+ c\ge d-\rho h+(3+\rho)(\nu x-z)+\rho r,\qquad
+ \rho=\alpha/\beta,\quad \nu=q^2/(2-q).
+\]
+At \(x=X,\ z=-h-\ell X,\ r=0\) this right side is \(V(X)\).
+
+\emph{Bounded discrepancy.}
+Here \(z\le x^2/12+w\), so \(x\ge X\).
+For \(x\le.6\),
+\[
+ c-V(X)\ge(3+\rho)(x-X)(\nu-(x+X)/12)\ge0,
+\]
+since \(b<.65u<.403,\ 12\nu>1.007\).
+For larger \(x\) use
+\[
+ V(b)=d+ub-b^2/4<d+.55u^2,\qquad
+ V(b)-V(X)=\frac{2pw}{\ell+(b+X)/12}\ge3.5w.
+\]
+For \(.6\le x\le.8\) the fourth counting bound exceeds
+\(d+.55u^2-3.5w\). For \(x\ge.8\) the third exceeds \(d+.55u^2\).
+Consequently equality requires \(x=X\), forcing \(z=X^2/12+w\)
+and \(r=t=0\).
+
+\emph{Unrestricted laws.}
+Assume \(.37\le q\le q_*\).
+Put \(s=\max_i(a_i+a_{i+3})\).
+Then \(4z\le sx\le x^2,\ 4z\le s^2+(x-s)^2\), so \(x\ge a\).
+One has \(.27<a\le2q^2<.292\) by
+\(A(2q^2)=(1-3q+q^2)^2\) and \(A(.27)<0\).
+If \(s\le a\) the eliminated bound gives
+\[
+ c-V(a)\ge(3+\rho)(\nu-a/4)(x-a)\ge0
+\]
+with \(\nu>a/4\). If \(x\ge.6\) the third counting bound exceeds
+\(d+u^2/3\ge d+ua-.75a^2=V(a)\).
+
+Otherwise rotate so \(s=a_0+a_3>a\) and \(x<.6\).
+Triple probabilities starting at \(0,1,2\) are bounded by
+\(a_1,\min(a_1,a_2),a_2\). Translate by three and sum to get
+\(t\le1.5(x-s)\). Hence
+\[
+ c\ge d+ux-.75x^2+1.5(s-\alpha)(x-s).
+\]
+For \(x\le.34\) this beats \(V(a)\) since
+\(s>\alpha,\ u>.75(x+a)\).
+For larger \(x\) write \(I_{ijk}\) for containment of the indicated
+edges among the closures, and similarly for other lengths. Then
+\[
+\begin{aligned}
+ I_{014}+I_{034}-I_{0134}+I_{024}&\le I_{04}+I_{124}+I_{023},\\
+ I_{013}+I_{134}-I_{0134}+I_{135}&\le I_{13}+I_{350}+I_{145}.
+\end{aligned}
+\]
+The first three terms give a union whose overlap with the fourth
+is covered by the last two terms on the right. Take expectations,
+average and use \(a_0a_3\le s^2/4\) to get
+\[
+ 1.5qs-s^2/4\le q^2p+qx/2.
+\]
+The left side increases through \(2q\), and \(s_0=.16+x/2<2q\)
+violates the bound. By concavity in \(s\) it suffices to evaluate
+the preceding lower bound for \(c\) at \(.27,s_0\).
+Both exceed \(d+u^2/3\). Equality in the minimum thus requires
+\(x=a,\ 4z=a^2,\ r=t=0\). Only one opposite pair has positive
+entries, both \(a/2\).
+
+\emph{Interval checks.}
+Here are rational lower bounds for the sign tests used in the proof.
+The first group uses \([.37,.403]\), with \(x\in[.6,.8]\)
+where present. The second uses \([.37,.382]\),
+with \(x\in[.34,.6]\). Write
+\(J(s)=ux-.75x^2+1.5(s-\alpha)(x-s)-u^2/3\).
+\[
+\begin{array}{lr}
+ -h,\ -d-3h,\ P'(q)& .0872,\ .2971,\ 2.736\\
+ B_0(.65u),\ q-.65u,\ 12q^2-1.007(2-q)&.000026,\ .0052,\ .00139\\
+ e+.8p/3-d-.55u^2,\ 2p-3.5(\ell+.65u/6)&.001468,\ .168\\
+ (3.8q-1)x-3.5x^2/12-.55u^2&.00784\\ \hline
+ -A(.27),\ e+.6p/3-d-u^2/3&.000781,\ .00938\\
+ 1.5qs_0-s_0^2/4-q^2p-qx/2&.00515\\
+ J(.27),\ J(s_0)&.00183,\ .00231
+\end{array}
+\]
+To reproduce each bound substitute the lower endpoint plus the
+interval length times \(y\) in each variable. In degree \(n\)
+replace \(y^j\) by \(\binom ij/\binom nj\), for \(0\le i\le n\),
+independently in each variable, and take the minimum.
+The binomial formula expresses the polynomial as a convex combination
+of these Bernstein coefficients. Direct substitution gives
+\(P(.402654452585)<0<P(.402654452586)\).
+
+\emph{Attainment.}
+Set
+\[
+ y=X/6+\sqrt{2w/3},\quad j=X/6-\sqrt{w/6},\qquad
+ (a_0,\ldots,a_5)=(y,j,j,y,j,j).
+\]
+Then \(j\ge0,\ z=X^2/12+w\). Give each subset the inclusion
+moment obtained by multiplying over runs, using \(q\) for a single
+edge, \(a_i\) for a pair starting at \(i\), and zero for longer
+runs including the cycle. This gives all required factorizations.
+The empty moment is one. Inverting by
+\(\Pr(S\text{ exactly})=\sum_{T\supseteq S}(-1)^{|T|-|S|}m(T)\)
+gives zero on the empty atom by the root equation and on every
+set containing a triple of consecutive edges. With
+\(U=q(1-3q+q^2),\ g(v)=v(3q-1-v)\), the remaining masses are
+\[
+\begin{array}{ll}
+ \text{alternating triple}&q^3\\
+ \text{opposite pairs at } i,i+3&a_i^2\\
+ \text{pair at }i\text{ and separated edge}&a_i(q-a_i)\\
+ \text{adjacent pair at }i&\ell a_i+a_i^2\\
+ i,i+2&q^2p-2qa_{i-1}+a_{i-1}^2\\
+ i,i+3&q^2-2q(a_{i-1}+a_i)+a_{i-1}^2+a_i^2\\
+ i&U+g(a_{i-1})+g(a_i).
+\end{array}
+\]
+For \(q\le q_*\), \(2\ell y+y^2\le-h\) gives \(y\le a/2\le q^2\).
+The distance-two mass is at least \(qU\).
+Opposite edges have positive mass since
+\(a_{i-1}+a_i\le b/2<q/2\).
+Also \(j<3q-1\) and \(g(y)\ge-qU\) by concavity.
+At most one distinguished entry occurs at a singleton.
+Thus every mass is nonnegative. At the largest budget \(j=0\),
+giving positive singleton mass \(U\) away from the distinguished
+pairs for \(q<q_*\), and no singleton mass at \(q_*\).
+
+For \(q_*<q\le q_s\) take \(w=0\). Then \(a_i=b/6<q/6\),
+giving positive nonadjacent pair masses. The equal singleton
+masses sum to \(V(b)\) by inversion. For
+\(Y=-(d+3h)/(2p)>0\), expansion gives \(12p^2 B_0(Y)=P(q)\).
+Thus \(Y\le b\) through \(q_s\), with equality only there.
+This proves nonnegativity and the asserted thresholds by monotonicity.
+
+The first two counting bounds are equalities on these laws and
+give \(c=V(X)\). At equality in the unrestricted and symmetric
+problems the pair moments are determined up to rotation and all
+longer runs vanish, so inversion gives uniqueness. If a marginal
+had exceeded \(p\) before thinning, its independent deletion coin
+together with the two neighbouring closures after thinning would
+give a triple with positive probability, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cycle:price}
+At exact \(p=31/50\) the least \(D\) among laws with connectivity
+at most \(1/50\) is \(791700719/72075000000\).
+\end{corollary}
+\begin{proof}
+Solve \(V(X)=1/50\) to obtain \(X=23159/77500\).
+Then \(a<X<b\) and \(-B_0(X)\) is the stated number.
+Apply Theorem~\ref{cycle:minima} and strict monotonicity in \(X\).
+\end{proof}
+
+\begin{corollary}[Connected transversals]\label{cycle:transversal}
+In a weighted blow-up of \(C_6\), with one probability law per
+part, the largest possible minimum density across consecutive
+parts without a connected transversal is \((\sqrt5-1)/2\).
+This is the six-vertex case of
+\href{https://doi.org/10.37236/12463}{Badakhshian, Falgas-Ravry
+and Sharifzadeh, Question 5.12}.
+\end{corollary}
+\begin{proof}
+Independent samples from the parts give a \(1\)-independent law
+of the given edge marginals, so Theorem~\ref{cycle:minima} gives
+the upper bound. For the reverse inequality put the four outer
+bits of Example~\ref{cycle:paths} at the interior vertices of the
+two paths and make their endpoints deterministic.
+\end{proof}

@@ -1,0 +1,87 @@
+\section{Deciding logarithmic reading}\label{sec:logarithmic}
+
+\begin{theorem}[One finite test]\label{price:log}
+Assume \(|P|\le W<|M|\). At \(W\ge U\) the optimum
+is \(\Theta(\log n)\) at every feasible depth.
+Below \(U\), if some reachable nonempty idempotent
+has only trivial full-list tests the optimum is
+\(\Theta(Q)\) at every feasible depth.
+Otherwise even unrestricted depth requires a positive
+power of \(n\).
+\end{theorem}
+\begin{proof}
+Use Theorems~\ref{read:stable} and \ref{price:depth}.
+In the second case start with a fixed realizing
+subtree and repeat the witness. Form the raw graph
+of the type by nonempty entries. If a loop preserves
+an attainable \((i,u)\), every loop there preserves
+\(u\), by the trivial test at \(f_u\).
+
+Consider a stretch longer than the number of attainable
+pairs with endpoints \(a,b\) in one raw component.
+Starting at \((a,m)\) its final sum is determined by
+these data and length. Indeed one pair \((i,u)\)
+repeats. Split the added sum \(s=x+y\) through this
+pair with \(u=m+x\). Take any return \(z\) from \(b\)
+to \(a\), possible by idempotence also for a nonempty
+loop. For a competing sum \(s'\), the loops
+\(y+z+x,\ y+z+s'+z+x\) preserve \(u\). Thus
+\[
+ m+s=u+y=u+y+z+s'+z+x+y=m+s+z+s'.
+\]
+Exchange the two stretches to conclude by commutativity.
+Locate component changes by binary search on their
+successive last occurrences. Read bounded stretches
+and crossing factors literally. This gives full reading
+on length \(l\) in \(O(\log(2+l))\) observations.
+
+Use blocks of at most \(\Delta\) letters, decoding
+primary classes on a balanced tree above. Pad to
+the next witness length and prune, composing unary
+tables, or read a small block literally. A suppressed
+wire is a function of its remaining child, and any
+hidden last update can be simulated from its operands.
+After pruning a block has depth at most its size minus
+one. Thus the blocks fit and give \(O(Q)\).
+
+For the last assertion retain vertices of size at
+least \(h\) in the middle subtree. By Theorem~\ref{price:depth}
+there are \(O(t)\) terminal paths covering them.
+Apply Lemma~\ref{price:forest} below to each extracted
+path. Every idempotent split has arity \(O(t+1)\) by
+taking alternate interior factors in Lemma~\ref{price:pass}.
+Bounded height then gives polynomial path length
+in \(t\). The discarded small pieces contribute
+bounded size per retained vertex.
+\end{proof}
+
+\begin{lemma}[Finite semigroup factorization forest]\label{price:forest}
+A word in a fixed finite semigroup splits down to letters
+at computably bounded height by binary splits and splits
+into factors with one common idempotent product.
+\end{lemma}
+\begin{proof}
+Adjoin an identity. Induct downwards on two-sided
+principal ideals. Peel shortest prefixes with product
+in the class of the whole product for equality of such
+ideals, restarting after each. Each is a letter or
+a higher factor and a letter. Any leftover is higher.
+Every consecutive product of completed pieces is in
+that class by containment.
+
+Color internal cuts of the completed sequence by the
+two products \(p,q\) on either side. Between like
+colors the product \(x\) satisfies \(px=p,\ xq=q\).
+If \(b,bc\) generate the same two-sided ideal,
+write \(b=ubcv=u^l b(cv)^l\), choosing \(l>0\)
+with \((cv)^l\) idempotent. Multiplying again gives
+\(b=b(cv)^l\). Thus \(b\) is a right multiple of
+\(bc\), and similarly on the left. Hence \(x=qa=b'p\)
+for some \(a,b'\). It follows that \(x^2=x\) and
+any other such \(y\) has \(yx=x,\ yx=y\).
+Split at all cuts of one color. Recurse on fewer
+original colors inside the pieces, combine the equal
+idempotent interiors and attach the ends by binary
+splits. With one cut just split there. This takes
+at most \(4+3|S|^2\) levels per class for monoid \(S\).
+\end{proof}

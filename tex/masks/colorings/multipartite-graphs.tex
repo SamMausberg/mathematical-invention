@@ -1,0 +1,84 @@
+\section{The cost of a partition}\label{sec:mask-parts}
+
+\begin{theorem}[Weighted independence]\label{mask:independent}
+Write \(\chi_f=\max_{\mu\ge0,\ \mu\ne0}\sum_x\mu_x/\alpha_\mu\).
+Every bounded reader needs
+\[
+ W\ge(1-o(1))q_0\max(\sqrt r,\chi_f),\qquad
+ \chi_f\ge\max_{U\ne\varnothing}|U|/\alpha(U)
+                \ge\chi/(1+\log r).
+\]
+A fixed power saving over joint width is possible
+exactly when \(\chi\le r^{1-\eta}\) eventually for
+some fixed \(\eta>0\).
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{mask:path}. A fixed fractional deficit
+from \(L^2\chi_f\) permits path extraction. Start with
+the indicated A and B for every visible pair and label.
+Take \(b\to\infty\) equal intervals with \(b\log r=o(N)\).
+By Lemma~\ref{mask:interval} one interval verifies
+\(1-o(1)\) of the total weight over pairs and labels.
+Its length dominates \(\log r\) and \(W\) is polynomial,
+so the end factor in Theorem~\ref{mask:traces} is
+\(1-o(1)\) uniformly. Apply it separately above each
+pair to its verified labels and sum, using the disjoint
+alphabets and \(K_\mu\le\alpha_\mu\). Maximizing weights
+give a contradiction. Use indicator weights for the
+next bound. Greedily removing largest independent sets
+removes at least the reciprocal of the middle ratio
+as a fraction each time, proving the last inequality.
+Apply Theorem~\ref{mask:upper}.
+\end{proof}
+
+In particular on the complete graph testing masks
+costs \((1+o(1))q_0r\), ignoring them costs
+\(q_0r^{1/2+o(1)}\) on the same alphabet.
+
+\begin{theorem}[\leanref{Masks/Colorings/Splicing}{31}{Complete multipartite graphs}]\label{mask:parts}
+With \(h\) equal parts of size \(g\) the optimal
+width for bounded reading is \(q_0h\sqrt g\,r^{o(1)}\).
+The lower bound loses at most a logarithmic factor,
+only a constant for \(g\ge r^\xi,\ \xi>0\) fixed.
+\end{theorem}
+\begin{proof}
+The upper bound follows from Theorem~\ref{mask:upper}.
+Assume \(W<L^2 r/2\) and take the same interval as above
+with unit weights. Retain the visible pair in each target.
+At each state designate the part containing strictly
+more than half its clean family \(F_s\), if any.
+For any target without its part designated there,
+\(d_{F_s}(x)\ge |F_s|/2\) by the cross edges.
+From any chosen clean starts at most \(2W W^{1/m}\)
+targets can fail to reach a designation of their own
+part in the next \(m\) layers including the start.
+Indeed restrict to these targets and use the reciprocal
+sum proof with charge at most two per state, keeping
+the original \(F_s\).
+
+Use this first in \(m\) layers, feeding the target's
+singleton immediately after a successful visit.
+Pad to time \(m\) and repeat from those particular
+starts for another \(m\) steps. The two visited symbols
+with their times identify each twice successful target.
+The visible pair agrees, and splicing the second path
+of a rival after the first visit would insert a wrong
+singleton and end in a clean state. With \(a,b\)
+counting tagged symbols in the respective windows
+for each visible pair and designated part,
+\[
+ (1-o(1))L^2r\le4W W^{1/m}+\sum\min(g,ab)
+                       \le 4W W^{1/m}+mW\sqrt g .
+\]
+Take \(m=\lceil\log r\rceil\) or a sufficiently large
+constant with \(W^{1/m}\le\sqrt g\) in the stated range.
+\end{proof}
+
+Varying \(h\) gives every power from \(1/2\) to one.
+For \(h\to\infty,\ h=r^{o(1)}\) compare the graph
+with a largest clique fitting its edge budget and
+arbitrary further edges to equality. This clique has
+\((1-o(1))r\) vertices, forcing full leading cost by
+Theorem~\ref{mask:independent}. Both graphs have the
+same alphabet by indexing edges, even the same individual
+joint fiber sizes.

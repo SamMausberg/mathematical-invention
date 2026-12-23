@@ -1,0 +1,100 @@
+\section{Extraction and uniform recovery}\label{sec:clean-histories}
+
+\begin{lemma}[\leanref{Masks/Extraction/UniformTags}{24}{A common decoder}]\label{clean:tag}
+On a specified domain of histories let \(s\) be the observation
+and \(x\) the label. Join two labels if they can occur at the
+same observation. The component is the finest uniformly
+recoverable label question. For one visit the least number of
+history-dependent tags recovering \(f(x)\) is
+\(\max_v|\{f(x):s=v\}|\).
+For a reusable tag join two trajectories whenever at some
+requested visit their observations agree and desired answers
+differ. Identify vertices with the same permitted tagger
+information. A loop makes recovery impossible. Otherwise
+the exact tag count is the chromatic number.
+\end{lemma}
+\begin{proof}
+Every decoder is constant on observation fibers, hence on
+paths of coincidences for label questions. Conversely each
+observed fiber lies in one component. Number possible answers
+locally for one visit. For several visits the tag must separate
+each conflict, and a proper coloring makes the answer unique
+given visit, observation and tag. This includes label-only
+tags. To recover some proper coloring without tags, contract
+the components in the prescribed graph and test the palette
+there, again retaining loops.
+\end{proof}
+
+In Lemma~\ref{phase:extract} the selected visits require at
+most \(O(\log\log r)\) additional bits apiece for a time offset
+of at most \(H\) ranks and a shade. The physical address,
+when already supplied, removes the offset. Other clean paths
+need not admit the same decoder.
+
+\begin{theorem}[Erasure at leading width]\label{clean:erase}
+In the complete mask graph of \S\ref{sec:mask-graph}, prescribe
+any \(o(q_0/r)\) visible pairs. Three observations and optimal
+leading width \((1+o(1))q_0r\) permit the following at every
+prescribed pair. After an initial A and B, at every positive
+time through the \(N-3\) subsequent proper steps, all labels
+can have the same wire value on the same clean mask word.
+Even given the mask word, identifying the label can require
+exactly \(r\) tag values. One extra observation of the first
+input always suffices on this interval.
+\end{theorem}
+\begin{proof}
+Use the ordinary joint chain except for the designated
+two-slot prefixes. There retain the visible pair and start
+with the full label set. Intersect with each subsequent mask
+and each later A singleton, testing visible consistency as
+usual. Blanks and B impose no label condition. Simulate the
+last step from its operands and test membership of the first
+A label by reading it. The possible sets are full, empty,
+singletons and pairs, costing \(O(r^2)\) per designated pair,
+hence \(o(q_0r)\) extra. Theorem~\ref{mask:independent}
+gives the leading lower bound. Blanks give a clique of all
+labels even for the whole positive-time trace. The interval
+test uses the true label as the external parameter of its
+accepting set.
+\end{proof}
+
+\begin{proposition}[A local width bound]\label{clean:local}
+In a complete verification interval, if \(a\) labels reach
+one symbol cleanly and the next layer has \(B\) values, then
+\[
+ 1+a+\binom a2\le B
+\]
+when the empty mask is available and \(a>0\).
+Thus with \(r^{1+o(1)}\) values over the given pair the
+one-visit advice bound before the last layer is at most
+\((1/2+o(1))\log_2 r\) bits. The exponent is sharp, even
+with no nonconstant uniformly readable question.
+\end{proposition}
+\begin{proof}
+Feed the indicated masks on the clean family. A differing
+label separates the exits by blank padding.
+For sharpness set \(l=\lfloor\sqrt r/\log r\rfloor\),
+\(C=[l]\). Start with the exact label \(x\) after A and B.
+While exact, reject a constraint excluding it. On an unrestricted
+letter or singleton for \(x\in C\) switch to \(C\), and on
+a mask \(\{i,i+1\}\), \(l\le i<r\), switch to that pair.
+Otherwise stay exact. After switching intersect as above.
+All earlier tests passed for \(x\), so membership is exact.
+This costs \(O(r+l^2)\) per pair. Use it everywhere at
+optimal width exponent or on one pair at leading width.
+Blanks and a first bridge pair followed by blanks give the
+clique \(C\) and the attached path at every positive visit.
+The same \(l\) tags work throughout by alternating two along
+the path, starting differently from its endpoint.
+Without blanks, for a decoder seeing just time and current
+wire, delay the switch by repeating a pair inside \(C\) or
+\(\{1,x\}\) for \(x>l\), then use the singleton or bridge.
+If the word itself is supplied and includes a nonblank mask,
+one bit suffices on clean histories by that mask, and a bridge
+can require it.
+
+For a leading-width clique of size \(l\) at every visible
+pair one may instead enter the special mode only for \(x\in C\)
+and omit the bridges. The added \(O(q_0(l^2+1))\) values
+are lower order.
+\end{proof}

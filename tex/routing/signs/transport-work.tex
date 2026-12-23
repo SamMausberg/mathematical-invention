@@ -1,0 +1,314 @@
+\section{Transportation of sign sums}\label{sec:work}
+
+Let \(M\) be an \(n\)-point metric space, \(n\ge2\), with doubling
+constant \(\lambda\). Thus each ball is covered by at most
+\(\lambda\) balls of half its radius. Give each pair \(e=(s,t)\)
+one orientation, length \(\ell_e=d(s,t)\) and boundary
+\(B\delta_e=\delta_s-\delta_t\). On the real zero-mass demands
+\(X=\mathcal F(M)\) use \(\|x\|_X=\min_{Bu=x}\sum_e\ell_e|u(e)|\).
+For a shortest-path metric one may use just the graph edges.
+Routing pairs along shortest paths preserves boundaries and cannot
+increase cost, also for vector flows.
+
+For \(x_1,\ldots,x_k\in X\) let \(Ta=\sum_i a_i x_i\), \(T\ne0\).
+Use independent fair signs \(\varepsilon_i\). Write
+\[
+ \begin{split}
+ A&=\mathbb E\|T\varepsilon\|_X,\qquad
+ V=\min_{Bv_i=x_i} V(v),\qquad V(v)=\sum_e\ell_e |v(e)|_2,\\
+ W&=\min_{BU=I|_{\operatorname{im}T}}
+       \mathbb E\sum_e\ell_e|(UT\varepsilon)(e)|,\qquad K=V/A.
+ \end{split}
+\]
+Here \(v(e)=(v_i(e))_{i=1}^k\), and \(U\) is linear on
+\(\operatorname{im}T\), so the answers respect all identities
+among the sign sums. For any such vector flow set
+\[
+ p_v(z)=\frac{\sum_{e\ni z}\ell_e|v(e)|_2}{2V(v)},\qquad
+ H(p)=\sum_z p(z)\log(1/p(z)).
+\]
+Write \(\log^+ t=\max\{\log t,0\}\) for \(t>0\) and omit
+zero-weight terms in entropy sums.
+
+\begin{proposition}\label{work:signs}
+For arbitrary lists,
+\[
+ \Big(\sum_i\|x_i\|_X^2\Big)^{1/2}\le V,\qquad
+ \max\{A,V/\sqrt2\}\le W\le V
+ =\max_{\operatorname{Lip}(f:M\to\ell_2^k)\le1}
+                  \sum_i\langle x_i,f_i\rangle .
+\]
+Every minimizing vector flow factors through \(T\).
+\end{proposition}
+\begin{proof}
+Use Minkowski for the first bound. Orthogonal projection of each
+row onto \((\ker T)^\perp\) preserves the boundary since every
+\((x_i(z))_i\) lies there. Any changed row strictly lowers the cost.
+Thus at a minimum \(v_i=Ux_i\) for a linear section \(U\).
+The dual of the weighted sum of Euclidean norms is the maximum
+Euclidean norm divided by edge length. Boundary duality therefore
+gives the maximum over Lipschitz maps, attained after pinning one value.
+
+For \(g(\varepsilon)=|\langle a,\varepsilon\rangle|\), its Walsh
+expansion uses only even degrees. Parseval gives
+\[
+ 2\operatorname{Var}g
+ \le\sum_i\mathbb E\big((g(\varepsilon)-g(\varepsilon^{(i)}))/2\big)^2
+ \le |a|_2^2=\mathbb E g^2 ,
+\]
+where \(\varepsilon^{(i)}\) flips sign \(i\). Indeed each coefficient
+square is counted by its degree. See
+\href{https://www.cs.columbia.edu/~rocco/Public/dds-khintchine-journal.pdf\#page=9}{De,
+Diakonikolas and Servedio, Fact 3.3 and Lemma 3.4}.
+Thus \(|a|_2/\sqrt2\le\mathbb E g\le|a|_2\). Apply this on the
+rows of any section for the lower bound, and on a minimizing flow
+for the upper. Each sign sum separately costs at least its norm.
+\end{proof}
+
+Fix a maximizing \(f\) and put \(h_\varepsilon=\langle f,\varepsilon\rangle\).
+A pair violates the bound \(L\) if
+\(|h_\varepsilon(s)-h_\varepsilon(t)|>L d(s,t)\).
+
+\begin{lemma}[Deletion]\label{work:deletion}
+For each sign vector delete at least one endpoint of every
+violating pair. With \(b(z)\) the probability of deleting \(z\),
+every vector flow for the list satisfies
+\[
+ V\le LA+2(L+\sqrt3)V(v)\sum_z p_v(z)\sqrt{b(z)}.
+\]
+For any probability \(p\) on \(M\) and \(L\ge C\sqrt{1+\log\lambda}\)
+one can arrange
+\[
+ b(z)\le C e^{-cL^2}\log(1/p(z))\qquad(p(z)>0).
+\]
+\end{lemma}
+\begin{proof}
+Extend the retained values to an \(L\)-Lipschitz \(g_\varepsilon\)
+by the infimum of \(h_\varepsilon(y)+Ld(z,y)\) over retained \(y\),
+using zero if none remain.
+In \(V=\mathbb E\langle T\varepsilon,h_\varepsilon\rangle\)
+the extension contributes at most \(LA\). Pair the difference
+with the boundary of \(\langle v,\varepsilon\rangle\). Only edges
+meeting the deleted set contribute. On an edge \(e=(s,t)\) the
+expected absolute error is at most
+\[
+ (\sqrt3+L)\ell_e |v(e)|_2\sqrt{b(s)+b(t)} .
+\]
+For the original potential use H\"older with exponents \(4,4,2\)
+and \(\mathbb E\langle a,\varepsilon\rangle^4\le3|a|_2^4\).
+For the extension use Cauchy--Schwarz. Sum using
+\(\sqrt{b(s)+b(t)}\le\sqrt{b(s)}+\sqrt{b(t)}\).
+
+At dyadic scale \(r\) assign each pair with distance in \([r,2r)\)
+to the endpoint \(z\) of smaller mass in its closed \(r/4\)-ball,
+breaking ties arbitrarily. Then
+\(p(B(z,4r))\ge2p(B(z,r/4))\) by disjointness of the small balls.
+Multiplying on four residue classes of \(\log_2 r\) gives at most
+\(4\log_2(1/p(z))\) assigned scales at \(z\).
+
+Delete the assigned endpoint on each violation. At a fixed scale
+the violation probability at \(z\) is at most
+\(\Pr(\sup_{y\in B(z,2r)}|h_\varepsilon(y)-h_\varepsilon(z)|>Lr)\).
+Cover this ball successively by halving radii down to singletons,
+omitting children disjoint from the parent. At depth \(j\ge1\)
+there are at most \(\lambda^j\) links between centers, of lengths
+at most \(6r2^{-j}\). Allow increments \(c_0 Lr2^{-j}\sqrt j\)
+summing to \(Lr\). By \(\cosh u\le e^{u^2/2}\) and exponential
+Markov, a sign sum of coefficient norm \(a>0\) exceeds \(ta\)
+in modulus with probability at most \(2e^{-t^2/2}\).
+Hence the failure probability is at most
+\(\sum_{j\ge1}2\lambda^j e^{-c_1 L^2j}\le C e^{-cL^2}\).
+Sum over the assigned scales.
+\end{proof}
+
+\begin{theorem}\label{work:entropy}
+For every vector flow with \(V(v)\le2V\),
+\[
+ K\le C\sqrt{1+\log\lambda+\log(1+H(p_v))}.
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{work:deletion} with \(p=p_v\).
+The sum there is at most \((Ce^{-cL^2}H(p_v))^{1/2}\) by Jensen.
+Taking \(L\) a sufficiently large multiple of the displayed
+square root leaves \(V\le LA+V/2\).
+\end{proof}
+
+\begin{corollary}\label{work:dimension}
+The first-moment cotype \(2\) constant satisfies
+\[
+ C_2(X)=\sup_{k,T\ne0}\frac{(\sum_i\|x_i\|_X^2)^{1/2}}{A}
+ \le C\sqrt{1+\log\lambda+\log(1+\log n)}.
+\]
+If \(T\) embeds \(\ell_q^k\) with distortion \(D\), \(2<q\le\infty\),
+and the union of the supports of the \(x_i\) has size \(m\), then
+\[
+ k^{1-2/q}/D^2\le C(1+\log\lambda+\log(1+\log m)).
+\]
+For bounded doubling constant and \(q=\infty\) this requires
+\(m\ge\exp(\exp(c k/D^2))\) once \(k/D^2\) is sufficiently large.
+Finite subsets of a \(d\)-dimensional normed space and coordinate
+\(d\)-tori have \(\lambda\le5^d\).
+\end{corollary}
+\begin{proof}
+Use \(H(p)\le\log n\) and Proposition~\ref{work:signs}.
+For the second assertion only \(\|x_i\|_X\ge1\) and \(A\le D k^{1/q}\)
+are needed, after scaling. Restrict to the union of supports.
+Scalar norms agree by Lipschitz extension, and the new doubling
+constant is at most \(\lambda^2\) by covering to quarter radius
+and recentering nonempty intersections. Finally a maximal subset
+at mutual distances greater than half the radius covers by balls
+of half radius. Packing disjoint quarter-radius balls gives \(5^d\),
+using nearest lifts around the center for the torus.
+\end{proof}
+
+\subsection*{Concentration of endpoint mass}
+
+Consider either of the following metrics, with a positive measure
+\(\mu\) of mass at most one.
+\begin{itemize}
+\item A finite abelian Cayley graph with \(d\) generators and unit
+edges, or a product of \(d\) finite paths and cycles with unit edges.
+Use graph distance and uniform probability \(\mu\).
+\item A finite subset of Euclidean \(\mathbb R^d\).
+For \(R=\operatorname{diam}M\), \(r_z=\min_{y\ne z}d(z,y)\), use
+\(\mu(z)=(r_z/(4R))^d\). The balls of radii \(r_z/2\) have disjoint
+interiors and fit in a ball of radius \(3R/2\).
+\end{itemize}
+Let \(b_L(z)\) be the probability that \(z\) belongs to some
+violating pair.
+
+\begin{lemma}\label{work:tail}
+For \(L\ge C_d\),
+\[
+ \sum_z\mu(z)\exp\!\left(c_d e^{c_d L^2}b_L(z)\right)\le C_d .
+\]
+\end{lemma}
+\begin{proof}
+In the Euclidean case extend \(f\) to a 1-Lipschitz map \(F\)
+on \(\mathbb R^d\). Indeed for one new point \(y\), minimize
+\(\max_z(|w-f(z)|^2-|y-z|^2)\) over \(w\). At a minimum \(w\)
+is a convex combination of the active \(f(z)\), by separation.
+Average the active expressions with these weights. The variance of
+\(f(z)\) is at most that of \(z\) by the pairwise formula, so the
+maximum is nonpositive. Repeat on a countable dense set and complete.
+
+In the graph case pull \(f\) back to \(\mathbb Z^d\) and extend
+by multilinear interpolation. For a Cayley graph use the quotient
+sending coordinate vectors to generators. For products use reduction
+modulo cycle lengths, folding a period of length \(2m\) on each
+path of \(m\) vertices by \(j\mapsto\min(j,2m-1-j)\) on that period.
+In both cases the vertex law on a period is uniform and from any
+lift of \(z\) one can reach a lift of \(y\) in \(d(z,y)\) steps.
+This also gives \(\lambda\le5^d\) by the lifting and packing argument.
+Each coordinate derivative of \(F\) has norm at most one almost
+everywhere, being a convex average of edge increments.
+
+In either case put \(h=\langle F,\varepsilon\rangle\),
+\(a=\sum_i\exp(c|\partial_i h|^2)\). For small absolute \(c>0\)
+the sign tail gives \(\mathbb E a\le C d\) almost everywhere.
+On any cube \(Q\) of side \(s\),
+\[
+ \operatorname{osc}_Q h
+ \le C_d s\left(\operatorname{avg}_Q\sum_i|\partial_i h|^{2d}\right)^{1/(2d)}
+ \le C_d s\sqrt{1+\log\operatorname{avg}_Q a}.
+\]
+Indeed averaging coordinate paths between uniform points bounds
+the mean deviation by
+\(s\operatorname{avg}_Q\sum_i|\partial_i h|\), by integration on coordinate
+lines. Telescope averages on successive dyadic descendants to
+a point. H\"older bounds the contribution at depth \(j\) by
+\(C_d 2^{-j/2}\) times the first right side. For the second bound
+integrate the tail \(\min\{1,e^{-ct^2}\operatorname{avg}_Q a\}\) for each derivative.
+
+Call a dyadic descendant of a root cube a hit if its average of
+\(a\) is at least \(B=\exp(c_d L^2)\), including the root itself.
+For \(x\) uniform in the root let \(b_*(x)\) be the sign probability
+of a hit on its path. In every node the mean probability of a hit
+from there down is at most \(\delta=Cd/B\). Indeed for each sign
+the maximal hitting cubes are disjoint and occupy at most the
+node average divided by \(B\) in relative volume. Average in signs.
+
+Stop when the union of the hit events along the path so far has
+sign probability at least \(2\delta\). This occurs on at most half
+the node by Markov, with overshoot at most \(\delta\) by the
+single-node bound. Restart in the children of stopping cubes.
+At least \(j\) stops have probability at most \(2^{-j}\), and
+with \(j\) stops \(b_*\le(3j+2)\delta\). Thus
+\(\operatorname{avg}_{\rm root}\exp(c b_*/\delta)\le C\).
+
+Tile space by roots of common dyadic side larger than
+\(16d\operatorname{diam}M\) and at most twice this size, with
+uniform common shift modulo that side. For Euclidean \(z\) take
+\(x\) in the ball of radius \(r_z/4\) about \(z\). For a graph
+vertex take \(x\) within distance \(1/4\) of any lattice lift.
+For each sign giving a violation choose a witness \(y\), using a
+nearest lift in the graph case. Write \(t=d(z,y)\). At the dyadic
+side \(4dt\le s<8dt\), the three points share a cube with probability
+at least \(1/2\) by summing the coordinate ranges divided by \(s\).
+Its oscillation exceeds \(Lt\), so it is a hit for small enough
+\(c_d\) and large \(L\). Hence \(\mathbb E_{\rm shift} b_*(x)
+\ge b_L(z)/2\). Apply Jensen to the exponential and integrate
+over these disjoint balls. In the Euclidean case the roots meeting
+them have total volume \(O_d(R^d)\). In the periodic case average
+over expanding boxes of lattice lifts, where the boundary layer
+of one root side has vanishing relative volume. This proves the claim.
+\end{proof}
+
+\begin{theorem}\label{work:concentration}
+For \(V(v)\le2V\) set \(p=p_v\) and write
+\(D(p\Vert\mu)=\sum_z p(z)\log(p(z)/\mu(z))\) and
+\[
+ J(p,\mu)=\sum_z p(z)\min\{\log(1/p(z)),\log^+(p(z)/\mu(z))\}.
+\]
+Then
+\[
+ K\le C_d\sqrt{\log(2+J(p,\mu))},\qquad
+ J(p,\mu)\le\min\{H(p),D(p\Vert\mu)+1/e\}.
+\]
+For \(C_d\le L\le K/2\) there is a single set \(E_L\) such that
+\[
+ \mu(E_L)\le\exp(-\exp(c_d L^2)),\qquad
+ p_v(E_L\setminus S)\ge c/L
+ \quad\text{whenever }|S|\le\exp(\exp(c_d L^2)).
+\]
+The last assertion holds simultaneously for all such flows and
+all \(S\). It also holds up to an absolute factor for the endpoint
+distribution of mean absolute loads of every section of expected
+cost at most \(\sqrt2 V\), in particular every minimizer for \(W\).
+\end{theorem}
+\begin{proof}
+Let \(S=\{z:p(z)\ge\sqrt{\mu(z)}\}\), where the minimum equals
+\(\log(1/p(z))\).
+Inside \(S\) use the assignment of Lemma~\ref{work:deletion}
+only on pairs in \(S\), with \(p\) conditioned there if it has
+positive mass. Outside \(S\) delete every endpoint of any violation,
+including cross pairs. The bound on \(S\) uses
+\(\log(p(S)/p(z))\le\log(1/p(z))\).
+For its complement \(D_0\), put \(a=c_d e^{c_d L^2}\).
+The inequality \(xy\le x\log x-x+e^y\) and Lemma~\ref{work:tail}
+give
+\[
+ a\sum_{D_0}p b_L\le C_d+\sum_{D_0}p\log^+(p/\mu).
+\]
+Thus \(\sum p b\le C_d e^{-c_d L^2}(1+J(p,\mu))\).
+Argue as in Theorem~\ref{work:entropy}. The negative part of
+the relative entropy sum is at most \(1/e\) since
+\(-x\log x\le1/e\).
+
+Take \(E_L=\{b_L>\eta/L^2\}\) for small numerical \(\eta>0\).
+Lemma~\ref{work:tail} gives the size estimate upon decreasing
+\(c_d\). For any \(S\) of the indicated size repeat the deletion
+rule with uniform probability on \(S\) if nonempty. There the deletion
+probabilities are at most \(Ce^{-cL^2}\log(2+|S|)\le\eta/L^2\)
+after a further decrease of \(c_d\). The same bound holds outside
+\(S\cup E_L\). Hence
+\[
+ V\le LA+4(L+\sqrt3)V\big(\sqrt\eta/L+p_v(E_L\setminus S)\big)
+\]
+by Lemma~\ref{work:deletion}. Use \(LA\le V/2\).
+For sections apply Proposition~\ref{work:signs} edge by edge.
+The associated vector flow costs at most \(2V\), and its endpoint
+probabilities decrease by at most a factor \(\sqrt2\) on replacing
+Euclidean loads by their sign averages and normalizing.
+\end{proof}

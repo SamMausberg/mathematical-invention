@@ -1,0 +1,79 @@
+\section{When costly scans exclude one another}\label{sec:scan-price}
+
+Now count only A up to \(H\ge2\) and later ask
+whether any B occurred. Put \(p=H+1\).
+
+\begin{theorem}[A logarithm saved by branching]\label{price:scans}
+At \(p,p+1\) the cost is linear. For \(p+2\le W<2p\)
+it is \(\Theta(n/\log(2+\Delta))\) at every feasible
+depth, although on chains it stays linear.
+From \(2p\) it is constant.
+\end{theorem}
+\begin{proof}
+Presence splits each count in two. Use \(H+1\)
+slots for these realizations since the top count
+and presence can require one more than \(H\).
+On a path after \(H\) bottom steps, some count
+has a single symbol on at least \(1/p\) of the
+remaining proper steps. Realize it below and use blanks
+elsewhere. Changing a fresh side blank to B there
+affects nothing outside that side branch. The reader
+must inspect each such branch. This gives the chain
+bound. On an antichain of proper vertices of heights
+at least \(2H\), sum their heights to get \(O(t)\)
+by running these experiments simultaneously on
+longest paths, with no B anywhere.
+
+For \(s\ge2H\), minimal vertices of height at least
+\(s\) number \(O(t/s)\). Their upward paths cover
+heights in \([s,2s)\) with \(O(t)\) vertices.
+Discard the top \(\lfloor\log t\rfloor\) levels,
+costing \(O(t)\) vertices. Count remaining heights
+dyadically up to \(d-\lfloor\log t\rfloor\), capping
+depth at \(n-1\). Maximal remaining small subtrees
+of height below \(2H\) with at least \(H+1\) leaves
+number \(O(t)\) by a collision between presence and
+absence at fixed count, using all absent realizations
+together. Smaller ones have bounded cost per attachment.
+Thus \(x=n/t=O(1+\log(2+\Delta+\log x))\),
+giving the lower bound by absorption.
+
+At \(p+1\) or below prune at size \(H+1\). Terminals
+and forks again number \(O(t)\). At every proper
+one-child step either count zero or count \(H\)
+has a unique symbol. Use all blanks or all A's
+respectively and change one side letter to B.
+Count \(H\) is already reached below the step in
+the latter experiment. Hence there are \(O(t)\) steps.
+
+For the saving take \(K=2^k\) bottom letters in
+a complete binary tree. After each join over \(s\)
+bottom letters append a chain of \(s\) fresh slots.
+This gives \((k+1)K\) letters at depth \(k+2K-2\).
+Clear flags at joins. Split counts zero and \(H\)
+by B presence since the join while the count stays
+there, resetting on change. Read bottom letters,
+chain endpoint counts and available exit flags.
+Simulate the last table if needed. Scan unless both
+counts are zero or both are \(H\). Each scanned
+chain ends above zero and starts below \(H\).
+Below a topmost scan fewer than \(H\) A's occur,
+so at each distance \(i\) below it there are at most
+\(H-1\) scanned descendants of relative length
+\(2^{-i}\). Topmost scans have disjoint bottom sets.
+All scans together cost \(O_H(K)\).
+
+For large \(\Delta\) take the largest such \(K\)
+at most \(\min(\sqrt n,(\Delta-1)/2)\). Join enough
+blocks in balance, pruning excess blanks. Since their
+number is at most \(\lceil n/K\rceil\), depth is
+at most \(\lceil\log n\rceil+2K-2\). Now
+\(k+1=\Theta(\log(2+\Delta))\). For bounded
+\(\Delta\) just read all letters.
+\end{proof}
+
+At \(H=2\) this gives the same primary and joint sizes
+as Theorem~\ref{read:four}. The prices differ at both
+intermediate widths. At five the unrestricted price
+\(n/\log n\) in order also contradicts the proposed
+list of pure powers and logarithms.

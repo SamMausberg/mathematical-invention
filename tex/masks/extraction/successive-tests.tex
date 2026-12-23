@@ -1,0 +1,95 @@
+\section{Testing successive inputs}\label{sec:trace-machine}
+
+There are \(r\) targets. A batch \(y\) permits a subset
+\(P_y\). Blanks permit all. Each target specifies a
+start and an acceptance test on the final symbol.
+The same \(\ell\) deterministic transitions must verify,
+for each target, that every batch permits it.
+A prefix is clean for a target if it permits it throughout.
+Write \(B_i\) for the alphabet size after \(i\) steps.
+
+\begin{proposition}[Partial rows]\label{mask:rows}
+This test is feasible exactly when one can use at most
+\(B_i\) partial binary rows on the targets at layer \(i\).
+Initial rows are all ones on a partition. For every row
+and every batch the next family must extend its product
+with \(1_{P_y}\), on its entire domain including zeros.
+\end{proposition}
+\begin{proof}
+Give a symbol the domain of targets from which it can
+be reached. A clean and a violating history for the same
+target cannot meet, by blank padding, so the entries
+recording cleanliness are defined. Transitions extend
+the products. Conversely choose any extending row for
+each transition. The intended entry evolves correctly
+up to the final test.
+\end{proof}
+
+For a nonempty target family \(F\) put
+\[
+ d_F(x)=|\{F\cap P_y:x\in P_y\}|,\qquad
+ K_\mu=\max_F\sum_{x\in F}\frac{\mu_x}{d_F(x)}
+\]
+for nonnegative weights \(\mu\). Use choices common to
+all transitions. Write \(F_s\) for the targets reaching
+state \(s\) cleanly at its layer.
+
+\begin{theorem}[Surviving traces]\label{mask:traces}
+The verifier satisfies
+\[
+       K_\mu\frac1\ell\sum_{i<\ell} B_i
+                  \ge B_\ell^{-1/\ell}\sum_x\mu_x .
+\]
+One may restart on any subinterval with one cleanly
+attained start per retained target. In the reciprocal
+bound at each state use just retained reachable targets
+in the sum but still the full \(d_{F_s}\) in the denominator.
+\end{theorem}
+\begin{proof}
+Count cleanly reachable symbols by \(m_i(x)\ge1\).
+Different traces on \(F_s\) must lead to distinct next
+symbols, using a target of difference and blank suffix.
+Every trace retaining \(x\) therefore contributes a
+distinct choice to \(m_{i+1}(x)\) from any cleanly
+reached \(s\). This works also after restricting starts.
+Thus
+\[
+   \sum_x\mu_x\frac{m_i(x)}{m_{i+1}(x)}
+       \le\sum_s\sum_{x\ {\rm reaching}\ s}
+                      \frac{\mu_x}{d_{F_s}(x)}
+       \le B_i K_\mu .
+\]
+Apply arithmetic-geometric means through time for each
+target since the product telescopes from \(m_0=1\).
+\end{proof}
+
+If singletons and pairs can all survive, \(d_F(x)\ge|F|\),
+so unit weights give \(K=1\). For a graph of allowed
+pairs write \(\alpha_\mu\) for maximum independent weight.
+Then \(K_\mu\le\alpha_\mu\). In a random ordering of
+\(F\), vertices preceding all neighbors form an independent
+set of expected weight \(\sum_{x\in F}\mu_x/(1+\deg_F x)\);
+each denominator is at most \(d_F(x)\).
+
+\begin{lemma}[Clean intervals]\label{mask:interval}
+On a path in a tree, fix a target at the bottom. Suppose
+permitted choices in side subtrees leave specified later
+answers unchanged and any single interval with a violation
+amid permitted choices changes at least one of these
+\(p\) answers. If each costs at most \(t\) observations,
+then among any disjoint consecutive intervals all but
+at most \(pt\) admit the verifier test for this target
+from suitable actual entering symbols.
+\end{lemma}
+\begin{proof}
+Work upwards. Seek a permitted word and a violating one
+with equal exit for the current entry. If found, commit
+the permitted word and retain its rival. Otherwise commit
+blanks. On this one baseline each rival requires an
+inspection in its own interval including its side subtrees,
+since the boundaries agree. Charge these to the \(p\)
+adaptive paths. The other intervals separate all permitted
+and violating exits, giving the test. The transition
+tables are shared, only the start and final check depend
+on the target.
+\end{proof}

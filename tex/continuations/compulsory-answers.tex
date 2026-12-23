@@ -1,0 +1,225 @@
+\section{Repair and compulsory answers}\label{sec:legal-rows}
+
+Two assignments reaching one symbol give identical answers
+against every common legal continuation. A total answer rule
+also specifies the other continuations. This distinction
+governs three applications below. For spanning, the legal
+tests already separate the live rows of a total extension.
+For rings one must determine which cancellations remain
+available. For erasures even all individual cut bounds can
+miss a distinction forced by the gates together.
+
+A partial function on a finite product has nonempty domain \(D\).
+Use a binary tree with one leaf per variable, prescribed input
+and answer alphabets, and a cap on each other wire. A selection
+on the variables \(S\) below a wire is live if it belongs to
+the projection \(D_S\). A repair changes only cells never
+visited on \(D\), keeping the alphabets. For a total extension
+\(h\), let \(R_S(x)\) be its row as a function of \emph{all}
+settings outside \(S\).
+
+\begin{lemma}[Legal tables]\label{live:families}
+Partition each \(D_S\), using equality at leaves and equality of
+answers at the root. A family is attainable as equality of symbols
+on legal runs precisely when it respects the caps and each live
+parent class is determined by the child classes. For any such
+family the possible answers on a single prescribed input can be
+computed by taking sets of attainable symbols up the tree.
+\end{lemma}
+\begin{proof}
+Necessity follows from determinism. Assign distinct symbols to
+the classes at each wire. Each visited pair prescribes one result,
+giving sufficiency by induction. For the pointwise computation
+start with the actual letters. Take the union over the product of
+child sets, using the prescribed result on a visited pair and the
+entire output alphabet otherwise. The two subtrees use disjoint
+tables, so each possibility is attainable. Different prescribed
+inputs may require incompatible choices.
+\end{proof}
+
+\begin{theorem}[Simultaneous repair]\label{live:repair}
+A given tree solver admits repair to \(h\) exactly when at every
+proper internal wire
+\begin{enumerate}
+\item each legally used symbol carries just one row, and
+\item there are at least as many unused symbols as rows without
+a live representative.
+\end{enumerate}
+For universal repair at fixed caps check all families in
+Lemma~\ref{live:families} with their actual alphabet sizes.
+For universal repair over arbitrary finite internal alphabets
+within each solver's own sizes the following two conditions
+are necessary and sufficient at each proper internal wire.
+\begin{enumerate}
+\item Live assignments of different rows admit a common
+outside setting with different legal answers.
+\item Every row has a live representative.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Repairs preserve legal computations. In a total solver a
+symbol determines the row by substitution, proving necessity
+for a given solver. Label used symbols by their rows and supply
+missing rows on spare symbols. At leaves use actual rows.
+Two child rows determine a parent row by replacing one child
+at a time. Visited cells already have the required label.
+On each other labeled pair send a representative or the answer
+at the root. This works everywhere by induction.
+
+The two universal conditions imply the first test for every
+solver. If common separation fails, carry full assignments
+except for merging the offending pair at that wire and
+retaining this identification above it. No legal answers
+conflict. If a row lacks a live representative, use just the
+live rows there, routing all other assignments arbitrarily.
+Keep full information elsewhere subject to that compression.
+Neither construction can be repaired.
+\end{proof}
+
+\begin{theorem}[One prescribed input at fixed capacities]\label{live:point}
+Under the two universal conditions there is a pointwise test
+requiring no search over families. Assume the caps can hold the
+rows. At each wire keep possible sets of live assignments as
+follows, starting with the live singleton of the prescribed
+letter, or the empty set for a nonlive letter. For each pair
+of sets \(P,Q\) from the children form
+\[
+                          T=(P\times Q)\cap D_S .
+\]
+At a proper internal wire with spare capacity beyond the row
+count keep \(T\). At equality keep the full live row class
+containing \(T\), trying every class when \(T\) is empty.
+At the root a nonempty \(T\) gives its common answer and the
+empty set allows any answer. The resulting possibilities are
+exact across all solvers within the caps.
+\end{theorem}
+\begin{proof}
+Track the live preimage of the symbol actually sent on the
+prescribed input. Given computed subsets of the two actual
+preimages, \(T\) lies in the actual parent preimage. At
+equality every row occupies exactly one symbol, by legal
+separation and representation. Thus at every step one choice
+is contained in the actual preimage. At the root this allows
+the actual answer.
+
+Conversely realize each computed set as the exact live preimage,
+retaining row labels on all live symbols. Combine the two
+subtree constructions. If \(T\ne\varnothing\) its members have
+one row by substitution. At equality use ordinary row computation
+on live pairs, choosing the prescribed class on the distinguished
+pair if unvisited. With slack give that pair a separate symbol
+and use ordinary rows on all remaining live pairs. This uses at
+most one extra symbol and has preimage exactly \(T\), even if
+empty. The root table can now give the indicated answer.
+\end{proof}
+
+\begin{corollary}[Several exceptions]\label{live:exceptions}
+For any partial task and any feasible tree, arbitrary answers
+on a finite set of distinct nonlegal inputs can be imposed
+simultaneously with at most one extra symbol per distinct
+prescribed restriction at each proper internal wire.
+\end{corollary}
+\begin{proof}
+Tag just the exact restrictions of these inputs. A tag
+determines the old symbol. Test for a tag by the two child
+tags or letters, otherwise compute the old symbol. At the
+root recognize each requested input exactly. Tags here may
+change legal messages. For a single request and the hypotheses
+of Theorem~\ref{live:point}, the construction there instead
+permits a single unvisited root change from a solver of \(h\)
+when all proper wires have slack.
+\end{proof}
+
+\begin{proposition}[Monotone boundary]\label{live:boundary}
+For bits suppose the legal sets and the required positive
+sets are increasing families, with at least one positive.
+Suppose every negative set one addition from being positive
+is legal, where all unspecified sets count as negative.
+The extension by zero satisfies the two universal conditions.
+\end{proposition}
+\begin{proof}
+From a distinguishing outside set add outside elements one
+by one. The winner stays positive. Just before the loser
+wins it is legal, and if it never wins it is legal with the
+whole outside by liveness. A nonlive selection has zero row.
+With the outside full, enlarge it inside to first legality.
+That first legal set is negative by the boundary condition,
+giving a live zero row.
+
+The boundary matters. Accept weight at least two on three bits
+and specify rejection only at \(100,010\). The tree
+\((x_1\land x_2)\lor x_3\) is exact and all root cells are
+visited. No repair rejects \(001\).
+\end{proof}
+
+\begin{proposition}[Minimum alphabets]\label{live:minimum}
+Under these conditions the row counts \(r(S)\) are the
+simultaneous minimum internal alphabets for either task on
+each shape. For bit inputs and a nonconstant bit answer the
+optimal width over shapes is \(w(E)\), where \(E\) is the
+position set and
+\[
+ w(\{e\})=2,\qquad
+ w(S)=\max\left(r(S),\min_{\varnothing\ne A\subsetneq S}
+                 \max\{w(A),w(S\setminus A)\}\right).
+\]
+\end{proposition}
+\begin{proof}
+Use legal separation for the lower bound and compose rows for
+attainment. Optimize the split recursively. When every bit
+matters, \(g\) useful binary gates require \(2g\ge |E|+g-1\)
+input slots. Equality forces a tree even with free copying.
+\end{proof}
+
+\begin{theorem}[\leanref{Continuations/CommonRows}{42}{Common information across extensions}]\label{live:common}
+Fix a feasible shape and caps. Take all total extensions
+\(h\) respecting the answer alphabet whose row counts fit
+the proper internal caps. One may also restrict the allowed
+total functions to a specified family. A list of required
+symbol equalities at proper internal wires is simultaneously
+possible exactly when \emph{one} such \(h\) makes all the
+corresponding rows equal. Prescribed answers may be imposed
+in the same test.
+
+At each proper internal wire take the equivalence generated
+by the union of those row equivalences over the feasible
+functions, using equality at leaves. Its classes are the
+finest input-defined labels recoverable from the symbol in
+every such solver, allowing the decoding to depend on the
+solver. These labels compose on full products at every
+proper internal gate.
+\end{theorem}
+\begin{proof}
+Each solver computes one total \(h\). A collision preserves
+its row by substitution, and conversely the row computation
+for \(h\) fits all caps and realizes all its row equalities
+together. This proves the simultaneous test. Hence universal
+labels must be constant along each step of the generated
+equivalence. Conversely every actual symbol has all its
+preimages in a single resulting class. For composition vary
+one child through such a chain keeping its sibling fixed.
+Each step is a row equality for some feasible function and
+therefore induces a parent row equality for that function.
+Repeat with the other child. The steps need not have a
+common witness.
+
+For example combine two bits before reading a third.
+Require answers zero and one at \(000,010\) respectively
+and zero at \(101\) alone besides these. With cap two,
+\(10\) may share the row of \(00\) or of \(01\), by using
+zero throughout the column with last bit one. Thus \(00,01\)
+always give different symbols yet have the same common label.
+Restricting to a fixed total function removes this loss.
+In particular for a total task the labels are exactly the
+ordinary rows.
+\end{proof}
+
+On spanning promises the repaired extension below is
+itself feasible and its distinct live rows are separated
+legally. Every live selection therefore has that row as a
+compulsory label on the live range, with no need to chain
+through nonlive selections. On one deck the ring predicate
+is total, but available inputs still limit its rows. For
+erasures one must constrain the feasible extensions jointly.
+A common operation after selecting a kernel can be stronger
+than a fixed labeling valid across all kernels.

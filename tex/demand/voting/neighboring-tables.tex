@@ -1,0 +1,134 @@
+\section{Prices from neighboring answer tables}\label{sec:neighbor-tables}
+
+Consider a fixed number \(k\) of anonymous binary requests
+\(F_i\) on unrestricted words of length \(n\) on a fixed
+alphabet. Save one bit. Use the same best-reader convention
+as in \S\ref{sec:compatible-leaves}. Write \(s_i=n-t(F_i)\),
+take subsequential limits \(p_i=\lim s_i/n\), and put
+\(\delta=1-\sum p_i\).
+At a background histogram \(u\) of size \(n-1\) with all counts
+\(\Omega(n)\), require the partitions
+\(P_i(u):z\mapsto F_i(u+e_z)\) to be distinct and nonconstant.
+A bit and its reversal give the same partition.
+Write \(\rho_i(v)\) for the probability that the actual record
+on a uniform distinguished slot with uniform arrangement of
+background \(v\) induces \(P_i(v)\).
+
+\begin{lemma}[Skipped positions]\label{neighbor:skip}
+At every bounded shift \(v\) of \(u\), \(\rho_i(v)\ge s_i/n-o(1)\).
+In a uniform word with histogram \(v+e_a\), with high probability
+at least a fraction \(p_i-o(1)\) of the copies of \(a\)
+have this partition, simultaneously for all requests.
+\end{lemma}
+\begin{proof}
+Freeze a supplied bit and pad the reader to its worst depth
+on all inputs. Its replies sample without replacement, since
+the unseen arrangement remains uniform. For \(s=s_i\to\infty\)
+the transcript laws at neighboring histograms differ by
+\(o(1)\) in total variation. Indeed for replacement \(a\to b\),
+with initial counts \(N_z\) and residual counts \(r_z\),
+the new to old likelihood ratio is
+\[
+ \frac{r_a}{N_a}\frac{N_b+1}{r_b+1}.
+\]
+It tends to one in probability since each residual count has
+mean \(sN_z/n\) and variance at most \(s\). The positive part
+of one minus this ratio is bounded and its expectation gives
+total variation. Chain boundedly many shifts.
+
+Each request has nearby histograms of opposite values. Comparing
+the two prescribed readers separately, the expected numbers
+correct on opposite histograms sum to \(2+o(1)\), each at
+least one. Thus outside probability \(o(1)\) the record is
+\(F_i\) plus the zero-reader prediction modulo two.
+Among the copies of \(a\) skipped by this reader the identity
+holds simultaneously on all fillings for all but a vanishing
+fraction, even for any fixed size \(j\) of subsets refilled.
+Indeed distinguish \(j\) ordered random copies of \(a\) before
+sampling. After refilling, their positions given the new word
+are uniform ordered occurrences of the assigned types. Even
+on exceptional words their chance of all being skipped is
+\(O_j((s/n)^j)\). Skipping them all is invariant under refilling.
+Sum over fillings and apply Markov's inequality, since the
+number of skipped copies concentrates at \((1+o(1))sN_a/n\).
+For \(j=1\) the prediction is constant along the skipped line.
+This proves both conclusions, the case \(p_i=0\) being automatic.
+\end{proof}
+
+\begin{theorem}[\leanref{Demand/Voting/ReverseSquare}{58}{Reversing the square}]\label{neighbor:square}
+Accept a move \(a\to b\) if at \(u'=u-e_a+e_b\) the partitions
+are still distinct (a constant is allowed) and all changes
+between \(a,b\) coincide. Split the requests by their changes
+at \(u\), with masses \(P_0,P_1\) obtained by summing \(p_i\)
+on each side. Then
+\[
+ \delta\ge0,\qquad \delta\ge\min(P_0,P_1).
+\]
+In particular the weaker bounds \(P_0P_1\) and
+\(\min_j P_j(1-P_j)\) also hold.
+\end{theorem}
+\begin{proof}
+The first inequality follows by disjointness.
+On a uniform word of histogram \(u+e_a\), let \(z\) be
+the fraction of its \(a\)'s on which replacement changes
+the record. With high probability \(P_1-o(1)\le z\le1-P_0+o(1)\).
+Choose two distinct copies of \(a\) uniformly. The probability that the two intermediate
+records differ, conditional on the word, is
+\(2z(1-z)N_a/(N_a-1)\).
+
+Now start at the opposite corner. After both replacements
+the word is uniform at \(u'+e_b\), with two uniformly marked
+\(b\)'s by symmetry. Count reverse changes disagreeing with
+the common change at \(u'\). Their fraction \(w\) is at most
+\(\delta+o(1)\) with high probability by Lemma~\ref{neighbor:skip}
+on this very word. The same two intermediate records disagree
+with conditional probability \(2w(1-w)N'_b/(N'_b-1)\).
+For \(\delta<\min(P_0,P_1)\), the first limiting lower bound
+strictly exceeds the second upper bound by monotonicity of
+\(v(1-v)\) up to \(1/2\). This contradicts equality of the
+unconditional probabilities.
+\end{proof}
+
+\begin{corollary}[Interaction classes]\label{neighbor:classes}
+Classify requests by the vector of first changes XOR the
+corresponding common shifted changes. At leading optimum
+\((k-1)n+o(n)\) the limiting savings lie in a single class.
+If within each class all differences are constants plus sums
+modulo two of separate slot functions, every probability vector
+on one class occurs. Thus caps on \(p_i\), or on limiting
+\(\rho_i(u)\), preserve the leading price exactly when their
+sum on some class is at least one, under this extra hypothesis.
+\end{corollary}
+\begin{proof}
+Saving a request attains the leading bound. Use at most \(k-1\)
+moves, each splitting some remaining class, to distinguish the
+vectors. At zero deficit no split separates positive masses.
+Conversely take a reference in one class. Write the differences
+from it as constants plus sums of one-letter terms, tested
+by independence of each change from the remaining positions
+and telescoping from a fixed word. Assign slots to the requests
+in those proportions. Save the reference plus the assigned
+terms. Each reader corrects outside its block, and disjointness
+forces exact limiting savings. At \(u\) the assigned partitions
+are exact. Failure of the cap test costs a positive linear
+amount by compactness.
+\end{proof}
+
+\begin{corollary}[Observable second differences]\label{neighbor:observable}
+With \(l>0\) separating moves, test the record by its four-entry
+XOR on one random square per move as above. For
+\(\delta<1/(k+1)\), some candidate vector occurs with limiting
+lower probability at least \(1-3l\delta\).
+A fixed positive fractional ban on each candidate costs a
+positive linear amount. A constant record meets all such bans
+if zero is absent.
+\end{corollary}
+\begin{proof}
+Some \(p_i\ge(1-\delta)/k>\delta\). At each split the opposite
+mass is at most \(\delta\). Thus a first edge misses its
+change with probability at most \(2\delta+o(1)\), and the
+parallel shifted edge misses the common change with probability
+at most \(\delta+o(1)\). Sum over moves. The XOR cancels every
+sum of individual contributions. Saving an unrestricted member
+of a class realizes its vector deterministically.
+\end{proof}

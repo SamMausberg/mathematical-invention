@@ -1,0 +1,254 @@
+\section{When the changed slots suffice}\label{sec:transfer}
+
+At a crossing the moving letters can translate the source on the
+left and the target on the right. A conversion using only those
+letters requires invariance under both actions.
+
+A partition of \(G\times H\) is \emph{Latin} if each part meets
+each row and each column exactly once. A translation preserves
+the partition if it permutes the parts.
+
+\begin{lemma}\label{transfer:graph}
+A Latin partition of a product of groups \(G\times H\) is invariant
+under all left translations if and only if its parts are the left
+cosets of the graph of an isomorphism \(\phi:G\to H\).
+The partition determines \(\phi\) uniquely. In abelian groups
+written additively, the cosets are the fibers of
+\((r,s)\mapsto s-\phi(r)\).
+\end{lemma}
+
+\begin{proof}
+Assume left invariance and let \(D\) be the part containing the
+identity. Translating by \(p^{-1}\) shows that \(p,q\) lie in the
+same part if and only if \(p^{-1}q\in D\). Thus \(D\) is a subgroup
+by closure under left quotients, and the part through \(p\) is \(pD\).
+The projections of \(D\)
+are bijective by the Latin condition. Composing the inverse of the
+first with the second gives the unique isomorphism with graph \(D\),
+the bijective case of Goursat's lemma~\cite[Theorem~2.1 and proof]{bauer}.
+Conversely, the cosets project bijectively onto each factor and left
+translations permute them.
+
+In the abelian case the coset through \((r,s)\) meets row
+zero at \((0,s-\phi(r))\).
+\end{proof}
+
+For example, in a translation-invariant Latin partition on four
+letters the part through \((0,0)\) must be a subgroup of order
+four. Figure~\ref{transfer:collision} shows why changing the second
+group can destroy this possibility.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=9mm,y=-6.4mm,
+  step arrow/.style={-{Stealth[length=1.8mm,width=1.35mm]},
+                     emphasis,shorten <=3.3pt,shorten >=3.6pt}]
+  \foreach \shiftx in {0,7}{
+    \begin{scope}[shift={(\shiftx,0)}]
+      \foreach \i in {0,1,2,3}{
+        \node at (-.68,\i) {\(\i\)};
+        \foreach \j in {0,1,2,3}
+          \fill (\i,\j) circle[radius=.82pt];
+      }
+    \end{scope}
+  }
+  \foreach \i/\r in {0/0,1/a,2/b,3/c}{
+    \node at (\i,-.82) {\(\i\)};
+    \node at ({7+\i},-.82) {\(\r\)};
+  }
+  \foreach \x/\y in {0/0,1/1,2/2,3/3,7/0,8/1,7/2,8/3}
+    \fill (\x,\y) circle[radius=2.6pt];
+  \foreach \i in {0,1,2}
+    \draw[step arrow] (\i,\i) -- ++(1,1);
+  \draw[step arrow] (7,0) -- (8,1);
+  \draw[step arrow] (8,1) -- (7,2);
+  \draw[step arrow] (7,2) -- (8,3);
+  \node at (1.5,4.12) {\(+(1,1)\) in \(\Z/4\times\Z/4\)};
+  \node at (8.5,4.12) {\(+(1,a)\) in \(\Z/4\times\F_2^2\)};
+\end{tikzpicture}
+\caption{The class of \((0,0)\) must meet row \(1\) outside
+column \(0\). On the left, \((1,1)\) generates the diagonal.
+On the right any nonzero Klein element \(a\) gives \(2(1,a)=(2,0)\),
+so the class meets column \(0\) twice.}%
+\label{transfer:collision}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\begin{proposition}[One crossing]\label{transfer:crossing}
+Let \(B,C\) be crossing feasible cuts of any sizes. Let \(G,H\)
+be the laws in Lemma~\ref{cuts:overlap} for \(U,I,V\) in \(f\)
+and \(V,J,U\) in \(g\). If both are abelian, define
+\[
+        h_S^\phi=Y_{S^c}-\phi(X_S)
+             \quad(\phi\in\Iso(G,H),\ S=B,C).
+\]
+The pairs costing \(\delta\) are precisely
+\((h_B^\phi,h_C^\phi)\), with no repetition in either coordinate.
+If either group is nonabelian there are no such pairs.
+All remaining pairs cost \(\delta+\ell\).
+\end{proposition}
+
+\begin{proof}
+In multiplicative notation the overlap lemma gives
+\[
+ P_B=(X_U r,Y_V s),\qquad P_C=(r X_V,s Y_U),
+ \qquad (r,s)=(X_I,Y_J).
+\]
+The four multipliers vary independently by reversibility and the
+full product assumption. Set them all to the identity. The pair
+\((r,s)\) ranges over every cell, so by Theorem~\ref{transfer:price}
+cost \(\delta\) requires a common partition. This determines both
+rules up to renaming.
+
+Varying \(X_U,Y_V\) forces left invariance of this partition,
+and varying \(X_V,Y_U\) forces right invariance. Together they
+suffice, since both translated partitions then equal the original.
+
+By Lemma~\ref{transfer:graph} the identity class is the graph of an
+isomorphism \(\phi\). Conjugations preserve the partition and fix
+the identity, so the graph is normal. Conjugating \((r,\phi(r))\)
+by \((z,1)\) gives \(\phi(zrz^{-1})=\phi(r)\). Injectivity forces
+commutativity in the first group, hence also in the second.
+Conversely, in abelian groups left and right translations agree,
+so the cosets of any isomorphism graph give the required partition.
+\end{proof}
+
+
+\begin{lemma}[Propagation]\label{transfer:propagate}
+Join feasible cuts by an edge when they cross. In each connected
+component with an edge, the law for \(f\) is the same up to reversal
+on every edge. The same holds for \(g\).
+\end{lemma}
+
+\begin{proof}
+Consider edges \(BC,BD\). The cuts \(C,D\) each split \(B\)
+into two nonempty parts. Some pair \(i,j\in B\) is separated by
+both splits. Otherwise every pair across the first split would
+lie on the same side of the second, making the second constant
+on \(B\).
+
+Put all letters except \(x_i,x_j\) at base. In the singleton
+labels \(X_{\{i\}},X_{\{j\}}\), the section \(X_{\{i,j\}}\) gives
+the product for each edge, possibly in reverse order. This follows
+by setting the unused factor in Lemma~\ref{cuts:overlap} to the
+identity. The same argument on \(B^c\) compares the products for
+\(g\). Follow a path to compare any two edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Two distinct balanced cuts cross unless complementary. Once an
+edge exists, every other feasible balanced cut crosses at least
+one of its ends. Hence all such cuts lie in one component.
+
+Choose \(u\in U,\ v\in V\) at one crossing. With all other
+letters at base the two sections give \(X_{\{u\}} X_{\{v\}}\)
+and \(Y_{\{v\}} Y_{\{u\}}\). The base column and row read off
+exactly the singleton labels. Thus using \(u\) for rows in both
+tables gives the first law and the opposite of the second.
+Inversion identifies a group with its opposite. When the groups
+are abelian, even the normalized operations are unchanged by
+reversal. Thus when the test succeeds, Lemma~\ref{transfer:propagate}
+lets us use the same \(\phi\) at every crossing. The formula for
+\(h_B^\phi\) then depends only on \(B\).
+
+Now \(\delta=2a\) and \(\ell=m-a\). Proposition~\ref{transfer:crossing}
+gives the claimed costs and matching. Theorem~\ref{transfer:price}
+covers complementary and identical cuts.
+\end{proof}
+
+\subsection*{The hundred slots}
+For the two cyclic sums there are two pairs of cost two, one for
+each possible image of a generator. For two bitwise sums there
+are six, one for each ordered basis of \(\F_2^2\).
+In the mixed case Figure~\ref{transfer:collision} rules out
+every two-read conversion. Whatever the rules, some setting of \(u,v\) forces
+the reader to exhaust one common side. This costs \(2+49=51\).
+
+One-slot sections at one base can fail to decide the minimum
+even given all feasible cuts. Both sums admit every cut and
+their one-slot sections at zero coincide.
+
+\subsection*{Choosing the rules in advance}
+For balanced cuts we can attain all the minima at once, even
+when every pair of rules costs \(m+a\) at a crossing.
+For arbitrary cuts a conflict can arise, but it is always local.
+
+\begin{theorem}[Three cuts suffice]\label{transfer:triple}
+A family of feasible cuts admits one choice of records attaining
+every pair's minimum if and only if every subfamily of at most
+three cuts does.
+\end{theorem}
+
+\begin{proof}
+Join distinct cuts \(B,C\) when \(\ell>0\) and \(c(B,C)=\delta\).
+Every other pair attains its minimum for any choice of records
+by Theorem~\ref{transfer:price}.
+
+Use the same base at every vertex, so all partitions have the
+same axes. Fix an edge. With the changed letters at base,
+both label pairs equal \((r,s)=(X_I,Y_J)\) and range over
+the full array. Thus we must use the same Latin partition at
+both ends. For general settings, Section~\ref{sec:prices} gives
+\[
+             P_B=(p_U(r),q_V(s)),\qquad
+             P_C=(p_V(r),q_U(s)).
+\]
+The four permutations depend respectively on \(x_U,y_V,x_V,y_U\).
+Each is the identity at base. We can vary these four inputs
+independently, so each permutation must preserve the partition
+while the other square stays fixed.
+Conversely, if they all do, the partitions agree for every setting.
+
+Let \(P\) be the group generated by all the row permutations
+\(p_U,p_V\) on this edge and \(Q\) the corresponding column group.
+Both act transitively. Varying the first letter in a single changed
+slot can send any row to any other, and varying the second can
+do the same for columns.
+
+The full group of row permutations preserving a Latin partition,
+with columns fixed, acts freely. This is the semiregularity of
+a component of the left \(A\)-nucleus~\cite[Definition~2.4 and
+Theorem~2.38]{shcherbacov}. The column version uses the right
+\(A\)-nucleus. To see this directly, fixing one row fixes every part
+by its point in that row, then every cell by its column and part.
+This bounds the order by \(K\). Since transitivity gives
+\(|P|\ge K\), \(P\) is the full row group of every allowed partition.
+Likewise \(Q\) is its full column group.
+
+Consequently two incident edges admitting a common partition
+have identical row and column groups, hence identical lists of
+allowed partitions. The three-cut hypothesis gives this agreement
+at every vertex. Choose one partition throughout each component
+with an edge and any record at each isolated vertex. The converse
+follows by restriction.
+\end{proof}
+
+\begin{example}[Two incompatible conversions]\label{transfer:triple-example}
+In a finite nonabelian group take
+\[
+               f=x_1x_2x_3,\qquad g=y_1y_3y_2
+\]
+with every base letter the identity. The cuts \(\{1\},\{2\},\{1,2\}\)
+are feasible since each required block is an interval in its product.
+For the two comparisons with \(\{1,2\}\) we obtain
+\[
+\begin{array}{@{}cccc@{}}
+ \toprule
+ B&P_B&P_{\{1,2\}}&\text{Translations on both axes}\\
+ \midrule
+ \{1\}&(x_1,y_3y_2)&(x_1x_2,y_3)&\text{right}\\
+ \{2\}&(x_2,y_1y_3)&(x_1x_2,y_3)&\text{left}\\
+ \bottomrule
+\end{array}
+\]
+Both minima are one read. Use right cosets of the diagonal
+subgroup for the first and left cosets for the second. Yet the
+two row groups differ. If every left translation were a right translation,
+evaluating at the identity would give the same multiplier, forcing
+commutativity. Thus no rule at the larger cut attains both minima.
+
+Conversion between the two singleton cuts always costs two reads
+because their intersection is empty. Attaining one of the other minima
+forces the remaining cost to be two by Theorem~\ref{transfer:price}.
+The minimum total is five. The individual minima sum to four.
+\end{example}

@@ -1,0 +1,88 @@
+\subsection*{Small retractions}
+
+Let \(X\) be a finite abelian \(2\)-group with \(t=2\), or a finite
+binary space with a nilpotent operator \(t\).
+Let \(M\) be the monoid of endomorphisms commuting with \(t\).
+Put \(Z_j=\ker t\cap t^jX\) and \(L_i=Z_{i-1}/Z_i\) for \(i\ge1\).
+Write \(f_i\) for the action of \(f\in M\) on \(L_i\).
+A chain of length \(i\) is a cyclic summand of order \(2^i\)
+or a nilpotent Jordan block of size \(i\), respectively.
+
+\begin{lemma}[Values and maps]\label{retract:layers}
+On \(Z_{i-1}\), agreement under every idempotent in \(M\) of
+image size at most \(2^i\) is equality modulo \(Z_i\).
+The idempotents with a single length-\(i\) chain as image
+read each nonzero binary form on \(L_i\) equally often.
+For any one such idempotent \(e\), put \(s=t^{i-1}e\). Then
+\[
+ sMe=\{0,s\},\qquad
+ f_i=g_i\ \Longleftrightarrow\
+ safbe=sagbe\quad\text{for all }a,b\in M .
+\]
+\end{lemma}
+\begin{proof}
+Decompose into chains. Their bottom elements \(t^{k-1}y\), for
+generators \(y\) of chains of length \(k\ge i\), form a basis of
+\(Z_{i-1}\). Longer chains give \(Z_i\), killed by every indicated
+idempotent since \(t^i\) kills its image. Each length-\(i\)
+projection reads a nonzero form, by splitting off its image.
+Binary basis changes on those chains lift on generators
+(the lifted determinant is odd in the group case). Conjugation
+therefore gives the asserted uniformity and separation.
+
+Choose a generator \(y\) of \(eX\).
+The value of \(safbe\) at \(y\) is \(eaf b(t^{i-1}y)\).
+Varying \(b\) supplies every class in \(L_i\) by maps from the
+chosen chain to the length-\(i\) chains. Varying \(a\) reads
+every coordinate. The value is either zero or \(t^{i-1}y\)
+and determines the composite, which vanishes on \(\ker e\).
+\end{proof}
+
+\begin{corollary}[Recombination defect]\label{retract:mix}
+Under the hypotheses of Theorem~\ref{recovery:rectangle}, take
+independent uniform inputs. With \(K=G[2]\),
+\[
+ I(A;C\mid U,V)=\log_2 |K/2G|.
+\]
+Two independent draws in a fixed fibre of \((U,V)\) admit the
+recombination of Corollary~\ref{recovery:all} precisely when all
+order-two retractions agree on their \(A\)-values.
+The probability is \(|2G|/|K|\).
+\end{corollary}
+\begin{proof}
+\(U+V=2A\) fixes a \(K\)-coset on which \(A\) is uniform.
+Given \(A\), the variable \(C\) is uniform on \(U-A+2G\).
+These cosets are indexed by the class of the change of \(A\)
+in \(K/2G=L_1\). Apply Lemma~\ref{retract:layers}.
+\end{proof}
+
+\begin{theorem}[Homology]\label{retract:homology}
+In the binary case let \(t^2=0\) with chains of both lengths.
+Suppose a unital monoid homomorphism \(F:M\to N\) takes a
+nonunit to a unit and is injective on some two-element set \(aMb\).
+Then
+\[
+ F(f)=F(g)\quad\Longleftrightarrow\quad
+ f_1=g_1\quad\text{on }\ker t/tX .
+\]
+The action on this quotient itself satisfies the two hypotheses.
+\end{theorem}
+\begin{proof}
+Write \(aMb=\{0,z\}\). Then \(tz=zt=0\) by nilpotence.
+In a product \(z=axb\), split \(x\) into chain-to-chain entries.
+Some entry gives a nonzero product and hence gives \(z\).
+Its rank is at most two. Rank two would fill a length-two chain
+before applying \(a\), on which \(a\) would be injective, contradicting
+\(tz=0\). Thus \(z\) factors through any length-one chain by
+intertwining maps. Its projection \(e\) satisfies \(F(e)\ne F(0)\).
+Lemma~\ref{retract:layers} with \(s=e\) gives the forward implication.
+
+A power of the nonunit is a proper idempotent mapping to \(1\),
+by eventual periodicity. Split its kernel and image into chains.
+No length-one chain can occur in the kernel, since its projection
+would be killed. Multiply conjugates permuting the length-two
+chains to obtain the projection \(j\) onto the length-one chains,
+with \(F(j)=1\). Now \(F(f)=F(jfj)\) and this compression is
+determined by \(f_1\). Conversely the action sends \(j\) to \(1\)
+and distinguishes the two elements of \(eMe\).
+\end{proof}

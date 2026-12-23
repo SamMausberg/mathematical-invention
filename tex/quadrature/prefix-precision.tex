@@ -1,0 +1,337 @@
+\section{Precision of quadrature prefixes}\label{sec:quadrature-precision}
+
+Use the stage costs and constants of
+Section~\ref{sec:quadrature-streams}.
+
+\begin{theorem}[Positive weights on fixed lists]\label{quadrature:lists}
+For \(0<\epsilon_m<1\) nonincreasing and
+\(\limsup_m m^{-1}\ln(1/\epsilon_m)\) sufficiently small in terms
+of \(k\), one fixed list of \(k\) streams satisfies
+\[
+ \min_i n_i(m)\le D_k m+O_k\big(\sqrt{m\ln(2m/\epsilon_m)}\big)
+\]
+for all sufficiently large \(m\).
+For one stream take the sites at turns \(\log_2(2j-1)\), \(j\ge1\).
+For \(0<\delta\le1/4\), \(m\le(1-2\delta)aN\) and
+\(\delta^2 N\) sufficiently large, its first \(N\) sites admit
+strictly positive weights with Gram error at most \(Cm e^{-c\delta^2 N}\).
+On this stream \(n(m)/m\to1/a\) at every fixed positive
+tolerance below one.
+\end{theorem}
+\begin{proof}
+The first \(N\) sites are the logarithms to base two of
+\(N,\ldots,2N-1\) modulo one, since each odd integer below \(2N\)
+has one multiple by a power of two in that interval.
+See \href{https://users.renyi.hu/~p_erdos/1949-13.pdf}{de Bruijn
+and Erd\H{o}s, \S2} for the ordering and the largest gap.
+
+For an integer \(p\ge2\), smooth a step at \(1-\delta\) by
+convolution with \(p+2\) uniform probability densities on
+\([0,\delta/(p+2)]\), obtaining \(\psi\). Put
+\(h(t)=\psi(t)-\psi(t/2)\). This nonnegative function is supported
+in \([1-\delta,2]\) and \(\sum_{r\in\mathbb Z}h(2^rt)=1\)
+for \(t>0\). Give the site of \(\log_2 j\), \(1\le j<2N\),
+mass \(h(j/N)/(aj)\), adding coincident masses. Every site has
+positive mass. Replacing the sum by the integral in \(j\) gives
+arclength by the partition identity.
+
+Here is the error estimate used for this and the general construction.
+At mesh \(1/N\) integrate a function
+\(f(t)e^{2\pi i Nv\ln t}\) supported on \([1-\delta,2]\), where
+\[
+ |v|\le1-2\delta,\qquad
+ \|f^{(r)}\|_\infty\le C(Cp/\delta)^r\quad(0\le r\le p).
+\]
+Assume \(f\) is \(C^p\). Periodizing at the mesh and evaluating
+its absolutely convergent Fourier series, the error is the sum
+of the integrals with extra factor \(e^{-2\pi i Nlt}\),
+\(0\ne l\in\mathbb Z\). This holds also for real \(N>0\).
+For \(W=(v/t-l)^{-1}\), distance to the pole gives
+\[
+ |W^{(j)}|\le\frac{C}{\delta |l|}j!(C/\delta)^j.
+\]
+In the norm \(\max_{j\le r}\Lambda^{-j}\|f^{(j)}\|_\infty\),
+\(r\le p,\ \Lambda=C_1 p/\delta\), multiplication by \(W\)
+costs \(C/(\delta|l|)\) for large \(C_1\), by Leibniz and
+\(\binom ij j!\le p^j\). Differentiation to the next lower order
+costs \(\Lambda\). Integrate by parts \(p\) times using
+\(f\mapsto(W f)'\). The integral is bounded by
+\(C(C_2 p/(\delta^2N|l|))^p\).
+For the logarithmic sites take \(f=h/(at)\) and \(v=u/(aN)\)
+for frequency \(|u|<m\). The derivative bound follows by placing
+each derivative on a different convolution factor, at variation
+cost \(2(p+2)/\delta\), then using the product rule.
+Taking \(p=\lfloor c_1\delta^2 N\rfloor\) for small \(c_1\)
+gives total error \(Ce^{-c\delta^2 N}\) per moment. Normalize
+using the zeroth moment and bound the matrix norm by \(m\) times
+the maximum entry error. This proves the prefix estimate.
+
+For the matching lower bound let \(I\) be an arc of length \(b<1\)
+and trim length \(\xi<b/2\) at both ends. For \(r/m\) in the
+trimmed arc use the orthonormal polynomials
+\(m^{-1/2}\sum_{j<m} e^{-2\pi i jr/m}z^j\), \(0\le r<m\).
+Each has squared modulus at most \(1/(m\sin^2(\pi\xi))\)
+off \(I\). The sampled trace on the subspace of their span
+vanishing at the paid sites in \(I\) is at most
+\(1/\sin^2(\pi\xi)\), by completing an orthonormal basis.
+The lower Gram bound forces at least
+\(m(b-2\xi)-1-1/((1-\epsilon)\sin^2(\pi\xi))\) sites there.
+Start \(I\) at \(\log_2 N\); the first \(N\) sites include
+at most \(N(2^b-1)+1\) in \(I\). Take \(N=n(m)\), let \(m\)
+grow, then \(\xi,b\) tend to zero in that order. This gives
+the lower limit \(1/a\).
+
+Set
+\[
+ \delta=\delta_m=A\sqrt{\ln(2m/\epsilon_m)/m},\qquad
+ b_m=m(1+4\delta).
+\]
+Choose \(A\) large. The hypothesis allows \(\delta\) sufficiently
+small eventually, and \(b_m\) is increasing. The one-stream
+estimate follows with \(N=\lceil m/(a(1-2\delta))\rceil\).
+For \(k>1\) put \(D=D_k,\ L=D\ell,\ N=Db_m\), and use streams
+with offsets \(\beta=i\ell\), \(0\le i<k\).
+Take \(p=\lfloor c_1\delta^2 m\rfloor\). Smooth the two real
+interval indicators of \([0,L)\), \([L,1)\) by the same convolution
+of \(p+2\) centered uniforms with total support \([-\delta,\delta]\).
+Write \(\phi,\chi\) for the resulting functions. Their sum
+periodizes to one. Use sites in real coordinates reduced modulo
+one, adding masses at coincidences.
+
+For \(\chi\) take the smallest \(B=e^{\beta+\ell}2^r\ge b_m\),
+\(r\in\mathbb Z\), and masses \(\chi(j/B)/B\) at \(j/B\).
+For \(|u|<m\), periodization as above has nonzero alias frequencies
+\(lB-u\) of modulus at least \(2\delta B|l|\).
+Integrating by parts \(p\) times gives the same exponential estimate.
+For \(\phi\) use
+\[
+ x_{j,r}=D(\ln(j/D)-\beta-ra),\qquad
+ w_{j,r}=(D/j)h(j/N)\phi(x_{j,r}),\quad j\ge1,\ r\in\mathbb Z .
+\]
+Take \(L+2\delta<Da\). For each \(j\) at most one lift contributes.
+Replacing \(j\) by a continuous variable \(y>0\) gives integration
+against \(\phi\), since \(dx=D\,dy/y\) and the possible \(y\)
+at fixed \(x\) form a doubling progression. At \(y=Nt\) only
+boundedly many \(r\) contribute over the support of \(h\).
+The previous mesh estimate applies with \(v=u/b_m\) and amplitude
+\(Dh(t)\phi(x_{Nt,r})/t\). Indeed
+\[
+ \partial_t^j\phi(x_{Nt,r})
+    =t^{-j}\prod_{i=0}^{j-1}(D\partial_x-i)\phi(x_{Nt,r}),
+\]
+giving the required derivative bounds. Normalizing the combined
+rule gives error \(Cm e^{-c\delta^2m}\le\epsilon_m\).
+Prepay one exact polygon for the finitely many initial stages.
+
+List all sites in order of first use. The real lattices are nested
+under doubling, and \(x_{2j,r+1}=x_{j,r}\). Hence all past
+logarithmic sites in \([0,L)\) are counted by the current shell
+\(N\le j<2N\), even for nonintegral \(N\). There are boundedly
+many intervals in this shell. Their total length follows by
+\(dy/dx=y/D=b_m g_{\beta+x/D}(\ln b_m)\) off the endpoints.
+The two original intervals therefore cost at most
+\[
+ b_m\left(\int_0^L g_{\beta+x/D}(\ln b_m)\,dx
+                  +(1-L)g_{\beta+\ell}(\ln b_m)\right)+O(1).
+\]
+Here \(1-L=D(e^{a-\ell}-1)\). Direct integration gives the
+parenthesis equal to \(D\) when
+\((\ln b_m-\beta)\bmod a\in[0,\ell]\), covering every stage.
+For sites beyond the original intervals group earlier stages \(j\)
+by \(m/2^{r+1}<j\le m/2^r\). Their maximum overlap width is
+at most \(2^{(r+1)/2}\delta_m\). Counting by the largest mesh
+size parameter of each group as above costs
+\(O_k(1+m2^{-r/2}\delta_m)\). Summing gives \(O_k(m\delta_m)\),
+including the initial cost for large \(m\).
+\end{proof}
+
+\begin{theorem}[Exponential precision]\label{quadrature:threshold}
+For nonincreasing tolerances tending to zero,
+\[
+ \rho_k[\epsilon_\bullet]=D_k
+ \quad\Longleftrightarrow\quad \ln(1/\epsilon_m)=o(m),
+\]
+with the extended logarithm at zero. If
+\(\epsilon_M\le e^{-\gamma M}\) infinitely often, \(0<\gamma\le1\),
+then \(\rho_k[\epsilon_\bullet]\ge D_k+c_k\gamma^2\).
+For \(\epsilon_m=e^{-\gamma m}\) and sufficiently small \(\gamma>0\)
+the price is at most \(D_k+C_k\sqrt\gamma\).
+\end{theorem}
+\begin{proof}
+The upper bounds and the lower bound \(D_k\) follow from
+Theorems~\ref{quadrature:lists} and \ref{quadrature:stopping}.
+Fix one of the indicated \(M\), large, and put
+\[
+ R=\gamma/(16\pi),\quad \theta=\ell R/100,\quad
+ \eta=R/4,\quad h=10^{-7}\ell^2\theta R,\quad K=1+1/M .
+\]
+Suppose \(C(m)\le D_k+h\) throughout \([M,2M]\).
+One stream satisfies this bound on a set \(A\) of times \(t\)
+of length at least \(\ell\), using \(m_t=\lceil Me^t\rceil\).
+Use \(d_i,q_i,v_i,G\) from Lemma~\ref{quadrature:profile},
+valid with this \(K\) by Lemma~\ref{quadrature:gaps}.
+Keep the raw \(v_i\in[0,a]\) and write \(\pi_0=\sum_i d_i\delta_{v_i}\).
+On \(A\) we have \(G\le B=(D_k+h)K(1+1/M)\le D_k+2h\),
+so \(\int_A(B-G)\le2h\).
+Discard times below \(\ell/4\), those with \(B-G>16h/\ell\)
+and those with \(\pi_0([t-\theta,t])>R/2\). The discarded lengths
+are at most \(\ell/4,\ell/8,2\theta/R\), respectively, the last
+by integration. At least \(\ell/2\) remains.
+
+At a retained time \(t\) let \(b_i(t)\) count the paid sites in
+the half-open initial gap \(i\), including its left endpoint.
+Set \(L_i(t)=q_i(1+\mathbf1_{v_i<t})/K\).
+Since \(t>0\), \(K\sum_i d_i L_i(t)=e^t G(t)\).
+The splitting count gives
+\[
+  b_i(t)/M\ge d_i L_i(t),\qquad
+  \sum_i(b_i(t)/M-d_iL_i(t))\le 32h/\ell.
+\]
+Partition \([0,a)\) into \(\lceil128a/\theta\rceil\le256/\theta\)
+equal parts. One contains retained times \(t<s\) with
+\(\ell\theta/1024\le s-t\le\theta/128\) by its retained length.
+Then
+\[
+ \sum_{t\le v_i<s} d_i q_i=e^s G(s)-e^t G(t)
+                     \ge s-t-32h/\ell .
+\]
+Each such term equals \(K/M\). If all these gaps had split by
+\(m_t\), their excess would be at least
+\((s-t-32h/\ell)/K>32h/\ell\).
+Thus at \(m_t\) a gap remains of length \(K/(M q_i)>K/m_s\).
+
+Let \(X\) be all paid sites at \(m_s\), in turns. For each center
+\(x\) on the circle set
+\[
+ F_x(y)=\ln^+\frac{R}{\sqrt{\operatorname{dist}(x,y)^2+\eta^2}},
+ \qquad J=\int F_x(y)\,dy .
+\]
+On initial gap \(i\) put \(L(y)=L_i(s)\). Replacing \(F_x\)
+there by its average costs \(O(1/(\eta M))\) after division by
+\(M\), since it is \(1/\eta\)-Lipschitz and \(\#X=O(M)\).
+Consequently
+\[
+ M^{-1}\sum_{y\in X} F_x(y)
+ \le \int F_x L+32h(\ln4)/\ell+O(1/(\eta M))
+ \le 2e^s J-3\theta R/16 .
+\]
+Indeed \(L\le2e^s\) everywhere and \(L\le2e^s-\theta\) except
+on gaps with \(v_i\in[s-\theta,s]\), using \(s\ge\ell/4\).
+These gaps have total length at most \(R/2\), whereas \(F_x\ge1/2\)
+on the arc of length \(R\) about \(x\). This saves \(\theta R/4\)
+before the errors.
+
+Take the difference \(\nu\) of feasible probabilities at
+\(m_s,m_t\), supported in \(X\). The Gram bounds imply
+\(|\widehat\nu(j)|\le2e^{-\gamma M}\) for \(|j|<m_t\).
+For \(\operatorname{Im}z>0\) form
+\[
+ f(z)=\int\cot(\pi(z-y))\,d\nu(y)
+      =-2i\sum_{j>0}\widehat\nu(j)e^{2\pi i j z}.
+\]
+By reflection, for \(0<w=|\operatorname{Im}z|\le2R\),
+\[
+ \ln |f(z)|\le-2\pi m_t w+O(\ln(2M)+\ln^+(1/w)).
+\]
+In fact \(2\pi m_t w\le\gamma M\) and the tail is bounded by
+\(4e^{-2\pi m_t w}/(1-e^{-2\pi w})\).
+
+Center a disk of radius \(R\) at \(x+i\eta\).
+Cancel each simple pole inside by a disk Blaschke factor.
+The submean bound for log modulus gives
+\[
+ \ln|f(x+i\eta)|\le -2\pi m_t A_R+\sum_{y\in X}F_x(y)
+                         +O_\gamma(\ln(2M)),
+ \quad A_R=\frac1{2\pi}\int_0^{2\pi}|\eta+R\sin u|\,du .
+\]
+Indeed a pole contributes the logarithmic term at its real site.
+Take radii increasing to \(R\) to avoid boundary poles. The
+logarithmic error has bounded mean near the two simple zeros of
+the imaginary part. Writing \(v=\sqrt{R^2-\eta^2}\), integration
+gives \(J=2(v-\eta\arccos(\eta/R))=\pi(A_R-\eta)\).
+Thus
+\[
+ \ln |f(x+i\eta)|+2\pi M e^s\eta
+ \le M\big(2\pi(e^s-e^t)A_R-3\theta R/16\big)+O_\gamma(\ln(2M)).
+\]
+Here \(A_R\le R\) by the mean square bound and
+\(2\pi(e^s-e^t)\le4\pi(s-t)<\theta/8\).
+Fourier inversion on this horizontal line gives exponentially
+small moments of \(\nu\) for \(|j|<m_s\), since \(m_s-1<Me^s\).
+The earlier weights therefore have exponentially small Gram
+error at \(m_s\), even after multiplication by \(m_s\) to bound
+the operator norm. Lemma~\ref{quadrature:gaps} bounds every
+earlier gap by \((1+O(M^{-2}))/m_s<K/m_s\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Fast decay]\label{quadrature:fast}
+For \(T=2^{1/k}\), put \(r=T/(2+T)\) and
+\[
+ \Gamma(T)=(2-2/T)\ln\frac2{1-r}+(T-1)\ln\frac1r .
+\]
+If \(\epsilon_m\) is nonincreasing and
+\(\liminf_m m^{-1}\ln(1/\epsilon_m)\ge\Gamma(T)\), then
+\(\rho_k[\epsilon_\bullet]=T\). Here \(\Gamma(2)=\ln8\)
+and \(\Gamma(2^{1/k})=O(1/k)\).
+\end{theorem}
+\begin{proof}
+Fix \(1<t<T\). Write \(\alpha=2-2/t\) and choose \(u>t\)
+so close to \(t\) that
+\[
+ \alpha\ln\frac2{1-r}+(u-1)\ln\frac1r<\Gamma(T),
+ \qquad k\ln u<\ln u+\ln(2/t).
+\]
+For a single stream call \(m\) good if \(n(m)\le tm\).
+Take two good stages \(m<j<2m/t\) and put \(N=n(j)<2m\).
+Any two feasible rules at these shortest prefixes differ by at most
+\(2\epsilon_m\) in moments of orders \(1-m,\ldots,m-1\).
+We claim that through order \(\lfloor um\rfloor\) in modulus
+the differences are \(O(e^{-c m})\) for some \(c>0\).
+
+Form \(P(z)=\prod_{i=1}^N(z-x_i)\) from the later prefix.
+Its maximum gap is at most \((1+o(1))/j\) by
+Lemma~\ref{quadrature:gaps}. Along a subsequence with \(j/m\to v\)
+every weak limit of \(m^{-1}\sum_i\delta_{x_i}\) dominates
+\(v\sigma\), since the sums weighted by gap lengths converge
+to arclength. The remaining mass is at most \(\alpha\), since
+\(N-j\le(t-1)j\). Consequently, uniformly in these choices,
+\[
+ \max_{|z|=1}|P(z)|\le 2^{\alpha m+o(m)},\qquad
+ \max_{|w|=r}\prod_i |1-x_i w|^{-1}
+           \le (1-r)^{-\alpha m+o(m)} .
+\]
+Indeed pass to subsequences of maximizers and measures, truncating
+\(\ln|z-x|\) from below before passage to the limit. Both logarithmic
+kernels have arclength mean zero and the second is continuous.
+
+Reduce \(z^{N+d}\) modulo \(P\) for \(0\le d\le(u-1)m\).
+The quotient has coefficients \(h_0,\ldots,h_d\) in descending
+order from \(\sum h_l w^l=\prod_i(1-x_iw)^{-1}\).
+By Cauchy, \(|h_l|\le r^{-l}(1-r)^{-\alpha m+o(m)}\).
+The remainder consists of the low terms of minus the product
+of \(P\) with this quotient. Its coefficient sum norm is at most
+\[
+ \exp\left(m\left(\alpha\ln\frac2{1-r}
+                    +(u-1)\ln\frac1r\right)+o(m)\right).
+\]
+Multiply by \(z^{m-N}\) to express \(z^{m+d}\) on both supports
+using the known powers. This proves the claim, including negative
+orders by conjugation.
+
+Group sufficiently large good stages into consecutive chains,
+breaking at each ratio at least \(2/t\).
+A chain beginning at \(M\) cannot reach \(\lfloor uM\rfloor\).
+Otherwise sum the moment comparisons up to the first stage
+reaching or passing this value. The first rule would have Gram
+error \(o(1)\) at \(\lfloor uM\rfloor\), since there are \(O(M)\)
+steps and entries in each row. Rank contradicts \(n(M)\le tM\).
+Thus each chain spans logarithmic length at most \(\ln u\)
+and the next gap has length at least \(\ln(2/t)\).
+Up to \(X\), the good stages have harmonic sum at most
+\[
+ \frac{\ln u}{\ln u+\ln(2/t)}\ln X+O(1).
+\]
+Indeed the error per chain is \(O(1/M)\) and the starts increase
+geometrically. Even \(k\) such sets miss arbitrarily large stages.
+Let \(t\uparrow T\) and use the exact streams for the reverse bound.
+\end{proof}

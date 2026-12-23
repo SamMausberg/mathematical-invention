@@ -1,0 +1,950 @@
+\section{Extension costs from a quotient}\label{sec:alternatives}
+
+Let \(B:F=\ell^1(E)\to X\) be a finite real quotient, \(Z_B=\ker B\).
+Use the conventions of Section~\ref{sec:futures}.
+On \(0\ne S\subseteq X\) a history is a linear \(U:S\to F\)
+with \(BU=\iota_S\). Assume the set \(\mathcal H\) of norm-one
+histories is nonempty. Write \(\mathcal W\) for the subspaces
+\(W\supseteq S\) admitting a norm-one section.
+For any nonempty set \(\mathcal A\) of histories put
+\[
+ c_W^\eta(U)=\min_{\substack{BV=\iota_W\\\|V|_S-U\|\le\eta}}\|V\|,
+ \qquad C^\eta(\mathcal A)=\sup_{W\in\mathcal W}
+                           \inf_{U\in\mathcal A} c_W^\eta(U).
+\]
+Here \(\eta\ge0\), \(V\) is linear on \(W\), and the choice from
+\(\mathcal A\) is made after \(W\) is given.
+
+\begin{lemma}\label{alternatives:groups}
+There is a linear isometry \(j:S\to L=\ell^1_t\) with nonzero
+pairwise nonproportional coordinate forms, unique up to signs and
+order. The rows used by members of \(\mathcal H\) have a common
+partition \(E_1,\ldots,E_t\) and signs \(\sigma_e\).
+For arbitrary real entries \(x_e\) on these rows put
+\[
+ J_x e_a=\sum_{e\in E_a}\sigma_e x_e e,\qquad
+ (Pv)_a=\sum_{e\in E_a}\sigma_e v_e .
+\]
+Then \(\|P\|=1\) and
+\[
+ \mathcal H=\{J_pj:\ p_e\ge0,\ \sum_{e\in E_a}p_e=1
+     \ (1\le a\le t),\ BJ_pj=\iota_S\}.
+\]
+In particular \(PJ_p=I_L\) for every such \(p\).
+One can find the partition and an admissible \(p_*\) positive
+on all its rows by finitely many linear programs.
+\end{lemma}
+\begin{proof}
+Every \(H\in\mathcal H\) is isometric. Its rows express the norm
+as a sum of absolute values. Omit zeros and combine proportional
+forms after orienting them alike. The remaining kernels are
+the hyperplanes of nondifferentiability, and half the jump of the
+gradient at a generic point of each determines its form up to sign.
+In dimension one use the norm of a basis vector.
+
+The midpoint of any two such histories is still isometric.
+Equality in the triangle inequality forces the two values of
+each row on any input to have nonnegative product.
+Thus nonzero forms on a given row are positive multiples of
+one another. Impose the boundary equation and the unit load
+bounds on the vertices of the ball of \(S\). Maximize both signs
+of each row on a basis. Averaging witnesses for all usable rows
+keeps every one nonzero. Group its proportional rows. Uniqueness
+of the reduced forms forces the stated normalizations for every
+history. Conversely these disjoint probability columns are isometric.
+\end{proof}
+
+For \(D:S\to Z_B\) put
+\[
+ q(D)=\min_{Y:L\to Z_B,\ Yj=D}\|Y\|,\qquad
+ q_\eta(D)=\min_{\|D-D'\|\le\eta}q(D'),\qquad
+ r_\eta(\mathcal A)=\sup_{H\in\mathcal H}\inf_{U\in\mathcal A}q_\eta(U-H).
+\]
+All difference maps here are linear with values in \(Z_B\).
+
+\begin{lemma}[\leanref{Routing/Extensions/SectionRepair}{29}{Correction on a superspace}]\label{alternatives:repair}
+Let \(V\) be a norm-one section on \(W\in\mathcal W\) and
+\(Y:L\to Z_B\) linear. Then \(V+YPV\) is a section of norm
+at most \(1+\|Y\|\) and restricts to \(V|_S+Yj\) on \(S\).
+\end{lemma}
+\begin{proof}
+Use \(BY=0\), \(\|PV\|\le1\) and \(PV|_S=j\).
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Extensions/SectionRepair}{67}{Restriction of a discrepancy}]\label{alternatives:enforce}
+Let \(J:L\to F\) be a contraction with \(BJj=\iota_S\).
+Put \(T=BJ\). For any section \(V\) on \(TL\), the map
+\(VT-J\) has range in \(Z_B\), norm at most \(1+\|V\|\),
+and \((VT-J)j=V|_S-Jj\).
+\end{lemma}
+\begin{proof}
+Apply \(B\) on the left and \(j\) on the right. Use \(\|T\|\le1\).
+\end{proof}
+
+\begin{theorem}\label{alternatives:prediction}
+One always has \(C^\eta(\mathcal A)\le1+r_\eta(\mathcal A)\).
+For a norm-one section \(V_*\) on \(W\), put \(H=V_*|_S\).
+If \(Y:L\to Z_B\) and \(\|Yj-(U-H)\|\le\eta\),
+then \(V_*+YPV_*\) is an admissible section for \(c_W^\eta(U)\)
+of norm at most \(1+\|Y\|\).
+
+Suppose that \(BJ_{p_*}\) is isometric on \(L\). Equivalently,
+for each \(\tau\in\{\pm1\}^t\), all points
+\(\tau_a\sigma_e Be\), \(e\in E_a\), lie on a common supporting
+face of the quotient ball. Then
+\[
+ C^\eta(\mathcal A)\ge\max\{1,r_\eta(\mathcal A)-1\}.
+\]
+Indeed for each \(H=J_pj\in\mathcal H\), \(T_p=BJ_p\) is an
+isometry, \(W_p=T_p L\) belongs to \(\mathcal W\), and
+\(c_{W_p}^\eta(U)\ge q_\eta(U-H)-1\).
+\end{theorem}
+\begin{proof}
+Take a norm-one section \(V_*\) on \(W\), \(H=V_*|_S\).
+By Lemma~\ref{alternatives:repair}, for a minimizer \(Y\) with
+\(\|Yj-(U-H)\|\le\eta\), the section \(V_*+YPV_*\) costs at most
+\(1+q_\eta(U-H)\).
+If \(BJ_{p_*}\) is isometric, a functional norming \(BJ_{p_*}\tau\)
+attains one on every indicated point since their weights are
+positive and total \(t\). Conversely the supporting functionals
+norm all \(T_p u\) by choosing the signs of \(u\).
+Thus \(J_p T_p^{-1}\) is a norm-one section on \(W_p\).
+For any competing \(V\), Lemma~\ref{alternatives:enforce} gives a map \(VT_p-J_p\) which takes values in
+\(Z_B\), restricts along \(j\) to \(V|_S-H\), and costs at most
+\(1+\|V\|\).
+\end{proof}
+
+\begin{proposition}\label{alternatives:dual}
+For any \(H\in\mathcal H\), \(q(D)\) is the least extension norm
+of \(Hs\mapsto Ds\) from \(H(S)\) to \(F\) with values in \(Z_B\).
+For a basis \(s_b\) of \(S\) write
+\(\ell(D)=\sum_b\phi_b(Ds_b)\), \(\phi_b\in Z_B^*\). Then
+\[
+ q^*(\ell)=\sum_a\left\|\sum_b j_a(s_b)\phi_b\right\|,\qquad
+ q_\eta(D)=\max_{q^*(\ell)\le1}\{\ell(D)-\eta\|\ell\|_{\rm op}^*\},
+\]
+where the last dual norm uses the ordinary operator norm.
+If a contraction from \(X\) to a finite \(\ell^1\) is isometric
+on \(S\), the face condition of Theorem~\ref{alternatives:prediction}
+holds and \(q(D)\) also equals the least extension norm to \(X\).
+\end{proposition}
+\begin{proof}
+Compose with \(P\) or \(J_p\) for the first equality.
+The dual formula maximizes over independent unit columns of \(Y\).
+Separate \(D\) from the sum of the \(q\)-ball of radius \(r\)
+and the operator ball of radius \(\eta\) for each \(r<q_\eta(D)\).
+This gives the second formula by homogeneity and the reverse
+inequality follows from the two norm bounds.
+
+Merge and reorient the contraction's coordinates to obtain
+\(M:X\to L\) with \(M|_S=j\). Then \(A=MBJ_{p_*}\) is a
+contraction fixing \(j(S)\). Equality throughout
+\[
+ \|Ajs\|_1\le\sum_b\|Ae_b\|_1|j_b(s)|\le\|js\|_1
+\]
+forbids cancellation. Thus \(A_{ab}\ne0\) implies \(j_b\)
+vanishes on \(\ker j_a\), forcing \(a=b\).
+Hence \(A=I\). Compose with \(M\) or \(T_{p_*}\) to compare
+the two extension norms.
+\end{proof}
+
+\begin{counterexample}\label{alternatives:observation}
+The face condition need not give such a contraction \(M\).
+\end{counterexample}
+\begin{proof}
+In \(\mathbb R^4\) take columns
+\[
+ g_1=(1,1,-1,-1),\quad g_2=(1,-1,1,-1),\quad
+ g_3=(1,-1,-1,1)
+\]
+and one from each antipodal pair of vertices of
+\((4/5)[-1,1]^4\). Use the resulting quotient norm on \(X\).
+For \(Tz=\sum z_i g_i\) the four rows and their negatives give
+every sign vector. Thus \(\|Tz\|_\infty=\|Tz\|_X=\|z\|_1\).
+For \(S=\{Tz:\sum z_i=0\}\) equality excludes all cube columns
+from optimal histories. The unique history of norm one uses the
+three reduced coordinates \(z_i\), and the face condition holds.
+A contraction as above would give \(MT=I\) after merging.
+Then \(TM\) projects onto the sum-zero hyperplane with ordinary
+maximum norm at most \(5/4\), since the scaled cube is in the
+quotient ball. Averaging over permutations gives subtraction of
+the mean, whose norm is \(3/2\).
+\end{proof}
+
+\begin{counterexample}\label{alternatives:failure}
+There are finite quotients with infinitely many proper members of
+\(\mathcal W\) on which every \(H\in\mathcal H\) extends at price one,
+although \(\max_{H,H'\in\mathcal H}q(H-H')\) is arbitrarily large.
+\end{counterexample}
+\begin{proof}
+Use the coarse square torus of Section~\ref{sec:futures},
+with edge space \(L=\ell^1(E)\), cycles \(Z\), boundary \(\partial\)
+and least cycle projection norm \(\lambda\to\infty\).
+Put \(Y=L/Z\), and on edge arrays set
+\[
+ \Omega=\{\operatorname{sgn}z:\ z\in Z,\ z_e\ne0\ \forall e\},
+ \qquad n(l)=\max_{\sigma\in\Omega}\langle\sigma,l\rangle .
+\]
+On \(Z\) the coordinate forms are nonzero and pairwise
+nonproportional since a face through one edge can avoid another.
+Crossing one coordinate hyperplane at a generic point gives
+signs differing only there. Thus \(\Omega\) spans, \(n\) is a
+norm, and \(n\le\|\cdot\|_1\) with equality on \(Z\) by density.
+
+Take \(X_0=(\mathbb R^E,n)\oplus_\infty Y\), \(S_0=Z\oplus0\).
+Present \(X_0\) by one column per antipodal vertex pair of the
+unit ball and two additional groups \((e,0),(e,\partial e)\).
+The latter do not enlarge the ball. Each group lifts \(S_0\)
+isometrically. Their difference has \(q\) between \(\lambda\)
+and \(2\lambda\). Indeed lift the second component of every column
+to a minimum flow in \(L\), using \(0,e\) on the two groups.
+This contraction sends the quotient kernel into \(Z\) and the
+difference to \(I_Z\). Conversely compose the difference with a
+minimum projection.
+
+We claim that any \(W\supseteq S_0\) in \(X_0\) embedding
+isometrically by \(V\) in a finite \(\ell^1\) equals \(S_0\).
+Group nonzero row restrictions to \(Z\) as \(c_b z_e\) by the
+uniqueness in Lemma~\ref{alternatives:groups}. For \(w=(l,y)\in W\)
+and full-support \(z\in Z\), the norm at \((z,0)+tw\) is affine
+near zero with derivative \(\langle\operatorname{sgn}z,l\rangle\).
+Rows vanishing on \(Z\) must therefore vanish on \(w\), since a
+slope jump cannot cancel. Comparing derivatives for all signs gives
+\(\sum_{b\text{ in }e}\operatorname{sgn}(c_b)(Vw)_b=l_e\).
+Hence \(\|w\|\ge\|l\|_1\).
+
+If \((\partial l)(v)\ne0\), take a cycle \(z^0\) vanishing on
+the star of \(v\) and nonzero elsewhere, by combining generic faces
+avoiding \(v\). Choose \(z^1\in Z\) making the four signed outgoing
+amounts of \(l+z^1\) there equal to \((\partial l)(v)/4\).
+The correction sums to zero there and extends by paths in the
+connected graph with \(v\) removed. For small \(t>0\),
+\(h=z^0+t(l+z^1)\) has full support but cannot have the signs
+of a cycle. Thus both \(n(h)\) and \(t\|y\|\) are below \(\|h\|_1\),
+contradicting the bound on \((h,ty)\).
+So \(l\in Z\) and \((0,y)\in W\). Perturbing any nonzero cycle
+avoiding \(e\) by \(t(0,y)\) leaves the norm locally constant,
+forcing every row in group \(e\) to vanish on \((0,y)\).
+Thus \(y=0\).
+
+Finally adjoin an \(\ell^1_2\) summand to domain and quotient,
+using the identity on it. A norm-one section answers the new
+component identically. Its first component has exactly the norm
+of the first input and hence descends to an isometric section on
+the projection of \(W\) to \(X_0\). Thus the admissible spaces
+are exactly \(S_0\oplus W'\) for \(W'\subseteq\ell^1_2\).
+Every optimum extends by the identity and the difference norm
+is unchanged.
+\end{proof}
+
+\section{Shared parameters in a transportation graph}\label{sec:fields}
+
+\begin{proposition}\label{alternatives:terminals}
+In a simple unit graph let \(u\) move a probability on the
+neighbours of a vertex into that vertex. If its neighbours
+are independent, any \(v\) of the same boundary
+satisfies \(\|v-u\|_1\le2(\|v\|_1-1)\).
+
+Suppose all edges go from hubs to terminals, with boundary
+positive at the hub. Suppose \(Mx=(-x(t))_t\), over the terminals,
+is isometric on \(S\). Use the nonzero terminal forms as \(j\),
+without merging. Each \(H\in\mathcal H\) uses probability columns
+\(J_p\) on the incident edges with \(MBJ_p=I\) on active coordinates.
+The spaces \(W_p=BJ_pL\) admit unique norm-one sections, and
+\[
+ 1+\tfrac12 r_\eta(\mathcal A)\le C^\eta(\mathcal A)
+                               \le 1+r_\eta(\mathcal A).
+\]
+Thus for compact \(\mathcal A\), price one is equivalent to
+covering \(\mathcal H\) by operator balls of radius \(\eta\)
+centred in \(\mathcal A\).
+\end{proposition}
+\begin{proof}
+At the designated vertex \(v\) uses at least one unit of load.
+By conservation of \(v-u\) at the neighbours, the absolute change
+on incident edges is bounded by the load elsewhere since no two
+neighbours are adjacent. This proves the first claim.
+
+At each terminal the signed incident entries of \(Hs\) sum to
+\((Ms)_t\). Norm equality excludes cancellation, so each row is
+a nonnegative multiple of the terminal form, with multiples
+summing to one at active terminals. Splitting and merging
+proportional forms are contractive in the two directions,
+so \(q\) is unchanged. For any section \(V\) on \(W_p\) the first
+claim gives \(\|VBJ_p-J_p\|\le2(\|V\|-1)\). Apply
+Theorem~\ref{alternatives:prediction} and its proof. Compactness
+gives the covering criterion since \(q_\eta(D)=0\) exactly for
+\(\|D\|\le\eta\).
+\end{proof}
+
+Fix \(d\ge4\) and a connected simple bipartite graph \(G\)
+with a cycle. Write \(s=|V(G)|\), \(L_G=\ell^1(E(G))\),
+\(\partial\) for its black-to-white boundary, \(Z=\ker\partial\)
+and \(\lambda\) for the least norm of a projection onto \(Z\).
+At each site \(v\) make a \(d\times d\) array of hubs.
+For each line (row or column) place a terminal adjacent to the
+whole line. Fix a nonempty set of cuts \(\alpha=(l,A)\) with
+\(\varnothing\ne A\subsetneq l\), at most one of each complementary
+pair on a line. For each edge \(e=vw\) from black to white and each
+cut add two terminals. The positive terminal uses \(A\) at \(v\)
+and \(l\setminus A\) at \(w\). The negative one interchanges the sites.
+
+The resulting connected graph has \(d^2s\) hubs,
+\(t=2ds+2|\mathcal C||E(G)|\) terminals for cut set \(\mathcal C\),
+and \(dt\) unit edges. Use its hub-to-terminal boundary \(B\).
+For unsigned hub-by-terminal incidence \(A_0\) take as \(S\)
+the demands zero at hubs and \(-z\) at terminals for
+\(z\in\ker A_0\). Uniform splitting shows \(\|z\|_1\) is their
+transport norm. Identify \(j\) with inclusion into \(L=\ell^1_t\)
+as in Proposition~\ref{alternatives:terminals}.
+
+Let \(\mathcal B_d\) be the doubly stochastic matrices,
+\(\pi(P)_\alpha=\sum_{a\in A}P_a\),
+\(\mathcal D=\pi(\mathcal B_d)\), \(h=\dim\mathcal D\), and
+\(D_0=\operatorname{span}(\mathcal D-\mathcal D)\).
+
+\begin{theorem}\label{alternatives:fields}
+The histories of norm one are parametrized bijectively by fields
+\[
+ P_v\in\mathcal B_d,\qquad \pi(P_v)=x\in\mathcal D
+                        \quad\text{independent of }v .
+\]
+Each probability column uses the entry of its incident hub
+in that site's matrix. Write \(J_P\) for the resulting map on
+terminal coefficients, \(U_P=J_P j\), \(W_P=BJ_P L\).
+Then
+\[
+ \dim S=t-(2d-1)s-h(s-1),\qquad
+ \dim\mathcal H=s((d-1)^2-h)+h .
+\]
+The old coefficient space has no product decomposition on a
+nontrivial partition of the terminals.
+On \(W_P\) the \(t\) columns are a basis, so expansion of an old
+basis gives \(\dim S\) independent comparisons and all relations.
+\end{theorem}
+\begin{proof}
+At a site the sum of its row terminals minus its column terminals
+is a vector \(r_v\in\ker A_0\). For each edge and cut the two
+mixed terminals minus the two local line terminals give a vector
+\(c_{e,\alpha}\) in the kernel. Each support is minimal since
+the hub equations force the displayed relative coefficients.
+These supports cover the terminals and connect them by overlaps,
+ruling out a product.
+
+By conservation on \(r_v\) the local row and column probabilities
+agree at each hub. Conservation on \(c_{e,\alpha}\) identifies all
+mixed entries with the local ones. Normalizing a mixed column
+then equates the cut sums on the two sites. Conversely weighting
+every occurrence of each hub alike preserves its equation on the
+entire kernel.
+
+The zero-line-sum arrays have dimension \((d-1)^2\), and \(\pi\)
+has rank \(h\) on them since the uniform matrix is strictly positive.
+Such arrays at every site with common cut sums form both
+\(\ker A_0^t\) and the space of variations of the fields.
+Its dimension is \(s((d-1)^2-h)+h\). Rank-nullity gives \(\dim S\).
+Finally \(MBJ_P=I\).
+\end{proof}
+
+\begin{theorem}\label{alternatives:tests}
+There are affine tests \(b\) on all histories with \(b(U_P)=x\)
+and a linear map \(\Sigma:D_0\to\mathcal L(S,Z_B)\) satisfying
+\[
+ \begin{gathered}
+ c_{W_P}^\eta(U)\ge\max\{1+\tfrac12\rho,\ \rho-1\},\qquad
+ \rho=\lambda(2\|b(U)-x\|_\infty-\eta)_+,\\
+ b'(\Sigma(a))=a,\qquad
+ \|\Sigma(a)\|=2\|a\|_\infty,\qquad
+ q(\Sigma(a))=2\lambda\|a\|_\infty ,
+ \end{gathered}
+\]
+where \(b'\) is the linear part. For fields \(P,Q\) with
+parameters \(x,y\), put \(\beta=\max_{v,i,j}|(P_v-Q_v)_{ij}|\).
+Then
+\[
+ q(U_P-U_Q-\Sigma(x-y))\le20\min(1,d\beta).
+\]
+In particular \(q(U_P-U_Q)\) lies between
+\(2\lambda\|x-y\|_\infty\) and \(2\lambda\|x-y\|_\infty+20\).
+\end{theorem}
+\begin{proof}
+Collapse local vertices to their site and each mixed terminal
+to the equal mixture of its two sites. On flows this acts by
+\(R:F\to L_G\), zero on local edges and \(\pm e/2\) on mixed
+edges according to the hub colour, positive at black.
+It commutes with boundary, so \(RZ_B\subset Z\).
+Let \(\widehat I_\alpha:L_G\to L\) place edge coefficients
+on just the positive terminals of cut \(\alpha\).
+On \(Z\) this gives an isometry \(I_\alpha:Z\to S\), since
+incident sums vanish at every site. Then
+\(RU_P I_\alpha=(x_\alpha-1/2)I_Z\).
+As in Lemma~\ref{futures:rounding}, choose \(f\) on endomorphisms
+of \(Z\) with \(f(I)=1\) and \(|f(H)|\le q_G(H)/\lambda\le\|H\|\),
+where \(q_G\) uses extensions \(L_G\to Z\). Put
+\[
+ b_\alpha(U)=\tfrac12+f(RUI_\alpha).
+\]
+The argument of \(f\) maps to \(Z\) by comparison with \(U_P\).
+Since \(RY\widehat I_\alpha\) extends \(RDI_\alpha\) when
+\(Yj=D\) and \(Y\) takes values in \(Z_B\),
+\[
+ 2\|b'(D)\|_\infty\le\|D\|,\qquad
+ 2\lambda\|b'(D)\|_\infty\le q(D).
+\]
+Thus \(q_\eta(U-U_P)\ge\rho\), proving the price bounds by the
+two column estimates above.
+
+Fix one cut. Choose a representative hub in its first part at
+each black site and in its complement at each white site.
+Route every base edge along the two-step path through the positive
+terminal of this cut, defining \(H:L_G\to F\) with \(RH=I\),
+\(\|H\|=2\), \(HZ\subset Z_B\). Put
+\[
+ (K_a z)_e=\sum_\alpha a_\alpha(z_{e,\alpha,+}-z_{e,\alpha,-}).
+\]
+Then \(\|K_a\|=\|a\|_\infty\) and \(K_{x-y}=R(J_P-J_Q)\).
+Consequently \(K_a j\) has range in \(Z\) for \(a\in D_0\).
+Take \(\Sigma(a)=HK_a j\). Its readings are \(a\), and it has
+extension \(HP_ZK_a\) for an optimal cycle projection \(P_Z\).
+This proves both norm equalities.
+
+Finally \(D=J_P-J_Q-HK_{x-y}\) on \(L\) has norm at most \(4u\)
+for \(u=\min(1,d\beta)\). Its boundary is supported on hubs, of
+sum zero per site by collapse, and has column loads at most \(4u\)
+since only the path endpoints contribute to \(BHK_{x-y}\).
+Route these boundaries linearly to a fixed hub per site by paths
+of length at most four, defining a lift \(L_0\).
+Then \(D-L_0BD\) has range in \(Z_B\), agrees with \(D\) on
+\(j(S)\) and costs at most \(20u\).
+\end{proof}
+
+\begin{example}\label{alternatives:allcuts}
+With every cut up to complements the field is a single matrix and
+\[
+ \|U_P-U_Q\|=2\|\pi(P)-\pi(Q)\|_\infty
+            =\max_l\sum_{a\in l}|P_a-Q_a|.
+\]
+For fixed \(d\) and growing \(\lambda\), exactly \(d!\) optimal
+histories are needed for bounded cost by convex mixing with
+zero revision. They suffice for price one.
+The same metric on optimal histories occurs on complete bipartite
+bases with both parts of size at least two, where a single history
+suffices for bounded cost.
+\end{example}
+\begin{proof}
+Singleton cuts force equality of every entry. The cut maximum
+takes the positive part on a line of zero difference sum.
+The columns give the upper norm estimate and a cycle in a
+maximizing cut attains it.
+For a permutation target, bounded price forces entrywise
+approximation of the entire matrix to \(O(1/\lambda)\)
+by Theorem~\ref{alternatives:tests} on singleton cuts.
+All errors from a binary entry have the same sign, so a constituent
+of the mixture is within \(O_d(1/\lambda)\) of that permutation.
+The required neighbourhoods are disjoint for large \(\lambda\).
+Conversely the vertices of \(\mathcal B_d\) are permutations.
+A cycle in the positive bipartite support permits an alternating
+perturbation, and a leaf forces a matched pair, giving the claim
+by induction. Thus convex mixtures recover every optimum.
+On the complete bipartite base, routing to one root costs at most
+four per edge demand, so the complementary projection costs at
+most five. Apply Theorems~\ref{alternatives:tests}
+and~\ref{alternatives:prediction}.
+\end{proof}
+
+\section{Diagonal data and the number of choices}\label{sec:diagonal}
+
+Use the cut consisting of the diagonal cell on each row and
+column. Keep just the \(d\) row readings of \(b\), duplicating
+coordinates for the column cuts in \(\Sigma\).
+For the square torus base of even side \(N\ge6\), the resulting
+graph has bounded degree for fixed \(d\), and
+\(\lambda=C_{N,2}+N^{-2}=\gamma_2\log N+O(1)\)
+by Section~\ref{sec:futures}.
+
+\begin{proposition}\label{alternatives:diagonal}
+The shared diagonals form
+\[
+ \mathcal D_d=\{x\in[0,1]^d: 2\max_i a_i\le T,\quad
+                       a_i=1-x_i,\quad T=\textstyle\sum_i a_i\}.
+\]
+Its vertices are the binary vectors except those with a single
+zero. Every diagonal admits a symmetric completion
+(\href{https://www.convexoptimization.com/TOOLS/AHorn.pdf\#page=8}
+{Horn, Theorem~9 and pp.~627--628}).
+One can choose these completions by a continuous piecewise affine
+map. The set contains \([0,1/2]^d\), so
+\(\dim\mathcal H=d+s(d^2-3d+1)\).
+\end{proposition}
+\begin{proof}
+A row's off-diagonal mass cannot exceed the sum of the other
+column deficits. Conversely for \(T>0\) partition a circle of
+circumference \(T\) into consecutive intervals of lengths \(a_i\).
+Let \(w_{ij}\) be the length in interval \(i\) sent to interval \(j\)
+by a half-turn. These numbers are symmetric with zero diagonal
+and row sums \(a_i\). Add the given diagonal. The interval lengths
+of intersection are continuous piecewise linear functions,
+extending by zero weights at \(T=0\). By the permutation description
+in Example~\ref{alternatives:allcuts}, the vertices come from
+permutation diagonals. These are precisely the stated binary points,
+which are already extreme in the cube. Apply
+Theorem~\ref{alternatives:fields}.
+\end{proof}
+
+\begin{proposition}\label{alternatives:reconstruction}
+Under the diagonal construction the graph and \(S\) determine
+the shared coordinates up to permutation, without site or array
+labels. On an optimal history each coordinate can be read on a
+single active terminal. They also determine the symmetric
+completion procedure after choosing an order of the coordinates.
+\end{proposition}
+\begin{proof}
+The terminals are the vertices used by \(S\), all of degree \(d\).
+Group together terminals sharing at least \(d-1\) neighbours.
+Such groups consist of one local line and all mixed terminals
+using its off-diagonal cells at that site. Different groups share
+at most one off-diagonal and one diagonal cell, and \(d-1\ge3\).
+The common hubs of each group are exactly its off-diagonal cells.
+
+Joining groups with intersecting common sets gives one connected
+component per site, a complete bipartite graph minus a perfect
+matching. The missing pairs identify the two lines of each index.
+For each pair collect the extra neighbours beyond the common cells.
+These are the diagonal hubs of this index at the site and all
+its neighbours. Joining pairs with intersecting collections gives
+one component per index by connectivity of the base.
+On any terminal in that component divide the extra edge response
+by the nonzero terminal coefficient in a demand using it.
+This gives the shared entry. Intersections identify each remaining
+hub by its unordered index pair, enough for symmetric completion.
+\end{proof}
+
+\begin{theorem}\label{alternatives:selection}
+For \(m\ge1\) let \(F_m(\eta)\) be the infimum of
+\(C^\eta(\mathcal A)\) over sets of at most \(m\) histories.
+Let \(r_m\) be the least covering radius of \(\mathcal D_d\)
+by \(m\) maximum-norm balls in \(\mathbb R^d\). Then
+\[
+ \max(1+\rho/2,\rho-1)\le F_m(\eta)\le21+\rho,\qquad
+ \rho=\lambda(2r_m-\eta)_+ .
+\]
+Restricting the stored histories to \(\mathcal H\) gives the
+same bounds with the radius \(r_m^{\rm in}\) for centres in
+\(\mathcal D_d\). One has
+\[
+ \tfrac14 m^{-1/d}\le r_m\le r_m^{\rm in}
+ \le1/\lfloor m^{1/d}\rfloor,\qquad r_1=r_1^{\rm in}=1/2 .
+\]
+For fixed \(d\) and zero revision, order \(\lambda^d\)
+choices are necessary and sufficient for some uniform finite
+cost as \(\lambda\to\infty\).
+For \(1<K<3/2\) and zero revision, the number required for cost
+at most \(K\) lies between \((d-1)^s\) and \(\exp(C_{d,K}s)\).
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{alternatives:tests} at a diagonal farthest
+from the stored readings. For the upper bound, at an internal
+centre \(c\) store a field of that diagonal. For external centres
+fix a field \(P^0\) of diagonal \(x^0\) and store
+\(U_{P^0}+\Sigma(c-x^0)\). These arguments of \(\Sigma\) are
+available by full dimension. Given a norm-one section on \(W\)
+with restriction \(U_P\) of diagonal \(x\), choose the nearest
+centre and revise by \(\Sigma(a)\), going towards \(x\) by
+\(\min(\eta/2,\|c-x\|_\infty)\) in diagonal space.
+The remaining \(q\)-cost is at most \(20+\rho\).
+Use Theorem~\ref{alternatives:prediction}. Volume on the half
+cube gives the lower radius. Subdivide the unit cube equally
+into \(\lfloor m^{1/d}\rfloor^d\) boxes, retaining a feasible
+point from each occupied box. For \(m=1\) use the cube centre
+and the two opposite constant corners.
+
+At each site choose any of the \(d-1\) nonidentity cyclic shifts,
+all with zero diagonal. Distinct choices give histories at distance
+two by testing \(r_v\) at a differing site. A history serving two
+such spaces at cost \(K\) would lie within \(2(K-1)\) of both by
+Proposition~\ref{alternatives:terminals}. Conversely discretize
+the local entries at mesh \(\delta\) and diagonals at mesh
+\(\delta/\lambda\), keeping a feasible field per occupied box.
+Within a box the \(q\)-distance is at most \((20d+2)\delta\)
+by Theorem~\ref{alternatives:tests}. Take \(\delta>0\) small in
+terms of \(d,K\). The logarithm of the count is \(O_{d,K}(s)\)
+since \(\lambda\le1+2s\) by routing to a fixed root.
+\end{proof}
+
+\begin{theorem}\label{alternatives:information}
+Suppose the chosen history depends on an informed norm-one
+restriction through a continuous map to \(\mathbb R^p\), followed
+by an arbitrary decoder. With zero revision, \(d\) real numbers
+suffice for bounded price. For \(p<d\) some price is at least
+\(\lambda/2-1\), even for summaries defined continuously just
+on the generated spaces \(W_P\).
+
+For integer \(n\ge1\) let \(J\) be uniform on \(\{0,\ldots,n\}^d\).
+Use \(W_P\) for the constant half-turn completion of \(x=J/(2n)\).
+A finite signal \(Y\) precedes commitment to \(U\), with \(U,J\)
+conditionally independent given \(Y\). After revelation allow
+revision \(\eta\) and require expected price at most \(K\ge1\).
+Then, with base-two information and \(1/0=\infty\),
+\[
+ \inf I(J;Y)=d\log_2\min\{n+1,1+1/w\}+O_d(1),
+ \qquad w=\eta+(K-1)/\lambda .
+\]
+For \(n=\lceil\lambda\rceil\), fixed \(K\), \(\eta=0\) and the
+torus base this is \(d\log_2\log N+O_{d,K}(1)\).
+\end{theorem}
+\begin{proof}
+The diagonal of a supplied restriction suffices by half-turn
+completion and Theorem~\ref{alternatives:tests}.
+Parameterize the boundary of the half cube by
+\(x(u)=\mathbf1/4+u/(4\|u\|_\infty)\), \(u\in S^{d-1}\).
+The constant completions vary continuously, as do their spaces
+by full column rank. Their informed sections are unique.
+By \href{https://doi.org/10.4064/fm-20-1-177-190}
+{Borsuk's antipodal theorem, Satz~II}, two antipodes have the
+same summary if \(p<d\). Their diagonals are \(1/2\) apart,
+giving the lower bound by the common output's readings.
+
+For the information estimate,
+Theorem~\ref{alternatives:tests} gives
+\(\mathbb E|J_i-2nb_i(U)|\le n(\eta+2(K-1)/\lambda)\).
+As in Theorem~\ref{foresight:expected}, compare the conditional
+law of \(J_i\) with weights proportional to
+\(z^{|j-2nb_i(U)|}\), \(0<z<1\). The total weight is at most
+\((1+z)/(1-z)\) by convexity between integers. Relative entropy
+and conditional independence give
+\[
+ H(J_i\mid Y)\le\log_2((1+z)/(1-z))+2nw\log_2(1/z).
+\]
+Take \(z=2nw/(1+2nw)\) or its limit at zero, sum over coordinates
+and use nonnegativity of information.
+
+Conversely send the whole index, or quantize \(x\) into boxes of
+side \(c_dw\) for \(w>0\). Store the constant completion of an
+index in each occupied box. This map is Lipschitz since it is
+continuous piecewise affine with finitely many pieces.
+If \(\eta\ge(K-1)/\lambda\), revise to the true restriction
+within \(\eta\) for small \(c_d\). Otherwise the two histories
+have \(q\)-distance at most \(C_d\lambda c_dw\) by
+Theorem~\ref{alternatives:tests}, giving price at most \(K\)
+for small \(c_d\). The smaller message count gives the bound.
+\end{proof}
+
+The diagonal is read after revelation from any informed section,
+obtainable by linear feasibility. No continuous choice of this
+section is required. On \(W_P\) one can also recover every column
+by inverting the terminal reading \(M|_{W_P}\) and using the hub
+demands. A continuous summary of a supplied section and a finite
+signal before commitment impose different restrictions.
+
+\section{Synthesis of histories}\label{sec:synthesis}
+
+Continue with the diagonal graph. A library consists of correct
+histories. After revelation one coefficient per history is applied
+on the entire old space, with coefficients summing to one.
+In convex combinations the coefficients must be nonnegative.
+The resulting history may then be revised by \(\eta\).
+A bound on its norm refers to the history before revision.
+An informed section always has norm one.
+
+\begin{lemma}\label{alternatives:slack}
+For each \(\epsilon\ge0\) there is an affine matrix reading
+\(A_\epsilon\) of histories such that
+\[
+ \|U\|\le1+\epsilon\quad\Longrightarrow\quad
+ A_\epsilon(U)\in\mathcal B_d,\qquad
+ \|\operatorname{diag}A_\epsilon(U)-b(U)\|_\infty\le C_d\epsilon .
+\]
+The constant is independent of the base graph.
+\end{lemma}
+\begin{proof}
+Write \(F_t(z)\) for the incident entries of \(Uz\) at terminal \(t\).
+Each block sums to \(z_t\), whence
+\[
+ \sum_t(\|F_t(z)\|_1-|z_t|)\le\epsilon\|z\|_1 .
+\]
+In particular the total load on absent terminals is at most
+\(\epsilon\|z\|_1\). Let \(P^v_{ij}\) be the entry on the row
+terminal at hub \((v,i,j)\) in \(Ur_v\). Row sums equal one,
+entries are at least \(-d\epsilon\), and column sums differ from
+one by at most \(2d\epsilon\), by conservation at the column's
+hubs with total absent load bounded using \(\|r_v\|=2d\).
+
+Fix row cut \(i\). For edge \(e=vw\) from black to white write
+\(c_e=c_{e,i}\), and let \(m_e\) be the entry at the positive
+mixed terminal from its black diagonal hub in \(Uc_e\).
+The negative terminal does not touch this hub. Conservation
+there bounds the sum of \(m_e\) and the local row entry in \(Uc_e\)
+by \(4\epsilon\) in absolute value. The row terminal is absent
+from \(c_e+r_v\), hence
+\[
+ |m_e-P^v_{ii}|\le(8+2d)\epsilon .
+\]
+For \(u\in Z\), \(I_i u-\sum_e u_e c_e\) vanishes at all positive
+terminals of this cut and has norm at most \(5\|u\|_1\).
+On those terminals \(UI_i u\) therefore differs from the separate
+blocks \(u_e F_{e,i,+}(c_e)\) by at most \(9\epsilon\|u\|_1\)
+in total, using also the absent load of each \(Uc_e\).
+Elsewhere \(UI_i u\) costs at most \(\epsilon\|u\|_1\).
+Each retained block collapses to \(u_e(m_e-1/2)e\), so
+\[
+ \|RUI_i-\operatorname{diag}(m_e-1/2)|_Z\|\le5\epsilon .
+\]
+
+Extend \(f\) from Theorem~\ref{alternatives:tests} to maps
+\(Z\to L_G\) with ordinary operator dual norm one.
+On \(\operatorname{diag}(g)|_Z\) this is a functional of norm
+at most one on edge functions with maximum norm, taking value
+one at the constant one. Its weights \(\mu_e\) are therefore
+nonnegative with sum one, the same for every cut.
+Thus \(P=\sum_{e=vw}\mu_e P^v\) has diagonal within
+\((13+2d)\epsilon\) of \(b(U)\).
+Add \((1-\sum_iP_{ij})/d\) throughout column \(j\), which preserves
+row sums and costs at most \(2\epsilon\) per entry.
+Then add \(\delta=(d+2)\epsilon\) to every entry and divide by
+\(1+d\delta\). This yields a doubly stochastic matrix by an affine
+operation, changing entries in this last step by at most \(d\delta\).
+\end{proof}
+
+\begin{theorem}\label{alternatives:library}
+Fix \(d\ge4\) and let \(\lambda\to\infty\).
+For all sufficiently small \(\epsilon,\eta\ge0\) depending only
+on \(d\), the minimum library sizes for uniformly bounded price
+are as follows. A bounded history in the table has norm at most
+\(1+\epsilon\), and a free history has no norm constraint.
+\[
+ \begin{array}{llll}
+ \text{combination}&\text{stored}&\text{output}&\text{size}\\ \hline
+ \text{convex}&\text{bounded}&\text{either}&2^d-d\\
+ \text{affine}&\text{either}&\text{bounded}&1+\binom d2\\
+ \text{convex}&\text{free}&\text{bounded}&1+\binom d2\\
+ \text{affine}&\text{either}&\text{free}&d+1\\
+ \text{convex}&\text{free}&\text{free}&d+1
+ \end{array}
+\]
+These are counts of maps with unrestricted real coefficients
+subject to the indicated combination rule.
+For zero revision a finite menu of coefficient vectors instead
+requires order \(\lambda^d\) choices, and this order suffices.
+\end{theorem}
+\begin{proof}
+On \(W_P\) with parameter \(x\), price at most \(K\) implies
+\[
+ \|b(U)-x\|_\infty\le\eta/2+(K-1)/\lambda
+\]
+by Theorem~\ref{alternatives:tests}. For bounded outputs the same
+is true of the diagonal of \(A_\epsilon(U)\) up to \(C_d\epsilon\).
+For convex mixing of bounded histories the latter matrix is a
+convex combination of doubly stochastic readings. Approximating
+each binary vertex requires a constituent within \(d\) times
+the diagonal error, by summing coordinate errors of fixed signs.
+The neighbourhoods are disjoint for small errors.
+Conversely store a constant completion per vertex and take convex
+weights representing \(x\). The chosen history then continues
+at cost at most \(21\).
+
+Let \(I\) and \(P^{ij}\) be the identity and transposition matrices.
+Their diagonals force unique completions. Thus closeness to these
+diagonals forces closeness of the corresponding matrix readings
+to \(I,P^{ij}\) by compactness. The differences \(P^{ij}-I\)
+are linearly independent by their upper triangular entries.
+Affine independence persists for sufficiently small errors.
+All readings lie in the affine span of the stored readings, giving
+the lower bound for any bounded output.
+For the upper bound store the constant identity and transposition
+histories. The half-turn weights \(w_{ij}\) of
+Proposition~\ref{alternatives:diagonal} on the transpositions and
+\(1-\sum_{i<j}w_{ij}\) on the identity give its symmetric completion.
+Their absolute sum is at most \(d-1\). For convex synthesis with
+free storage replace each transposition history \(H_{ij}\) by
+\(H_I+(d/2)(H_{ij}-H_I)\) and use \(2w_{ij}/d\).
+These coefficients sum to at most one, with the remainder on \(H_I\).
+
+For free outputs the readings must approximate \(d+1\) affinely
+independent points of the half cube. Conversely store constant
+completions of any \(d+1\) affinely independent feasible diagonals.
+Their affine weights giving \(x\) are bounded for fixed choices
+by compactness. Theorem~\ref{alternatives:tests} bounds the
+correction cost since the weighted differences of parameters cancel.
+For convex synthesis with free storage use the simplex with
+vertices \(0,d e_1,\ldots,d e_d\), storing at vertex \(c\)
+the history \(U_{P^0}+\Sigma(c-x^0)\) as before.
+For a finite menu apply Theorem~\ref{alternatives:selection},
+quantizing then completing the diagonal for sufficiency.
+\end{proof}
+
+\subsection*{Polynomial dependence}
+
+\begin{theorem}\label{alternatives:polynomials}
+For fixed \(d\ge4\) and total degree \(n\ge1\),
+\[
+ \frac1{8dn^2}
+ \le\inf_{\substack{P:\mathcal D_d\to\mathcal B_d\\\deg P\le n}}
+     \sup_{x\in\mathcal D_d}\|\operatorname{diag}P(x)-x\|_\infty
+ \le C_d n^{-2}.
+\]
+The upper bound holds for symmetric matrices.
+No exact completion admits a common linear first-order
+approximation at the all-ones diagonal.
+\end{theorem}
+\begin{proof}
+Use deficits \(a=\mathbf1-x\), \(T=\sum_i a_i\).
+Along \(a=t u_{ij}\), \(u_{ij}=e_i+e_j\), \(0\le t\le1\),
+diagonal error \(\delta\) forces entrywise distance at most
+\(d\delta\) to \(I+t(P^{ij}-I)\). Indeed inactive rows and columns
+have off-diagonal mass at most \(\delta\).
+For a polynomial of degree at most \(n\) on this interval,
+\(|p'(0)|\le2n^2\|p\|_\infty\).
+Interpolate on \([-1,1]\) at \(\cos(j\pi/n)\), \(0\le j\le n\).
+The cardinal derivatives at one have signs \((-1)^j\) by the
+product formula. Their absolute sum is the derivative there of
+the polynomial taking \(\cos\theta\) to \(\cos(n\theta)\), namely
+\(n^2\). Rescale and reflect.
+Now \(u_{12}+u_{34}=u_{13}+u_{24}\) but the target derivatives
+of entry \((1,2)\) are \(1,0,0,0\). Hence \(1\le8dn^2\delta\).
+The same identity rules out a linear first-order approximation
+for exact completion.
+
+We construct symmetric off-diagonal weights of degrees \(a_i\),
+meaning row sums \(a_i\). On the cone \(a\ge0,\ 2\max a_i\le T\)
+use the following local formulas on directions, homogeneous
+of degree one.
+
+If at least three entries are positive and all inequalities
+\(2a_i<T\) are strict, let \(H\) be the positive support at
+the chosen point of \(T=1\). Reserve small equal positive weights
+on all pairs in \(H\), then complete the residual degrees by
+the half-turn construction, possible by strictness.
+For nearby directions attach all degrees outside \(H\) to one
+fixed index in \(H\). Correct the internal weights linearly
+to the remaining degrees using a right inverse of the degree map,
+since the \(u_{ij}\) span on \(H\). Start from \(T\) times the
+reserved and completed weights, so this is a linear formula.
+Internal positivity persists locally.
+
+At equality \(2a_i=T\) with at least three positive entries,
+choose two other positive indices \(j,k\).
+Give \(jk\) weight \((T-2a_i)/2\) and join the remaining degrees
+outside \(i\) to \(i\). These weights stay nonnegative locally.
+
+Near support \(\{i,j\}\), put \(s'=\sum_{h\ne i,j}a_h\).
+Use only the weights
+\[
+ w_{ij}=(a_i+a_j-s')/2,\quad
+ w_{ih}=\frac{a_h}2+\frac{a_h(a_i-a_j)}{2s'},\quad
+ w_{jh}=\frac{a_h}2-\frac{a_h(a_i-a_j)}{2s'} .
+\]
+Set fractions to zero at \(s'=0\).
+Since \(|a_i-a_j|\le s'\) these weights are continuous, nonnegative
+locally and have the required degrees.
+
+Take a finite cover of the compact cone section \(T=1\).
+Use smooth nonnegative weights \(\phi_l\) subordinate to it and
+summing to one there, smooth on the entire nonnegative simplex.
+Such weights follow by normalizing finitely many bumps near the
+section and cutting off before their sum vanishes.
+Extend them constantly along rays.
+The corresponding formulas \(W_l\), even used outside their
+neighbourhoods, are \(O_d(T)\) throughout the cone.
+Thus \(\sum_l\phi_l W_l\) is an exact choice, set to zero at zero.
+
+Fix an integer \(m\ge2\). To approximate the fractions put
+\(s'=d(1-\cos\theta)/2\) and
+\[
+ R_m(s')=\left(\frac{\sin(m\theta/2)}{m\sin(\theta/2)}\right)^2 .
+\]
+By expanding a squared geometric sum this is polynomial of degree
+at most \(m-1\), with \(R_m(0)=1\) and \(s'R_m(s')\le d/m^2\).
+Replacing \(1/s'\) by \((1-R_m(s'))/s'\) gives polynomial formulas
+of degree \(O(m)\) with uniform error \(O_d(m^{-2})\), since the
+numerators are bounded by \((s')^2\).
+
+For the weights there are uniformly bounded polynomials \(p_l\)
+of degree \(O_d(m)\) with \(T|p_l-\phi_l|\le C_d/m^2\).
+Indeed put \(a_i=(1-\cos\theta_i)/2\), \(r=\sqrt T\).
+The first and second angular derivatives of \(\phi_l\)
+are \(O_d(1/r)\), \(O_d(1/r^2)\) away from zero, by homogeneity
+and \(|\partial_{\theta_i}a_i|\le\sqrt{a_i}\).
+Since \(r\) is Lipschitz, the symmetric second difference at
+shift \(h\) is \(O_d(|h|^2/r^2)\), using boundedness for
+\(|h|\ge c r\). Assign any bounded even value at zero.
+Convolve on the angle torus with a product of even probability
+kernels proportional to
+\[
+                  \left(\frac{\sin(mu/2)}{\sin(u/2)}\right)^4 .
+\]
+Each has second moment \(O(m^{-2})\) on \([-\pi,\pi]\).
+Indeed the integral before normalization is at least \(cm^3\) from
+\(|u|\le1/m\), and the integrand is bounded by
+\(C\min(m^4,|u|^{-4})\). Averaging the second difference gives
+the claimed estimate. The convolution is even of degree at most
+\(2(m-1)\) in each angle, hence polynomial in the \(a_i\).
+
+Multiplying the approximations and summing gives entrywise
+error \(O_d(m^{-2})\) by the bound on \(W_l\).
+Set diagonal entries to one minus the off-diagonal row sums.
+This symmetric matrix has line sums one and entries at least
+\(-\delta\) for \(\delta=C_d/m^2\). Add \(\delta\) throughout
+and divide by \(1+d\delta\). This restores nonnegativity with
+the same order of error. Choose \(m\) proportional to \(n\)
+within the degree bound and use a constant matrix for smaller \(n\).
+\end{proof}
+
+\begin{theorem}\label{alternatives:degree}
+Suppose synthesis receives only the shared diagonal \(x\) of an
+informed restriction to \(S\). Let \(K_n(\epsilon,\eta)\)
+be the infimum worst price over correct output maps \(U(x)\)
+polynomial in \(x\) of total degree at most \(n\ge1\),
+of norm at most \(1+\epsilon\), with revision \(\eta\).
+Then for constants depending only on \(d\),
+\[
+ \begin{split}
+ K_n(\epsilon,\eta)&\ge
+  1+\lambda\big(1/(8dn^2)-C_d\epsilon-\eta/2\big)_+,\\
+ K_n(\epsilon,\eta)&\le
+  C_d+C_d\lambda\big(n^{-2}-c_d(\epsilon+\eta)\big)_+ .
+ \end{split}
+\]
+The upper bound uses only polynomial coefficients on the identity
+and transposition histories. In particular
+\(K_n(0,0)\asymp_d 1+\lambda/n^2\).
+The degree required for uniformly bounded cost has order
+\[
+ \max\{1,(\epsilon+\eta+1/\lambda)^{-1/2}\}.
+\]
+With zero allowances an affine rule on the diagonal cannot give
+bounded price as \(\lambda\to\infty\), regardless of library length.
+An affine rule given an entire informed matrix at one site suffices.
+\end{theorem}
+\begin{proof}
+Test the constant fields of all diagonals on their spaces \(W_P\),
+where the informed restriction is unique.
+For price \(K\), Lemma~\ref{alternatives:slack} gives a polynomial
+matrix \(A_\epsilon(U(x))\) with diagonal error at most
+\(C_d\epsilon+\eta/2+(K-1)/\lambda\).
+Apply Theorem~\ref{alternatives:polynomials}.
+
+Conversely take its symmetric approximant as a constant field
+of diagonal \(y\), giving history \(U_n(x)\) with
+\(\|x-y\|_\infty\le L_d/n^2\).
+The transposition differences have diagonal increments
+\(-e_i-e_j\) spanning \(\mathbb R^d\).
+A fixed linear right inverse therefore gives a combination \(Ta\)
+of these history differences with
+\[
+ \|Ta\|+q(Ta-\Sigma(a))\le M_d\|a\|_\infty ,
+\]
+by Theorem~\ref{alternatives:tests}.
+Add \(uT(x-y)\) in synthesis and \(vT(x-y)\) in revision, where
+\(u,v\ge0\) are constants independent of \(x\), with
+\[
+ u\le\epsilon n^2/(M_d L_d),\quad
+ v\le\eta n^2/(M_d L_d),\quad
+ u+v=\min(1,(\epsilon+\eta)n^2/(M_d L_d)).
+\]
+The budgets hold and the remaining \(q\)-cost to any informed
+restriction of diagonal \(x\) is at most
+\(20+M_d+2\lambda(1-u-v)L_d/n^2\).
+Apply the repair bound. If a full matrix is available instead,
+average it with its transpose and use the resulting constant
+field, with unchanged diagonal and price at most \(21\).
+\end{proof}

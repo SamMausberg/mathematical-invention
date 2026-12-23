@@ -1,0 +1,198 @@
+\section{Connectivity with copies}\label{sec:graph-copies}
+
+\begin{theorem}[Width and complete tests]\label{graph:copies}
+For the graph promise the optimal \(b\) is
+\(\Theta(r\log(2+r))\), even using total connectivity for
+the upper bound. The lower bound holds with \(f\) in
+place of \(s\). For \(s=o(N)\) and \(b\le C r\log(2+r)\)
+there are \(\Omega_C(s+1)\) distinct wires each decoding
+the component partition on every subset of \(\Theta_C(r^2)\)
+private edges on \(\Theta_C(r)\) vertices. These edge sets
+are disjoint. At each wire arbitrary partitions \(P,Q\)
+of \(\Omega_C(r)\) terminals may be supplied independently
+inside and outside, giving exactly \(\#(P\vee Q)\) components.
+The backgrounds may differ between wires.
+\end{theorem}
+\begin{proof}
+We first prove a completion rule. Allow fixed attachments of
+each vertex in \(Z\) to a single vertex outside, and red
+variables projecting after this identification to distinct
+edges of a simple graph \(R\) on \(S\) outside \(Z\).
+Suppose each member of \(S\) has at least \(\alpha n\) blue
+neighbors outside \(Z\), \(0<\alpha<1/4\). For
+\(U\subseteq S,\ 2\le|U|\le\rho n,\ \rho=\alpha^3/512\),
+retain the variables for \(R[U]\). We can arrange that any
+partition \(Q\) on \(U\) gives exactly \(\#(\pi(X)\vee Q)\)
+components for every variable subset \(X\).
+
+Sample \(\lfloor\alpha n/8\rfloor\) disjoint ordered pairs
+outside \(Z\cup U\). For prescribed distinct \(x,y\in U\)
+the conditional chance a pair \(v,w\) admits blue \(xv,yw\)
+is at least \(\alpha^2/4\). For the count \(Y\) the moment
+of \(2^{-Y}\) is at most \((1-\alpha^2/8)^{\lfloor\alpha n/8\rfloor}\).
+Thus all pairs of terminals can have at least \(2\rho n\)
+options simultaneously. Fix \(vw\) present on every useful
+pair, whatever its color. Route a forest for \(Q\) through
+distinct pairs greedily. Attach each unused useful pair by
+one possible blue edge. Attach every other spare vertex
+outside \(Z\) to a designated terminal by a fixed edge.
+Only blue bits vary with \(Q\). This proves the count.
+Two-block coarsenings suffice to decode \(\pi(X)\) on legal
+inputs, by separating a pair joined in a competing partition.
+The indiscrete test makes every setting legal.
+
+Consequently \(\sum_{x\in S}\log(1+d_R(x))=O_\alpha(b)\).
+For small \(S\) use Lemma~\ref{copy:stars} directly. Otherwise
+average it on a uniform \(\lfloor\rho n\rfloor\)-subset.
+Each vertex survives with probability at least \(\rho/2\)
+and conditionally keeps that fraction of its degree in
+expectation. Use the chord bound again.
+
+Apply Lemma~\ref{copy:early}. In \(A\) the set \(Z\) of red
+degree at least \(a\) has size at most \(2e/a\le a/100\)
+for small \(\kappa\). Attach its vertices to distinct red
+neighbors outside \(Z\) in \(A\) greedily. Discard internal
+edges of \(Z\) and the fixed attachments. Project remaining
+red edges onto \(A\setminus Z\), keeping one per pair.
+There are no loops and multiplicity was at most three,
+so \(\Omega(e)\) remain. Choose one uniform preimage per
+vertex independently. A fraction at least a quarter in
+expectation survives with both original endpoints chosen.
+The literal surviving graph is isomorphic to its projection.
+Each projected vertex misses at most \(2a\) blue neighbors
+there. Restrict to a small constant fraction of vertices
+within the completion bound by averaging, keeping
+\(M=\Omega(e)\) edges. In this dense blue case one may also
+use distinct single intermediaries for the forest links.
+The unused vertices of \(A\setminus Z\) outside the test
+and intermediaries have blue minimum degree exceeding half
+their number, so can be joined and attached once.
+
+Writing \(b_i\) for log reached alphabet on the tests,
+we have \(\sum M_i=\Omega(N)\) and
+\(b_i=\Omega(\sqrt{M_i}\log(2+M_i))\). In particular
+\(\sum (b_i/\log(2+b_i))^2=\Omega(N)\).
+The largest group gives the width bound together with
+Proposition~\ref{copy:upper}. Near this width each group has
+\(O_C(r^2)\) edges, so \(\Omega_C(s+1)\) have order \(r^2\).
+Lemma~\ref{copy:stars} retains that order on \(O_C(r)\) vertices.
+
+In any graph on at most \(Br\) vertices with \(\gamma r^2\)
+edges remove degrees below \(\lambda r=\gamma r/(2B)\)
+successively, losing at most half the edges. Choose \(J\)
+with \(B2^{-J}<\lambda/2\) and \((J+1)\eta<\lambda/2\)
+for small \(\eta>0\). Whenever deleting at most \(\eta r\)
+vertices disconnects, pass to a smallest remaining component.
+This halves size while losing at most \(\eta r\) minimum
+degree, so cannot occur \(J\) times. The resulting graph
+remains connected of minimum degree at least \(\lambda r/2\)
+after any such deletion. Diameter is bounded by a constant
+\(L\), since closed neighborhoods three steps apart on a
+shortest path are disjoint.
+
+Choose \(\lfloor\eta r/(2L+4)\rfloor\) terminals. Route
+forest links for \(P\) successively by paths avoiding other
+terminals and all earlier interiors. Attach remaining vertices
+of this graph one by one to the covered set. For the blue
+test extend \(Q\) by singleton nonterminals here and put all
+other test vertices with one designated terminal. The count
+is as claimed.
+\end{proof}
+
+\begin{theorem}[Coverage at copied roots]\label{graph:coverage}
+Under the near-width hypotheses above with \(s\to\infty\),
+for each fixed \(\epsilon>0\) the groups can cover at least
+\((1-\epsilon)N\) edges at distinct copied roots. Each tree
+has \(\Theta(r^2)\) gates, bounded external slot count and
+bounded outgoing uses, with constants depending on \(C,\epsilon\).
+\end{theorem}
+\begin{proof}
+No tree owns \(\gamma n^2\) edges for fixed \(\gamma>0\).
+Otherwise prune its graph to minimum degree \(\gamma n/2\)
+as before. Take a minimal subtree with
+\(\lfloor a'^2/64\rfloor\) or more of these edges,
+\(a'=\lfloor\gamma n/8\rfloor\). As above project vertices
+of red degree at least \(a'\) in this graph onto distinct
+neighbors. At most \(a'/16\) are projected and
+\(\Omega_\gamma(n^2)\) edges survive simplification. Remaining
+vertices see at least \(\gamma n/4\) blue neighbors since all
+these original edges belonged to this tree. The completion
+bound gives \(b=\Omega_\gamma(n\log n)\), impossible.
+
+At each tree start keep names with at least \(2\delta n\)
+remaining incidences including this tree. Edges lost cost
+at most \(2\delta n^2\) overall, charging a name from its
+first failure. Stop when fewer than \(\delta n\) names remain,
+losing at most \(\delta^2 n^2/2\) further edges.
+Among kept names let \(H\) have red degree at least
+\(\delta n\) globally, and \(L\) be the rest. Write
+\(h_i=|H|\) at tree \(i\). Then \(\sum h_i=O_\delta(n)\)
+and \(\max h_i=o_\delta(n)\), so internal edges of \(H\)
+cost \(o_\delta(n^2)\). Members of \(L\) see at least
+\(\delta n/2\) blue neighbors outside \(H\).
+
+Apply the completion degree bound separately to red edges
+within \(L\) and to red \(H,L\) edges projected by fixed
+attachments along an arbitrary injection \(H\to L\).
+The latter loses at most \(h_i\) loops and has multiplicity
+at most two. In either simple graph all but \(\xi r^2\)
+edges lie on \(Br\) vertices by Lemma~\ref{copy:stars}.
+The projected core has at most \(Brh_i\) edges, touching the
+image of \(H\), so these core losses sum to \(o(n^2)\) since
+\(r=o(n)\). Retain only the first cores with at least
+\(\xi r^2\) edges. The four losses from truncation, multiplicity
+and small groups total at most \(4\xi n^2\).
+Now the entire retained sets fit the completion test and
+the terminal argument applies.
+
+Drop trees with over \(D_0 r^2\) own bits, over \(D_0\)
+external slots or over \(D_0\) outgoing uses. By
+Lemma~\ref{copy:cut} this costs at most \(5B^2 n^2/D_0\)
+edges. Drop the output tree at cost \(o(n^2)\).
+Choose \(\delta,\xi\) small, then \(D_0\) large.
+The remaining roots are copied and tree size follows by
+counting leaves.
+\end{proof}
+
+\begin{theorem}[One background forest]\label{graph:forest}
+Put \(d=\min(n,N/(s+1))\). For \(s=o(N)\) alone, disjoint groups of size
+\(\Theta_\epsilon(d)\) bits cover at least
+\((1-\epsilon)N\) inputs. Test each separately on the same
+two-component spanning forest, adding any subset of the group.
+Every test still has two components. On the entire attained
+products within each piece the gates join the decoded
+partitions of the varied edges alone. At least
+\((1-\epsilon)N\) gates have variation on both sides.
+In Theorem~\ref{graph:coverage} this also holds for the
+groups of order \(r^2\) there.
+\end{theorem}
+\begin{proof}
+Cut further from below whenever a subtree reaches
+\(t=\lfloor\delta\min(n,N/(s+1))\rfloor\) own inputs.
+The pieces including remainders number at most \(2N/t\)
+and own at most \(2t\) each. Keep edges with both endpoints
+having \(\delta n\) or more later neighbors. From first
+failure per vertex this loses at most \(n(\delta n+2t)\)
+edges. Choose disjoint sets \(A_0,A_1\) of size at most
+\(\delta n\) each meeting every such later neighborhood.
+Independent assignment with probabilities \(\delta/2\)
+each works by concentration and the exponentially small
+miss probability. Remove edges incident to either, costing
+at most \(2\delta n^2\). Put a tree on each set and attach
+every other vertex by its latest edge to \(A_0\).
+
+For a group all endpoints can switch their attachments to
+\(A_1\) by later edges alone. Switch one side of any cut.
+The graph connects exactly on crossing that cut, decoding
+the partition at the root. Turn off all other variables to
+decode a descendant, as in Corollary~\ref{ring:subtrees}.
+At boundaries the baseline symbol gives the discrete partition
+in both roles. Drop groups smaller than \(\delta t\) at
+cost \(2\delta N\). Passing to gates with two variable
+branches loses at most \(2N/t=o(N)\) more. Choose \(\delta\)
+small enough. For the copied groups the required later
+neighborhoods already exist. Choose much smaller sampling
+probabilities and discard groups losing over half, at most
+doubling the extra loss. Use the preceding dense argument
+again for the surviving groups.
+\end{proof}

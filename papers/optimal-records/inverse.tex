@@ -1,0 +1,284 @@
+\section{How many summands can be recovered?}\label{sec:sharp-inverse}
+
+For \(n=2m\ge6\), more than \(3\cdot2^m-2\) feasible cuts of
+arbitrary sizes guarantee two feasible balanced cuts differing by one
+exchange. At equality there may be only two complementary halves.
+The count also controls the number of slots that can fail to
+appear as individual summands.
+
+Put \(s=\lceil n/2\rceil,\ N=|\Cuts|,\ d=n-\log_2 N\).
+Call a family of cuts a \emph{cube} if it is nonempty and specified
+by equalities and fixed values of membership bits.
+
+\begin{theorem}[Sharp exception bound]\label{core:sharp}
+Let \(n\ge6\) and suppose
+\begin{equation}\label{eq:dense}
+             N>2^{s+1}+2^{n-s}-2 .
+\end{equation}
+Then \(N\ge 2^{s+2}\). There is a cube \(\mathcal D\subseteq\Cuts\)
+with \(2^{n-\lceil d\rceil}\) members and at most \(2^{n-s}-4\)
+feasible cuts outside it. The slots whose bits can vary independently
+of all others in the cube form the unique largest set \(T\) on which both
+requests are abelian sums.
+More precisely, with \(E=T^c\),
+\[
+ |E|\le2\lceil d\rceil,\qquad
+ f(x)=\rho_{x_E}\left(\sum_{i\in T}X_{\{i\}}\right),\qquad
+ g(y)=\sigma_{y_E}\left(\sum_{i\in T}Y_{\{i\}}\right).
+\]
+The output permutations may depend on the exceptional letters.
+The two group types are determined by the requests. The cuts alone
+determine \(T\) by
+\[
+ i\in T\quad\Longleftrightarrow\quad
+ |\{B\in\Cuts:B\triangle\{i\}\in\Cuts\}|>N/2.
+\]
+\end{theorem}
+
+Condition~\eqref{eq:dense} holds eventually when \(d=o(n)\).
+The coefficient two is sharp even in this range.
+We first locate one large complete node in each tree, then compare
+the two partitions into children.
+
+\begin{lemma}\label{core:node}
+A tree of blocks on \(n\ge6\) slots with more than
+\(2^{s+1}+2^{n-s}-2\) blocks, including the empty set, has a complete
+node with \(h\ge s+2\) children. At most \(2^{n-h+1}-2\) blocks
+are outside the cube of unions of those children.
+\end{lemma}
+
+\begin{proof}
+Give a node with \(r+1\) children weight \(r\). The internal
+weights sum to \(n-1\) by counting edges. Besides the empty set
+and \(n\) singletons, count each block at its least enclosing
+node. A complete node contributes \(b(r)=2^{r+1}-r-2\), a linear
+node \(l(r)=r(r+1)/2\), and a prime node 1. These count the
+allowed unions of at least two children, including the node itself.
+
+Suppose every complete node has weight at most \(s\).
+If all weights are at most \(s\), the total contribution is at most
+\(b(s)+b(n-1-s)\). Indeed \(l(r)\le b(r)\), and \(b(0)=0\)
+with increasing successive differences. Shifting weight from
+the smaller of two positive weights to the larger until one is
+zero or the other reaches \(s\) can only increase the bound.
+Adding \(n+1\) gives \(2^{s+1}+2^{n-s}-2\).
+
+Otherwise a noncomplete node has weight \(r>s\). The contribution
+is at most \(l(r)+b(n-1-r)\), convex on \([s,n-1]\).
+At \(s\) the preceding bound applies. At \(n-1\) we use
+\[
+ 1+n(n+1)/2\le 2^{s+1}+2^{n-s}-2.
+\]
+This holds at \(n=6,7\), and increasing \(n\) by two more than
+doubles the right side and less than doubles the left.
+
+Thus a complete node with \(h\ge s+2\) children exists. The other
+nodes have total weight \(n-h\), so at most
+\[
+       n+1+b(h-1)+b(n-h)-2^h
+          =2^{n-h+1}-2
+\]
+blocks remain after removing its \(2^h\) child unions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{core:sharp}]
+Each table has at least \(N\) blocks. Choose the nodes given by
+Lemma~\ref{core:node}. Let \(\mathcal D\) consist of cuts \(B\)
+that are unions of children at the first node and whose complements
+are unions of children at the second. All are feasible. We lose at
+most \(2(2^{n-s-1}-2)=2^{n-s}-4\) feasible cuts, so
+\(|\mathcal D|>2^{s+1}\).
+
+Join slots in a common child of either node. The bits
+\(b_i=\mathbf 1_{\{i\in B\}}\)
+must be constant on each connected component, fixed to zero
+outside the first node and to one outside the second. These are
+all the constraints, and consistency follows from nonemptiness.
+With \(q\) free components, \(|\mathcal D|=2^q\). Hence
+\[
+ q\ge s+2,\qquad 2^q\le N\le 2^q+2^{n-s}-4<2^{q+1},
+ \qquad q=n-\lceil d\rceil.
+\]
+
+\begin{samepage}
+\Needspace{11\baselineskip}
+The brackets below show seven slots of a larger example. All
+other slots are free singleton children in both trees. The first node omits \(7\), so \(b_7=0\). The second ties
+\(6\) to \(7\).
+\[
+\begin{tikzpicture}[x=11mm,y=1.18mm,line width=.60pt,inner sep=0pt]
+  \foreach \i/\pos/\val in {1/0/\alpha,2/1/\alpha,3/2/\alpha,
+                            4/3.55/\beta,5/4.55/\beta,6/6.1/0,7/7.1/0}{
+    \coordinate (p\i) at (\pos,0);
+    \node at (p\i) {\(\i\)};
+    \node at (\pos,-9) {\(\val\)};
+  }
+  \node at (-1.15,4.2) {\(f\)};
+  \node at (-1.15,0) {\(i\)};
+  \node at (-1.15,-4.2) {\(g\)};
+  \node at (-1.15,-9) {\(b_i\)};
+  \foreach \i/\j in {1/2,3/3,4/5,6/6}
+    \draw ([xshift=-3mm,yshift=2.8mm]p\i) -- ++(0,1.8)
+       -| ([xshift=3mm,yshift=2.8mm]p\j);
+  \foreach \i/\j in {1/1,2/3,4/4,5/5,6/7}
+    \draw ([xshift=-3mm,yshift=-2.8mm]p\i) -- ++(0,-1.8)
+       -| ([xshift=3mm,yshift=-2.8mm]p\j);
+\end{tikzpicture}
+\]
+Here \(\alpha,\beta\) are free. Taking \((\alpha,\beta)=(1,0)\)
+gives \(B\cap[7]=\{1,2,3\}\).
+\par
+\end{samepage}
+
+The \(t\) free singleton components form \(T\). They are precisely
+the slots that are singleton children at both nodes. Each of the
+other \(q-t\) free components uses at least two slots, so
+\(t\ge2q-n\ge4\). This gives the exception bound. By
+Lemma~\ref{cuts:coherent} the children at each node contribute
+additively. Holding the other children fixed simply translates
+the sum before the exterior permutation. This gives both formulas.
+
+To see maximality, write \(p\) for the number of fixed slots and
+\(w_j\) for the sizes of the free nonsingleton components. Then
+\begin{equation}\label{eq:slack}
+ p+\sum_j(w_j-2)=n-2q+t\le t-4.
+\end{equation}
+Any abelian sum with fixed input bijections and an exterior
+permutation makes every pair of summand slots a block.
+If one summand lies outside a chosen node, all the summands
+must lie outside it. Otherwise the pair would overlap
+that strong node. If a summand slot belongs to a nonsingleton child,
+all summand slots must lie in that child by the same argument.
+Thus any competing common set meeting \(E\) lies among the fixed
+slots or in a single free component. Both are smaller than \(T\)
+by~\eqref{eq:slack}.
+
+Any two slots in \(T\) recover each group in the normalized labels.
+Indeed, in any sum representation let \(z\) be the sum at base
+and \(\pi\) the output permutation there. The map
+\(a\mapsto\pi^{-1}(a)-z\) sends singleton values to increments
+and pair values to their sum. This also proves independence of
+the base up to isomorphism.
+
+Finally, flipping a slot of \(T\) preserves the cube, which
+contains a strict majority of the feasible cuts. For any other slot every feasible flip pair has at least
+one end outside the cube. Thus at most \(2(2^{n-s}-4)<N/2\) cuts
+allow that flip.
+\end{proof}
+
+\begin{example}[Sharpness]\label{core:pairs}
+On four letters write \(x_i=(u_i,v_i)\in\F_2^2\). Choose a matching
+\(M\) of \(b=o(n)\) pairs of positions and set
+\[
+ f(x)=\left(\sum_i u_i,\ \sum_i v_i+
+                   \sum_{\{i,j\}\in M}u_i u_j\right),
+ \qquad g(y)=\sum_i y_i\quad\text{in }\F_2^2 .
+\]
+We can solve for \(u_i\) and then \(v_i\), so \(f\) is reversible.
+Every set is a block of \(g\). A union of whole pairs and unpaired
+positions is a block of \(f\), since no product straddles the cut.
+
+Suppose \(B\) contains \(i,k\) but omits the mate \(j\) of \(i\).
+Starting at zero, flip \(u_i,u_k\). This preserves both bits of
+\(f\), since \(i,k\) are not mates. Setting \(u_j=1\) separates the
+two settings by adding \(u_i\) to the second bit. Thus \(B\) fails
+the block test.
+
+Each whole pair costs one bit of choice. The \(2b\) singletons at
+paired positions are the only extra cuts, giving
+\[
+ |\Cuts|=2^{n-b}+2b,\qquad
+ d=b-\log_2(1+2b/2^{n-b}).
+\]
+Since \(2b<2^{n-b}\) eventually, \(\lceil d\rceil=b\).
+Any sum with fixed input relabellings on at least three positions
+makes every pair among them a block. If one position were paired, taking it with any
+position other than its mate would violate the block test. The
+\(n-2b\) unpaired positions themselves give a sum in both tables,
+with the remaining letters acting by translation.
+\end{example}
+
+\subsection*{Conversion within the cube}
+Every feasible cut splitting \(T\) belongs to \(\mathcal D\).
+Indeed, a block containing one slot of \(T\) and missing another
+meets the chosen node without containing it. By strength it lies
+inside that node. Since it contains a singleton child, it is a union
+of children. Apply this argument to \(B\) in the first tree and
+\(B^c\) in the second. Thus there are also at most \(2^{|E|+1}\)
+feasible cuts outside the cube.
+
+Within the cube, even nested cuts can be compared in the same
+two groups. An entire component can move as a summand although
+none of its slots can move separately.
+
+\begin{proposition}\label{transfer:all}
+For distinct \(B,C\in\mathcal D\) with \(\ell>0\), the pairs
+of cost \(\delta\) are precisely
+\[
+ (h_B^\phi,h_C^\phi),\qquad h_S^\phi=Y_{S^c}-\phi(X_S),
+ \qquad \phi\in\Iso(G,H),
+\]
+where \(G,H\) are the groups of Theorem~\ref{core:sharp}.
+They form a matching. Each \(\phi\) works simultaneously on
+the whole cube.
+\end{proposition}
+
+\begin{proof}
+Intersections and differences of child unions are child unions.
+In particular, \(U=B\setminus C=C^c\setminus B^c\) and \(V\)
+are unions in both trees. Lemma~\ref{cuts:coherent} gives
+\[
+ P_B=(X_I+X_U,Y_J+Y_V),\qquad P_C=(X_I+X_V,Y_J+Y_U).
+\]
+Thus \(h_C^\phi-h_B^\phi=Y_U-Y_V+\phi(X_U-X_V)\), determined
+by the changed slots. This also works when \(\ell=0\).
+
+For necessity put all changed letters at base. Since \(I,J\)
+are nonempty, the labels run over the full product. Cost \(\delta\)
+requires a common partition by Theorem~\ref{transfer:price}.
+Choose \(k\in U\), interchanging the cuts if necessary.
+Varying \(x_k\) translates just the source rows, and varying
+\(y_k\) translates just the target columns. Each gives every
+translation by reversibility. Lemma~\ref{transfer:graph} now
+recovers a unique isomorphism from either partition.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}[Sharp threshold for an exchange]\label{transfer:balanced}
+Let \(n=2m\ge6\). If \(N>3\cdot2^m-2\), every feasible balanced
+cut belongs to \(\mathcal D\), and a feasible single exchange
+exists. The minimum cost between distinct feasible balanced cuts
+is 2 for isomorphic groups and \(m+1\) otherwise. Over all pairs of
+distinct balanced record classes, allowing the cut to stay the
+same, the minima are 2 and \(m\), respectively.
+For \(K\ge4\) the count threshold is sharp.
+\end{corollary}
+
+\begin{proof}
+In either tree the chosen node has at least \(m+2\) children.
+Its exterior has at most \(m-2\) slots and each child at most
+\(m-1\). A block of size \(m\) must therefore be inside the node
+and a union of children, by strength. Apply this to both halves.
+
+Start with the slots fixed to one. Each of the \(q\ge m+2\)
+free components contains a slot, so at most \(m-2\) slots are fixed. While the size is below \(m-t+1\), add a free nonsingleton
+component.
+This is possible since taking all of them would give at least
+\(2m-(m-2)-t=m-t+2\) slots.
+Each step adds at most \(t-2\) by~\eqref{eq:slack}, so the size
+stays below \(m\). Fill to \(m\) from \(T\). At least one slot in \(T\) lies on each side, giving the exchange.
+
+In fact every single exchange moves two slots of \(T\), since
+a nonsingleton component can only move as a whole in one direction.
+Thus the normalized tables of
+Theorem~\ref{thm:main} give these same groups. The minima for distinct
+cuts follow by taking \(a=1\).
+At one cut different classes cost \(m\). For nonisomorphic groups
+\(K\ge3\), so two classes exist. Swap two rows of any Latin square.
+An untouched row forces any identifying output permutation to be
+the identity, which cannot undo the swap.
+
+At equality use~\eqref{eq:tau} with \(|X|=m\) and take \(g\)
+cyclic. By~\eqref{eq:miss} there are \(3\cdot2^m-2\) feasible
+cuts. Only \(X,X^c\) are balanced.
+\end{proof}

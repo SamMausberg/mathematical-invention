@@ -1,0 +1,70 @@
+\section{One restart can change the exponent}\label{sec:moving}
+
+\begin{theorem}[Equal degrees and optimal colorings]\label{mask:moving}
+For \(r\) a power of two there are two graphs with
+the same degrees at every label, the same maximum
+independent sets, unique minimum coloring up to names
+and identical joint fiber counts. They have
+\(b_N=r^{3/4+o(1)}\) but respective bounded reading
+costs in width \(q_0r^{1/2+o(1)},q_0r^{3/4+o(1)}\),
+attained in five and three observations.
+\end{theorem}
+\begin{proof}
+Take the one-part vector construction of
+Theorem~\ref{mask:upper} with
+\(R=\lceil(2dr)^{1/(2d-2)}\rceil\), increments in
+\([0,R)^d\), offsets in \([0,NR)^d\).
+A label shares \(a_x+i v_x\) at one of the first
+\(s=\lceil N/2\rceil\) times with at most \(D=NR^d
+=r^{1/2+o(1)}\) others. Start with \(h\) equal parts,
+\(h\) the largest power of two at most \(r/(8D)\).
+Thus \(g=r/h\ge8D\) and both have exponent \(1/2\).
+Delete all sharing pairs from the complete multipartite
+graph. Let \(C\) take half of each part.
+
+For each missing cross edge \(uv\) within \(C\)
+choose \(a,b\) outside \(C\) with fresh edges
+\(ab,ua,vb\), using each helper at most \(2D\) times.
+At most \(rD/4\) pairs require treatment, hence at
+most \(r/4\) helpers are saturated. For \(a\) exclude
+at most \(g+2D\) more choices by adjacency and prior
+use, for \(b\) at most \(2(g+D)+3D\).
+In the first graph delete each \(ab\). In the second
+restore \(uv\) and delete \(ua,vb\). Degrees agree.
+Each vertex misses at most \(3D\) outside its part,
+so an independent set meeting two parts has size
+at most \(6D\), by testing one vertex from each.
+Thus just the original parts are maximum, proving
+also uniqueness. Degree sums give equal edge counts.
+
+In the first graph the short sequence is proper.
+Apply Theorem~\ref{mask:upper} with one restart
+and Lemma~\ref{mask:path}. In the second, \(C\)
+induces a complete multipartite graph, so restricting
+to \(C\) and \((r/2)^2\) visible values gives the lower
+bound by Theorem~\ref{mask:parts}. The part construction
+gives both long upper bounds.
+
+For the converse restrict each layer to \(C\).
+Split each color meeting at most two parts by part.
+In the first graph any class meeting three parts lies
+in a single original coincidence event \((i,a_x+i v_x)\).
+Indeed three lines \((t,a_x+t v_x)\) from different
+parts intersect pairwise. Without concurrence they are
+coplanar, putting three distinct velocities on a line
+by slicing their direction plane at first coordinate
+one. This contradicts equal norms. Each further member
+meets two of these lines from other parts and so
+passes through the event. In the second graph only
+parts occur.
+
+Tag pieces by part or event. Each label has at most
+\(s+1<N\) tags, hence repeats one. Two pieces at distinct
+times identify at most one label. Each event has at
+most \(R^d\le g\) members. With \(a_F\) pieces tagged
+\(F\), at \(b\) colors
+\[
+       r/2\le\sum_F\min(g,a_F^2)\le2Nb\sqrt g .
+\]
+This proves the long lower bounds.
+\end{proof}

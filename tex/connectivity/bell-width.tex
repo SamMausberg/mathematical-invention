@@ -1,0 +1,183 @@
+\section{The saving below the Bell number}\label{sec:bell-width}
+
+Keep the notation of \S\ref{sec:clique-cuts}. For \(a>1\) put
+\(r_a e^{r_a}=a,\ k_a=e^{r_a},\
+f(a)=a\log k_a-a+k_a\). Set \(m_0=\lfloor m\rfloor\),
+\(\lambda=r_{m_0},\ L=\sqrt{k_{m_0}}\).
+
+\begin{theorem}[Width and displacement]\label{bell:width}
+At the minimum gate count the graph promise and every total
+predicate of the component count agreeing with it have
+\[
+                 \log W=\log B_{m_0}-L+o(L).
+\]
+At this precision the gate of Proposition~\ref{clique:split}
+has \(|X_3|=s+(1+o(1))L/\lambda\). Its output distinguishes
+all partitions on \(m-(1+o(1))L/\lambda\) selected vertices.
+The displacement cannot be replaced by a bounded loss.
+\end{theorem}
+
+\begin{lemma}[Pure blocks]\label{bell:pure}
+Split \(a=b+c\) labels with \(b,c=s+o(n)\), and put
+\(J=\lceil\ell^3\rceil,\ K=k_a(1-10/\ell^2)\).
+Prohibiting pure nonsingleton blocks on the first side costs
+at least \(e^{b/k_a}-1-b/k_a-O(\ell)\) in log count.
+The two costs add for simultaneous prohibition.
+Conversely suppose a graph misses \(O(nD)\) cross edges
+with maximum missing degree \(n/\ell^4\) or less.
+Write \(P=\sum_S K^{-|S|}\) over disconnected pure subsets
+of sizes two through \(J\). Its log count of partitions into
+connected blocks of size at most \(J\) is at least
+\[
+                  f(a)-O(D\ell)-(1+o(1))P.
+\]
+\end{lemma}
+\begin{proof}
+Expanding by blocks gives \(\sum B_a z^a/a!=\exp(e^z-1)\).
+Evaluate at \(r_a\) for an upper bound and retain the term
+nearest \(k_a\) in \(e^{-1}\sum_j j^a/j!\) for a lower one.
+Using \(\log j!=j\log j-j+O(\log(j+1))\) by integration gives
+\[
+ \log B_a=f(a)+O(\ell),\qquad f'=r_a,\qquad
+ f''=r_a/(a(1+r_a)).
+\]
+With \(u=b/k_a,\ v=c/k_a\) take independent Poisson block
+counts of means \(u^iv^j/(i!j!)\), \(i+j>0\). Conditioning
+on totals \(b,c\) gives uniform partition counts by the
+multinomial formula. The event has probability
+\(e^{1-k_a}u^bv^c B_a/(b!c!)\ge n^{-O(1)}\).
+Forbidding types costs their summed means before conditioning.
+
+The mixed count has unconditioned mean
+\((e^u-1)(e^v-1)=k_a-n^{1/2+o(1)}\).
+After conditioning the probability of fewer than
+\(k_a(1-2/\ell^2)\) mixed blocks is \(\exp(-\Omega(n/\ell^5))\),
+by the Poisson moment \(\exp(\mu(e^w-1))\) at \(w=-1/\ell^2\).
+Likewise at most \(2k_a\) blocks occur with probability
+\(1-o(1)\), and all have size at most \(J\) with that probability
+since \(\sum_{j>J}r_a^j/j!\) beats every inverse power.
+
+Start with the size bound. While the remaining count is at
+least \(B_a\exp(-n^{3/4})\), the fraction short of mixed
+blocks is at most \(\delta=\exp(-n^{4/5})\).
+Forbid each missing cross pair \(x,y\) to share a block.
+If together, move \(x\) to a mixed block avoiding missing
+neighbors. Excluding \(a/J\) full blocks, \(n/\ell^4\)
+neighbors and up to \(J+1\) other blocks still leaves \(K\)
+choices except on that fraction. Moving back to \(y\) inverts.
+Next forbid each \(S\) in the sum as a whole block. Move
+its members to distinct mixed blocks by the same rule.
+Reassembling \(S\) inverts, and earlier exclusions persist.
+Fractions lost are thus at most \(1/K+\delta\) and
+\(K^{-|S|}+\delta\) respectively. There are \(\exp(O(\ell^4))\)
+restrictions at most, and \(P\le e^{b/K}+e^{c/K}=n^{1/2+o(1)}\).
+Summing negative log survival costs gives the claimed loss,
+too small to cross the threshold. Every mixed block retained
+contains all cross edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bell:width}]
+For the upper bound use sizes \(s-L/\lambda,s,s+L/\lambda\)
+up to rounding. Take \(A_1\) between \(X_2,X_3\), \(A_2\)
+between \(X_1,X_3\) and within \(X_3\), and \(A_3\) the
+remaining clique. In each tree join partitions on the support
+including singletons. Join the first two trees, forgetting
+\(X_3\) and counting blocks lost. Add this count to the
+block count after joining the last tree. The logarithmic
+costs relative to \(\log B_{m_0}\) from sizes alone are
+\(L,0,-L\) up to \(o(L)\) by differentiation. Each prohibited
+pure side saves at least \((1+o(1))L\) since its size divided
+by the corresponding \(k_a\) is \(\lambda/2+o(1)\).
+There are two such sides in the first tree and one in the
+second. Counting lost blocks costs \(O(\ell)\).
+
+For the converse take width at most \(B_{m_0}\).
+In Proposition~\ref{clique:split} let \(s_i=|X_i|,\ a_i=s_j+s_l\)
+for complementary indices, \(T=U\setminus\bigcup X_i,\ t=|T|\)
+and \(P_0=D\ell^6=o(L)\). Write \(w_i\) for log alphabet.
+On input \(i=1,2\) discard from \(X_j\cup X_l\) the
+\(O(D\ell^4)\) vertices missing more than \(n/\ell^4\)
+cross edges. On the remaining \(Q_i\) use the preceding
+lemma with sum \(P_i\), realizing blocks by trees.
+Of \(T\) let \(b_i\) have at least \(n/100\) neighbors in
+\(Q_i\) by \(A_i\). Then \(b_1+b_2\ge t-O(D)\).
+Indeed every member has at least \(n/48\) neighbors in one
+input by its complement degree for branch three. Beyond
+\(o(n)\) losses only edges to \(X_i\) interfere, at most
+\(nD\) altogether per input.
+
+Sample centers in \(U\) at rate \(\ell^{-2}\), keeping
+\(O(1+t/\ell^2)\) in \(T\) with every member of \(T\)
+having at least \(D/(2\ell^2)\) center neighbors in \(A_i\),
+by the tails used in Lemma~\ref{clique:mixed}.
+Initially all outside \(Q_i\) are singletons. Each noncenter
+in \(T\) among the \(b_i\) attaches to one of at least
+\(n/(100J)\) initial blocks in \(Q_i\), the others to one of
+at least \(D/(2J\ell^2)\) initial center blocks. No targets
+merge. All of \(U\) lies in one \(F_i\)-component since
+\(X_i\) has complement degrees \(|U|-1-O(D)\) there and
+every retained vertex has complement degree at least \(n/12-O(D)\).
+Connect one vertex of each stray component to a fixed point
+in \(U\) by \(A_i\). The positive row reads the partition
+on \(U\), recovering the initial choices. Hence
+\[
+ w_i\ge f(a_i)+(b_i+(t-b_i)/4)\ell
+       -(1+o(1))P_i-O(P_0+t\log\ell).
+\]
+
+For the output put \(Y=X_1\cup X_2\cup T\).
+In each \(A_3\)-component meeting \(Y\) reserve a representative
+outside \(Y\) if possible. Only \(O(1+D+t/D)\) are in \(Y\).
+Indeed all but \(O(D)\) of the first two classes are in one
+component by the common-neighbor argument of
+Theorem~\ref{clique:join}. Components entirely in \(T\)
+have at least \(D\) vertices. Connect the \(O(1+D+t)\)
+representatives by \(F_3\). Omit from \(Y\) the representatives
+and the \(O(D\ell^4)\) points missing more than \(n/\ell^4\)
+edges of \(F_3\) to \(X_3\). On the remaining \(a'\) points
+take any partition with at most \(2k_{a'}\) blocks of sizes
+at most \(J\). Give each nonsingleton a distinct unreserved
+helper in \(X_3\) as star center. Each excludes only
+\(Jn/\ell^4=o(n)\) by nonadjacency. Link each untouched
+outside component by one inside edge to a representative.
+This gives positive rows, reading the partition by the
+representative test of \S\ref{sec:graph-repair}. Thus
+\(w_3\ge f(a_3+t)-O(P_0+(t/D)\ell)\).
+
+The three arguments of \(f\) sum to \(3m-t+O(D)\).
+The input attachments contribute at least
+\((5t/4-O(D))\ell\). Taking the tangent at \(m_0\) gives
+\[
+ \sum w_i\ge3\log B_{m_0}+t\ell/8
+             -(1+o(1))(P_1+P_2)-O(P_0).
+\]
+First \(t\ell\le n^{1/2+o(1)}\), then by the individual
+tangents and the sum \(|a_i-m|\le n^{1/2+o(1)}\).
+For the smaller denominator \(K\) in the sums,
+\(s_i/K=\lambda/2+o(1)\). Pure sets in \(X_3\) without
+an \(A_3\) edge count at most once by connectivity of the
+complement of any disconnected graph. Double counts cost at
+most \(nD K^{-2}e^{s_3/K}=o(L)\). Thus the two sums together
+are at most \((3+o(1))L\), proving the bound.
+
+At equality to this order \(t=o(L/\lambda)\) and all three
+lower estimates are tight to \(o(L)\). Hence
+\(a_3+t=m-(1+o(1))L/\lambda\) and \(s_3\) is as stated.
+The omissions from \(Y\) and helper reserves are \(o(L/\lambda)\).
+There remain more than \(a'/2\) helpers. For arbitrary
+partitions handle blocks of size \(b>J\) first. Among unused
+helpers adjacent to one fixed root of that block, each other
+point misses a fraction \(O(\ell^{-4})\). Cover at least half
+the remaining points each time, joining to the root too.
+This uses at most \(1+\lceil\log_2 n\rceil\le b/2\) per
+large block and \(o(n)\) total. Match small nonsingletons
+to unused helpers. Each helper misses fewer than \(D\)
+disjoint blocks, so a family larger than \(D\) sees every
+helper. Smaller families have enough neighbors even for a
+single block. These inequalities suffice since alternating
+paths from an unmatched block in a maximum matching would
+otherwise reach fewer helpers than blocks and all their
+neighbors. The same row test works. Finally a larger scale of
+distinguished partitions would exceed the width by the slope
+estimate.
+\end{proof}

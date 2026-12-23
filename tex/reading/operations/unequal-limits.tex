@@ -1,0 +1,63 @@
+\section{Different limits on different colors}\label{sec:unequal-limits}
+
+\begin{theorem}[Largest allowance]\label{runs:unequal}
+In Theorem~\ref{runs:choice} impose separate limits
+\(L_i\ge2\) on \(Q_i\), allowing infinity. Put \(L_*=\max L_i\).
+At width \(k+4\) the price has order
+\[
+ \log n+\min(\sqrt n,n/L_*).
+\]
+Arbitrary further limits at least two on other extra quotients
+except the individually compulsory bits are allowed.
+\end{theorem}
+\begin{proof}
+Use the long-run covering argument of Theorem~\ref{runs:choice}
+with \(L_*\), including the logarithmic lower bound.
+Put a color of largest allowance first. Use its ordered chain,
+converting \(D\) to \(U_1\) before each block start, sending
+one from \(N\) to \(D\) only at special positions.
+
+For \(L_*<\sqrt n\) alternate special positions globally in
+blocks of length \(\lceil\sqrt n\rceil\). Read block ends and
+scan the first block of the retained suffix ending outside \(N\).
+If unmixed with color \(i\), the next block starts after
+conversion at \(U_i\), even for \(D\) when \(i=1\). A different
+color forces visible departure at that block end, so stop
+at the first such departure. For larger \(L_*\) use blocks
+of length \(B=\min(n,L_*)\), only the last position of each
+full block special. In the first nonempty color block binary
+search the ordinary portion for the first color and first
+departure from it, inspecting the last letter separately.
+Only this block needs searching. Locate the ignored first
+two active marks and simulate the last gate as before.
+
+From \(N\) any three steps allow a nonspecial one among the
+first two followed by \(j>1\), colliding with blank then \(j\).
+A special position after the first allows one preceded by
+blank or two, colliding at \(D\). Such a position occurs in
+every three steps or every \(B+1\), respectively. Conversions
+preserve \(N,U_1,U_2\) in these comparisons. Other saturated
+seeds identify a color with blank immediately, even at conversion.
+Before saturation an active mark is ignored, and the primary
+root cannot distinguish active marks. The quotient classification
+in Theorem~\ref{runs:choice} makes every remaining restricted
+quotient refine at least two \(Q_i\)'s.
+\end{proof}
+
+\begin{example}[Three singleton flags]\label{joinorder:flags}
+With marks \(0,1,2,3\) and a fifth join value top, use width
+seven. If positives are atoms, limiting all three singleton
+flags on the uniform runs of \S\ref{sec:semilattice-orders}
+to any fixed length at least two costs \(\Theta(\sqrt n)\).
+Putting \(1<3\) and keeping two incomparable to both makes
+bounded simultaneous avoidance possible at logarithmic cost.
+\end{example}
+\begin{proof}
+Use Corollary~\ref{joinorder:atoms}. In the first case
+the alternating construction above also defeats the individual
+flags by those same collisions from zero. In the second the
+order \(0,1,2,3,\mathrm{top}\) permits jumps identifying
+three with one and top with two. Use the periodic schedule.
+The tests on single marks agree but their extensions to words
+differ.
+\end{proof}

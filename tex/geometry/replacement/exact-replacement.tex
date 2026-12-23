@@ -1,0 +1,128 @@
+\section{The exact price of replacement}\label{sec:replacement}
+
+Let \(J\) count attainable pairs of signed closure and
+ordinary red hull, including failure. As in
+Theorem~\ref{grid:replace}, remove all blues and insert
+blue at any requested point.
+
+\begin{theorem}[Uniform thresholds]\label{grid:threshold}
+The exact width for bounded reading uniformly in length
+is \(J\), or \(J-H+2\) if later answers are required
+only on initially feasible inputs. Two probes suffice,
+and one fails at every fixed point for \(N\ge2\).
+Both thresholds cost \(\Theta(T)\) bits above \(\log_2 q\).
+For each fixed grid below threshold, reading costs
+\(\Omega(N)\) whenever primary computation is possible.
+\end{theorem}
+\begin{proof}
+Red membership on the grid determines the hull by its
+vertices. The signed closure is forced by additions.
+The two records compose separately. Representatives have
+length at most \(a=\lceil C T\rceil\) by taking vertices
+of both hulls. Apply Theorem~\ref{read:switch}.
+Failure admits exactly the \(H-1\) nonempty red hulls
+by blue duplication. If failure is exempt, collapse them
+to one, an absorbing state. In the switching proof all
+agreements of distinct representatives are over the same
+feasible closure. Their union remains feasible by idempotence,
+and a present membership test suffices. The same argument
+applies to any subfamily separated within primary classes
+by current tests. A proper observation misses some slot
+which could change from blank to red at the point. Both
+root answers agree. Finally use \(J\le qH\),
+Theorem~\ref{grid:mixed} and Corollary~\ref{grid:extra}
+even in the restricted case.
+\end{proof}
+
+\begin{theorem}[How many later points]\label{grid:shortlist}
+For any prescribed \(k\le cT\) points, two probes suffice
+with at most \(q e^{-c'T}\) extra symbols for absolute
+\(c,c'>0\) and large \(n\). A single corner requires
+\(\exp(\Omega(T))\) extra symbols uniformly. Some lists
+of size \(O(T)\) already require \(\Omega(T)\) extra bits.
+All three assertions hold also with feasible runs only.
+\end{theorem}
+\begin{proof}
+For a point outside a nonempty red hull take two extreme
+rays to red vertices in a containing open semicircle,
+possibly coincident. The cone they generate determines
+strict separation from the point after all red additions.
+A mark at the point itself prevents separation. Take the
+shared hull of the witnesses for all outside points, empty
+if none, and store current membership flags. This suffices
+since the shared hull is contained in the original and
+contains each required witness. A pure closure already
+determines its red hull. Thus writing \(H_{\le j}\) for
+hulls of at most \(j\) vertices, joint class count is at
+most
+\[
+                        q+(M+1)2^k H_{\le 2k}.
+\]
+Only the equivalence classes need compose. Take \(z\)
+small in Lemma~\ref{grid:weight}, then \(c\) small.
+The last two factors cost below \(\alpha T/3\) in log
+for large \(n\). Apply Theorem~\ref{grid:mixed} and
+Theorem~\ref{grid:list}. Rounding to integral bits can
+still cost one bit.
+
+For a corner reflect the construction of
+Theorem~\ref{grid:replace}, now using blue \((0,0)\)
+and red \((\lfloor3(n-1)/4\rfloor,0)\), forcing red
+\(p=(n-1,0)\). In \([n/5,n/4]^2\) use a chain like
+Corollary~\ref{grid:extra} in decreasing slope order,
+each point uniquely maximizing some \(x+ry\) with
+\(0.9\le r\le1.1\). All these values are positive
+and below the red anchor. Blue subsets are feasible
+and distinguished by a red addition at a difference
+using the maximizing form. Each permits insertion of
+red \(p\) without changing closure, toggling membership.
+Use the switching proof and for the last assertion
+Corollary~\ref{grid:extra}.
+\end{proof}
+
+\begin{proposition}[Many independent substitutions]\label{grid:disjoint}
+For \(W\le q e^{c_0T}\), some list of \(O(T)\) points
+forces \(\Omega(r)\) probes even on feasible runs if
+\(r\) incomparable proper wires each have at least \(a\)
+leaves. In particular balanced splitting costs
+\(\Theta(N/T)\) for \(N/T\to\infty\) at these widths
+above or equal to \(q\).
+\end{proposition}
+\begin{proof}
+Use Corollary~\ref{grid:extra}. Within each primary
+class greedily thin strings to distance \(\rho T\).
+Balls cost at most \(\exp(\beta T/4)\) by
+\(\binom kj\le(ek/j)^j\) for small fixed \(\rho\).
+At each wire at most \(W\) survivors have unique symbols,
+so for a uniform survivor almost surely another agrees
+there, taking \(c_0<\beta/2\). Within a nonsingleton
+cell choose a uniformly different partner. By symmetry
+a uniform question goes from absent to present with
+probability bounded below. Average to fix one survivor
+and point serving \(\Omega(r)\) wires. Repeat this survivor
+at all \(r\), blank elsewhere. Substitute just one partner.
+The closure stays feasible, membership changes and the
+reader must probe inside. In a balanced tree a layer
+with sizes between \(a\) and \(2a+1\) gives the lower
+bound. Use balanced subtrees of order a small multiple
+of \(T\) as blocks in Theorem~\ref{grid:replace} for
+the upper bound.
+\end{proof}
+
+For comparison, finite enumeration gives the following
+values. Enumerate strict projection orders between tie
+directions by summing adjacent primitive bounding rays
+and sweep the level. For side one use constant colorings.
+Intersect the sets of full labelings containing selected
+marks, retaining the analogous intersection for red marks
+alone. These determine signed closure and red hull by
+Proposition~\ref{grid:cone}. The table is a finite check.
+\[
+\begin{array}{c|rrrrrr}
+ n&H&M&q&\text{one corner}&J&J-H+2\\\hline
+ 1&2&0&4&4&4&4\\
+ 2&16&40&72&74&90&76\\
+ 3&214&872&1300&1423&2852&2640\\
+ 4&2856&10676&16388&18277&81766&78912
+\end{array}
+\]

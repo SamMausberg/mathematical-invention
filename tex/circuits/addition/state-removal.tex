@@ -1,0 +1,193 @@
+\section{Common labels and removal of states}\label{sec:merging}
+
+A reading assigns one injection of \(X\) into the binary space of
+order \(m\), fixing zero, and one map on the attained symbols of each
+incident wire. On original inputs use the injection. Require \(c(f(u,v))=a(u)+b(v)\)
+on the product of the attained ranges at each selected gate.
+Every pair must occur on
+a legal run, each port must have at least \(q\) labels and the output
+must have \(m\). For simultaneous replacement, use addition at all
+selected gates, reading labels at entry and taking one fixed attained
+representative per label on each exit. Leave all other tables unchanged
+and require correctness on every legal list.
+
+A merge redirects one attained symbol to a different attained symbol
+at one nonfinal gate, at all its uses. It is allowed if this change
+alone preserves correctness. A terminal circuit admits no merge.
+Every sequence stops, since attained alphabet sizes in topological
+order decrease lexicographically.
+
+\begin{lemma}[\leanref{Circuits/Addition/SharedLabels}{164}{Common representatives}]\label{width:shared}
+At three wires \(P,R,T\) of width \(<2m\), suppose each attainable
+setting \(i\) gives labels \(f_i\) in the binary space of order \(m\)
+on the symbols attainable there. Mark some attainable symbols full,
+with every label represented fully at \(P\) for each setting.
+On each segment \(P\to R\), \(R\to T\) suppose for every \(v\)
+there is a map on symbols, independent of \(i\), preserving
+attainability and fullness and adding \(v\) to the label.
+
+There are offsets \(\delta_i\) such that \(f_i(a)+\delta_i\) is
+independent of the setting producing \(a\), on both \(P\) and \(R\).
+At \(R\) every adjusted label has a single representative full at
+all settings. There is no bound on the number of settings.
+\end{lemma}
+\begin{proof}
+For two settings their full symbol sets at \(P\) intersect.
+Translating a common symbol gives \(m\) distinct common full
+symbols at \(R\). Hence any three settings have a common full symbol
+there, by intersecting two such sets.
+
+On common symbols at \(R\) the difference \(f_i+f_j\) is constant.
+Indeed the \(m\) translates at \(T\) preserve the difference, and
+two sets of \(m\) translates intersect. Fix a base setting and take
+\(\delta_i\) to be the difference from the base. Triple intersections
+give consistency on every overlap. Pull back by the zero translation
+to \(P\).
+
+At \(P\) the adjusted labels partition fewer than \(2m\) symbols
+into \(m\) nonempty classes. A singleton class is full at every
+setting. Translate it to obtain the required representatives.
+\end{proof}
+
+\begin{theorem}[Addition with copies]\label{width:uniform}
+Let \(W<2m\), \(K=14B+p\) and \(n\ge K(5s+1)\).
+At least
+\(n-K(5s+1)\) gates, chosen from the wiring alone, admit a reading and simultaneous
+replacement. In every terminal reduction all their port maps are
+bijective onto their label sets. A single separated kernel \(H\) of
+order \(D\) serves throughout the reduction, independently of the
+order of merges. The color names are the projections modulo \(H\).
+\end{theorem}
+\begin{proof}
+Cut at forks. In each cut tree with \(j\) external leaves remove
+the \((j-1)_+\) joins having such leaves on both sides, counting
+by pruning to these leaves. Regard the removed outputs as external.
+Each remaining part has at most one external leaf. There are at
+most \(s+1+2(2s)=5s+1\) parts, including isolated inputs.
+Their own positions partition the list.
+
+Consider a part with \(k\ge K\) own positions and external value
+\(z\), constant if absent. At each step descend to the child with
+more own positions, resolving ties in advance. Stop at \(V\)
+when \(p\) or more positions are outside, then at \(U\) when
+\(B\) or more positions of \(V\) are outside \(U\). Thus
+\[
+      k_V\ge (k-p+1)/2,\qquad k_U\ge(k_V-B+1)/2\ge3B .
+\]
+There are at most \(p+B+1\) strict ancestors of \(U\), since at
+most one step loses no own position.
+
+Fix an attainable setting \(z\). By Lemma~\ref{width:blocks} there
+is a complete family at \(V\) for a unique \(H_z\).
+Repeat with any prescribed symbol inside \(U\), including at \(U\).
+Thus every such wire determines its own sum modulo \(H_z\).
+Applying the lemma at \(U\) gives a complete family there for
+the same subgroup. Disjoint subtrees also read their projections
+by the disjoint argument of Theorem~\ref{width:minimum}, adding the
+fixed outside sum to both prescribed sums at \(U\).
+Call the vertices in or disjoint from \(U\) covered. Each has
+at least \(p\) own positions outside, so every assignment there
+extends legally.
+
+The subgroup is independent of \(z\). Indeed a pure subtree in
+\(U\) with \(p\) positions, or more, would determine both projections
+for any two settings. Different subgroups would need at least
+\(2m\) symbols, by the index of their intersection. Otherwise
+\(z\) enters \(U\) and every side tree on its path has size \(<p\).
+At the first wire with at least two own positions there are at most
+\(p\). Each setting gives all \(m\) labels, so two settings share a
+symbol. Fix realizations of that symbol and vary the remaining
+inputs to \(U\) identically. These realize every sum, and the common
+outputs again determine both projections up to fixed translations.
+
+For two large parts in order, vary the sum at the earlier \(U\)
+in one full symbol. This fixes the external setting of the later
+part with intervening data fixed. Vary its \(U\) in a full symbol
+as well. Their coset sum is separated by the later spare positions.
+Unequal subgroups would give at least \(2D\) sums. Write \(H\)
+for the common subgroup.
+
+Retain the covered gates subject to the following omissions.
+On the path from an external leaf take the highest covered vertex
+\(T\). Descend towards that leaf until at least two own positions
+have been passed, reaching \(R\), then repeat to \(P\). Each descent
+takes at most two joins. If possible with \(k_P\ge B\), use
+Lemma~\ref{width:shared}. Indeed the conditional labels are the
+projections of the own sums, full symbols realize whole cosets,
+and two fresh positions implement every translation. Pull the
+offset rule back along the path below \(P\) by fixing intervening
+inputs to zero. Omit the joins above \(R\) through \(T\) and the
+first gate receiving \(z\). Otherwise omit all covered path joins,
+fewer than \(B+4\). With no external leaf no omissions are needed.
+
+Each retained join adds, since exactly one side carries the offset
+on the path. The two incoming ranges vary independently, each with
+at least one own position. Their product occurs legally and two
+positions give all labels. No retained join consumes a cut input
+directly. At least \(k-1-(p+B+1)-(B+4)\ge k-K\) gates remain.
+Shorter parts contribute at least \(k-K\) as well.
+
+For replacement consider the whole subtree of \(R\) when used,
+and the maximal pure retained subtrees outside it. Use the common
+full representatives at \(R\), and full ones at pure exits of
+size at least \(B\). Use arbitrary representatives elsewhere.
+There is always a full exit among these disjoint subtrees.
+This follows from \(R\) or a pure \(U\) unless \(T=U\) and the
+descent failed. If all side trees there had size \(<B\), each
+descent would pass at most \(B\) positions, leaving at least \(B\)
+at \(P\).
+
+Each chosen output can be reproduced in the original part at the
+same setting and projected sum. At the unchanged first gate receiving
+\(z\), an incoming pure representative is itself attainable at the
+same projection, so the outgoing adjusted label is unchanged.
+This suffices to reproduce the whole subtree of \(R\) at its exit.
+Changes of actual sums lie in \(H\). Compensate their sum at one
+full exit. Processing parts in order thus reproduces each replaced
+exit with its original total in \(G\). In particular the incoming
+settings used really are attainable.
+
+For invariance under a merge, compare at a fixed \(U\) and a common
+incoming setting. An upstream merge can be avoided by choosing
+a different attained symbol upstream. A change at \(U\) only
+coarsens its symbols. If a changed descendant
+contains every own position of \(U\), its old symbol
+determines both readings. For a proper nonempty cut of the own
+positions, realize each sum by a nonconstant list in \(U\), padding
+by zero and using two equal nonzero colors for sum zero. Swap
+distinct colors across the cut. The old projected sums at the cut
+differ, so one realization avoids the merge. In each case a joint
+reading on all of \(G\) would require \(2m\) symbols for different
+kernels.
+
+Finally, in a terminal circuit any output with full representatives
+as above has only one symbol per label. Redirection to a full
+representative permits the very same sum at the actual setting.
+Elsewhere a merge within a label on a retained port preserves the
+label up to the corresponding exit. Along the path this uses the
+product identity even if the new symbol came from another setting.
+At the unchanged first join the preceding pure-side argument applies.
+Thus the actual output at \(R\) stays fixed. Pure exits can be
+reproduced as before, compensating at a full exit. Such a merge
+would be allowed, proving injectivity.
+\end{proof}
+
+\begin{corollary}[Terminal trees]\label{width:terminal}
+For \(s=0,\ W<2m,\ n\ge6B+p\), every terminal reduction has just
+one symbol for each quotient sum at every nonfinal gate. The
+kernel is independent of the reduction. The final table is prescribed
+on named sums.
+\end{corollary}
+\begin{proof}
+In the two descents of Theorem~\ref{width:uniform} it suffices now
+that \(k_U\ge B\). At \(U\) the same invariance argument applies.
+Terminality leaves only full representatives. Propagate them to
+proper ancestors as in Theorem~\ref{width:minimum}. Each attained
+symbol there permits a whole coset, and duplicates can be merged.
+All other wires read their projections, and equal-label redirection
+anywhere preserves the final named sum. Conversely, for distinct
+labels \(v,w\) take \(y\) as in Lemma~\ref{width:separation}.
+Use two positions inside for \(y,v+y\) or \(y,w+y\) and one outside
+for \(y\), padding by zero. The two required answers distinguish
+the symbols.
+\end{proof}

@@ -1,0 +1,341 @@
+\section{Arithmetic in a duplicate finder}\label{sec:duplicate-arithmetic}
+
+Keep the word laws of \S\ref{sec:duplicate-sums}. Put \(n=q+1\).
+The circuit has at most \(q+s\) binary gates, \(s=o(q)\), free
+copying and one output. Pad each alphabet to \(q\) symbols.
+The exact solver in Theorem~\ref{dup:exact-escape} satisfies
+the hypotheses below. Even the resulting local addition need
+not give the factorization of Proposition~\ref{dup:factors}
+with \(o(\sqrt q)\) blocks. For zero error and \(s=0\) see
+Theorem~\ref{dup:exact-tree}.
+
+\begin{lemma}[\leanref{Duplicates/Structure/CommutingColumns}{47}{Commuting columns}]\label{dup:commute}
+Let \(\mathcal A\) be permutations of a finite set \(Q\), with
+base point \(o\). For every \(a\in\mathcal A\) suppose
+\(\{c(o):c\in\mathcal A,\ ac=ca\}\) has size greater than
+\(|Q|/2\). Suppose also that for any three members the permutations
+commuting with all three act transitively. Then the members commute.
+\end{lemma}
+\begin{proof}
+For \(a,b\in\mathcal A\), the indicated majority for \(a\)
+meets its image by \(b\). Thus \(bc(o)=d(o)\) with \(c,d\)
+commuting with \(a\). Common commuting moves for \(b,c,d\)
+propagate this equality everywhere. Hence \(b=dc^{-1}\)
+commutes with \(a\).
+\end{proof}
+
+\begin{theorem}[Local addition]\label{dup:local}
+At legal error \(o(1/q)\) there are an abelian group \(G\) of
+order \(q\), bijective color names \(\alpha\) and consistent
+bijective wire labels equal to \(\alpha\) on original inputs
+such that at \(q-o(q)\) gates, uniformly,
+\begin{enumerate}
+\item the labeled table agrees with addition on \(1-o(1)\)
+of the cells, and all but \(o(q)\) rows and columns are permutations,
+\item the legal operand law is \(o(1)\) in total variation from
+uniform product.
+\end{enumerate}
+At some gate with a direct original input, \(q-o(q)\) entire
+columns are group translations in suitable labels.
+On a single legal run all but \(o(q)\) equations hold with
+probability tending to one. On any predetermined \(t\to\infty\)
+retained gates the average of arbitrary prescribed tests of
+their labeled triples, valued in \([0,1]\), differs in probability
+by \(o(1)\) from the average expectation on \((A,B,A+B)\)
+for independent uniform \(A,B\).
+\end{theorem}
+
+\begin{theorem}[Observation before the output]\label{dup:front}
+Under the same assumptions a part closed under predecessors
+contains \(q-o(q)\) gates and \(q-o(q)\) inputs. For any adaptive
+inspection of \(o(q)\) wires there, the joint law of the transcript
+and duplicate is within \(o(1)\) in total variation of the
+transcript on a uniform injection of its inputs and an independent
+uniform color. Reading all its original inputs recovers the
+duplicate with probability \(1-o(1)\).
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{dup:local} and~\ref{dup:front}]
+\emph{Lines.}
+At position \(i\) fill the other positions by a uniform permutation.
+Let \(\epsilon_i\) be error with an independent uniform filling
+of \(i\). Then \(\sum_i\epsilon_i=n\epsilon=o(1)\).
+Every input matters. At all but \(o(q)\) positions, called good,
+\(q\epsilon_i=o(1)\) uniformly. Thus with high probability the
+whole line of \(q\) fillings is correct. Any wire through which
+all influence of \(i\) passes must on that line give a permutation,
+as must its decoder. Even on an imperfect line its number of
+missing symbols is bounded by the number of wrong answers.
+
+Cut at forks as in Lemma~\ref{colors:calibration}. Visit the
+at most \(s+1\) trees in production order and each tree in
+postorder, larger own child first by number of original positions.
+After a prefix of original inputs the completed forest has
+\(O(s+1+\log n)\) roots. Each pending second child on the active
+path at least halves the own count, after pruning the at most
+\(2s\) copy leaves. Choose a prefix of \(h=o(q)\) inputs with
+\(h\) growing faster than this bound and the number of bad inputs.
+Pruning to good leaves counts \(h-o(h)\) joins with a good leaf
+on either side. Only \(o(h)\) gates are nonjoins, so all but
+\(o(h)\) good inputs feed a join directly. Some completed subtree
+with root \(w\) contains unboundedly many such inputs. Choose
+a gate \(g\) below its highest good split with a direct good
+input \(y\), a good witness \(x\) on the other side, and another
+good \(z\) under \(w\) outside \(g\).
+
+\emph{The group.}
+Freeze the rest of the prefix by uniform injection. At \(w\)
+the message is \(D_zR_yB(x)\), \(R_y(u)=g(u,y)\).
+On perfect lines at \(x\), interchanging distinct \(y,z\)
+and keeping the rest of the permutation fixed preserves the
+whole message function, since the decoder is the same bijection.
+For boundedly many other positions their remaining colors may
+be replaced by independent uniforms at TV cost \(O(h/q)\).
+Hence \(D_zR_yB=D_yR_zB\) as permutations for most contexts
+and most pairs. In particular \(B\) is usually bijective.
+Testing \(y\) then shows that for \(q-o(q)\) states \(u\)
+the map \(y\mapsto R_y(u)\) is bijective, since \(x\) ranges
+uniformly over all but \(o(q)\) colors. Denote these states by
+\(U_0\). The original \(x\)-line, with \(y\) exactly uniform,
+gives
+\[
+          \sum_y(q-|\operatorname{im}R_y|)
+                  \le q^2\epsilon_x=o(q).
+\]
+Fix a good context and a reference \(e\) for which the identity
+holds against most letters. Substitute \(D_y=D_eR_yR_e^{-1}\).
+After deleting \(o(q)\) indices, \(A_y=R_e^{-1}R_y\) are
+permutations each commuting exactly with all but \(o(q)\) others.
+They are distinct by evaluation in \(U_0\).
+
+Every subfamily \(J\) of \(q-o(q)\) such permutations generates
+a transitive action. The orbit \(O\) of a point of \(U_0\) has
+at least \(|J|\) states. Put \(d=q-|O|\). Each row in \(O\cap U_0\)
+must reach all \(d\) outside values through the remaining columns.
+Each remaining column has at most \(d+q-|\operatorname{im}R_y|\)
+such preimages. Thus
+\[
+             |O\cap U_0|d\le(q-|J|)d+o(q),
+\]
+forcing \(d=0\). Apply Lemma~\ref{dup:commute} with origin in
+\(U_0\), using the common commuting subfamily for each triple.
+A transitive abelian permutation group acts regularly, since
+a point stabilizer fixes every point. Identify the states with
+this group. Name the retained colors by their translations,
+extending to a bijection \(\alpha\). In these coordinates, using
+\(R_e^{-1}\) on the output, \(g\) adds on whole retained columns.
+
+For any fixed \(m\ge3\) good own witnesses under \(w\) including
+\(x,y,z\), freeze the remaining prefix as before. The message
+on independent uniform letters agrees in mean up to \(o(1)\)
+error with
+\[
+                 \rho_E\left(\sum_j\alpha(a_j)\right)
+\]
+for a bijection \(\rho_E\) depending on the frozen data.
+Indeed perfect lines with the hole moved and the same remaining
+letters permuted give symmetry up to \(o(1)\). Fix all but
+\(x,y\). Usually the maps before and after \(R_y\) are bijective.
+Symmetry and the column formula make \(B(x)-\alpha(x)\) in
+state coordinates equal to \(B(y)-\alpha(y)\) for most pairs,
+hence nearly constant. Each pair slice is therefore close to
+a bijective encoding of its sum in mean. Resample pairs
+\((1,m),\ldots,(m-1,m)\) uniformly preserving their sums.
+Each step keeps product law and changes the message with
+probability \(o(1)\). The final tuple is an independent redraw
+given the total. Taking a mode at each total gives a function
+of the sum. On a good pair slice, where the sum is uniform,
+this function is close to a bijection as required.
+
+\emph{Exchange.}
+Set aside the last \(d=\lfloor\delta q\rfloor\) inputs for fixed
+\(0<\delta<1/4\). Call the completed part the front and its good
+own positions after the prefix fresh. Initially give the front
+a uniform injection. In a uniform subset \(S\) of size at least
+\(\gamma q\), sums and differences of two independent uniform
+letters have mean TV distance \(O_\gamma(q^{-1/2})\) from uniform.
+For each target the number of ordered distinct representations
+in \(S\) has variance \(O(q)\), since disjoint pairs have
+nonpositive covariance and each meets boundedly many others.
+The omitted diagonal costs \(O(q)\) in total counts over targets.
+Sum the absolute deviations and divide by \(|S|^2\).
+The same estimate applies on the intersection of two independent
+such subsets, conditionally on its size, which exceeds
+\(\gamma^2q/2\) with high probability by the sampling variance.
+
+Under a completed vertex \(v\) select \(\ell\ge2\) fresh own
+positions, \(\ell\) fixed. Take \(m=\ell+1\) early witnesses as
+above. Freeze all other front positions by injection \(E\),
+leaving a uniform set \(S\) of size \(d+2\ell\). Supply \(w\)
+with an independent uniform symbol \(R\) at every use.
+Let \(H(a)\) be the message at \(v\) on the fresh tuple.
+For a uniform distinct tuple \(b\) from \(S\), write
+\[
+        s(b)=\sum_j\alpha(b_j),\qquad
+        r(b)=\alpha^{-1}(\rho_E^{-1}(R)-s(b)).
+\]
+The early tuple \((r(b),b)\) gives \(R\) with high probability.
+Indeed \(r(b)\) is conditionally uniform given \(E,b\), and
+marginalizing to the prefix gives the preceding experiment up
+to \(o(1)\). Under injection the true early message is also
+near uniform in mean TV given \(E\), even given boundedly many
+other sampled letters. Use the sum estimate and the same prefix
+marginal, since deleting boundedly many letters costs \(o(1)\).
+Thus every coordinate line of \(H\) is a permutation with high
+probability over the experiment and the other distinct sampled
+letters, by the perfect line test and replacement of the early
+message.
+
+Draw \(a\) uniformly without replacement from \(S\), then \(b\)
+independently in its message fibre. Both marginals remain uniform.
+Messages of probability below \(\tau/q\) cost at most \(\tau\).
+Elsewhere the joint density relative to independent tuples
+is at most \(q/\tau\). The tuples are disjoint with high probability.
+Indeed under independence \(a_i=b_j\) costs \(1/|S|\), and on a
+permutation line in a different coordinate of \(b\) a matching
+message costs at most \(1/(|S|-\ell+1)\) further. Apply the density
+bound here and use the unchanged marginal for bad lines.
+
+Compare early and fresh tuples \(((r(b),b),a)\) and
+\(((r(a),a),b)\), using the same remaining permutation in the
+last \(d\) slots. The early messages agree with \(R\) by the
+marginal estimates, so the outputs agree through \(w,v\).
+For correctness only, use the density bound. Independent disjoint
+draws as a subprobability are dominated by sampling all letters
+without replacement. In either order the permutation is uniform
+and the hole \(x\) independent uniform by choice of \(R\).
+Thus the two error masses together cost at most
+\(2q\epsilon_x/\tau=o(1)\). Let \(\tau\downarrow0\).
+Consequently \(s(a)=s(b)\) with high probability.
+
+Taking the modal sum in each fibre now decodes \(s(a)\) with
+mean error \(o(1)\). Its law is near uniform, so only \(o(q)\)
+names are missed in mean and at most as many have multiple
+preimages. Keep unique preimages and extend to a bijection.
+These conclusions apply also to independent letters in \(S\).
+In particular, freezing every front position except any two such
+fresh witnesses leaves \(v\) nearly uniform in mean conditional
+TV under injection. Indeed the true early letters give the
+required joint law of \(E,R\) up to \(o(1)\), and after fixing
+them only boundedly many letters are lost from \(S\).
+
+\emph{Consistent labels.}
+Prune to fresh leaves. There are \(n-d-o(q)\) joins and \(o(q)\)
+nonjoins. Drop joins with a nonoriginal child containing just
+one fresh own leaf, charging its nonjoin root. Split the remaining
+forest into connected pieces of at most \(2L-1\) gates by cutting
+whenever \(L\) accumulate from below. This gives \(O(q/L)+o(q)\)
+pieces. At each entering port take its original input or two
+fresh own witnesses. Use the exchange with all these witnesses,
+at most \(4L\), for fixed \(L\). In each context a root decoder
+gives decoders throughout by fixing outside witnesses at a good
+setting and subtracting their sum. Nonoriginal ports have at
+least two witnesses, so their decoders can be bijective.
+Originals use \(\alpha\). Under independent witnesses in \(S\)
+the two branches are independent. Hence in mean each table
+adds up to \(o(1)\) on uniform product restricted to \(S\)
+at original ports only.
+
+Compare two independent contexts on their intersection, of linear
+size with high probability. The restriction costs a bounded
+density factor. The changes of labels obey \(D(a+b)=A(a)+B(b)\)
+up to \(o(1)\), with identity changes on originals. Two originals
+force \(D\) close to identity by uniformity of the sum. With one
+original \(a\), compare \(a,a'\) at the same uniform \(b\).
+The pair \(a+b,a'+b\) is near independent uniform by uniformity
+of the difference. Thus \(D(t)-t\) is nearly constant, with
+the same shift for \(B\). At full ports, once one shift is known
+the other two follow by independence of any two of \(a,b,a+b\).
+The shifts add exactly by majority. Propagate through the bounded
+piece. Fix a first context good against most second contexts.
+The shifts cancel, transferring its equations to the latter
+products since output sums are near uniform. Averaging gives
+uniform product, up to the negligible repetition bias. Pieces
+without originals already have full products. Drop the receiving
+gate of each cut between pieces for consistency. A direct copy
+use cannot be a join.
+
+The actual injection operands have the same product estimate,
+using the true early message and then excluding the boundedly
+many early letters. All estimates are uniform for fixed \(L,\delta\)
+since the hole bounds are uniform and witness counts bounded.
+Choose \(\delta\downarrow0,\ L\to\infty\) sufficiently slowly
+by diagonal selection, keeping \(d\to\infty\) and the two-free-letter
+estimates. A perfect line under either child forces the corresponding
+whole slice to permute. The opposite operand has the injection
+marginal, nearly uniform. Thus only \(o(q)\) slices fail.
+
+\emph{The legal run.}
+Repartition retained components into pieces at threshold \(K\ge3\)
+fixed as above. All but \(O(q/K)+o(q)\) original positions enter
+a piece directly with at least two further such positions.
+Choose the legal hole \(i\) uniformly and its duplicate color
+\(c\) independently. For such an \(i\) fix two other direct
+positions \(j,k\) there. Freeze the remaining front by injection
+in both experiments. No other entering symbol can change.
+In both laws the exit label equals the three names plus a fixed
+offset with high probability. For injection use a bounded union
+bound. On the hole path the varying operand is uniform over \(c\)
+on each perfect line and the other operand has nearly uniform
+injection marginal. Off that path the injection marginal applies
+directly. This proves the same estimate averaged over \(c\).
+
+Conditionally on the frozen data and \(c\), both exit laws are
+near uniform in mean by the two-letter estimate on the remaining
+\(d+2\) colors. Couple equal exits except on the TV error and
+complete the assignments conditionally. The injection assignment
+is independent of \(i,c\). Only wires of the selected piece and
+its direct inputs can differ in the front. On the injection
+trajectory of any adaptive observer each queried wire meets
+at most \(2K\) possible hole positions. For \(r=o(q)\) inspections
+the probability of discrepancy is at most
+\(O(1/K)+o(1)+2Kr/n\). Let \(K\) grow. Reading all front inputs
+finds both copies with probability \(1-o(1)\). Two queries
+transfer the operand estimate and Markov gives the equation count.
+
+For two gates replace nonoriginal operands by independent uniforms
+using two free fresh leaves apiece, starting with the later tree
+or the higher gate. In nested branches the higher operand needs
+two fresh leaves outside the lower subtree. A branch of \(a\)
+fresh leaves has at most two exceptional lower joins covering
+at least \(a-1\) leaves, by nesting. All remaining originals are
+distinct and near independent. Four queries transfer this estimate.
+Only \(O(t)\) exceptional ordered pairs remain, so the variance
+of the average is \(O(1/t)+o(1)\). The table estimate gives the
+claimed expectation.
+\end{proof}
+
+\begin{proposition}[Order and error scale]\label{dup:order}
+The group in Theorem~\ref{dup:local} is unique up to isomorphism,
+and the names up to affine isomorphism on all but \(o(q)\)
+letters. Every abelian group of order \(q\) occurs. At error
+\(1/q\) a tree escapes every such description on a positive
+fraction of gates. Even at error \(O(q^{-2})\) a positive
+fraction can fail to be Latin tables.
+\end{proposition}
+\begin{proof}
+Suppose \(D(a+b)=P(a)+B(b)\) between abelian groups fails
+with probability \(\eta=o(1)\) on uniform independent inputs.
+For fixed \(h\), compare at \((a+h,b),(a,b+h)\).
+The independent increments of \(P,B\) coincide with probability
+at least \(1-2\eta\), so each equals a common \(T(h)\) with
+at least that probability. Telescoping at \(h,k,h+k\) proves
+additivity since \(6\eta<1\). Averaging over \(h\) shows
+\(P-T\) nearly constant. For injective \(P\), \(T\) is injective
+since a nontrivial kernel allows agreement on at most half.
+Apply this at a common retained gate with direct original port
+to two choices of labels. Such a gate exists by the slot count.
+Every group gives an addition tree with subtraction of \(\sigma\).
+
+Merge two colors, sum the class names in order \(q-1\), subtract
+the sum over the original palette with multiplicity and decode
+one representative. Exactly one duplicate color fails. Use
+disjoint bottom pairs. Restriction to one representative per
+class keeps \(1-o(1)\) of cells at each bottom gate. Vanishing
+error there would embed the group of order \(q-1\) into one
+of order \(q\), impossible by divisibility. Actual letter pairs
+are near uniform product too. Finally change just the diagonal
+cell of one fixed color to a different value in every bottom
+addition of an ordinary tree. Only that duplicate can fail,
+and only if its copies meet at a bottom pair.
+\end{proof}

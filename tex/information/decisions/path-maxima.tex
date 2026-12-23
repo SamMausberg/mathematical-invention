@@ -1,0 +1,280 @@
+\section{Path maxima in a minimum spanning tree}\label{sec:linkage}
+
+Let \(T\) be a minimum spanning tree of a finite connected
+undirected graph with at least two vertices. Positive edge costs
+are accessible only by comparison. The initial information consists of consistent weak
+and strict inequalities between costs, sufficient to certify \(T\).
+All assignments satisfying them are allowed. We may also impose
+distinct costs throughout. Procedures are deterministic. Each
+comparison costs one, with equality reported when ties are allowed.
+
+Identify costs forced equal by mutual inequalities. Order the classes
+by the transitive closure of all inequalities, including those involving
+edges outside \(T\). For a nonempty path \(P\) in \(T\), let \(w(P)\)
+be the number of maximal classes represented on \(P\), taking maximality
+among those represented there.
+
+\begin{theorem}[A new edge]\label{linkage:offer}
+An edge of arbitrary positive cost is offered between the ends of \(P\),
+possibly parallel to an old edge. Deciding whether \(T\) remains
+minimum costs exactly \(w(P)\) comparisons in the worst case.
+This is also the least size of a fixed list of edges of \(P\)
+containing a maximum for every admissible assignment.
+For a known path and an allowance of \(k\ge1\) comparisons after
+the offer, the least worst-case number of preparatory comparisons is
+\(\max\{w(P)-k,0\}\).
+\end{theorem}
+\begin{proof}
+A tree is minimum precisely when each outside edge costs at least
+as much as every edge on its tree path. A violation gives an improving
+exchange. Conversely, add a missing tree edge to any competing tree
+and remove from the resulting cycle another edge crossing the cut made by
+deleting the added edge from the given tree. The removed edge lies
+outside the given tree, and the exchange cannot increase cost.
+Iteration gives the claim.
+
+Take one representative per maximal class and compare each to the
+offer. For necessity, place all proper predecessors
+of the maximal path classes first, then those maximal classes in
+any order, then the offer, then all remaining classes. Use linear
+extensions within the blocks and distinct values across classes.
+Each maximal path class can be uniquely highest on the path.
+
+On such an input the tree remains minimum. Each maximal path class
+must compare strictly below another in its block or below the offer.
+Otherwise moving that class just above the offer preserves every
+comparison, including comparisons with other old edges, and reverses
+the answer. Each comparison accounts for at most one such class.
+This lower bound includes any preliminary comparisons. Comparing two
+representatives allows one to be discarded, giving the matching
+preparation bound.
+\end{proof}
+
+A \emph{hierarchy} splits \(T\) at an edge of maximum cost, records
+that edge and recurses on both components down to single vertices.
+The two children are unordered.
+
+\begin{corollary}\label{linkage:hierarchy}
+One comparison suffices for every choice of distinct endpoints
+if and only if a single hierarchy is valid for all admissible costs.
+The least worst-case cost of preparing for this requirement equals
+that of producing such a hierarchy.
+\end{corollary}
+\begin{proof}
+The first split separating the endpoints is a maximum on their path.
+Conversely each path now has a greatest class. In any connected
+subtree, two edges lie on a common path in the subtree, so their
+classes have a common upper bound there. Iterating gives a greatest
+class whenever the subtree has edges. Split there and recurse.
+Apply the equivalence at every leaf of a preparatory comparison tree.
+\end{proof}
+
+\begin{proposition}\label{linkage:omission}
+For a fixed \(T\), a family of endpoint pairs suffices for the
+implication from one comparison to a common hierarchy under all
+initial information exactly when it includes every pair at tree
+distance at least two.
+\end{proposition}
+\begin{proof}
+Single edges need no preparation. For an omitted longer path put
+its two terminal edges just above all its internal edges, then
+the remaining tree edges, then all outside edges. Record all strict
+comparisons except that between the two terminal edges. Their order
+can be reversed. Every other path misses one of them or includes a
+larger edge off the path. Only the omitted path lacks a certified maximum.
+\end{proof}
+
+\begin{example}\label{linkage:cycle}
+On a cycle of \(m\ge3\) edges with distinct costs, suppose a minimum
+tree was found with minimum worst-case comparison cost from no prior information.
+If only the
+discarded edge can be repriced, the best and worst procedures require
+respectively \(\lceil\log_2 m\rceil\) and \(m-1\) comparisons in the
+worst case to decide whether the tree remains minimum.
+\end{example}
+\begin{proof}
+The discarded maximum must be found. Each other edge must lose
+a comparison to a larger edge, so the optimum is \(m-1\).
+Only unbeaten edges can meet, since a previous loser could lose again.
+The maximal classes left on the path are exactly the opponents beaten
+directly by the maximum. A sequential scan can leave \(m-1\) of them.
+A balanced tournament with byes has depth \(\lceil\log_2 m\rceil\).
+Conversely let the edge with more previous wins win, breaking ties
+arbitrarily. A survivor with \(j\) wins represents at most \(2^j\)
+original edges, by induction. The winner represents all \(m\).
+Apply Theorem~\ref{linkage:offer}.
+\end{proof}
+
+\begin{theorem}[Splitting a cycle]\label{linkage:ring}
+On the same cycle write \(s=m-1\), \(C_s=\binom{2s}{s}/(s+1)\).
+Let \(B\) be the worst-case comparison cost of constructing the
+hierarchy given the tree alone. Let \(R_*,R^*\) be the least and
+greatest such costs given the full comparison record of a procedure
+using \(m-1\) comparisons to find the tree. For \(m=8t+r\), \(0\le r<8\),
+\[
+\begin{aligned}
+ \lceil\log_2 C_s\rceil&\le B=R^*\le 2s-3,\\
+ \lceil\log_2(m C_s)\rceil-s&\le R_*
+ \le 11t+3\lfloor r/2\rfloor+2(r\bmod2)-3 .
+\end{aligned}
+\]
+In particular \(B-R_*\ge 5m/8-O(\log m)\).
+\end{theorem}
+\begin{proof}
+On a path the hierarchy is the Cartesian tree of the edge sequence,
+with the largest edge at the root and the subpaths on its two sides
+as subtrees. Every shape occurs by putting ancestors above descendants.
+Splitting at the root gives the generating function \(C=1+zC^2\),
+with coefficients \(C_s\). Count binary leaves for the path and for
+the combined task, which also specifies the omitted edge. A scan in
+which the first edge wins every comparison leaves every path order
+possible, giving \(R^*=B\).
+
+Append keys in path order. On the right spine pop smaller keys and
+attach the new key below the first larger one, or as root if none
+remains. The last popped node, if any, heads its left subtree.
+This preserves the order of positions and the heap inequalities.
+There are at most \(s-1\) pops and \(s-1\) comparisons stopping a
+pop sequence. If there are \(s-1\) pops the final insertion has no
+stopping comparison. Each consecutive pair is compared.
+
+Open the cycle at a fixed vertex. Run tournaments on successive
+blocks and join adjacent blocks by comparing their maxima.
+For a block let \(\Phi\) be the sum of the lengths in nodes of
+the left and right spines, counting the root twice. Charge a block
+the additional comparisons to construct its Cartesian tree plus
+\(\Phi\). Joining two blocks costs at most the drop in total \(\Phi\).
+Indeed merge the right spine of the first and left spine of the
+second, preserving the outward subtrees. If the first root is larger,
+let \(k\) of its inward spine entries exceed the second root. The
+outer left spine stays fixed and the outer right spine gains these
+\(k\) entries. For inward lengths \(a,b\) the drop is \(a+b-k\).
+Merge from the small ends until the second list empties, leaving
+those \(k\) entries. The other case is symmetric.
+
+After removing the global maximum, join its right subtree followed
+by its left. Their inward lengths sum to \(\Phi-2\) for the final
+block, so at most \(\Phi-3\) comparisons suffice, also if a subtree
+is empty. Thus the sum of the initial charges less three suffices.
+Singletons cost two and pairs three.
+
+We give an eight-edge block of charge at most eleven. Number the
+positions from one to eight and write \(i>j\) if the key at \(i\)
+exceeds that at \(j\). A pair points towards its larger key.
+Compare \(1,2\) and \(7,8\). If these pairs point in opposite
+directions, compare \(3,4\) and \(5,6\). Among the four pairs two
+neighbouring ones point in opposite directions. Join those first.
+Their charge is at most five. For inward winners the tree is known.
+For outward winners, by reflection suppose \(1>2,\ 4>3,\ 1>4\)
+in local numbering. Compare \(2,4\). If \(2>4\) then \(\Phi=4\).
+Otherwise \(\Phi=3\) and comparing \(2,3\) finishes. The other two
+pairs cost three each.
+
+Otherwise reflect to have \(1>2,\ 7>8\). Compare \(3,4\).
+If \(4>3\) finish the pairs as above. For \(3>4\) compare \(6,7\),
+then the winner with \(5\). Unless \(7\) wins both, the last four
+positions have a known tree of charge at most five. If \(7\) wins
+both, compare \(3,7\). For \(3>7\) the block from \(3\) to \(8\)
+costs at most eight. Compare \(4,7\). If \(4>7\) then \(\Phi=5\)
+and only \(5,6\) remain to compare. Otherwise \(\Phi=4\) and the
+three positions from \(4\) to \(6\) cost at most three. In all
+cases finish the tournament by joining adjacent blocks before
+making any additional comparisons.
+
+It remains that \(7>3\). Finish the tournament by comparing \(1,7\).
+If \(1>7\), compare \(2,7\). For \(2>7\) we have \(\Phi=5\)
+and need the tree from \(3\) to \(6\). For \(7>2\) we have
+\(\Phi=4\) and need the tree from \(2\) to \(6\). The spine algorithm
+saves the known comparison \(3>4\), costing at most four and six,
+respectively.
+
+If \(7>1\), it suffices to construct the tree on the first six
+positions with comparisons plus left spine length at most eight.
+Compare \(1,3\). For \(3>1\) use the spine algorithm from right to
+left on \(3,\ldots,6\), saving \(3>4\). Its pops plus final left
+spine length total four, with at most three stopping comparisons.
+Attaching the known pair \(1,2\) adds one spine entry.
+
+For \(1>3\) compare \(3,5\). If \(3>5\), compare \(3,6\).
+For \(3>6\) compare \(2,3\) and construct the triple \(4,5,6\).
+For \(6>3\) compare \(4,5\), \(2,3\) and \(1,6\), then \(2,6\)
+only if \(1>6\). The spine length is one unless \(6>1\), when it
+is two.
+
+Finally if \(5>3\) compare \(1,5\). For \(5>1\) only \(2,3\)
+and \(5,6\) need comparison and the spine length is at most three.
+For \(1>5\) compare \(1,6\). If \(6>1\) compare \(2,5\) and
+\(2,3\), with spine length two. Otherwise the spine length is one.
+Compare \(2,5\) and \(5,6\), then \(2,3\) if \(5>2\) or \(2,6\)
+if \(6>5\) and \(2>5\). This proves the charge bound.
+The asymptotic estimate follows from
+\(\binom{2s}{s}\ge4^s/(2s+1)\).
+\end{proof}
+
+\begin{theorem}\label{linkage:book}
+Let \(n\ge2\) triangles share the edge \(uv\), with distinct third
+vertices and distinct edge costs. With no prior comparisons, finding
+the minimum tree costs
+\(2n\) comparisons. Define \(B,R_*,R^*\) as in
+Theorem~\ref{linkage:ring}, using procedures attaining this cost.
+If \(S(N)\) is the minimum worst-case cost of sorting \(N=n+1\)
+keys, then
+\[
+ B=R^*=S(N),\qquad R_*\ge S(N)-1 .
+\]
+For \(n\ge3\) no record of such a procedure determines the hierarchy.
+\end{theorem}
+\begin{proof}
+Allow parallel direct edges between the hubs and intact two-edge
+paths. With \(M\) edges and at least two routes the comparison graph
+must be connected. Indeed the tree contains one complete route and
+one edge of each remaining two-edge path. Every rejected edge must
+exceed the complete route and, where present, its retained mate.
+Every required inequality needs a directed path of comparisons from
+larger to smaller, since otherwise a linear extension can reverse it.
+This gives the lower bound \(M-1\). Two reductions attain it.
+Compare direct edges and delete the larger, or compare a path pair
+and contract the smaller, forced at its degree-two vertex. Its mate
+becomes direct.
+
+Whenever a direct edge is present, only these reductions are possible
+at optimum, except on a lone triangle. Indeed if a direct edge is
+compared to a path edge, make the former greatest and the latter
+least. After deletion of the greatest, the others require \(M-2\)
+internal comparisons by connectivity, as no directed path between
+them can use the greatest. It therefore reaches only the least,
+which alone cannot join the hubs.
+
+If the first comparison uses edges of different two-edge paths,
+make one greatest, its mate least and the other compared edge least
+among the remaining \(M-2\) keys. These require \(M-3\) internal
+comparisons by the same argument. The sole remaining comparison must
+touch the mate. The greatest can thus reach only the mate and the
+other compared edge, again missing part of the complete route.
+
+After either reduction every order of the active keys is possible,
+placing the inactive key at the appropriate extreme. On these inputs
+the full remaining budget is required among active keys. A first
+return to the inactive key on any input would replay on such an
+extreme input. Induction gives the reductions throughout, apart from
+a possible final triangle where a maximum tournament is necessary.
+
+Place the \(N\) edges at \(u\) below all others, fixing the order
+of the latter. The tree is a star and its hierarchy sorts its edges.
+Conversely sorting any tree suffices. Reducing all paths first
+and then the direct edges gives a constant record on this family.
+Under any optimal procedure, prior to a final triangle every
+reduction has a fixed outcome, as \(uv\) survives direct comparisons.
+The triangle can compare two star edges at most once. Simulating the
+procedure and then constructing the hierarchy therefore sorts the
+star with at most one comparison beyond the additional cost.
+
+Finally, each contracted edge is a sink among the comparison arrows.
+A retained direct edge cannot reach a previously discarded one,
+since direct comparisons point towards survivors. Thus among retained
+edges the only possible relations involve the final direct survivor
+and its contracted mate, if any. With a final triangle they involve
+at most the two retained triangle edges and the possible contracted
+mate of its incoming direct edge. For \(N\ge4\) some retained edge
+is incomparable with all the others, preventing even the first split.
+\end{proof}

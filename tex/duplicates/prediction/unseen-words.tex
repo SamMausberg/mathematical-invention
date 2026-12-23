@@ -1,0 +1,160 @@
+\section{Predicting a duplicate finder}\label{sec:duplicate-prediction}
+
+Use the two word laws of \S\ref{sec:duplicate-sums} and arbitrary
+binary tables of width \(q\), with free copying. Write
+\(L(X)=\sum_i X_i-\sigma\) in a fixed naming of the colors.
+
+\begin{proposition}[Exact factors]\label{dup:factors}
+If the answer factors through the block sums on every word,
+the first condition in Corollary~\ref{dup:transfer} transfers
+vanishing legal error to vanishing disagreement with \(L\) on
+independent inputs. The third condition gives an \(o(1)\)
+difference of the two errors.
+
+In particular suppose every position feeds the output, the size
+is at most \(q+s\), and all but \(r\) gates add on every computation
+in consistent bijective labels with common original names.
+At most \(4(r+s+1)+s\) blocks suffice. Thus \(r+s=o(\sqrt q)\)
+suffices for both conclusions.
+\end{proposition}
+\begin{proof}
+Both the answer and \(L\) are measurable from the sums.
+Remove exceptional gates, copied gates and the output gate.
+There are at most \(s\) copied vertices by excess outdegree.
+At most \(2(r+s+1)\) remaining trees feed removed gates.
+Group the direct single-use inputs of each tree. Copied inputs
+and inputs of removed gates give at most \(s+2(r+s+1)\)
+further singletons. The exit values are fixed by induction as
+in Theorem~\ref{rules:answers}.
+\end{proof}
+
+\begin{lemma}[\leanref{Duplicates/Prediction/HiddenPair}{15}{One disclosed sum}]\label{dup:pair}
+Let \(A\) have \(t\) of the \(q\) colors, \(0<t<q\).
+Draw \(x,y\) independently and uniformly in \(A,A^c\).
+Given \(\alpha(x)+\beta(y)\) in a group of order \(q\),
+with \(\alpha\) injective, any prediction of an injective
+function of \(y\) succeeds with probability at most
+\(q/[t(q-t)]\).
+\end{lemma}
+\begin{proof}
+Fix the random coins. Two successes with the same sum have
+equal \(y\) by decoding and then equal \(x\) by cancellation.
+\end{proof}
+
+\begin{theorem}[Exact legal answers]\label{dup:exact-escape}
+Suppose \(\sqrt q(\log q)^2=o(s)\) and \(s=o(q)\).
+There are circuits of size at most \(q+s\) computing \(L\)
+on every legal word, for which every predictor of either
+kind below has success \(o(1)\) on independent words for
+any fixed partition into \(b=o(s)\) blocks.
+\begin{enumerate}
+\item The predictor sees one sum per block. The groups of order
+\(q\) may vary by block and bijective names may vary by position.
+\item The predictor sees the exact multiset in each block.
+\end{enumerate}
+For these circuits \(O(s)\) ordinary block sums determine the
+answer everywhere.
+\end{theorem}
+\begin{proof}
+Use cyclic names, \(m=\lfloor s/10\rfloor\), and three disjoint
+samples. The first has power-of-two size \(a\) with
+\(\sqrt q\ll a,\ a/\sqrt q\to\infty\) and
+\(a\log^2 a=o(s)\). Use the sorting network in the proof of
+Lemma~\ref{prediction:sample}. Only the comparisons are needed.
+Sum the adjacent equalities, truncating at two, at linear cost.
+If the sample size minus its distinct count is at most one,
+return \(L\). This holds on the promise. On independent letters
+the probability is
+\[
+        \tau_a+\binom a2\tau_{a-1}/q=o(1)
+\]
+by the product bound for \(\tau\).
+
+Otherwise on the next two samples \(Y,Z\) of size \(m\) return
+\[
+            \sum_{j=1}^m f(Y_j)+\sum_{j=1}^m jZ_j\pmod q ,
+ \qquad f(x)=
+ \begin{cases}0&x\in A,\\x&x\notin A,\end{cases}
+ \qquad |A|=\lfloor q/2\rfloor .
+\]
+The ordinary tree costs \(q\) gates. The second expression costs
+\(2m-1\), with unary maps absorbed. Selection costs a bounded
+number of gates. Singletons on the samples and one remaining
+block suffice for the last assertion.
+
+For the sum predictor pair disjoint \(Y\) positions within
+blocks, obtaining \(h\ge(m-b)/2\) pairs with fixed orientations.
+Reveal all other positions except the first pair in \(A\times A^c\),
+if one exists. Its absence has probability exponentially small
+in \(h\). Given the index and other letters, the selected pair
+has exactly the law of Lemma~\ref{dup:pair}. This bounds success
+by \(O(1/q)\) on that event.
+
+For the multiset predictor instead pair \(Z\) positions within
+blocks. Reveal all remaining letters and each unordered pair.
+Conditionally resample the orientations twice independently.
+If the overall success on this branch is \(p\), the two weighted
+sums agree with probability at least \(p^2\) by Cauchy--Schwarz.
+Generate the second ordering by independent fair swaps of the
+first. Unless all swaps are trivial choices, condition on the
+swap choices and all but one letter at a swapped pair \(i,j\).
+Equality prescribes its multiple by \(i-j\), of probability
+at most \(\gcd(i-j,q)/q\le m/q\). Thus
+\(p^2\le 2^{-h}+m/q\), now counting the pairs in \(Z\).
+\end{proof}
+
+\begin{theorem}[A tree with errors]\label{dup:tree}
+For \(t\to\infty,\ t=o(q)\) there is a tree of size \(q\)
+with legal error at most \((t+1)/q\). On independent words
+every sum predictor of Theorem~\ref{dup:exact-escape} has
+success \(o(1)\) if \((q+1-b)t/q\to\infty\).
+For every partition with \(b=o(q)\) the best multiset predictor
+has success \(e^{-1/2}+o(1)\). The latter conclusion alone
+is possible with error at most \(1/q\), changing just one cell
+in each row of the bottom additions.
+\end{theorem}
+\begin{proof}
+Use the same cyclic \(f\), now with \(0\in A,\ |A|=t\).
+At \(m=\lfloor(q+1)/2\rfloor\) disjoint bottom pairs \(e\)
+use distinct nonzero shifts \(r_e\), giving
+\[
+       \sum_i f(X_i)-\sum_x f(x)
+         +\sum_{e=\{a,b\}}r_e\mathbf1_{X_a=X_b}.
+\]
+Each shift uses raw equality within its table.
+Legally the unshifted sum is \(f\) of the duplicate and the
+chance of any shift is \(m/\binom{q+1}2\le1/q\).
+Pair within the prediction blocks as before. Dropping shifts
+incident to the first selected pair costs at most
+\(2ht(q-t)/q^3\) by a union bound over oriented pairs and
+endpoints. A selected pair cannot itself be equal.
+The resulting success bound is
+\[
+ (1-t(q-t)/q^2)^h+\frac q{t(q-t)}+\frac{2ht(q-t)}{q^3},
+ \qquad h\ge(q+1-b)/2.
+\]
+For bounded \(q+1-b\) the ordinary sums instead suffice up to
+\(o(1)\) error, since only boundedly many positions are in
+nonsingletons and they rarely meet \(A\) or a shift.
+
+With block multisets the unshifted answer is known. The number
+of shifts has law \(\mathrm{Bin}(m,1/q)\). The chance of none
+tends to \(e^{-1/2}\). Take \(J\to\infty\) with \(bJ=o(q)\).
+The probability of any hit touching a block smaller than \(J\)
+is at most \(bJ/q\). Restrict first to between one and \(L\)
+hits, for fixed \(L\). For each proposed set of \(l-1<L\) hits
+condition only on their occurrence. If they are all but one
+and the prediction is right, the remaining edge is determined
+by subtraction, since shifts are distinct.
+
+Expose the conditioned endpoints. In the remaining large blocks
+the maximum color fraction tends to zero in probability, uniformly
+over those sets. Indeed a fraction \(\eta>0\) among \(v\ge J-2L\)
+draws has probability at most \(2^v q^{-\eta v}\) per color
+and block. Given the remaining multisets a guessed edge is equal
+with probability at most this maximum times \(v/(v-1)\) within
+one block, or the maximum across blocks. Sum the costs
+\(\sum_{j<L}\binom mj q^{-j}\le e^{m/q}\), then let \(L\)
+increase using the bounded mean. This argument also applies
+with \(f\) the identity.
+\end{proof}

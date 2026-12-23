@@ -1,0 +1,101 @@
+\section{The support of block sums}\label{sec:support}
+
+We return to the abelian group of \S\ref{sec:duplicate-sums}.
+For perfect solvers we need to know which sum vectors occur,
+even if their probabilities are very small.
+
+\begin{lemma}[\leanref{Duplicates/Surplus/PairExchange}{14}{Exchange of two pairs}]\label{pool:exchange}
+Write \(\bar x=h-x\). Two pairs of sum \(h\) with first
+entries \(x,y\) can be rearranged into
+\((x,\bar y),(y,\bar x)\) of sums \(h+d,h-d\) for \(d=x-y\).
+\end{lemma}
+\begin{proof}
+Substitute \(x=y+d\) and \(y=x-d\) in the two sums.
+\end{proof}
+
+\begin{lemma}[Prescribing sums on a dense set]\label{pool:dense}
+Partition \(|U|\) slots into \(b=o(q)\) blocks of size at
+least nine, where \(U\subseteq G\), \(|U|\ge .95q\).
+For all sufficiently large \(q\), every vector of targets of
+total \(\sum_{x\in U}x\) is attained by a permutation of \(U\).
+\end{lemma}
+\begin{proof}
+Choose \(h\) for which \(x\mapsto h-x\) has at most one fixed
+point. Take \(h\notin 2G\) if possible, and otherwise doubling
+is bijective. At least \(.90q-1\) letters of \(U\) belong to
+complete two-element orbits. Place as many of these pairs as
+possible in pairs of slots internal to the blocks. This loses
+at most \(b\) paired letters to parity. Reserve two such pairs
+in each block for each incident edge of a path through the
+blocks, placing these first. At most eight slots per block are
+needed. Fill all leftover slots arbitrarily.
+
+Proceed along the path. Write the correction at the current
+block as \(d_1+d_2\), avoiding zero in each summand and also
+avoiding \(h\) if \(2G=0\). For either \(d_i\), among the
+unreserved, as yet unused pairs find \(x,y\) in different
+pairs with \(x-y=d_i\). Indeed their letters cover
+\(.90q-o(q)\) or more, giving at least \(.80q-o(q)\)
+choices before excluding partners. Partners require
+\(2x=h+d_i\), with at most \(q/2\) solutions by construction.
+Use Lemma~\ref{pool:exchange} to put the two new pairs in
+reserved slots in the current and next block respectively.
+Return the old reserved pairs to the two vacated places.
+The supplying blocks incur no change, even if already settled.
+Retire these two supplies. Only \(O(b)\) pairs are ever used.
+The last target follows by summation.
+\end{proof}
+
+\begin{theorem}[Exact legal support]\label{pool:exact}
+For \(b=o(q)\) blocks of \(q+1\) slots and targets \(a_j\),
+put \(z=\sum_j a_j-\sigma\). Form a multiset \(F\) from all
+singleton targets and, when \(2G=0\), two copies of \(z\)
+for each size-two block of target zero. The vector occurs
+on a legal word if and only if
+\[
+                  F\subseteq G\uplus\{z\}
+\]
+as multisets, for all sufficiently large \(q\).
+Consequently the answer of a perfect function of these sums
+is forced to be \(z\) exactly on this support.
+\end{theorem}
+\begin{proof}
+The duplicate must be \(z\). In exponent two a zero pair
+requires two equal letters. This proves necessity.
+Place the forced letters. If fewer than two copies of \(z\)
+have been placed, reserve one \(z\) in a block of size at
+least ten, which exists since \(b=o(q)\). All remaining
+letters must now be distinct.
+
+Fill all remaining blocks of size below ten first, avoiding
+previously consumed letters other than the reserved extra copy.
+For sizes three through nine, leave the last two slots to
+absorb the residual, avoiding a zero residual in exponent two
+by the last preliminary choice. Every required residual has
+at least \(q/2\) ordered distinct representations, since a
+diagonal solves a doubling equation. Only \(o(q)\) choices
+are lost. Apply Lemma~\ref{pool:dense} to the rest, subtracting
+the reserved entry from its target when present. The total
+condition holds by the definition of \(z\). Off the support
+one may change a function of the sums arbitrarily. This last
+observation makes no assertion about its gate count.
+\end{proof}
+
+\begin{lemma}[Subset sums]\label{pool:subset}
+Every such group is covered by the subset sums of
+\(O(\log q)\) nonzero elements, repetitions allowed.
+\end{lemma}
+\begin{proof}
+If the current subset sums miss fraction \(r>0\), the mean
+fraction missed also by a uniform translate is \(r^2\).
+Adjoin a nonzero shift attaining at most the mean. Starting
+at \(\{0\}\), after \(k\) steps at most \(q\exp(-2^k/q)\)
+points remain. This also gives a simpler construction in
+Theorem~\ref{pool:exact} when \(b\log q=o(q)\). Call sizes
+at least \(2k+1\) large, put the extra copy if needed in the
+last large block and treat smaller sizes as before. Across each
+edge of the path place \(k\) disjoint pairs \(x,x+h_i\), one
+letter on each side, for the chosen shifts. Greedy placement
+excludes \(o(q)\) letters. Fill arbitrarily and swap subsets of
+the pairs along successive edges to attain the prescribed totals.
+\end{proof}

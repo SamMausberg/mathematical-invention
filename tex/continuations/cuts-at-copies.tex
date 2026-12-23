@@ -1,0 +1,156 @@
+\section{Cutting at copies}\label{sec:copies}
+
+Here and below use bits, with base two logs. Let \(N\) count
+edge bits or directed cards. Use at most \(N-1+s\) binary
+gates, free copying, \(b=\log W,\ r=\max(1,n/\sqrt{s+1})\).
+Take \(s=o(N)\) where diverging \(r\) is needed.
+A cone consists of the original inputs having paths to a wire.
+A test is private there if every path from each varied input
+to the answer passes through the wire.
+
+\begin{lemma}[Private inputs]\label{copy:cut}
+If all inputs matter, cutting all uses of the \(f\) multiply
+used vertices gives \(f+1\le s+1\) trees with at most \(2s\)
+external slots in total. One may cut further single uses.
+In topological tree order, at any subtree call its own
+original inputs red, earlier trees' originals gray, and
+the rest blue. Red choices are private at its root and blue
+choices cannot affect it.
+\end{lemma}
+\begin{proof}
+After pruning, with \(g\) gates, outdegrees minus one
+excluding the output sum to \(g-N+1\le s\) by counting
+slots. Each cut producer roots a tree, possibly one input.
+The dependency order exists since external inputs feed the
+receiving root. Within each tree the original leaves have
+unique paths to the root and external slots are fixed by
+earlier trees. The conclusions follow.
+\end{proof}
+
+\begin{lemma}[Early trees]\label{copy:early}
+In either problem one can choose at most one subtree per
+tree, owning disjoint groups of \(e\) red positions within
+a set \(A\) of at least \(0.99n\) names of gray degree
+below \(a=\lfloor n/100\rfloor\). For any sufficiently small
+fixed \(\kappa>0\),
+\[
+      1\le e\le 2\kappa n^2,\qquad \sum e=\Omega_\kappa(N).
+\]
+Here \(e\) counts all red positions inside \(A\).
+\end{lemma}
+\begin{proof}
+List positions in tree order, stopping once \(h=\lfloor a/4\rfloor\)
+names have reached degree \(a\). Use whole trees through
+the stopping tree and define \(A\) at each start by the gray
+bound. Each of the first \(h\) names contributes at least
+\(a-2(h-1)\) of its first \(a\) positions to names outside
+that list. Both endpoints qualified at the start and these
+positions are distinct. If a tree owns \(m>0\) qualifying
+positions take it whole up to \(\lfloor\kappa n^2\rfloor\),
+otherwise take a minimal subtree reaching that threshold.
+The two child counts bound \(e\) above and \(e=\Omega_\kappa(m)\).
+\end{proof}
+
+\begin{lemma}[Stars and dense sets]\label{copy:stars}
+On a simple graph of \(M\ge1\) edges with degrees \(d_x\),
+the log number of attainable component partitions is at least
+\[
+ \tfrac14\sum_x\log(1+d_x)\ge c_0\sqrt M\log(2+M)
+\]
+for some absolute \(c_0>0\). If the sum is \(O(r\log r)\),
+for each fixed \(\xi>0\) all but \(\xi r^2\) edges are
+induced on \(O_\xi(r)\) vertices.
+\end{lemma}
+\begin{proof}
+Independently label each vertex leaf or center with equal
+probabilities. Each leaf may stay isolated or choose one
+neighboring center, recoverably. Use the chord from zero to
+\(d_x\) for \(\log(1+y)\) at the random number of neighboring
+centers of mean \(d_x/2\), and average. Fewer than \(\sqrt M\)
+vertices exceed degree \(2\sqrt M\), so at least half the
+edges meet lower degrees. Use the chord at \(2\sqrt M\).
+Likewise degrees below \(\tau r\) sum to at most
+\(\tau r\sum\log(1+d_x)/\log(1+\tau r)\).
+Choose \(\tau\) small and count the remaining vertices.
+\end{proof}
+
+\begin{proposition}[A common implementation]\label{copy:upper}
+For total connectivity and for any ring budget one can use
+\(b=O(r\log(2+r))\) within the gate budget.
+\end{proposition}
+\begin{proof}
+Use the vertex-pair hierarchy of
+\href{https://ics.uci.edu/~eppstein/pubs/EppGalIta-TR-93-20.pdf}{Eppstein, Galil and Italiano}
+and \href{https://doi.org/10.1145/1468075.1468121}{Batcher's sorter}.
+We give the costs since tables are charged per output word,
+and routing controlled by the input must itself be computed.
+Unary tables use the same operand twice.
+
+For a power of two \(2\le k<n\) pad to \(k2^j<2n\) names,
+allowing equality with \(n\). Use unordered pairs of
+\(k\)-blocks including diagonals, doubling block size each
+level. Each pair is the union of three or four child pairs.
+Summarize by component representatives, with signed charge
+and activity per name for cards. The bottom pairs take
+\(u-1\) gates each for \(u>0\) bits since a summary fits
+one \(O(k\log(2+k))\)-bit word. Empty and singleton format
+conversions cost \(O((n/k)^2)\) in all. At size \(kp\)
+replace child components by stars. This leaves \(O(kp)\)
+edge records whose union gives the same partition. Charges
+and activity combine by fixed sums and disjunctions.
+
+For \(2\le p\le k^2\) pack \(k\) records per word, since
+fields have \(O(\log k)\) bits. Sort in \(O(p\log^2(2+p))\)
+gates. Pad to a power of two and recursively merge oppositely
+sorted halves by comparing opposite positions then merging
+each half. At every threshold the ones before a merge form
+a cyclic interval. If at most half are ones the minimum half
+is zero and the other has a cyclic interval of ones by
+projection. Otherwise argue with zeros. Induction at all
+thresholds proves sorting. Collapse sizes through \(k\)
+and each merge's tail of distances below \(k\) into local
+tables. Every larger distance pairs whole words at two gates
+per pair. A sort by source flags the first outgoing arc per
+source with one adjacent word comparison. For simultaneous
+lookup sort replacements ahead of requests at equal keys,
+scan the last replacement across words, apply only at matching
+keys and sort back by tags. This updates every edge endpoint
+and every original representative. Fixed changes between a
+bounded number of aligned lists cost \(O(p)\) gates.
+
+In the symmetric list of nonloops flag one arc per active
+source. Give names fixed strings of length \(d=O(\log(2+kp))\)
+at mutual distance at least \(d/4\). Random fair strings
+work by the bound \((2^{1/4}3/4)^d\) per bad pair from the
+moment of two to minus the distance. Among digits and their
+reversals some coloring moves at least an eighth of active
+sources along flagged red-to-blue arcs. The vector of all
+success counts fits in one word since it uses \(O(d^2)\)
+bits. Sum and broadcast the maximizing index in \(O(p)\)
+gates. Contract those stars by lookup. Targets do not move,
+and active count falls by at least an eighth. After
+\(O(\log(2+p))\) rounds at most \(k\) active names remain.
+Summarize residual nonloops in each word and join in a tree.
+Even intermediate unions contain at most \(k\) names. Apply
+the result to the saved representatives, leaving finished
+components untouched. This costs \(O(p\log^3(2+p))\) total.
+
+For \(p>k^2\) put \(L=kp<p^{3/2}\). Use individual bits,
+charging \(O(L\log(2+L))\) even for projecting earlier words.
+Each comparison and both outputs cost \(O(\log(2+L))\)
+Boolean gates by scanning digits. Use ordinary binary digits
+and reversals for colors, moving at least a fraction
+\(1/(2\lceil\log(2L+1)\rceil)\). Ripple counts and selection
+cost \(O(L\log^2(2+L))\) per round. Sorting and lookup cost
+\(O(L\log^3(2+L))\), and \(O(\log^2(2+L))\) rounds finish.
+At the root test real connectivity, or zero charges and
+count distinct active representatives by flags after sorting,
+within these costs. Padded names are inactive.
+
+Thus at most \(O((n/(kp))^2)\) merges per level cost
+\(O(p^{3/2}\log^5(2+p))\) each. Summing on dyadic \(p\)
+gives \(N-1+O((n/k)^2)\) gates. Take the least power of two
+above a sufficiently large constant times \(r\). If \(k\ge n\)
+use a single tree on all names, otherwise the overhead fits
+\(s\). There is no bound here on the cost of listing tables.
+\end{proof}

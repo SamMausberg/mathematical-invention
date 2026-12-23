@@ -1,0 +1,106 @@
+\section{Strict separation on the grid}\label{sec:grid}
+
+Let \(E=\{0,\ldots,n-1\}^2\times\{+,-\}\),
+\(N=2n^2,\ T=n^{2/3}\). Select signed points by \(N\)
+bits. Ask if one affine form is strictly positive at
+the red points and strictly negative at the blue ones.
+Each bit matters by the opposite bit. Use \(N-1\) binary
+gates, hence a tree. Write \(W(n)\) for minimum width.
+
+\begin{proposition}[Two operations]\label{grid:cone}
+For arbitrary future unions the exact quotient is signed
+closure \(C\), merged by closing union. Infeasibility gives
+one top \(E\). Otherwise retain all signed points whose
+lifts \(\pm(x,y,1)\) lie in the nonnegative cone on the
+selected lifts. For one color this is the grid in the
+ordinary hull. At a cut \(A\) the exact record consists
+of the answers for additions of at most three outside marks.
+Three can be necessary.
+\end{proposition}
+\begin{proof}
+Strict positivity exists exactly when zero is outside the
+convex hull of the lifts. For a nonempty hull avoiding zero
+the nearest point gives a strict functional by differentiating
+squared distance along each segment. Vanishing combinations
+place equal weight on the colors, so rejection means the
+ordinary hulls intersect, including contact.
+
+Every singleton succeeds, killing the universal additive
+generators. In Lemma~\ref{packet:closure} the maximal feasible
+sets are full strict colorings by perturbation. Thus
+\(e\in C(X)\) exactly when adding its opposite rejects.
+For feasible \(X\) the vanishing combination must use the
+added lift, giving the cone formula in both directions.
+Closing does not change any union answer. A single opposite
+mark distinguishes unequal closures. With one color the
+last coordinate gives convex combinations. Mixed colors
+allow extrapolation, as red \((1,0)\) and blue \((0,0)\)
+force red \((2,0)\).
+
+A smallest vanishing convex combination is affinely
+independent by varying coefficients along any dependence.
+It has size at most four. Unless the outside rejects alone,
+at most three outside marks therefore witness rejection.
+Leaving only blue \((0,0),(3,0),(0,3)\) outside, the full
+triple alone distinguishes empty from red \((1,1)\).
+\end{proof}
+
+\begin{corollary}[Exact finite minimum]\label{grid:rows}
+Let \(c(A)\) count records against the original complement.
+On a tree every gate merges these records on its whole
+attained product. With \(w=2\) on singletons,
+\[
+ w(A)=\max\left\{c(A),\min_{\varnothing\ne D\subsetneq A}
+                   \max(w(D),w(A\setminus D))\right\},
+ \qquad W(n)=w(E).
+\]
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{inter:rows}, choosing representatives
+and evaluating the parent tests on their closed union.
+The records determine the entire row. Minimize at the split.
+\end{proof}
+
+\begin{lemma}[Weighted hull count]\label{grid:weight}
+Every lattice hull has \(O(T)\) vertices. For \(0<z\le1\)
+the natural log count of pairs of ordinary hulls with at
+most \(k\) vertices each is at most
+\[
+          O(\log n)+2k\log(1/z)+O(z^{1/3}T).
+\]
+Thus every tree admits \(O(T)\) bits.
+\end{lemma}
+\begin{proof}
+Extreme polygon edges have distinct directions in cyclic
+order and total taxicab length at most \(4n\) by coordinate
+variation. There are \(4j\) integer vectors of length \(j\).
+Split at \(n^{1/3}\) to bound the vertex count. The vector
+multiset and a starting vertex suffice. Up to polynomial
+factors including degeneracies count one hull by
+\[
+ z^{-k}e^{4ns}\prod_{j\ge1}(1-ze^{-sj})^{-4j}.
+\]
+The product has log at most \(4zs^{-2}\sum_{i\ge1}i^{-3}\)
+by expansion and \(2\sinh(u/2)\ge u\). Take
+\(s=z^{1/3}n^{-1/3}\). Pass both hulls and test intersection
+at the root.
+\end{proof}
+
+\begin{example}[Small grids]\label{grid:small}
+Finite counts for \(n=1,2,3\) are respectively
+\(2,14,58\) full colorings, \(4,72,1300\) closures,
+\(2,4,4\) for maximum size of a minimal rejection,
+and \(2,4,20\) for \(W(n)\). Optimal bit combs give
+\(2,5,35\), and combs of paired points \(2,4,36\).
+\end{example}
+\begin{proof}
+For the finite computation sort by projections with integer
+normals bounded in coordinates by \(2n\). Neighboring
+primitive rays perpendicular to grid differences sum to
+an interior direction for \(n\ge2\), and ties can be
+perturbed. Enumerate thresholds and take downward closure.
+Intersect containing colorings. Moving a bit outside pairs
+the two rows at its settings, so intern ordered pairs
+and use Corollary~\ref{grid:rows}, restricting splits for
+the two comb counts.
+\end{proof}

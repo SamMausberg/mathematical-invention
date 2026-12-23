@@ -1,0 +1,78 @@
+\section{One list for all later requests}\label{sec:parity-lists}
+
+\begin{lemma}[Depth from degree]\label{paritylist:degree}
+On a finite product use a basis of the constant and a complement
+in each coordinate. A Boolean function of real degree \(d\) in
+slots has deterministic depth at most \(8d^4\).
+\end{lemma}
+\begin{proof}
+At a fixed word take \(b>0\) disjoint blocks, each admitting a
+replacement changing the answer. Switch each block by a binary
+choice. Degree cannot increase. Complement to start at zero
+and average over switching \(j\) blocks. This gives a polynomial
+\(R(j)\) of degree at most \(d\) since products of \(a\) switches
+average to \(\binom ja/\binom ba\). It has integer-site values
+in \([0,1]\), with \(R(0)=0,\ R(1)=1\).
+For \(M=\max_{[0,b]}|R|\), expand \(R(b(1+\cos\theta)/2)\)
+in cosines. Orthogonality bounds coefficients by \(2M\).
+Since \(|\sin(i\theta)|\le i|\sin\theta|\), differentiation
+gives \(\max|R'|\le4Md^3/b\). At the nearest integer to a
+maximizer, \(M\le1+2Md^3/b\). Thus if \(b\ge4d^3\) then
+\(M\le2\) and \(b\le8d^3\) by the first step.
+Query a maximum-degree support and repeat on the restriction
+until constant. Each support still has a nonzero top component
+with all other slots fixed to the actual input, so these are
+disjoint sensitive blocks of size at most \(d\).
+\end{proof}
+
+\begin{theorem}[Simultaneous approximation]\label{paritylist:bound}
+Under Lemma~\ref{switching:pack} put
+\(e=(4B+2)s,\ E=256Be^4\).
+On letters or separate bits there are at most \(B\) supports
+\(A_i\subseteq X,\ p-s\le|A_i|\le p\) such that for every \(Z\)
+\[
+ t(F_Z)\le E+\max_i D(Z\oplus P_{A_i}).
+\]
+On separate pairs take at most \(B\) per symbol, maximize
+over the combined list and replace \(E\) by
+\((1+\lceil\log_2(Q/2)\rceil)E\).
+Conversely on separate bits a list of \(a\) distinct supports
+gives all the reverse inequalities without error at excess at
+most \(2\lceil\log_2 a\rceil+\max |A_i|-\min |A_i|\).
+\end{theorem}
+\begin{proof}
+Join first leaves at symmetric difference at most \(2s\).
+An independent set has size at most \(B\) by packing.
+There are at most \(B\) components, each of diameter at most
+\(4sB\) in symmetric difference by taking alternate vertices
+on a shortest path. Take the variable part of one leaf per
+component. Both trees identify the component by compatibility.
+
+On letters use \((-1)^g\), and on separate slots use
+\(\lambda(G_\sigma)\) as in Lemma~\ref{meeting:partner}.
+For separate bits use just symbol zero, whose prediction is
+\(h\oplus C\). Extend the sign on one component by zero off it,
+obtaining \(f\). The first tree computes \(f\), the second
+\(f(-1)^P\). Use a product basis including \((-1)^x\) and,
+on letters, its products with a basis on the remaining part.
+Each nonzero term of \(f\) lies within some first probe set
+in this component by leaf expansion. At least \(m-q=p-s\)
+of its labels are exactly \((-1)^x\), since multiplication
+by \((-1)^P\) must leave degree at most \(q\). A product
+with a nonconstant function of \(u\) cannot count.
+Twisting by that leaf's variable parity leaves degree at most
+\(s\), and by the representative at most \(e\).
+
+For a twisted value \(z\in\{0,\pm1\}\) the indicators
+\((z^2\pm z)/2\) cost at most \(256e^4\) together.
+Compute them across components. The nonzero sign gives the
+correction to the indicated parity. For general pairs use an
+orientation sign and its products with binary signs naming
+the pair. These distinguish the twisted answer on the true
+symbol. Now evaluate \(Z\oplus P_{A_i}\).
+Conversely select by common address bits and store
+\(C\oplus P_{A_i}\). Fixing any address gives the required
+lower bound by Lemma~\ref{switching:correction}, since the
+difference depths are at most \(m\). Reading the address
+twice gives the price bound.
+\end{proof}

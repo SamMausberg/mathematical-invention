@@ -1,0 +1,104 @@
+\section{Common answers at zero demand}\label{sec:plane-common}
+
+\begin{theorem}[All ties with four values]\label{sel:zero}
+At \(K=4,\ d\ge2\) take the span \(S\) of the positive
+demands. If \(\dim S<2\) the maximal common answer is
+the restriction of the total to \(S\). Otherwise it is
+the restriction to the intersection \(B\) of the maximizing
+planes, even with zero weights. A unique winner among
+planes then forces its partition. All these tests use
+only answer fibers and demand.
+\end{theorem}
+\begin{proof}
+At low rank save just the positive answers. Otherwise
+each winning plane is spanned by positive members since
+a single positive direction could be extended by another.
+With a unique winner, domination in Theorem~\ref{sel:four}
+forces each positive member to be free. With several,
+only the case of a common line needs proof. Let its
+direction be \(a\). If \(w_a=0\), in each of two winning
+planes choose the heavier of the other two members.
+Each has at least half the winning weight. They span
+a plane missing \(a\) since they are in distinct nonzero
+cosets modulo \(a\). It too must win, a contradiction.
+Thus \(a\) is free by Theorem~\ref{sel:dual}.
+Use the kernel argument of Corollary~\ref{sel:intersection}.
+Distinct requests determine exactly the three requests
+on their plane by their two answer fibers. Intersect
+winning lists. Dependence on the whole positive list
+also detects the low-rank case.
+\end{proof}
+
+\begin{proposition}[Every local record at equality]\label{sel:local}
+Suppose \(K=2^k\) and the subspace menu suffices for
+every demand. At strictly positive demand every optimal
+record has equal classes even on each one-slot line.
+On each word the normalized savings vector is exactly
+the average of \(n\) maximizing subspace indicators, one
+per slot. Their kernels are the directions of the affine
+cells of the corresponding one-slot slices.
+\end{proposition}
+\begin{proof}
+At equality in Theorem~\ref{sel:dual} every coordinate
+agrees, hence \(\sum s_b=(K-1)n\). Equality in the
+total estimate of Lemma~\ref{sel:slice} forces largest
+density \(1/K\), hence all densities equal. Every
+nonconstant frequency with nonzero coefficient in any
+class has all labels nonzero, since otherwise it would
+contribute strictly less than \(n\) times its mass.
+Averaging out any slot therefore gives constant density
+\(1/K\) for all settings of the others.
+
+At each slot on each word at most \(K-1\) nonzero
+forms can be constant on that class slice by its size.
+Counting skips on the word gives at least \(\sum s_b\).
+Hence every slot attains equality, the slice fills the
+coset of the common kernel and each request skips exactly
+\(s_b\) slots, precisely where it is constant. The weighted
+average is optimal, so each local space maximizes.
+The local spaces need not coincide.
+\end{proof}
+
+For example in dimension four on two slots write each as
+two pairs of bits. Retain the sum of the first pair of
+slot one and the second pair of slot two. Each nonzero
+form on either pair saves one probe by reading the other
+slot. This exhausts the total bound, so the record is
+optimal at unit weights. It varies even with the total
+fixed.
+
+\begin{corollary}[Exact prices on a tie]\label{sel:prices}
+Under the hypotheses of Proposition~\ref{sel:local},
+suppose any two distinct winners meet in their common
+intersection \(B\). Then the optimal savings vectors
+are exactly
+\[
+              s_b=\sum_{P\ni b} n_P,\qquad
+              n_P\in\mathbb N_0,\quad\sum_P n_P=n
+\]
+over winning spaces. Every vector is realized by a
+linear record and predetermined probes. This covers
+any two winners, and for four values every tie with
+a nonconstant common answer.
+\end{corollary}
+\begin{proof}
+Take the local spaces at any one word for necessity.
+For each winning space choose an ordered basis starting
+with the same basis of \(B\). Assign \(n_P\) slots to
+\(P\). Store the sum of the corresponding ordered
+answer vectors, one from each slot. For a requested
+\(b\) in at least one winner its coefficients are the
+same in every assigned basis containing it in its span.
+Read just the slots outside those spans and subtract
+their known contributions to the record. The remainder
+gives the desired parity on all omitted slots.
+Read all for other requests. This attains the indicated
+savings or better, hence exactly those savings by
+strict positivity. Distinct planes containing a common
+line meet in it.
+\end{proof}
+
+In fact any such sum construction works whenever
+the chosen identifications with a common coordinate
+space agree on all overlaps. Necessity of those
+identifications does not follow from the prices.

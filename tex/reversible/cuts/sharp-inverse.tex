@@ -1,0 +1,121 @@
+\section{A sharp inverse for many cuts}\label{sec:sharp-inverse}
+
+Put \(d=n-\log|\mathcal C|\), \(c_j=-\log(1-2^{-j})\).
+A family shatters a set when it realizes every trace there.
+
+\begin{lemma}[From traces to blocks]\label{core:pair}
+There is a common set \(T\) with every pair a block of both
+tables and \(e=n-|T|\le15d/c_3\).
+\end{lemma}
+\begin{proof}
+Disjoint unshattered triples each cost \(c_3\) in the deficit
+by multiplying pattern counts. Delete the union \(E_0\) of
+a maximal disjoint collection. If fewer than three positions
+remain, discard them too when \(E_0\ne\varnothing\). With
+no deletions and two positions the pair is the whole set.
+For a pair in the remainder intersect
+all blocks of \(f\) containing it. This is a block by
+Lemma~\ref{cuts:overlap} and nesting. Its trace is exactly
+that pair by shattering. If a deleted position occurs in
+two such minimal blocks for disjoint pairs, subtraction
+contradicts minimality. Thus for each deleted position the
+ends of one pair using it meet all pairs using it. Delete
+these ends for both tables, since complementation also
+preserves shattering. At most \(5|E_0|\) positions are lost.
+\end{proof}
+
+\begin{lemma}[\leanref{Reversible/Cuts/AllocationRing}{66}{Exceptional allocations}]\label{core:allocations}
+Enlarge \(T\) to a maximal such set, \(|T|\ge3\), and put
+\(E=T^c\). For either table the traces \(P\subseteq E\)
+extending to blocks on some nonempty proper part of \(T\)
+form a ring under union and difference. Each extends with
+\emph{every} part of \(T\). In normalized names for \(f\),
+\[
+ f=\rho_{x_{E\setminus P}}\left(u_P(x_P)+
+                   \sum_{i\in T}\lambda_i(x_i)\right)
+\]
+where \(u_P\) is the isolated section, zero for the empty set.
+On disjoint available traces \(u_{P\cup Q}=u_P+u_Q\).
+The analogous assertion holds separately for \(g\).
+\end{lemma}
+\begin{proof}
+For nonempty \(P\) a core pair straddling its current core
+part permits adding the outside endpoint by union or dropping
+the inside one by subtraction. The nonempty proper subsets
+are connected by these moves, with both extremes reached last.
+For empty \(P\) use Corollary~\ref{cuts:coherent}.
+Realize two traces with core parts \(12,23\). Overlap gives
+intersection and differences. For disjoint nonempty traces
+use the same singleton core part, giving union. This suffices
+by subtraction.
+
+Overlap \(P\cup\{i\}\) with \(\{i,j\}\). The product agrees
+with the core law on \(i,j\). Thus \(P\) can be reset to
+base by adding its isolated value to \(i\), in every exterior.
+Reset two disjoint traces successively, starting with the
+core at base, to obtain additivity.
+\end{proof}
+
+\begin{theorem}[\leanref{Reversible/Cuts/Deficit}{23}{Sharp exception count}]\label{core:sharp}
+If \(d=o(n)\), for all large \(n\) both tables have coherent
+abelian names on a common set of at least \(n-2\lceil d\rceil\)
+positions. The groups may differ. A family of exactly
+\(2^{n-\lceil d\rceil}\) feasible cuts is given by equalities
+and fixed values of membership bits on \(E\) alone. All
+remaining cuts fail to split \(T\) and number at most \(2^{e+1}\).
+It suffices that \(|T|\ge3,\ n-d>e+1,\ 2e+1<n\).
+The factor two is best possible.
+\end{theorem}
+\begin{proof}
+A finite ring of sets consists of all unions of its atoms,
+since minimal traces containing a point are equal or disjoint
+by differences. Impose the ring conditions of \(f\) on
+\(B\cap E\) and of \(g\) on its complement in \(E\).
+Each imposes equality on atoms and pins outside the support.
+They are consistent since at most \(2^{e+1}\) cuts fail to
+split the core. Of the \(a\) free components none is a
+singleton, since then it is an atom of both rings and its
+point could join \(T\). Thus \(2a\le e\). With \(h=e-a\),
+\[
+ 2^{n-h}\le|\mathcal C|\le2^{n-h}+2^{e+1}<2^{n-h+1}.
+\]
+Hence \(h=\lceil d\rceil\) and \(e\le2h\). Apply
+Corollary~\ref{cuts:coherent}. The preliminary estimate
+gives the finite conditions eventually.
+
+For sharpness take \(b=o(n)\) disjoint pairs on four-letter
+positions \((u_i,v_i)\), all sums modulo two, and set
+\[
+ f=\left(\sum u_i,\ \sum v_i+\sum_{\{i,j\}\ {\rm paired}}u_i u_j\right),
+ \qquad g=\text{componentwise sum}.
+\]
+Whole pairs and arbitrary unpaired positions work.
+A set of size at least two splitting a pair fails. Varying
+the outside mate adds the inside bit, which can vary within
+an output class by compensation at another inside slot.
+Thus \(|\mathcal C|=2^{n-b}+2b\). Any coherent set of size
+at least three has all pairs blocks, excluding every paired
+position. This attains the bound.
+\end{proof}
+
+\begin{proposition}[Detection and the converse]\label{core:detect}
+In the common pair-block graph each component containing a
+triangle is complete. A core larger than half the positions
+is therefore unique when maximal. To test an allocation use
+one fixed nonempty proper core part. Coherent names alone
+need not give even one such allocation.
+\end{proposition}
+\begin{proof}
+At a center with three neighbors the products on two paths
+from the first neighbor through the center identify their
+oriented pair laws. The path between the other neighbors
+identifies one of these laws with its opposite. Commutativity
+makes the ends of every such path a block in each table.
+Propagate a triangle along paths. Apply Lemma~\ref{core:allocations}
+for the test. For both answers take a bitwise XOR sum on the
+core and add one exceptional letter modulo four. Adding one
+is not an XOR translation, so the exceptional singleton
+cannot be available for either table by absorption in the
+normalized core. Only the two endpoints, the singleton and
+its complement work.
+\end{proof}

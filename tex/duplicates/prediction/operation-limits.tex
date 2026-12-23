@@ -1,0 +1,109 @@
+\section{What the operation determines}\label{sec:range}
+
+Write \(S_\alpha\) for the sum of the named inputs less
+\(\sigma\), decoded to a color. It depends only on the
+operation \(T(a,b,c)=a+b-c\), since changing origin subtracts
+a net one copy of the shift in the answer. For a multiset
+\(L\) of \(n\) letters with multiplicities \(m_x\) put
+\[
+ D=\sum_x\binom{m_x}2,\qquad
+ J=(2D)^2-\sum_x m_x(m_x-1)(4m_x-6).
+\]
+Let \(u\) count singleton blocks in Theorem~\ref{factor:two},
+\(p\) count size-two blocks if \(2G=0\) and be zero otherwise,
+and \(r\) count edited cells.
+
+\begin{theorem}[Uniform prediction from one operation]\label{range:law}
+For a perfect solver with \(s=o(q)\) there is a single
+affine class of names giving, simultaneously for every \(L\),
+\[
+ \Pr_{\rm order}(f\ne S_\alpha\mid L)
+ \le \left(\binom u2+p\right)\frac D{\binom n2}
+       +\frac{rJ}{(n)_4}
+ \le \left(\binom u2+p\right)\frac D{\binom n2}
+       +\frac{nD^2}{(n)_4},\qquad u+p=O(s+1).
+\]
+In particular the error vanishes uniformly for
+\(D=o(\min\{q^2/(s+1)^2,q^{3/2}\})\).
+For independent uniform inputs the error is at most
+\[
+           1-\frac{(q)_u}{q^u}+\frac p q+\frac r{q^2}.
+\]
+It is \(O((s+1)^2/q)\), with agreement bounded away from zero
+for \(s=O(\sqrt q)\).
+\end{theorem}
+\begin{proof}
+For each ordered word the modified solver is forced whenever
+the exact support test of Theorem~\ref{pool:exact} passes.
+Distinct singleton colors and absence of counted zero pairs
+suffice. In a uniform shuffle each specified equality costs
+\(D/\binom n2\). With occurrences distinguished, \(J\) counts
+ordered disjoint pairs of ordered equalities. After a first
+ordered pair of color \(x\), exactly \(4m_x-6\) second pairs
+overlap it. Thus each changed cell costs \(J/(n)_4\).
+Sum these bounds. On independent letters the singleton
+injection probability is \((q)_u/q^u\), pair sums are uniform
+and each change costs \(1/q^2\). Use \(r\le n/4\) and
+\(\log((q)_u/q^u)=-u(u-1)/(2q)+o(1)\) for \(u=O(\sqrt q)\).
+
+One edit has \(D=2\). Every distinct triple has a strict
+majority prediction for large \(q\), so all names satisfying
+the estimates give exactly the same answers there.
+Lemma~\ref{edit:align} with \(\Delta=0\) gives affine uniqueness.
+The same operation is obtained in Theorem~\ref{missing:full}
+by uniqueness there.
+\end{proof}
+
+\begin{corollary}[Learning and using the sum]\label{range:learn}
+In the perfect case the entire operation is recoverable in
+polynomial time with high probability using at most \(q-1\)
+adaptive questions if \(s=o(\sqrt q)\), and at most \(3(q-1)\)
+if \(s=o(q^{3/4})\). In either case the recovered operation
+predicts on the stated shuffle range, even for a multiset
+chosen after learning and before the fresh ordering.
+In the first case it also predicts on independent inputs.
+\end{corollary}
+\begin{proof}
+The maximum one-edit error is \(\eta=O((s+1)^2/q^2)\).
+Use Corollary~\ref{learn:majority} with \(j=0,1\), respectively.
+For any fixed \(t\) the distinct edits of
+Theorem~\ref{edit:surplus} have \(D=t+1\), even if all missing
+and added letters are prescribed. For a range \(s\le q^{1-\delta}\)
+with fixed \(\delta>0\), any fixed \(j\) with
+\(2\delta(j+1)>1\) likewise gives linear query cost.
+\end{proof}
+
+\begin{proposition}[Two sharp scales for shuffles]\label{range:sharp}
+Neither power scale in the uniform range can in general be
+increased by a diverging factor. There are perfect solvers
+with a positive limiting lower bound on error at the indicated
+order of \(D\) against their identifiable operation.
+\end{proposition}
+\begin{proof}
+For \(q^{1/4}\le s=o(q)\), test \(\lfloor s/4\rfloor\)
+specified positions for at least three occurrences of one
+fixed color. Unary indicators, capped addition and one output
+shift fit the surplus. Shift by a fixed nonzero element on
+success. Take \(\lceil q/s\rceil\) copies of that color and
+all other occurrences distinct. Then \(D\asymp q^2/s^2\)
+and the probability of exactly three hits tends to
+\(e^{-1/4}(1/4)^3/6\). Indeed in the hypergeometric law the
+zero-hit product tends to \(e^{-1/4}\) by expanding its
+logarithm, and the ratio of the third mass to the zeroth
+tends to \((1/4)^3/6\).
+
+For the other scale use elementary abelian two-groups and
+\(\lfloor n/4\rfloor\) disjoint fours in a sum tree. Shift
+the result of a four by a common nonzero element at \((0,0)\)
+of its two pair sums. Take \(m=\lfloor q^{3/4}\rfloor\)
+copies of one color, the rest distinct. A change occurs
+exactly on four copies. The number \(N\) of hits satisfies
+\(\mathbb EN\to1/4\) and
+\(\mathbb E N(N-1)\to1/16\) by the ratios
+\((m)_j/(n)_j\) for \(j=4,8\). Hence
+\(\Pr(N=1)\ge\mathbb EN-\mathbb E N(N-1)\) stays positive.
+Here \(s=0\) and \(D\asymp q^{3/2}\). Both circuits are
+perfect and their one-edit predictions identify the original
+sum. Neither construction presupposes a random choice of the
+multiset.
+\end{proof}

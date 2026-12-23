@@ -1,0 +1,416 @@
+\section{Spanning lists of local demands}\label{sec:local-lists}
+
+Keep \(S\subset W\) and \(a(W)\le b=1+\delta\). Each terminal
+is assigned one of its incident sites, each hub its own site.
+An edge changes site by at most one step. Let \(a_v\) denote
+the representative hub of \(H\) at \(v\).
+
+\begin{proposition}[\leanref{Routing/Measurements/Omissions}{87}{Terminal evaluation}]\label{locality:inverse}
+Every such \(W\), without any assumption on supports, satisfies
+\[
+ (2-36\delta)\|w\|\le(5b+36\delta)\|Mw\|_1\qquad(w\in W).
+\]
+In particular \(M|_W\) is injective for \(\delta<1/18\)
+and its inverse on the image has norm less than four at
+\(\delta=1/100\).
+\end{proposition}
+\begin{proof}
+Group terminals by their diagonal site \(v\) and off-diagonal
+site \(u\), equal or adjacent. Each group contains the eight
+lines of one array. The sum of its rows minus its columns is
+an old input of norm eight. Let \(z\) be \(a>0\) times this
+input. For a transfer \(y\) of amount \(a\) between two hubs
+on one line, \(\|z\pm y\|\le8a\).
+Indeed for two cells in one row, put the row weight \(a\) on
+the first cell and the negative column weight \(-a\) on the
+second. Match the other three rows bijectively to the three
+unused columns, cancelling on those cells. Exchange the two
+cells for the other sign and transpose for a column.
+
+Omit each group with marginal probability \(2/5\) as follows.
+With probability \(2/5\), keep all equal-site groups and omit
+one uniformly chosen direction along each axis. With probability
+\(3/5\), in uniformly chosen axis order, keep all vertical links
+and keep horizontal links and equal-site groups only in a uniformly
+chosen residue class of rows modulo three. Both orientations of
+each retained link in the second case are kept.
+Equivalently average over the four sign pairs and the six
+axis and residue choices, all ten masks equally likely.
+An equal-site group is omitted in four of the latter six.
+Each link is omitted in two masks of each kind.
+
+A transfer through an omitted group uses at most three transfers
+through kept groups. Two off-diagonal cells use any retained group
+with their off-diagonal site. For a diagonal cell \(d_v\) and an
+off-diagonal cell \(o_u\) keep the cell labels fixed.
+In the first experiment use \(d_v,o_v,d_u,o_u\).
+In the second, for an omitted horizontal link let \(v',u'\)
+be its translates to a neighbouring retained row and take
+\(d_v,o_{v'},d_{u'},o_u\). For a missing equal-site group take
+\(d_v,o_{v'},d_{v'},o_v\) with \(v'\) in such a row.
+
+Put \(t=\|Mw\|_1\). Remove a single-edge delivery for every
+terminal total, leaving a hub demand \(y\) of norm at most
+\(\|w\|+t\). Pair the signed loads at each terminal of a minimum
+flow for \(y\). This gives transfers of total amount \(\|y\|/2\).
+Reroute as above and add their comparisons to obtain an old \(z\)
+on kept groups. A unit of transfer costs eight in comparisons
+if kept and at most twenty-four otherwise. Their terminal signs agree, so
+\[
+ \|z\pm y\|\le\|z\|,\qquad
+ \mathbb E\|z\|\le4(3/5+3\cdot2/5)\|y\| .
+\]
+For a section \(V\) of norm at most \(b\), the mean of the two
+loads on \(z\pm w\) is at most \(b(\|z\|+t)\).
+Kept terminals contribute at least \(\|z\|\) by their totals.
+Omitted terminals contribute at least the load there of \(Vw\).
+More explicitly, let \(v_g\) be the load of \(Vw\) in group
+\(g\), \(t_g\) twice the original transfer amount there, and
+\(O\) the omitted set. Then \(\sum_g t_g=\|y\|\) and
+\[
+ \sum_{g\in O}v_g\le bt+4\delta\sum_g t_g+8\delta\sum_{g\in O}t_g .
+\]
+Average the ten inequalities and use \(\|Vw\|\ge\|w\|\).
+\end{proof}
+
+\subsection*{Approximation on mesh paths}
+
+Write \(L_s=T_s E_G\) for the mesh spaces of
+Lemma~\ref{robustness:mesh}. A directed mesh path is a whole
+side of length \(s\), represented by its signed edge vector.
+Write \(e(D')\) for the least extension norm to \(E_G\) with
+values in \(Z_B\), for \(D':Z\to Z_B\).
+
+\begin{lemma}\label{locality:paths}
+Let \(r\ge1\), \(\epsilon_s=(r/s)^{1/3}\), \(h_s=s\epsilon_s\).
+Suppose \(\|D'\|\le M_0\) and for \(r\le s\le N/2\) on the
+nested meshes there are \(G_s:L_s\to F\) of norm at most \(M_0\)
+such that
+\[
+ \|(G_s-D')|_{Z\cap L_s}\|\le M_0\epsilon_s,\qquad
+ \|(G_s-G_{3s})|_{L_{3s}}\|\le M_0\epsilon_s
+ \quad(3s\le N/2\text{ for the second bound}).
+\]
+For each mesh path \(P\) suppose \(BG_sP\) is within \(M_0h_s\)
+in transport norm of a sum of fine demands. Suppose these demands
+are indexed by positions along \(P\), each supported within
+\(C_0 h_s\) of its position, and those indexed by any interval
+of length \(h_s\) have total norm at most \(M_0h_s\).
+There is a scalar \(m\) with
+\[
+ |m|\lesssim M_0,\qquad e(D'-mH|_Z)\lesssim M_0\log(2r),
+\]
+with constants depending only on \(C_0\).
+\end{lemma}
+\begin{proof}
+Normalize \(M_0=1\). Write \(h=h_s\).
+For \(P\) from \(v\) to \(w\) the alternative three sides of a
+mesh square give a flow whose boundary differs from \(BG_sP\)
+by \(O(h)\), by the cycle hypothesis. Test \(BG_sP\) against a
+\(1\)-Lipschitz potential vanishing at both \(a_v,a_w\).
+Keep the potential on the prescribed supports on \(P\) indexed
+at least \(C_1h\) from either endpoint. Set it to zero on the
+three other sides' supports. These prescriptions are jointly
+\(O(1)\)-Lipschitz. Indeed at distance \(d\) along \(P\) from
+the nearer end, the other sides are at base distance at least \(d\)
+since \(s\le N/2\). Thickening leaves separation at least \(d/2\)
+for large \(C_1\), while the potential is \(O(d)\) by the
+representative paths and the bounded distance from any fine
+vertex to its site representative. Extend by the infimum formula.
+The discarded end terms cost \(O(h)\) for both tests by the
+interval bound, including the case that the whole path was
+discarded. The same error covers replacing all four sums by
+their true boundaries. Thus the original pairing is \(O(h)\).
+By duality for distance to the line spanned by
+\(b_P=\delta_{a_v}-\delta_{a_w}\),
+\[
+ \|BG_sP-m_P b_P\|_X\lesssim h,\qquad |m_P|\lesssim1
+\]
+for some \(m_P\), using \(\|b_P\|_X\ge s\).
+Take the same scalar on reversal.
+
+Around every mesh square, \(\|\sum_P m_P b_P\|_X\lesssim h\).
+Testing with value \(s\) at one corner and zero at the others,
+extended with constant one, compares incident scalars to
+\(O(\epsilon_s)\). Comparing a parent with its three children
+uses the second hypothesis instead, with the four junctions
+again separated by at least \(s\). Move a mesh side transversely
+by at most two mesh intervals onto a parent line, then pass to
+the parent. The coarsest sides are connected by a bounded number
+of square comparisons, including the parallel half-circles.
+Summing the geometric errors gives one \(m\) within
+\(O(\epsilon_s)\) of every \(m_P\).
+
+Put \(D''=D'-mH|_Z\). From \(G_sP-mHP\) subtract a minimum flow
+for its boundary, of cost \(O(h_s)\). The resulting maps
+\(Y_s:L_s\to Z_B\) are bounded since mesh paths have disjoint edge
+supports. The two hypotheses on differences still hold with
+\(Y_s,D''\) and an absolute factor. From the first spacing \(s_0\ge r\)
+through the last level \(N\) use successive pairs \(s,t\) and
+\(Y_N=0\). An extension is
+\[
+ D''P_{s_0}+Y_{s_0}T_{s_0}
+   +\sum_{s,t}(Y_t-Y_s)T_t
+   +\sum_{s,t}(D''-Y_s)T_sP_t .
+\]
+On cycles \(T_sP_t=T_s-T_t\), giving cancellation.
+The first sum has zero last term. The norm is at most a constant
+times \(\log(2s_0)+\sum_{s<N}\epsilon_s\log(2s)\)
+over the indicated spacings, hence \(O(\log(2r))\).
+If \(r>N/2\) take \(m=0\) and use \(P_N\).
+\end{proof}
+
+
+\subsection*{Four observations}
+
+Suppose \(W\) is spanned by demands \(g\) each supported in some
+fine ball of radius \(R\), with the following property for \(A_0\ge1\).
+Every \(w\in W\) has a finite expansion
+\[
+ w=\sum_g c_g g,\qquad \sum_g |c_g|\,\|g\|\le A_0\|w\| .
+\]
+The coefficients need not depend linearly on \(w\).
+Fix \(\delta<1/18\). Constants may depend on \(A_0,\delta\).
+
+\begin{theorem}\label{locality:four}
+For every section \(V\) on \(W\) of norm at most \(b\), set
+\(U=V|_S\). For one square \(Q\) of side \(\lfloor N/20\rfloor\)
+put \(x_i(U)=\beta_{Q,i}(U)-1/4\). Then
+\[
+ q(U-U_*-\Sigma(x(U)))\lesssim\ell .
+\]
+For any two such restrictions, possibly from different spaces,
+\[
+ \ell+q(U-U')\asymp\ell+L\|x(U)-x(U')\|_\infty .
+\]
+Four continuous readings of either \(U\) or \(W\) give cost
+\(O(\ell)\) with old norm at most \(b\). With \(h\) bits the cost
+is \(O(\ell+L2^{-h/4})\). At fixed radius the continuous threshold
+four and the bit threshold \(4\log_2 L+O_{A_0,R,\delta}(1)\)
+are sharp.
+\end{theorem}
+\begin{proof}
+Fix \(i\) and put
+\[
+ \mathcal D=V-J_*M|_W,\qquad
+ \mathcal B=B\mathcal D,\qquad D'=(U-U_*)I_i .
+\]
+The boundary \(\mathcal B w\) is supported on hubs within one site
+step of the support of \(w\), and vanishes on \(S\). Set \(r=R+2\).
+For each mesh path \(P\) of length \(s\ge C_0r\) put
+\(h=(rs^2)^{1/3}\). We construct \(w_P\in W\) satisfying
+\[
+ \|w_P\|\lesssim s,\qquad \|Mw_P-\widehat I_iP\|_1\lesssim h .
+\]
+
+Divide the path into intervals of length \(l\asymp h\) by nearly
+equal integer subdivision. For each interval take the perimeter
+cycle \(z\) of a square of side \(l\) directed along it and expand
+\(I_i z\) at cost at most \(4A_0l\).
+Multiply each coefficient by
+\((1-d/a)_+\), where \(d\) is the site distance of the ball centre
+from the interval and \(a=\sqrt{rl}\). Comparing terminal totals
+with pointwise multiplication by the same cutoff costs
+\(O(lr/a)\) in sum norm since the sites of each generator lie
+within \(r\) of its centre. On the interval pointwise multiplication
+loses \(O(l/a)\) by the site convention. On the other sides it retains
+\(O(a+1)\), since \(l\gg r\) for large \(C_0\).
+This gives a piece of norm \(O(l)\) supported within \(a+2r\)
+of the interval, with terminal error \(O(\sqrt{rl})\).
+Their sum gives \(w_P\), since \(s\sqrt{r/h}=h\).
+Use opposite signs on reversed paths.
+
+Apply Lemma~\ref{locality:paths} with initial radius \(C_0r\)
+and \(G_sP=\mathcal D w_P\). The boundary pieces meet the support
+and load conditions by construction, indexed by interval centres.
+For a weighted mesh cycle the corresponding sum of \(w_P\)'s
+differs from the old input by at most \(O(h/s)\) times the load,
+by the terminal errors and Proposition~\ref{locality:inverse}.
+For a parent minus its children the same comparison uses the zero
+input. Applying \(\mathcal D\) gives both compatibility estimates.
+Thus \(D'-m_iH|_Z\) extends at cost \(O(\ell)\), with \(|m_i|\lesssim1\).
+If \(C_0r>N/2\) use \(P_N\) directly.
+
+Use Lemma~\ref{robustness:coordinates} on the four extensions.
+Applying the linear parts of the square readings gives
+\(\|m-x(U)\|_\infty\lesssim\ell/L\). The estimate on \(\Sigma\)
+in Proposition~\ref{locality:comparison} proves both conclusions
+about \(q\).
+For readings of \(W\) use Lemma~\ref{robustness:continuous}
+with \(\delta+\tau<1/18\). The comparison section may cost
+\(b+\tau\) while its restriction still costs at most \(b\).
+Choose one such restriction per fibre, or per occupied cell
+after quantizing each reading into \(2^{\lfloor h/4\rfloor}\)
+equal intervals. Repair by Proposition~\ref{robustness:repair}.
+For supplied \(U\) use the same procedure directly.
+The constant positive fields in Theorem~\ref{locality:width}
+have decomposition constant one and radius one, proving sharpness.
+\end{proof}
+
+\subsection*{Finite descriptions of local spans}
+
+Put \(D_W=MW\) and \(T_W=(M|_W)^{-1}\) on \(D_W\).
+For a map from \(D\) into terminal coefficients or demands,
+propagation refers to the distance of the output sites in a
+column from the input terminal's site.
+
+\begin{lemma}\label{locality:projection}
+There is a projection \(\Pi_W:D\to D_W\) of norm
+\(O((2+\rho)^5)\). Both \(\Pi_W\) and \(T_W\Pi_W\) are sums
+of maps indexed by \(n\ge0\) of norms at most \(P2^{-n}\)
+and propagation at most \(P(1+n)\), for \(P=C(2+\rho)^5\).
+\end{lemma}
+\begin{proof}
+A subspace of dimension \(d\) in a finite polyhedral space admits
+a projection of norm at most \(\sqrt d\), by embedding via the
+vertices of the dual ball and using the argument in
+Proposition~\ref{routing:price}. For codimension \(d\) use
+\(1+\sqrt d\) by subtracting the adjoint of a projection onto
+the annihilator.
+
+Take \(r=R+2\) and \(k=\lceil C_1r^3\rceil\).
+If \(k\ge N/4\), the global dimension bound gives \(O(N)\),
+with propagation \(O(N)\), so the term \(n=0\) suffices.
+Otherwise partition the torus into rectangles of side lengths
+between \(k\) and \(2k\), with a uniform random translate.
+For each rectangle \(Q\) restrict \(D_W\) to its terminal
+coordinates, obtaining \(E_Q\). Inside \(E_Q\) let \(F_Q\)
+be spanned by the \(Mg\) supported within \(Q\).
+The remaining generators restrict to a strip of width \(2r\),
+so \(F_Q\) has codimension \(O(kr)\) in \(E_Q\).
+Project the terminal block onto \(E_Q\) at cost \(O(k)\),
+then onto \(F_Q\) at cost \(O(\sqrt{kr})\).
+Let \(J\) be the average of the direct sums of these maps.
+Its range lies in \(D_W\), with \(\|J\|\lesssim k\sqrt{kr}\).
+On \(D_W\) the first projections are identities.
+Any \(Mg\) is fixed unless it crosses a boundary, an event of
+probability \(O(r/k)\). Using the expansion of \(T_W x\) and
+Proposition~\ref{locality:inverse} gives
+\[
+ \|(I-J)x\|\lesssim\sqrt{kr}\,(r/k)\|x\|\le\tfrac12\|x\|
+ \quad(x\in D_W)
+\]
+for sufficiently large \(C_1\).
+
+Take \(\Pi_W=\sum_{n\ge0}(I-J)^nJ\), which fixes \(D_W\) by
+telescoping. Both \(J\) and \(T_WJ\) have propagation \(O(k)\).
+Indeed a nonzero generator with terminal support in a block
+has at least one such terminal by Proposition~\ref{locality:inverse},
+so the actual demand lies within \(2r\) of that block.
+For \(T_W\Pi_W\) commute \(J\) with \((I-J)^n\) for support
+and use contraction on \(D_W\) for the norm.
+Finally \(k\sqrt{kr}=O(r^5)\).
+\end{proof}
+
+
+\begin{theorem}\label{locality:encoding}
+Suppose \(0<\delta<1/18\) and \(A_0\ge b\). As \(\rho\to\infty\),
+bounded cost with old norm at most \(b\) requires and permits
+order \(N^2\rho^2\) continuous readings of \(W\). For bits,
+necessity at every fixed cost bound and sufficiency for some
+uniform bound give respectively
+\[
+ \Omega(N^2\rho^2),\qquad O\big(\min(N^4,N^2\rho^2\ell)\big).
+\]
+Both upper bounds hold at all radii and for \(A_0\ge1\).
+\end{theorem}
+\begin{proof}
+The terminal family is included when \(A_0\ge b\), by expanding
+\(Tu\) in its columns. Use Theorem~\ref{locality:width} for the
+lower bounds and Theorem~\ref{robustness:width} for \(O(N^4)\)
+bits. Cover the generator balls by \(O(N^2/\rho^2)\) fixed
+windows of \(O(\rho^2)\) vertices, assigning each to one window.
+Indeed take base tiles of side comparable to \(\rho\), enlarged by
+the radius, or the whole torus at comparable radii.
+
+For continuous observations represent \(W\) by its orthogonal
+projection in auxiliary Euclidean coordinates. A basis selected
+from the generators has at most \(d=\lceil C_0N^2\rho^2\rceil\) variable
+entries since each window contributes \(O(\rho^2)\) vectors.
+For each of finitely many support patterns the projection
+\(J(J^tJ)^{-1}J^t\) is smooth on the full rank domain of the basis
+matrix \(J\). Normalized nonzero differences of projections are
+therefore covered by countably many Lipschitz images of compact
+boxes of dimension at most \(2d\), by exhaustion inside the open
+parameter domains. Almost surely \(2d+1\) independent standard
+Gaussian linear measurements kill no such difference. Indeed on
+the event of operator norm at most \(m\), a zero forces some point
+of an \(\eta\)-net to have image norm at most \(m\eta\).
+For each box the union bound gives
+\(O_m(\eta^{-2d}\eta^{2d+1})\) by the Gaussian density.
+Let \(\eta\) decrease to zero and take the countable union over
+boxes and integer \(m\). Thus \(W\) is recovered exactly.
+
+For bits first record the generator span of each window to
+unit-ball distance \(\eta\) in the transportation norm.
+In ambient dimension \(d_0=O(\rho^2)\), choose a basis of the span
+maximizing absolute determinant among tuples in its unit ball.
+Each unit input has coefficients bounded by one by replacement
+of a column. Round these vectors to a net of the ambient unit ball
+at precision \(\eta/(4d_0)\), recording the dimension as well.
+Equal records imply the asserted distance by radial rescaling.
+Volume comparison gives \(O(d_0^2\log(C_1d_0/\eta))\) bits per
+window. The decomposition bound now gives
+\(\operatorname{dist}(w,W')\le A_0\eta\|w\|\) for matching spaces.
+
+Fix one reference \(W'\) per record and write
+\(J_W=T_{W'}\Pi_{W'}M\), initially on \(X\).
+It fixes \(W'\) and \(S\). With \(P\) from
+Lemma~\ref{locality:projection},
+\[
+ \|(I-J_W)|_W\|\lesssim P\eta,\qquad
+ \|(I-J_W)T_W\Pi_W\|\lesssim P^2\eta .
+\]
+Choose \(\eta=c_0/(P^2(2+\rho))\) so both norms are at most
+\(\xi=1/(10(2+\rho))\).
+The restriction \(J_W:W\to W'\) is injective with inverse
+norm at most two, and onto by the reverse dimension bound.
+Lift the second operator columnwise to \(Y_W:D\to F\)
+of norm at most \(\xi\). Its old part \(Y_W j\) is cycle-valued.
+
+We claim that for some \(y_W\in\mathbb R^4\),
+\[
+ \|y_W\|_\infty\lesssim\xi,\qquad
+ q(Y_Wj-\Sigma(y_W))\lesssim\xi\ell .
+\]
+Indeed
+\(BY_W=T_W\Pi_W-T_{W'}\Pi_{W'}\Pi_W\)
+has by convolution an expansion with term norms
+\(O(P^2 2^{-n/2})\) and propagation \(O(P(1+n))\).
+For \(s\ge r_0=C_2(2+\rho)^{C_3}\), truncating at
+\(n=\lceil C_4\log(2sP/\xi)\rceil\) gives error at most
+\(\xi/s\) and propagation at most \(\sqrt s\), choosing \(C_4\)
+first. Each truncated column has norm at most \(2\xi\).
+
+Apply Lemma~\ref{locality:paths} at \(r_0\) with
+\(D'=Y_Wj I_i\), \(G_s=Y_W\widehat I_i|_{L_s}\).
+Both compatibility errors vanish. On a mesh path the truncated
+boundary columns are the required pieces indexed by the unit
+steps, with total approximation error at most \(\xi\).
+Their propagation is \(O(\sqrt s)\le O(h_s)\).
+Thus the lemma applies with \(M_0=O(\xi)\).
+Together with Lemma~\ref{robustness:coordinates} this proves
+the claim since \(\log(2r_0)\lesssim\ell\).
+
+Record \(y_W\) to accuracy \(1/L\) in each coordinate.
+For each joint record store the restriction \(U_1\) of an informed
+section \(V_1\) of norm at most \(b\) on one representative \(W_1\).
+For any matching \(W_2\), with subscripts abbreviating the spaces,
+use
+\[
+ V'=(V_1-Y_1 M)J_1^{-1}\quad\text{on }W',
+ \qquad V_2=V'J_2+Y_2 M\quad\text{on }W_2 .
+\]
+These are bounded sections since \(BY_iM=I-J_i\) on \(W_i\).
+The old discrepancy is exactly \((Y_2-Y_1)j\), of bounded
+\(q\)-norm by the claim and \(q(\Sigma(x))\lesssim L\|x\|_\infty\).
+Repair to \(U_1\) by Proposition~\ref{robustness:repair}.
+The four extra numbers cost \(O(\log(2+L))\) bits, absorbed
+in the \(O(N^2\rho^2\ell)\) window count.
+\end{proof}
+
+\begin{question}\label{locality:gap}
+For fixed \(0<\delta<1/18\) and \(A_0\ge b\), do
+\(O(N^2\rho^2)\) bits suffice at bounded cost for all local lists
+with decomposition constant \(A_0\)?
+\end{question}

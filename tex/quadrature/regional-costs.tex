@@ -1,0 +1,494 @@
+\section{Regional costs in quadrature}\label{sec:regional}
+
+Use the streams and substitution factors of
+Section~\ref{sec:substitution} on \(M\le m\le2M\).
+Partition the circle into fixed half-open arcs \(I_i\) of lengths
+\(a_i>0\), \(1\le i\le k\). For a stream with shortest paid prefix
+of length \(n(m)\) let \(n_i(m)\) count its sites in \(I_i\).
+The request \((m,i)\) costs
+\[
+ C_i(m)=(1-\tau)n(m)+\tau n_i(m)/a_i,\qquad 0<\tau\le1 .
+\]
+Write \(A(u)\) for the best factor of a lottery of exact streams
+against a given stream \(u\) of Gram tolerance \(\epsilon\).
+The draw precedes the request. All streams serve the interval.
+Use the \(K\) of Theorem~\ref{substitution:limit}, taking \(M\)
+sufficiently large with \(K\) bounded. In asymptotic constructions
+take \(M\to\infty\) first, then \(\epsilon\downarrow0\) through
+positive values, or take positive tolerances tending to zero with
+\(\ln(1/\epsilon)=o(M)\). Upper and lower limits are understood
+in the iterated case.
+
+Extend \(d_q\) of Section~\ref{sec:substitution} to both endpoints.
+For \(x\) in a gap of length \(d\) of the stage-\(M\) prefix of
+\(u\) put
+\[
+ Q(x)=\min(2M,\lfloor K/d\rfloor),\quad
+ G_i(m)=a_i^{-1}\int_{I_i}d_{Q(x)}(m)\,dx,\qquad G=\sum_i a_iG_i .
+\]
+Write \(I(f)=\sum_{m=M+1}^{2M}f(m)/(m(m-1))\).
+
+\begin{lemma}[\leanref{Quadrature/RegionalCosts}{19}{Regional costs}]\label{regional:envelopes}
+One has
+\[
+ I(G_i)=I(G)=1,\quad n\ge G/K,\quad n_i\ge a_iG_i/K-4.
+\]
+For every positive nondecreasing \(f\) with \(f(2M)\le2f(M)\),
+\(f/I(f)\) is a probability mixture of the \(d_q\).
+There is an exact lottery with expected regional counts at most
+\(a_i f/I(f)+O(1)\).
+\end{lemma}
+\begin{proof}
+Each \(d_q(m)=q(1+\mathbf1_{m>q})\) has integral one by telescoping.
+By Lemma~\ref{quadrature:gaps} and Theorem~\ref{substitution:limit}
+each gap at stage \(m\) has length at most \(K/m\).
+An original gap must split if \(m>Q\). Counting subintervals
+by their left endpoints gives the bounds, losing at most two
+partial gaps per arc, each of integral at most \(2K\).
+For \(q<2M\) use mass \((f(q+1)-f(q))/q\) and at \(2M\)
+use \((2f(M)-f(2M))/(2M)\). These give the initial value \(f(M)\)
+and all jumps, hence total mass \(I(f)\). Normalize and use
+regular \(q\)-gons followed by their missing midpoints.
+\end{proof}
+
+\begin{lemma}[Changes of exact rule]\label{regional:change}
+For an exact stream choose a rule on its shortest stage-\(M\)
+prefix. Let \(q\) be its last exact stage capped at \(2M\),
+\(b_i=n_i(M)\), \(\Delta=n(M)-q\).
+Then \(n\ge d_q\), \(b_i\ge a_i q-1\). If \(q<2M\) there
+are numbers \(l_i\) satisfying
+\[
+ \sum_i l_i\ge2q-k,\qquad l_i\le2b_i,\qquad
+ n_i(m)\ge l_i\ge2a_iq-2\Delta-k-2\quad(m>q).
+\]
+With \(e=I(\min(n,5M))-1\ge0\) one has uniformly
+\[
+ (a_i d_q(m)-n_i(m))_+\le C_k M(\sqrt e+1/M).
+\]
+\end{lemma}
+\begin{proof}
+The shortest prefix is unchanged through \(q\). Use the gap
+bound there. Subtract the first rule from a rule at \(q+1\)
+if required. Their nonzero difference annihilates trigonometric
+polynomials through degree \(q-1\). It has at least \(2q\)
+cyclic sign changes. Otherwise choose one zero \(s_j\) between
+each pair of consecutive opposite signs after deleting zeros.
+For \(2h<2q\) changes the product of the \(2h\) factors
+\(\sin(\pi(x-s_j))\) has degree \(h\) and pairs nontrivially
+with the difference. Count changes internal to arc \(i\) as
+\(l_i\), losing at most \(k\) between arcs. Each touches an old
+negative atom with at most two neighbors. The lower bound on
+\(l_i\) follows by subtracting the other upper bounds.
+
+Set \(s=\max(\sqrt e,4/M)\). Assume \(s<1/8\), as otherwise
+the estimate is immediate. If \(q-M\ge sM\), the first plateau
+contributes at least
+\((1/M-1/q)\min(\Delta,3M)\) to \(e\), giving \(\Delta\le2Ms\).
+Otherwise among the last \(\lceil sM\rceil\) stages there is
+\(m_0\) with \(n(m_0)\le2q+4Ms\), by averaging with weights
+at least \(1/(4M^2)\). The cap is inactive at that bound.
+There are at most \(2q+4Ms-a_i m_0+1\) sites off \(I_i\)
+at \(m_0\) by the gap bound. For \(q<m\le m_0\) subtract this
+from \(2q\) by nesting. For \(m>m_0\) use the gap bound directly.
+\end{proof}
+
+\begin{theorem}[Regional phase laws]\label{regional:criterion}
+Put \(D=1-I(\min_i G_i)\), \(E=I(n)-1/K\) for \(u\).
+Then
+\[
+ A(u)\le K/(1-\tau D)+O(1/M).
+\]
+If a lottery works at factor \(1\le B\le2\) just at the stages
+\(M+\lfloor jM/L\rfloor\), \(0\le j<L\), \(2\le L\le M\),
+for every arc, then
+\[
+ \tau D\le C\big(\sqrt{B-1+E+1/L}+1/M\big).
+\]
+Constants may depend on the partition and a bound for \(K\).
+Consequently if \(I(n)\to1\) and \(K\to1\), then \(A(u)\to1\)
+if and only if \(D\to0\). Equivalently the conditional laws of
+\(Q/M\) on the arcs become weakly indistinguishable on \([1,2]\)
+with endpoints identified. Even with total charges alone, every
+factor \(1+o(1)\) lottery on such a sequence has \(q/M\) weakly
+indistinguishable from the unconditional law of \(Q/M\).
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{regional:envelopes} on
+\(f=(1-\tau)G+\tau\min_i G_i\), which satisfies the endpoint
+condition and \(I(f)=1-\tau D\ge1/2\) since \(f\ge M\).
+All flexible charges exceed \(f/K-O(1)\). The total charge,
+obtained by averaging with weights \(a_i\), gives the lower
+bound \(1/I(n)\).
+
+Let \(s(m)\) be the last sampled stage at or before \(m\).
+Replacing a nondecreasing function bounded between zero and \(cM\)
+by its left samples changes \(I\) by \(O(c/L)\), charging each
+increase at most \(\lceil M/L\rceil\) times with weight at most
+\(M^{-2}\). For an exact draw \(v\) apply this to
+\(\min(n_v,5M)\). Domination of total charges at the samples gives
+\[
+ \mathbb E e_v\le B I(n)-1+O(1/L)\le B-1+2E+O(1/L).
+\]
+Put \(H=\mathbb E d_{q_v}\). By Lemma~\ref{regional:change} and
+concavity, \(H\le B\min_i C_i+O(M\sqrt{\mathbb E e_v}+1)\)
+at every sample. Since \(n_i-a_iG_i/K+4\ge0\),
+\[
+ \min_i C_i\le f/K+C(n-G/K+4k).
+\]
+Apply \(I\) to the sampled inequalities. The sampled residual
+has integral at most \(E+O(1/L)\) by monotonicity of \(n\)
+and bounded range of \(G\). Also \(I(H)=1\), \(H\le4M\).
+These estimates give the assertion.
+
+For a law \(\pi\) on \([1,2]\) define
+\(F_\pi(x)=\int y(1+\mathbf1_{x>y})\,d\pi(y)\).
+Identifying a profile \(g\) with \(g(\lceil Mx\rceil)/M\)
+turns \(I\) into integration against \(dx/x^2\).
+The kernel is continuous in \(y\) into this \(L^1\) space,
+including the identified endpoints. Approximating it by linear
+interpolation in \(y\) gives continuity from weak convergence.
+The map is injective since the distributional derivative in the
+interior is \(y\,d\pi(y)\) and the remaining mass is at the seam.
+Use compactness and \(I(G_i-\min_j G_j)=D\).
+Finally \(H\le(1+o(1))n\), \(G\le Kn\) under the total charge
+assumption. Both have integral one, so \(I(|H-G|)\to0\).
+\end{proof}
+
+\begin{lemma}[Prescribed phases]\label{regional:realization}
+For any \(M\le q_i\le2M\) integral, a stream of positive tolerance
+can achieve, simultaneously,
+\[
+ n_i(m)\le a_i d_{q_i}(m)+O_k\big(\sqrt{M\ln(2kM/\epsilon)}\big).
+\]
+In the stated limits the counts can be made equal to the main
+terms up to \(o(M)\) at \(M\) and at any fixed finite list of
+stages preceded by a constant portion of each prescribed count of
+length comparable to \(M\).
+\end{lemma}
+\begin{proof}
+Take \(p=\lceil\ln(16kM/\epsilon)\rceil\), \(d=\sqrt{p/M}\),
+\(h=\lceil p/d\rceil\). Smooth all arc indicators by convolution
+with \(p\) uniform probability densities on \([-d/p,d/p]\),
+obtaining \(\phi_i\) summing to one. The nonzero Fourier coefficients
+are bounded by
+\[
+ \frac1{\pi |u|}\left(\frac{p}{2\pi d |u|}\right)^p .
+\]
+Use a rotated grid of size \(q_i+h\) on the support of \(\phi_i\),
+doubling at \(q_i+1\), and order the union by first use.
+Use masses \(\phi_i(x)\) divided by the grid size there, adding
+coincident contributions. For \(\deg P<m\) the error on \(|P|^2\)
+is at most \(2\|P\|_2^2\sum_i\sum_{|u|>h}|\widehat\phi_i(u)|\).
+Indeed only nonzero multiples of the grid size contribute to
+the error, at most two per frequency of \(\phi_i\) after multiplying
+by \(|P|^2\), since the grid size is at least \(m+h\).
+The coefficient bound and integration of the tail give error
+below \(\epsilon\|P\|_2^2/4\). Normalize using the same bound
+on one. Boundary strips and rounding cost \(O_k(dM+h+1)\) sites.
+
+Use generic rotations to avoid coincidences. Among the initial
+sites put those in a turn interval of length \(M^{-1/2}\) last.
+They number \(o(M)\) and at least one must be paid by the gap
+bound. This gives agreement at \(M\).
+By Lemma~\ref{regional:envelopes},
+\(I(n_i)\ge a_i/K-O(1/M)\), whereas the planned upper counts
+have integrals \(a_i+o(1)\). On each indicated constant portion,
+a deficit at its right endpoint persists throughout by monotonicity.
+\end{proof}
+
+Put \(r=2^{1/k}\), \(k\ge2\), \(w_i=r^{1-i}\), \(b_i=w_i/a_i\)
+and \(B_j=\max_{i>j} b_i\) for \(1\le j<k\).
+
+\begin{theorem}[Arc prices]\label{regional:tariff}
+Suppose for every \(1\le j<k\),
+\[
+ (1-\tau)\sum_{i\le j}w_i\ge
+ \tau\max\left\{0,\max_{i\le j}(2B_j-b_i),
+                       2\max_{i>j}(B_j-b_i)\right\}.
+\]
+Then the limiting worst lottery factor is
+\[
+ \lim\big(\sup_u A(u)\big)=\frac1{1-\tau+\tau k(r-1)} .
+\]
+The same worst value holds using only requests \((m_i,i)\) with
+\(m_i=\lceil M r^{i-1}\rceil\). The right side bounds the
+limiting factor above without the hypothesis.
+For equal arcs and charges \(n+\eta n_i\) the sharp factor is
+\[
+ \frac{1+\eta/k}{1+\eta(r-1)}
+             \qquad (0\le\eta\le r/(2-r)).
+\]
+For two arcs with \(a_1\le\sqrt2-1\) the normalized formula holds
+for all \(0<\tau\le1\).
+\end{theorem}
+\begin{proof}
+For ordered phases \(q_1\le\cdots\le q_k\) put \(q_0=q_k/2\).
+The minimum of their profiles is the next size, wrapping to
+\(2q_1\). Telescoping gives
+\[
+ I(\min_i d_{q_i})=\sum_i(q_i/q_{i-1}-1)\ge k(r-1)
+\]
+by the arithmetic-geometric mean inequality. Draw a phase from
+each regional law. The minimum of their means dominates the mean
+of their minimum, so apply Theorem~\ref{regional:criterion}.
+
+Use Lemma~\ref{regional:realization} with \(q_i=m_i\).
+Write \(S_k=1/(r-1)\). For any \(j\),
+\(\sum_i d_{m_j}(m_i)/m_i=S_k+O_k(1/M)\), since the ratios
+are the first \(k\) powers of \(r\) starting at one, up to rounding.
+The sum of the flexible charges divided by their respective stages
+is therefore at most \((1-\tau)S_k+\tau k+o(1)\).
+
+For an exact stream use \(q\) of Lemma~\ref{regional:change}.
+Let \(j\) be the largest index with \(m_j\le q\), put \(p=m_j\),
+\(e_i=n_i(M)-a_i p\ge-1\), \(\Delta=\sum e_i\ge0\).
+Compare to counts \(a_i d_p\). Work in units of \(M\) and
+replace \(M/m_i\) by \(w_i\) at error \(O_k(1/M)\) on bounded
+normalized charges. Otherwise the desired lower bound \(S_k-O(1/M)\)
+on the summed ratio already holds. Total counts exceed the
+comparison by \(\Delta\) through \(j\) and are at least the
+comparison thereafter. For \(j=k\) this suffices. Otherwise
+\(v_i=l_i-2a_i p\) satisfies \(v_i\le2e_i\), \(\sum v_i\ge-k\).
+The regional part of the excess, before dividing by \(M\), is
+at least
+\[
+ \sum_{i\le j}b_i e_i+\sum_{i>j}b_i v_i
+ \ge \sum_{i\le j}(b_i-2B_j)e_i
+       -2\sum_{i>j}(B_j-b_i)e_i-kB_j .
+\]
+Subtract \(B_j\) on the tail and use the upper bounds on \(v_i\).
+The hypothesis and \(e_i\ge-1\) give the required lower bound
+after adding the total part. Average over the lottery and divide.
+
+For equal arcs \(2w_k\ge w_j\), so the maximum is
+\(k(2w_{j+1}-w_j)\). Use \(\tau=\eta/(k+\eta)\), including
+\(\eta=0\) by the same proof. For two arcs the condition holds
+at every contrast if \(b_1\ge2b_2\).
+\end{proof}
+
+\begin{corollary}[Optimal grid probabilities]\label{regional:uniform}
+Take the construction of Lemma~\ref{regional:realization} with
+\(q_i=m_i\) at the paired requests of Theorem~\ref{regional:tariff}.
+Under its hypothesis the doubling grids of sizes \(m_i\) with
+probabilities
+\[
+ \pi_i=\frac{(1-\tau)a_i+\tau(r-1)}{1-\tau+\tau k(r-1)}
+\]
+are optimal in the limit. If the hypothesis holds strictly at
+every \(j<k\), every asymptotically optimal lottery satisfies
+\[
+ \Pr(J=i)\to\pi_i,\qquad \mathbb E|q-m_J|=o(M),
+ \qquad J=\max\{j:m_j\le q\},
+\]
+with \(q\) from Lemma~\ref{regional:change}.
+In particular the probabilities are uniform for equal arcs and
+the necessity holds throughout \(0\le\eta<r/(2-r)\).
+\end{corollary}
+\begin{proof}
+Put \(G_0=\sum_i a_i d_{m_i}\) and \(A_*=(1-\tau+\tau k(r-1))^{-1}\).
+The flexible paired charges are
+\((1-\tau)G_0(m_i)+\tau m_i+o(M)\) by
+Lemma~\ref{regional:realization}. Since
+\(\sum_j d_{m_j}(m_i)=m_i/(r-1)+O_k(1)\), the proposed mixture
+attains the stated bound there up to vanishing relative errors.
+
+Under strict inequality the summed estimate of
+Theorem~\ref{regional:tariff} retains a positive multiple of
+\(\Delta/M\) and all later total surpluses times
+\((1-\tau)/m_i\). For unbounded counts use \(M/m_i\) in place
+of \(w_i\) in the strict hypothesis for large \(M\).
+Tightness in expectation makes these expected errors vanish,
+and \(q-m_J\le\Delta\). Lemma~\ref{regional:change} gives the
+same conclusion for absolute regional errors by summing and
+using their lower bounds. Each expected paired charge must meet
+its upper bound up to \(o(M)\), since their normalized sum does.
+Thus
+\[
+ \mathbb E d_{m_J}(m_i)
+ = A_*\big((1-\tau)G_0(m_i)+\tau m_i\big)+o(M).
+\]
+Consecutive differences give \(m_i\Pr(J=i)\) on the left and
+\(m_i\pi_i+o(M)\) on the right for \(i<k\). The probabilities sum
+to one.
+\end{proof}
+
+\begin{example}[Two semicircles]\label{regional:halves}
+Put \(t=\sqrt2,\ p=\lceil tM\rceil\) and use separate counts on
+semicircles \(L,R\) for the construction of
+Lemma~\ref{regional:realization} with phases \(M,p\).
+For \(L\) at \(M\) and \(R\) at \(p\) the limiting lottery factor
+is \(B=2/(1+t/2)\). For both counts at both stages the limiting
+lower and upper bounds are
+\[
+ B,\qquad B+\frac{(C-B)^2}{2C-B-D_0}<C,\qquad
+ C=(1+t)/2,\quad D_0=(2+t)/4.
+\]
+In particular equal mixing of the two doubling grids is suboptimal.
+\end{example}
+\begin{proof}
+Divide the four counts by \(M\). In the order
+\(L(M),R(M),L(p),R(p)\) their target tends to
+\((1/2,t/2,1,t/2)\).
+For an exact stream twice the first plus the fourth coordinate
+is at least \(2-O(1/M)\) by Lemma~\ref{regional:change},
+using \(l_L\le2n_L(M)\) if the rule changes before or at \(p\).
+Otherwise the gap bound gives \(3t/2-O(1/M)\). This proves
+the lower bound. By Lemma~\ref{quadrature:persistence} the two grids give
+\[
+ U=(1/2,1/2,1,1),\qquad V=(t/2,t/2,t/2,t/2).
+\]
+
+Allow the closed left semicircle and only points of a regular
+\(p\)-gon in the open right one, avoiding endpoints.
+Among rules on this compact set exact at \(M\), maximize the
+integral of \(\cos(2\pi M x)\). Feasibility follows from the
+polygon. The evaluation vectors of the nonconstant sines and
+cosines below \(M\) and this extra cosine have compact convex
+hull of full dimension by linear independence on the left arc.
+A supporting affine form at the top point over zero in the first
+coordinates gives a nonzero trigonometric polynomial of degree
+at most \(M\), nonnegative on the allowed set and zero on the
+support of a finitely supported optimizer.
+All but \(O(1)\) right grid sites are compulsory by the gap
+bound, since omission between grid neighbors leaves a gap at
+least \(2/p>1/M\). Interior left zeros have even multiplicity
+and total multiplicity is at most \(2M\). Thus the left count
+is at most \(M-p/4+O(1)\).
+Pay this support, then missing polygon sites, then double.
+The limiting coordinatewise upper bound is
+\[
+ W=(1-t/4,t/2,1+t/4,t/2).
+\]
+Mix \(W\) with probability \(2-t\) and \(U\) otherwise.
+Dividing by the target, coordinates one and four are bounded
+by \(B\), two by one and three by \(C\).
+The half mixture of \(U,V\) instead gives \(C\) at one and four,
+at most one at two and \(D_0\) at three. Use this latter lottery
+with probability \((C-B)/(2C-B-D_0)\) and the former otherwise.
+\end{proof}
+
+\begin{theorem}[Number of stops]\label{regional:stops}
+For every sufficiently small fixed \(d>0\) there are streams
+on two semicircles with \(I(n)\to1\) and \(D\asymp d\) in the
+stated limits. Use separate counts. On any list of at most \(c/d\)
+stages one can substitute at factor one for all sufficiently
+large sizes and small errors in these limits, with the lottery
+depending on the list. There is a list of at most \(C/d\)
+stages forcing factor at least \(1+c'd\). On the full interval
+factor \(1+C'd\) suffices. All constants are absolute.
+\end{theorem}
+\begin{proof}
+Let \(\nu\) be uniform on \([5/4,3/2]\), and let \(s\) be one
+on its first half and minus one on the second. With the notation
+of Theorem~\ref{regional:criterion}, extended linearly, put
+\[
+ F=F_\nu,\qquad B=F_{s\nu},\qquad
+ J(g)=\int_1^2 g(x)\,dx/x^2 .
+\]
+Then \(J(F)=1\) and \(b=J(|B|)>0\) since
+\(\int ys(y)\,d\nu(y)\ne0\).
+Prescribe laws \((1\pm ds)\nu\) on the halves. Their counts
+divided by \(M/2\) converge uniformly to \(F\pm dB\).
+Indeed subdivide each half into equal arcs, assign the midpoint
+quantiles, rounding phase sizes up, and use
+Lemma~\ref{regional:realization}. Let the subdivision count
+grow sufficiently slowly that the summed relative errors vanish.
+The quantile approximation is uniform in \(x\) since the kernels
+in \(y\) have uniformly bounded variation and rounding affects a
+vanishing fraction at any jump by bounded density.
+This gives uniform upper bounds and agreement at the initial point.
+By Lemma~\ref{regional:envelopes} the integrated counts converge
+to one on each half, so monotonicity and continuity give uniform
+agreement. Indeed a fixed deficit persists on an interval to its
+left or violates initial agreement. The same lemma gives integral
+norm convergence of \(G_i/M\) to these profiles. Hence \(D\to bd\),
+giving the full upper bound by Theorem~\ref{regional:criterion}.
+
+For \(l\) proposed stops adjoin the two endpoints and round \(x\)
+up to the next listed \(m/M\), keeping listed points fixed.
+Let \(P(x)\) be \(F\) at the rounded point.
+Then \(P(2)=2P(1)\) and
+\[
+ J(P)\ge1+\frac{5}{128(l+1)} .
+\]
+The interval \([5/4,3/2]\) is cut into at most \(l+1\) pieces.
+On each \(F'\ge5\), so rounding gains at least \(5/8\) times
+the squared piece length in the integral. Apply Cauchy--Schwarz.
+Take \(f(m)=MP(m/M)\) in Lemma~\ref{regional:envelopes}.
+Since \(I(f)=J(P)\), the normalized lottery costs at listed
+stages are at most \(F/J(P)+O(1/M)\). For \(l\le c/d\)
+with small enough \(c,d\) the saving exceeds \(2d\|B\|_\infty\).
+
+Conversely take the \(L\) equally spaced samples of
+Theorem~\ref{regional:criterion}, \(L\) fixed in the limits.
+For achieved factor \(1\le A\le2\) write \(u=A-1+1/L\)
+and \(H(x)=\mathbb E d_{q_v}(\lceil Mx\rceil)/M\).
+The sampling proof there gives
+\[
+ \mathbb E e_v=O(u)+o(1),\qquad J(|H-F|)=O(u)+o(1).
+\]
+Indeed \(H\le AF+o(1)\) at the samples, and left sampling \(H\)
+costs \(O(1/L)\) in integral norm. Use monotonicity of \(F\)
+and equality of integrals. For a piecewise linear cutoff \(g\)
+in \([0,1]\), supported in \((9/8,7/4)\) and one on
+\([5/4,3/2]\), integration by parts gives
+\[
+ \int g\,d\pi=-\int_1^2(g(x)/x)'F_\pi(x)\,dx.
+\]
+Thus \(\Pr(q_v/M\le9/8)=O(u)+o(1)\).
+On other draws the plateau bound in Lemma~\ref{regional:change}
+gives \(\min(\Delta/M,3)\le9 e_v\).
+Hence the normalized regional deficits below the phase have
+expectation \(O(u)+o(1)\) uniformly, using the trivial constant
+bound for exceptional draws. At the samples this yields
+\(H\le A(F-d|B|)+O(u)+o(1)\). Left sample and integrate, using
+monotonicity of the minimum \(F-d|B|\). Thus \(bd\le C_0u+o(1)\).
+Taking \(L=\lceil 2C_0/(bd)\rceil\) proves the claim.
+\end{proof}
+
+\subsection*{Two budgets for terminal sections}
+
+\begin{proposition}\label{regional:terminal}
+Use the diagonal graph of Section~\ref{sec:robustness} with
+\(L=\log N\) and requests \(\mathcal T_1\) of
+Section~\ref{sec:locality} at budget \(b=1+\delta\).
+Substitute histories of norm at most \(1+\gamma\) for those
+of norm at most \(b\), \(0\le\gamma\le\delta\le1\).
+The factors of Section~\ref{sec:substitution} satisfy
+\[
+ A=P\asymp 1+(\delta-\gamma)L .
+\]
+For \(\delta>0\),
+\[
+ c(\delta-\gamma)L-C\delta\le P-1
+       \le C(\delta-\gamma)\min\{L^2,L+1/\delta\}.
+\]
+\end{proposition}
+\begin{proof}
+Convexity gives \(A=P\) by Proposition~\ref{substitution:prior}.
+The uniform lift on its own space gives \(P\ge1\).
+For any enlarged history \(U\) take a norm-one substitute \(H_0\)
+from Theorem~\ref{substitution:sections} at radius one. Its factor
+is at most \(1+C\min\{L,\delta L^2,1+\delta L\}\).
+With \(\theta=(\delta-\gamma)/\delta\), the history
+\((1-\theta)U+\theta H_0\) has the required norm. Interpolate
+the sections on each request to obtain the upper bound.
+For identical budgets keep \(U\).
+
+For the lower bound take the signed transposition field
+\(P'=I+(\delta/2)(I-P^{12})\) of Theorem~\ref{locality:excess},
+\(T=BJ_{P'}\), and \(U=J_{P'}j\). Its own continuation costs
+at most \(b\). On a square \(Q\) of side \(\lfloor N/20\rfloor\)
+its reading \(\beta_{Q,1}\) equals \(1+\delta/2\).
+For any substitute \(H\) the reading is at most \(1+\gamma/2\)
+by the norm-one functional and the collapse of norm \(1/2\).
+If \(V\) extends \(H\) with norm \(K'\) on \(TD\), then each
+column of \(VT\) spends at least one on its own terminal star.
+Thus off that star the discrepancy from \(J_{P'}\) costs at most
+\(bK'-1\), and on it at most the same by conservation at the
+independent neighbors. Hence \(q(H-U)\le2(bK'-1)\) by the
+extension \(VT-J_{P'}\). Lemmas~\ref{robustness:squares}
+and \ref{robustness:plateau} give
+\((\delta-\gamma)\lambda_Q/2\le bK'-1\),
+\(\lambda_Q\asymp L\). Divide the cost by at most \(b\).
+\end{proof}

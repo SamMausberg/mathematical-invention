@@ -1,0 +1,87 @@
+\section{Possibilities at a word}\label{sec:persistent}
+
+Drop independence of the two answers. On a fixed split as
+in Section~\ref{sec:independent-labels}, require only that
+\(F\) be uniform on every whole-slot line in \(B\), and
+\(G\) on every such line in \(A\). Let \(\mathcal H_r\)
+denote the feasible records with both cross budgets \(r\).
+Write \(M=K^2,\ l\ge3M,\ d=lr\), and
+\(H=2^{20}K^{12}(d+1)^3\) if \(d>0\), one otherwise.
+
+\begin{lemma}[Persistent projections]\label{slack:persist}
+Suppose both lengths are at least \(H\). For each word
+\(z\) there is a set \(E(z)\) of at most \(M\) vectors
+indexed by all feasible records, containing their actual
+vector. Each projection to at most \(2M\) coordinates
+costs \(O_K(d^6)\) raw probes and has certificates of size
+\(O_K(d^4)\), zero at \(d=0\). Each projected possibility
+occurs on every cylinder through \(z\) leaving at least
+\(H\) slots free per side.
+\end{lemma}
+\begin{proof}
+For any tuple of at most \(l\) records and prescribed pattern
+let \(U\) indicate equality. On either side each term in
+its centered product expansion uses at most \(d\) positions
+or misses at most \(d\). Indeed at fixed \(A\) write it
+as the sum over \(j\) of \([F=j]\) times the indicator
+that all corresponding predictions equal \(j\). The latter
+has degree at most \(d\). Every term of \([F=j]-1/K\)
+uses all of \(B\) by uniformity. Use \(G\) for \(A\).
+The empty tuple is constant.
+
+Resample \(d+1\) positions uniformly without replacement
+in each side, using independent fresh letters, and denote
+this averaging by \(P\). Then \(\mu=PU\) has degrees at
+most \(d\), since high terms are killed. This works also
+for \(P'\) using fixed pools of size at least \(H\).
+When \(U(z)=1\),
+\[
+ \mu(z)\ge M^{-1}(1-d(d+1)/H)^2\ge\theta+1/(8M^2),
+ \qquad\theta=M^{-1}-1/(4M^2).
+\]
+Avoid the first paths in \(B\) and restore the answer
+by uniformity, then avoid the second paths on the
+\emph{resulting} word in \(A\) and restore its answer.
+
+For \(0\le f\le1\) of degrees at most \(2d\),
+\(\|P'f-f\|_\infty\le\eta=64d^2(d+1)/H\).
+Indeed resampling \(j\) out of \(h\) slots gives a polynomial
+in \(j\), multiplying terms meeting the pool in \(u\)
+slots by \(\binom{h-j}u/\binom hu\). The derivative estimate
+of Lemma~\ref{path:sections} and nearest-integer rounding
+bound its slope by \(8(2d)^2/h\). Apply on both sides.
+With \(\epsilon=1/(8MK)\) one has \(\eta<\epsilon/(64M^4)\).
+Thus either \(\mu(z)<\epsilon\) or \(\mu(z)\ge\theta\).
+Otherwise apply the estimate to \((\mu-\mu(z))^2\) using
+\(P\). With probability at least \(\epsilon\) the pattern
+occurs, contradicting the estimate. Since the averaging
+operators commute, \(\|P'U-PU\|_\infty\le2\eta\) by applying
+the estimate to each average. This proves persistence for
+the upper range.
+
+Keep upper patterns. Their number is at most \(M\) since
+\(\theta>1/(M+1)\). They project exactly under deletion
+since probabilities add and \(K\epsilon<\theta\).
+Maximize the number on at most \(M-1\) coordinates.
+No larger tuple through length \(l\) can have more, since
+\(j\) distinct vectors are distinguished on at most \(j-1\)
+coordinates by successive splitting. Each maximizing pattern
+therefore extends uniquely on adding any \(2M\) coordinates.
+The single extensions define the claimed full vectors,
+with joint consistency by the larger extensions.
+
+For a given pattern take disjoint changes reversing its
+range test. Symmetrize \(\mu\) over \(j\) of those changes
+as in Lemma~\ref{paritylist:degree}. The degree is at
+most \(2d\) and the first step at least \(\theta-\epsilon\).
+The same derivative bound gives at most \(B_0=O_K(d^2)\)
+disjoint changes. A minimal change has size at most \(B_0\)
+by individual reversions. The union of a maximal disjoint
+family of minimal changes certifies the test. Query a
+consistent reference certificate in each of \(2B_0+1\)
+rounds. Wrong rounds install disjoint changes at the true
+word, proving the majority correct. Test the projected
+patterns successively, extending just surviving prefixes
+by all \(K\) letters. This uses at most \(MK\) tests per
+coordinate and gives both bounds.
+\end{proof}

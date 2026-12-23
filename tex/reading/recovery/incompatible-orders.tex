@@ -1,0 +1,91 @@
+\section{Incompatible inexpensive prefixes}\label{sec:incompatible-prefixes}
+
+\begin{theorem}[Two port families]\label{ports:separate}
+There are two cubic families with identical minimum joint row
+counts by size with or without selector, and identical recoverable
+red and blue ports on every named joint cut. At any fixed width
+\(W\ge256\) either color alone can be concealed at cost two
+in both. Concealing both costs two in the first and \(\Theta(n)\)
+in the second, where every sublinear reader forces linearly
+many revealing cherries. At two readings under both bans the
+second requires \(n^{\Theta(1)}\) symbols.
+\end{theorem}
+\begin{proof}
+Take an alternating red and blue cycle on \(n=4(2^{h+1}-1)\)
+vertices. Add green adjacent pairs from the first position
+onwards. In the second graph replace the first half of this
+matching by matching opening and closing occurrences in the
+balanced parentheses of a complete binary tree of height \(h\).
+Use separate ports even on parallel edges.
+
+The minimum nontrivial boundary is two at even sizes and
+three at odd sizes by cycle and matching. Use a segment from
+a pair boundary in the unchanged half, or its complement.
+An independent side of size \(k\ge2\) has boundary \(3k\)
+and cannot improve either row formula. The recoverable
+designated ports depend only on the fixed cycle.
+Full prices on named cuts may differ.
+
+Form a segment tree by splitting complete words at word
+boundaries, joining each interior to its closing symbol then
+attaching its opening. Empty interiors use cherries. Every
+cut crosses at most one green and two cycle edges. To conceal
+red, prune to one representative per red pair, suppress unary
+nodes and expand representatives back to cherries. Each
+resulting ordinary gate arises from a former segment by
+moving at most two vertices, one per split red pair. Each
+move removes that crossing and adds at most two others.
+Thus boundary is at most five, giving width at most
+\(4\cdot2^6\) by Proposition~\ref{ports:prefix}. Attach
+the selector last. Blue is identical. The first graph has
+even a selector chain of boundary at most three.
+
+A complete binary tree of height \(a\) has cutwidth at least
+\(\lfloor a/2\rfloor\). For \(a\ge3\) take three grandchild
+subtrees and their peak internal cuts, timed by the last
+vertex just added. At the middle peak a path from an earlier
+present vertex to a later absent one avoids this subtree,
+adding a crossing. Induct from heights through two.
+On the parenthesis graph order nodes by first occurrence
+in any given layout. Represent each tree edge by consecutive
+openings on the left or consecutive closings on the right.
+At a corresponding occurrence cut each crossing uses a
+crossing representative or a split earlier pair. A split
+pair is charged at most three times. Thus cutwidth is at
+least \(\lfloor a/2\rfloor/4\).
+
+Choose fixed \(a\) making this exceed \(3w\). There are
+\(\Theta_a(n)\) disjoint such descendant graphs, each connected
+and unable to fit a part of \(K_{3w}\) by restriction of
+orders. Each forces a distinct interpart edge. Bounded part
+boundary and Theorem~\ref{ports:blocks} give \(t+b=\Omega(n)\).
+Reading leaves after computing primary parity suffices.
+At two readings apply the full-height bound to the selector
+chain. The cyclic order has at most \(h+1\) open green pairs
+and two cycle crossings, giving the matching exponent order.
+
+All arguments allow just two questions per cut, the first
+port of each color with mate outside, using its first port
+if none leaves. Every ordinary cherry still has a prescribed
+outward port.
+\end{proof}
+
+\begin{example}[Finite thresholds]\label{ports:finite}
+For \(n=12,28,60,124\) the first minimum width at two probes
+under both bans is 36 throughout. The second gives
+\(36,68,68,132\), hence integer bit budgets \(6,7,7,8\).
+\end{example}
+\begin{proof}
+Start with the empty prefix. Add each unused vertex, updating
+\(d\) by three minus twice its edge count to the old prefix.
+Retain a proper prefix \(U\) once exactly when reached and
+\(4(2^d+{\bf1}_{3(n-|U|)>d})\) fits. The indicator tests
+an exterior edge by summing degrees. With raw floor 32 the
+successive possible thresholds through 132 are
+\(32,36,64,68,128,132\). In the second graph the first
+empty layers at the immediately preceding thresholds are
+\(1,18,34,67\), respectively, and the stated widths reach
+size \(n-1\). This finite recurrence exhausts orders by
+induction. In the first graph use the cyclic order and
+the singleton lower bound.
+\end{proof}

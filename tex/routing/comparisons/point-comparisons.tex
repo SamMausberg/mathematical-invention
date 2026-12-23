@@ -1,0 +1,144 @@
+\section{Point pairs with prescribed comparisons}\label{sec:moves}
+
+Use the positive coordinate orientations on the square torus
+of side \(N=2\cdot3^{2k}\), \(k\ge1\).
+Each question asks for a unit move between two vertices.
+Answers are signed flows of the required boundary, subject only
+to the stated comparisons. Charge all listed answers once in
+the chosen branch, including the revised old answers, with weight
+one. Divide total load by the sum of individual distances.
+
+For \(r=3^j,\ k\le j<2k\), take squares \(Q\) with lower left
+corner \((x,y)\) satisfying
+\[
+ x,y\ \text{even},\qquad 2r\mid x-y,\qquad 6r\nmid x-y .
+\]
+The old questions go from \((x,y)\) to \((x+r,y+r)\), with no
+initial comparisons. Write \(p_0(Q)\) for the path along bottom
+then right and \(p_1(Q)\) for the path along left then top.
+
+Branch \(i\) uses rows of parity \(i\) and columns of parity
+\(1-i\). For each \(s=3^h,\ 0\le h<2k\), partition each such line
+into forward segments of length \(s\), starting at positions
+congruent to the line index modulo \(s\). Ask for every segment's
+endpoint move. Require each nonunit segment answer to be the sum
+of the three answers on its children, and the revised answer for
+\(Q\) to be the sum of the two side answers on \(p_i(Q)\).
+
+\begin{proposition}\label{moves:counts}
+The old pairs have distinct endpoints even across questions.
+The two new lists are disjoint. In each branch the counts of old
+and new questions and their respective total distances are
+\[
+ \begin{split}
+ m_o&=\tfrac{N^2}4(3^{-k}-3^{-2k}),\qquad
+ m_n=\tfrac{3N^2}2(1-3^{-2k}),\\
+ L_o&=kN^2/3,\qquad L_n=2kN^2 .
+ \end{split}
+\]
+The \(m_n-N^2+m_o\) comparisons are independent as formal rows,
+with \(4(m_n-N^2)+3m_o\) occurrences, at most four per comparison
+and three per answer. Each branch separately admits shortest paths
+throughout.
+\end{proposition}
+\begin{proof}
+For each of \(N/2\) ordinates there are \(N/(2r)-N/(6r)\)
+abscissae. The coordinate difference determines \(j\) at either
+endpoint. Parity separates starts from ends, and translation
+is injective at fixed \(j\). There are \(N^2/s\) new questions
+at length \(s\). Sum both geometric series and their distances.
+Odd \(r\) and the divisibility condition place each required side
+in the designated partition. It determines its square uniquely
+since parity and direction determine its role.
+A segment occurs at most once each as parent, child and side.
+Eliminate old variables and then parents by decreasing length.
+Straight segment flows and the corresponding \(p_i\) satisfy
+every equation.
+\end{proof}
+
+For old answers \(A_Q\), a revision \(A'_Q\) may use
+\(\sum_Q\|A'_Q-A_Q\|\le\eta L_o\), or the stronger separate
+bounds \(\|A'_Q-A_Q\|\le 2r\eta\), \(0\le\eta\le1\).
+Using the square tests of Proposition~\ref{futures:squares}, put
+\[
+ b_{\rm pair}(A)=L_o^{-1}\sum_Q\langle g_Q,A_Q\rangle .
+\]
+
+\begin{theorem}\label{moves:price}
+Any continuation of normalized charge \(P_i\) satisfies
+\[
+ |b_{\rm pair}(A)-(-1)^i|\le\eta+C(P_i-1)/k .
+\]
+For \(A_Q=(1-t)p_0(Q)+t p_1(Q)\), \(0\le t\le1\),
+the minimum charge in branch \(i\) satisfies
+\[
+ P_i-1\asymp k(2|t-i|-\eta)_+ .
+\]
+For either revision convention, the minimum over common answers
+of the larger branch charge, less one, is comparable to
+\(k(1-\eta)\). These orders persist if the original answers
+are also charged with their own distance denominator added.
+\end{theorem}
+\begin{proof}
+For a segment \(I\) of length \(s=3^h,\ h<k\), denote its straight
+flow by \(j_I\) and its answer by \(v_I\).
+The selected routes in branch \(i\) containing it include at most
+one square per scale, by nesting and uniqueness of the side.
+We claim
+\[
+ \sum_{Q:\,I\subset p_i(Q)}
+ |\langle g_Q,v_I-j_I\rangle|\le C(\|v_I\|-s).
+\]
+Decompose the flow without cancellation into cycles and paths
+from start to end with path weights summing to one.
+For cycles apply Proposition~\ref{futures:squares} at the midpoint
+of \(I\). For paths of length \(l\ge2s\) apply it to the path
+minus \(j_I\), of norm at most \(3(l-s)\).
+
+For \(l<2s\) lift the path to the plane. Its endpoint displacement
+is that of \(I\), since \(s\le N/18\).
+For horizontal \(I\), transverse steps number at most \(l-s\).
+Project horizontal steps onto the line of \(I\), where their
+signed sum is exactly \(j_I\). This changes the pairing by at
+most \(4l(l-s)/r\), by the transverse displacement bound.
+The transverse contributions have the same bound by subtracting
+the transverse test value at the start, since their net count
+is zero. Exchange coordinates for vertical \(I\).
+Summing \(s/r\) geometrically proves the claim.
+
+At any of the \(k\) levels \(h<k\), the comparisons give
+\[
+ A'_Q-p_i(Q)=\sum_{I\subset p_i(Q),\ |I|=3^h}(v_I-j_I).
+\]
+Pair with \(g_Q\), sum over squares, then over levels.
+The claim bounds \(k\sum_Q|\langle g_Q,A'_Q-p_i(Q)\rangle|\)
+by \(C(P_i-1)(L_o+L_n)\). Now
+\(\langle g_Q,p_i(Q)\rangle=(-1)^i2r\), \(L_n=6L_o\),
+and revision changes the score by at most \(\eta\).
+This gives the lower bounds since the mixture has score \(1-2t\)
+and any score is at distance at least one from one of the signs.
+
+For the upper bound move each mixture towards \(p_i\) by the
+allowed amount, stopping there if possible.
+The revised answers remain individually optimal and differ from
+\(p_i\) by circulations \(C_Q\) of total norm
+\((2|t-i|-\eta)_+L_o\), by disjointness of the two paths.
+
+Use only the first sides \(I\) of these routes for corrections.
+They all have one direction and, on each line, are nested or
+disjoint. The first unit edge of \(I\) belongs to no smaller
+selected interval. Indeed at any smaller length \(u\) it starts
+a partition block with coordinate difference divisible by \(6u\).
+Writing \(C_I=C_Q\), add on that first unit edge
+\[
+ C_I-\sum_{J}C_J ,
+\]
+where \(J\) ranges over maximal selected proper subintervals.
+Define all longer answers by summing unit answers.
+The changes within \(I\) telescope to \(C_I\), and no second side
+changes. This meets every comparison. At each of the \(2k\)
+levels the added load is at most \(2\sum_Q\|C_Q\|\) by partitioning.
+Take \(t=1/2\) for the minimax bound. Charging the original
+answers too changes the denominator by only a constant factor
+and adds no excess in the construction.
+\end{proof}

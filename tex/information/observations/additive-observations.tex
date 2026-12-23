@@ -1,0 +1,157 @@
+\section{Additive observations}\label{sec:additive}
+
+Fix a finite abelian group \(B\), an integer \(s\ge1\) and \(\eta>0\).
+Let \(Q=\prod_{i=1}^r Q_i\) on pointed sets \(A_i\) of size at most
+\(s\), each point of \(A_i\) having \(Q_i\)-mass at least \(\eta\).
+Let \(\Gamma_i\) be a subgroup of the maps \(A_i\to B\) vanishing at
+the base point, under pointwise addition. For a joint law \(P\)
+of \(X\in\prod_i A_i\) and a finite variable \(T\), put
+\[
+ b=D_{\mathrm{KL}}(P_X\Vert Q)+I_P(X;T),\qquad
+ Y_i=c_i(T)+\sum_{j=1}^r f_{ij}(X_j),
+\]
+using bits, fixed \(f_{ij}\in\Gamma_j\), and arbitrary \(B\)-valued
+maps \(c_i\).
+
+\begin{theorem}\label{add:simulation}
+For every \(0<\epsilon<1\) there is a constant
+\(C_\epsilon=C(B,s,\eta,\epsilon)>0\) such that, except for at most
+\(C_\epsilon b\) indices \(i\), there exists \(g_i\in\Gamma_i\)
+for which \(Z_i=Y_i-g_i(X_i)\) satisfies
+\[
+ \left\|P_{X_i,Z_i,T}-Q_i\otimes P_{Z_i,T}\right\|_{\mathrm{TV}}
+ \le\epsilon .
+\]
+\end{theorem}
+
+\begin{corollary}\label{add:score}
+For \(u_i:A_i\times B\to[0,1]\), let
+\[
+ v_i=\max_{c\in B,\,g\in\Gamma_i}
+ \sum_{x\in A_i} Q_i(x)u_i(x,c+g(x)).
+\]
+If \(\sum_i(\mathbb E_P u_i(X_i,Y_i)-v_i)\ge r\delta\) for
+\(0<\delta\le1\), then \(b\ge r\delta/(2C_{\delta/2})\).
+Under \(Q\), the probability that some choice of \(T\) from a list
+of size at most \(2^h\) gives realized gain at least \(r\delta\)
+is at most \(2^{h-r\delta/(2C_{\delta/2})}\).
+Each list entry may specify its own coefficient array.
+\end{corollary}
+\begin{proof}
+The product law in Theorem~\ref{add:simulation} gives expected score
+at most \(v_i\) after restoring \(g_i(X_i)\). The total gain is thus
+at most \(r\epsilon+C_\epsilon b\). Set \(\epsilon=\delta/2\).
+For each list entry condition on its success. For probability
+\(p>0\) the charge with constant advice is \(\log_2(1/p)\).
+Sum the resulting bounds.
+\end{proof}
+
+\begin{counterexample}\label{add:coin}
+Take independent fair bits \(X_i\) and an independent fair bit \(T\).
+If coefficients may depend on \(T\), put \(Y_i=T X_i\) over
+\(\mathbb F_2\). Then \(b=0\), but for either pointed map \(g_i\)
+the distance in Theorem~\ref{add:simulation} is \(1/4\).
+\end{counterexample}
+\begin{proof}
+Condition on \(T\). For either fixed map the residual is constant
+on one branch and equals \(X_i\) on the other. A fair bit paired
+with itself has distance \(1/2\) from independent fair bits.
+Averaging gives \(1/4\).
+\end{proof}
+
+\begin{lemma}[Biased sums]\label{add:bias}
+For \(m\ge2\), put \(e(t)=\exp(2\pi it/m)\) and
+\(l=\lfloor\log_2m\rfloor\). Let \(R_i=\sum_j a_{ij}(X_j)\)
+be any list of sums of pointed maps into \(\mathbb Z/m\) with
+\(\mathbb E|\mathbb E(e(R_i)\mid T)|\ge\beta>0\).
+On each column \(j\) suppose every nonzero integral combination
+\(a\) of its maps satisfies \(|\mathbb E_{Q_j}e(a)|\le\rho<1\),
+with bound zero on columns in \(F\).
+Take \(q\ge1\) integral with
+\(l\ln(1+(m^{s-1}-1)\rho^q)\le\beta^2/8\).
+Then there are \(t\le8b\ln(2)/\beta^2\) rows such that every row
+is an integral combination of them outside \(qlt\) common and
+\((q-1)l\) individual exceptions at most. No exception need lie in \(F\).
+\end{lemma}
+\begin{proof}
+Build \(q\) blocks of columns, disjoint apart from the common part
+\(F\). For the rows accepted so far let \(v_j(x)\) be their vector
+of values in column \(j\) at \(x\). Maintain in each block that its
+vectors generate all unused vectors and that each accepted row
+is outside the span of its predecessors there.
+
+Try a new row. In each block in turn adjoin unused columns until
+the first condition holds, each time increasing the subgroup.
+This takes at most \(l\) additions since projection away from the
+new row already covers every unused vector, and each index is at
+least two. If the second test fails, the relation holds also on
+all still unused columns. Undo the additions and reject the row.
+Only earlier tentative blocks cost individual exceptions. Otherwise
+accept. The final blocks outside \(F\) give the common exceptions.
+
+For the \(t\) accepted rows put
+\(G=\prod_i(1+\tfrac\beta2\operatorname{Re}(z_i e(R_i)))\)
+with unit phases \(z_i\). Expand by first averaging over independent
+signs in \((z_i e(R_i))^{\pm1}\). For fixed signs, subsets whose sum
+is nonzero on \(F\) contribute zero under \(Q\). The others have
+distinct restrictions to each block outside \(F\), since a difference
+would express its last row in terms of earlier ones. If \(w_h\)
+counts the nonzero columns of such a restriction in block \(h\),
+H\"older's inequality gives
+\[
+ \mathbb E_Q G\le\sum_{\rm subsets}\prod_h\rho^{w_h}
+ \le\prod_h\left(\sum_{\rm subsets}\rho^{q w_h}\right)^{1/q}
+ \le (1+(m^{s-1}-1)\rho^q)^{lt}.
+\]
+Indeed each block has at most \(lt\) ordinary columns. Choose phases
+depending on \(T\) to make the conditional means nonnegative.
+Relative entropy against \(Q\otimes P_T\) tilted by \(G\) gives
+\[
+ b\ln2\ge\mathbb E_P\ln G-\ln\mathbb E_{Q\otimes P_T}G
+ \ge t(\beta^2/2-\beta^2/4-\beta^2/8)
+\]
+by \(\ln(1+x)\ge x-x^2\) for \(|x|\le1/2\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{add:simulation}]
+Induct on the size of a subgroup \(K\le B\) containing all
+off-diagonal ranges. By subadditivity of conditional entropy and
+Pinsker's inequality,
+\[
+ \sum_i\|P_{X_i,T}-Q_i\otimes P_T\|_{\rm TV}^2\le b\ln(2)/2.
+\]
+Discard the \(O_\epsilon(b)\) indices with distance above \(\epsilon/4\).
+For \(K=0\) take \(g_i=f_{ii}\). Otherwise at each remaining failure
+\(U_i=\sum_{j\ne i}f_{ij}(X_j)\) satisfies
+\(\|P_{X_i,U_i,T}-Q_i\otimes{\rm Unif}(K)\otimes P_T\|_{\rm TV}
+>\epsilon/2\), by the triangle inequality with \(g_i=f_{ii}\).
+Fourier inversion gives \(x\in A_i\) and a nontrivial character
+\(\chi\) of \(K\) with
+\[
+ \mathbb E|\mathbb E(\mathbf1_{\{X_i=x\}}\chi(U_i)\mid T)|
+ \ge\beta=\epsilon/(2s|B|).
+\]
+Indeed the trivial term costs at most \(\epsilon/4\) and each other
+term costs at most half its displayed mean. Thus either \(\chi(U_i)\)
+or its product with \((-1)^{\mathbf1_{\{X_i=x\}}}\) has bias at least
+\(\beta\).
+
+Group by character. Normalize the phases at the base points and
+apply Lemma~\ref{add:bias} with \(m=2|B|\), \(F=\varnothing\).
+A uniform \(\rho<1\) exists by compactness and the mass bound.
+Remove the \(O(b)\) chosen indices and common exceptions.
+Join each remaining index to its other exceptional columns among
+the remaining indices. Bounded outdegree gives an independent set
+\(I\) of at least a fixed proportion, by successive deletion of a
+minimum-degree vertex and its neighbours.
+
+For \(i,j\in I\) subtract from \(f_{ij}\) the indicated combination
+of the chosen rows in column \(j\). The difference belongs to
+\(\Gamma_j\) and, for \(i\ne j\), takes values in \(\ker\chi\).
+Keep \(Y_i\) unchanged by including \(X_{I^c}\) and the chosen
+row sums in the advice and adjusting the offsets. The chain rule
+charges at most \(b\) for \(X_I\) with advice \((T,X_{I^c})\),
+then at most \(\log_2|B|\) per chosen row. A successful map would
+remain successful on forgetting the extra advice. Induction thus
+bounds \(|I|\) by \(O(b)\), as required.
+\end{proof}

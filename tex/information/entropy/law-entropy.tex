@@ -1,0 +1,66 @@
+\section{Entropy and finite laws}\label{middle:laws}
+
+The entropy vector of a finite family records the joint Shannon entropy
+in bits of every subfamily. Laws are identified up to separate bijections
+of the supports of the variables.
+
+\begin{theorem}\label{middle:code}
+Let \(Y\) have \(s\) atoms of positive probability. There is an extension
+of \(Y\) to at most \(\lceil\log_2 s\rceil+4\) variables whose entropy
+vector determines the law of \(Y\) among all finite realizations.
+\end{theorem}
+
+\begin{proof}
+Choose distinct words \(c(y)\in\{0,1\}^k\), \(k=\lceil\log_2 s\rceil\).
+Take independent fair bits \(U,V\) jointly independent of \(Y\), and
+adjoin \(U,V,U+V\pmod2\) and \(C_j=U c_j(Y)\) for \(1\le j\le k\).
+
+In any realization the three bits are pairwise independent, any two
+determine the third, and each has entropy one. Lemma~\ref{middle:latin}
+therefore gives uniform binary supports. Also \(U\) is independent of
+\(Y\), and \(U,Y\) determine each \(C_j\).
+For each \(y\), put \(b_j(y)=1\) if the two possible inputs \(U\)
+give different values of \(C_j\), and \(b_j(y)=0\) otherwise.
+For \(S\subseteq\{1,\ldots,k\}\),
+\[
+ \Pr\{b_j(Y)=0\text{ for all }j\in S\}
+       =1-H((C_j)_{j\in S}\mid Y).
+\]
+Inclusion-exclusion determines the law of \(b(Y)\). It agrees with
+the original law of \(c(Y)\), so \(H(b(Y))=H(Y)\) and the two variables
+determine each other.
+\end{proof}
+
+\begin{example}\label{middle:partitions}
+No family of deterministic functions of a uniform variable on three
+points suffices for Theorem~\ref{middle:code}. Up to relabelling, its
+only nonconstant proper partitions are the three singleton tests.
+Each has entropy \(a=\log_2 3-2/3\), and any pair has entropy
+\(b=\log_2 3\).
+
+Let \(T\) be Bernoulli with parameter \(1/48\) and take an independent
+bit \(R\) of entropy \(2a-b-H(T)\). Put \(C=(T,R)\). Given \(C\), take
+\(L,M\) independent uniform vectors in \(\mathbb F_2^{32}\) if \(T=1\),
+and both zero otherwise. The variable \((C,L,M)\) and its three functions
+\[
+ (C,L),\qquad (C,M),\qquad (C,L+M)
+\]
+have the same entropy vector as the three-point variable and its
+singleton tests. \end{example}
+\begin{proof}
+Each function has entropy \(2a-b+32/48=a\),
+and each pair determines the full variable of entropy \(2a-b+64/48=b\).
+\end{proof}
+
+\begin{proposition}\label{middle:dummy}
+For any nonconstant finite joint law there are finite joint laws with
+entropy vectors converging to its entropy vector and largest atom
+tending to one.
+\end{proposition}
+
+\begin{proof}
+With probability \(1/m\) report \(m\) independent copies of the entire
+family, and otherwise report a new symbol in every coordinate.
+Each nonempty subfamily gains exactly the entropy of a Bernoulli
+variable of parameter \(1/m\).
+\end{proof}

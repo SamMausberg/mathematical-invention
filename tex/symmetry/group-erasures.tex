@@ -1,0 +1,104 @@
+\section{Erasing a reference mark}\label{sec:erasure}
+
+Let \(G\) be a nontrivial finite group, \(A\) a finite \(G\)-set and \(k\ge2\).
+From \(A\) and a fixed singleton form finite disjoint unions, Cartesian
+products and sets of \(j\)-element subsets, \(2\le j\le k\).
+Depth counts nested subset operations. Write \(X\sim Y\) if
+\(X\cong Y\) as \(H\)-sets for every proper subgroup \(H<G\).
+Erasure holds if \(X\sim Y\) implies \(X\cong_G Y\) for all sets
+constructed in this way.
+
+\begin{theorem}[Erasure]\label{erase:maximal}
+At depth at most \(d\) there exist \(X\sim Y\) with
+\(X\not\cong_G Y\) if and only if each maximal proper subgroup of
+\(G\) occurs as a point stabilizer at depth at most \(d\).
+\end{theorem}
+\begin{proof}
+Subgroup fixed counts determine the multiplicities of the orbits
+\(G/H\) by descending induction on \(|H|\). A missing maximal subgroup
+\(M\) gives \(X^M=X^G\) for every available \(X\), so the proper
+subgroups supply all counts. Otherwise let \(T\) be the disjoint union
+of one witness for each maximal subgroup. Then \(|T^H|>|T^G|\) for
+every proper \(H\). Separate the positive and negative terms of
+\(\prod_{H<G}(t-|T^H|)\) and evaluate both sides at \(T\).
+Fixed counts preserve sums and products.
+\end{proof}
+
+\begin{theorem}[Attainable stabilizers]\label{erase:attainable}
+For \(H\le G\), let \(R\) be the intersection of the endpoints of all
+chains \(H=H_0\ge\cdots\ge H_s\) with \([H_i:H_{i+1}]\le k\).
+Then \(H\) occurs as a point stabilizer at finite depth if and only if
+the pointwise stabilizer of \(A^R\) is contained in \(H\).
+For the regular action and \(H<G\), the least depth is the shortest
+length of such a chain to \(1\), with value \(\infty\) if none exists.
+\end{theorem}
+\begin{proof}
+The endpoints are closed under intersections by restricting the second
+chain to the first endpoint. Hence \(R\) is an endpoint. In an
+\(H\)-fixed expression, following any leaf through a subset operation
+reduces the acting subgroup by index at most \(k\). Every leaf from
+\(A\) therefore lies in \(A^R\). Conversely take a tuple \(v\) listing
+\(A^R\). Ascend a chain from \(R\) to \(H\), at each stage taking the
+set of distinct translates by the larger subgroup, leaving singletons
+unwrapped. The resulting expression is fixed by \(H\) and the tuples
+occurring in it form \(Hv\). Its stabilizer lies in
+\(H\operatorname{Stab}_G(v)=H\). For a regular action use a single
+moving leaf and a shortest chain.
+\end{proof}
+
+\begin{theorem}[Products]\label{erase:products}
+Suppose each of two actions \(G\curvearrowright A\) and
+\(L\curvearrowright B\) admits a failure of erasure as in
+Theorem~\ref{erase:maximal}. For \(G\times L\) acting on
+\(A\sqcup B\) through the respective projections, erasure holds at
+every depth if and only if \(G,L\) have a common nontrivial simple
+quotient having no proper subgroup of index at most \(k\).
+If there is no such quotient and both factors fail by depth \(d\),
+the product fails by depth \(d+1\).
+\end{theorem}
+\begin{proof}
+A maximal subgroup with a proper projection is a product with
+a maximal subgroup in that factor, already attained by depth \(d\).
+A subgroup projecting onto both sides identifies two quotients.
+Indeed the elements paired with identity form normal subgroups,
+and pairing induces an isomorphism modulo these kernels. Overgroups
+of the diagonal correspond to normal subgroups by multiplying by
+inverse diagonal elements. Thus the remaining maximals identify
+a common nontrivial simple quotient \(Q\).
+
+If \(Q\) has no small-index proper subgroup, every permitted
+chain from this maximal still surjects onto \(Q\), including
+the intersection endpoint of Theorem~\ref{erase:attainable}.
+All its fixed leaves are fixed by the product of its projections,
+which contains elements outside the maximal. So this stabilizer
+cannot occur. Otherwise choose a maximal subgroup \(C<Q\) of
+index at most \(k\). Its preimages are maximal in the two factors.
+Take their witness orbits, both \(Q/C\), and form the subset of
+matching coset pairs. The action is faithful by simplicity.
+The subset stabilizer is the required diagonal preimage at cost
+one further layer. Apply Theorem~\ref{erase:maximal}.
+\end{proof}
+
+\begin{example}\label{erase:clock}
+For the regular \(C_{16}\)-set with \(k=2\), the first failure occurs
+at depth three, even if invariant subsets may be taken at no cost.
+Let \(S\) be the set of eight diameters, \(U(X)\) the set of unordered
+pairs of distinct elements of \(X\), and \(B=U(S)\). In disjoint-union notation,
+\[
+ U(B)\sim 33S+4B+2,\qquad |U(B)^{C_{16}}|=0,\qquad
+ |(33S+4B+2)^{C_{16}}|=2 .
+\]
+\end{example}
+\begin{proof}
+A moving leaf in a fixed expression can at most double its
+return time at each descent through an unordered pair. Thus
+through depth two no orbit has size two, even after restriction
+to invariant subsets. The order-eight subgroup detects all fixed
+points there. Write \(R_j\) for a cycle of length \(j\).
+For even \(j\), sorting by cyclic separation gives
+\(U(R_j)=(j/2-1)R_j+R_{j/2}\) up to isomorphism.
+Hence \(S=R_8,\ B=3S+R_4\) and
+\(U(B)=45S+4R_4+R_2\), counting cross pairs by least common
+multiple. The two-cycle restricts to two fixed points on every
+proper subgroup.
+\end{proof}

@@ -1,0 +1,104 @@
+\section{Which operations must occur}\label{sec:operations}
+
+In the read-once model of \S206, a run consists of consecutive
+gates on an upward path. Fix an attainable entering history,
+one original fresh leaf per joining subtree and values on all
+other joining leaves. On every positive prefix the raw symbol
+must determine the proposed state on the fresh word for the
+full alphabet. A bijective run requires injectivity of the
+decoder on reached symbols as well. Decoders may depend on
+the wire. A length bound covers every choice of history and
+fresh leaves.
+
+Take primary count of active letters capped at \(H\ge2\),
+with blank and an unmarked active letter A. Other active
+marks generate the minimal finite commutative continuation
+monoid \(S\) of the later questions, \(|S|>1\).
+The joint monoid \(M\) consists of attainable pairs.
+Write \(\ell(x)=\omega x,\ g(x)=\ell(x)+x\), with common
+idempotent multiple \(\omega>0\). Order idempotents by
+\(e\le f\) if \(e+f=f\), write \(G_e\) for the group at \(e\),
+and \(G=g(S),\ r=|G|\). Use tests
+\[
+ F_e(x)=\begin{cases}e+x&\ell(x)\le e,\\
+                 \bot&\text{otherwise}.\end{cases}
+\]
+An extra quotient of \(M\) does not factor through primary
+count. Write \(R\) for the number of attainable count and
+\(g\) pairs.
+
+\begin{theorem}[Compulsory quotients]\label{runs:list}
+The feasibility threshold is \(H+1\), the sublinear reading
+threshold \(W_*=H+r<R\). At \(W_*\le W<R\) exactly the
+extra quotients factoring through some \(F_e\) of the marks
+are individually unavoidable on unbounded runs at sublinear
+price. At \(W<R\), \(O(t+1)\) disjoint runs totaling at least
+\(cn-O(t+1)\) steps realize all tests, possibly from different
+histories. In particular a length limit \(L\ge1\) on any
+listed extra quotient at \(W<R\) forces \(\Omega(n/L)\) probes. If \(G=S\) the price in the intermediate range
+is \(\Theta(\log n)\), or \(\Theta(\log n+n/L)\) on limiting
+any listed quotient to length \(L\ge1\). Each unlisted one
+can then be kept bounded at logarithmic price.
+\end{theorem}
+\begin{proof}
+The maps \(\ell,g\) are homomorphisms. The inverse of \(g(x)\)
+at \(\ell(x)\) is \(\ell(x)+(\omega-1)x\).
+The unique idempotent multiple of a group element is its
+identity. Thus \(G\) is the disjoint union of the groups,
+fixed by \(g\). Each test adds in \(G_e\) with absorbing
+failure, since \(e+x=e+g(x)\) on success. The least live
+coordinate is \(\ell(x)\) and there the value is \(g(x)\).
+Trivial \(G\) would give \(\ell=0,\ g(x)=x\). Thus some
+generator has nonzero projection. Count one has at least
+two projected values and saturated count has all \(r\).
+Primary feasibility follows by a middle cut and capped
+addition.
+
+Take \(h\) large enough for joint representatives. In maximal
+subtrees with at least \(h\) exterior leaves a reader computes
+the joint sum in \(O(t+1)\) by simulating all exterior tests
+with the exit known. Only boundedly many top gates are left.
+Keep vertices of size at least \(h\). Each terminal has a
+collision at equal count with different \(g\), separated by
+some \(F_e\). For each test simultaneously put live witnesses
+on its assigned terminals and blanks elsewhere. Changing one
+changes the total by cancellation or failure while preserving
+its exit. These disjoint charges bound terminals, forks and
+chains by \(O(t+1)\). Terminals have size below \(2h\),
+side branches below \(h\). Thus the chains supply the required
+linear total up to \(O(t+1)\).
+
+Choose a fresh leaf per step, fixing other side leaves and
+terminals to A. For each \(e\) separately work upwards from
+actual saturated entries. At the shortest prefix with equal
+exit and differing test values commit a live witness, mark
+its last step and restart. Finish with A if no collision.
+Each marked interval costs a distinct probe on this same
+live assignment. Delete the union of marked steps.
+Shortening good intervals by initial blanks proves the
+simultaneous claim. Lemma~\ref{runs:tuples} gives linear
+cost below \(W_*\). Use the logarithmic obstruction of
+\S208 below joint width and Proposition~\ref{runs:avoid}
+for the remaining assertions.
+\end{proof}
+
+\begin{lemma}[\leanref{Reading/Operations/PartialTuples}{29}{Different histories still consume symbols}]\label{runs:tuples}
+A sufficiently long simultaneous run with saturated seeds
+and primary observability needs \(H+r\) symbols.
+\end{lemma}
+\begin{proof}
+At each positive prefix label each reached symbol by its
+partial tuple of outputs on the tests from whose seeds it
+is reachable. Failure is specified. The downward closure
+under deleting entries increases weakly by blank extension.
+On successive equal closures the common finite family is
+closed under every letter update and hence under arbitrary
+words. For each \(e\) maximize domain size subject to a live
+\(e\) entry, possible by blanks. Append a mark word in \(G_e\)
+moving this entry to any \(b\in G_e\). Every surviving live
+index is at least \(e\). No extension can add a coordinate
+by maximality. Thus each resulting tuple actually occurs,
+distinguished by least live index and value there.
+These \(r\) saturated symbols leave \(H\) further counts
+to represent.
+\end{proof}

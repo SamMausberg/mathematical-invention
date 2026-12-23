@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage[a4paper,textwidth=146mm,textheight=231mm,centering,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{booktabs,mathtools,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfdisplaydoctitle=true]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\Cuts}{\mathcal{C}}
+\newcommand{\Rec}{\mathcal{R}}
+\newcommand{\cost}[2]{t(#1\mid#2)}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+% Keep the title and byline in mixed case.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \normalfont\normalsize
+  \@mkboth{\@nx\shortauthors}{\@nx\shorttitle}%
+  \vspace*{7pt}%
+  {\centering\Large\bfseries\@title\par}%
+  \vskip 8pt
+  {\centering\large\authors\par}%
+  \@setabstract}
+\makeatother
+\tikzset{
+  every picture/.style={line cap=round,line join=round,font=\small},
+  guide/.style={line width=.36pt},
+  emphasis/.style={line width=.72pt},
+  open mark/.style={fill=white,draw=black,line width=.60pt}
+}
+
+% Keep paths, timestamps and run-dependent identifiers out of the PDF.
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=15
+\fi

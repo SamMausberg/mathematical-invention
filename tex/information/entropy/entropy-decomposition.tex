@@ -1,0 +1,120 @@
+\section{Entropy and decomposition}\label{sec:entropy}
+
+Write \(H\) for Shannon entropy and \(I\) for mutual information, with
+base two logarithms.
+
+\begin{proposition}\label{middle:union}
+Let \(X,Y\) be random subsets of a finite set with \(X\cap Y=\varnothing\)
+almost surely. Put \(U=X\cup Y\). Then
+\[
+ H(X,Y)\le 6\bigl(I(X;Y)+I(X;U)+I(Y;U)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+For a single position let \(A,B,C\) indicate membership in \(X,Y,U^c\).
+Write \(1-t\) for the largest of the three probabilities, say that of
+\(A=1\). Conditional on either \(B=1\) or \(C=1\), the event \(A=0\)
+is certain. Hence \(I(A;B)+I(A;C)\ge t\log(1/t)\).
+For \(0<t\le 2/3\), the entropy of the triple is at most
+\(H(\operatorname{Bernoulli}(t))+t\le 6t\log(1/t)\).
+The case \(t=0\) is immediate.
+
+For the three indicator vectors, the sum of pairwise informations equals
+twice the sum of their entropies minus three times their joint entropy.
+Apply the scalar estimate at each position conditional on all previous
+triples. The chain rule gives the joint entropy exactly, and conditioning
+on all three pasts only decreases the separate entropies.
+\end{proof}
+
+\begin{lemma}\label{middle:latin}
+Let \(X,Y,Z\) have finite ranges, with any two determining the third.
+They are pairwise independent if and only if \(X,Y\) are independent
+and uniform on supports of equal size and \(Z\) is given by a Latin square
+on these supports.
+\end{lemma}
+\begin{proof}
+Under pairwise independence every row of the table \((x,y)\mapsto z\)
+is a bijection onto the support of \(Z\), as is every column.
+At each cell the three pair probabilities agree, so the three marginal
+probabilities there agree. The converse follows by counting.
+\end{proof}
+
+\begin{lemma}\label{middle:rigidity}
+Let \(p_1,\ldots,p_m\) be positive real analytic algebraic functions
+on an open interval with \(\sum_i p_i=1\). If their Shannon entropy is
+constant, every \(p_i\) is constant.
+\end{lemma}
+\begin{proof}
+Regard the \(p_i\) as meromorphic functions on a common smooth projective
+complex curve. At each point \(P\) put \(v_P=(\operatorname{ord}_P p_i)_i\).
+Continuation of the entropy identity around \(P\) gives \(v_P\cdot p=0\).
+Thus \(p'\) is orthogonal to the real span \(E\) of the \(v_P\).
+For each integer vector \(a\in E^\perp\), the product \(\prod_i p_i^{a_i}\)
+has trivial divisor and is constant. Since \(E^\perp\) is rational,
+\((\ln p_i)'_i\in E\). Consequently \(\sum_i (p_i')^2/p_i=0\).
+\end{proof}
+
+\begin{example}\label{middle:coherent}
+In \(V=(\mathbb C^2)^{\otimes4}\) put
+\[
+ u=e_{0000},\quad v=e_{1111},\quad x=(u+v)/\sqrt2,\quad
+ a=(u\otimes v-v\otimes u)/\sqrt2,\quad
+ b=\tfrac12\sum_{i,j=0}^1 e_{ijij}.
+\]
+For \(n\ge 2\) let \(W_z\) be the unit vector obtained by normalizing
+\(x^{\otimes n}+\exp(-n^2)a\otimes z^{\otimes(n-2)}\), for \(z=u,b\).
+Then \(\langle W_u,y^{\otimes n}\rangle=\langle W_b,y^{\otimes n}\rangle\)
+for all \(y\in V\). Across the cut separating the first
+two parties from the last two in each copy,
+\[
+ \operatorname{rank} W_u\le 2^n+2,\qquad
+ \operatorname{rank} W_b\ge 2\cdot4^{n-2}-2^n .
+\]
+\end{example}
+\begin{proof}
+The second summand is alternating in the first two copies, so
+it vanishes against every pure power and the two normalizations
+coincide. The flattenings of \(x,a,u,b\) have ranks \(2,2,1,4\)
+respectively by their displayed supports. Multiply ranks under
+tensor product and use the two triangle inequalities for rank.
+\end{proof}
+
+\begin{example}[Three balanced cuts]\label{middle:phase}
+In \((\mathbb C^4)^{\otimes4}\), with indices modulo four, put
+\[
+ u=\tfrac12\sum_i e_{iiii},\qquad
+ v=\tfrac12\sum_i e_{i,i+1,i+2,i+3},\qquad
+ x=\sqrt p\,u+\sqrt{1-p}\,v,\quad 0<p<1,\quad p\ne\tfrac12 .
+\]
+For each partition \(A\mid A^c\) into two pairs, let \(\rho_A(y)\)
+be the reduced density matrix of a unit vector \(y\).
+Its nonzero eigenvalues at \(x\) are \(p/4\) and \((1-p)/4\),
+each four times. All three spectra persist under any sequence of maps
+\(y\mapsto(\rho_A(y)^{it}\otimes I)y\), \(t\in\mathbb R\),
+with powers taken on the support.
+
+Write \(S=2-p\log_2 p-(1-p)\log_2(1-p)\).
+There are unit vectors \(y_n\) with \(\|y_n-x^{\otimes n}\|\to0\)
+such that simultaneously on all three cuts,
+\[
+ \log_2\operatorname{rank}\rho_A(y_n)=nS+o(n),
+ \qquad
+ -\log_2\|\rho_A(y_n)\|_{\mathrm{op}}=nS+o(n).
+\]
+Here each party holds its \(n\) copies.
+\end{example}
+\begin{proof}
+On either side of any cut the four basis pairs in \(u\) have equal
+indices and the four in \(v\) have distinct indices. Within either
+summand the four pairs on each side are different. This gives the
+spectrum and makes each map a scalar phase on each summand.
+
+In the tensor power expansion retain words with \(k\) copies of \(u\)
+satisfying \(|k-np|\le n^{2/3}\), then normalize. The retained squared
+norm tends to one by Chebyshev's inequality. On each cut distinct words
+have orthogonal supports on both sides. Each retained word contributes
+\(4^n\) eigenvalues, all equal before normalization to
+\(4^{-n}p^k(1-p)^{n-k}=2^{-nS+O_p(n^{2/3})}\).
+Their sum after normalization is one, giving both limits.
+\end{proof}

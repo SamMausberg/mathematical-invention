@@ -1,0 +1,90 @@
+\section{Cyclic omissions at prescribed lengths}\label{sec:cycles}
+
+Take \(N/T\to\infty\), \(L=\lceil N/\lfloor cT\rfloor\rceil\)
+small blocks as in Theorem~\ref{grid:replace} and
+\(l=\Omega(N/T)\) cuts as in Theorem~\ref{read:switch}.
+Here \(c>0\) is sufficiently small.
+
+\begin{theorem}[\leanref{Geometry/Replacement/CyclicResets}{52}{Descending intervals}]\label{grid:cycles}
+For \(0<h=J-W\le J/8\) there is a chain of blocks
+recovering the entire red hull in
+\[
+       O\big((1+L/b)\log(2+b)\big)\quad\text{probes},
+       \quad 1\le b\le L,\quad
+       b=\Omega(\min\{L,J/(h+H)\}).
+\]
+In particular losing \(o(J)\) symbols permits \(o(N/T)\)
+probes. Conversely bounded cost forces \(W\ge(1-o(1))J\)
+if \(l/J\to\infty\), and \(W\ge J\) if
+\(l>t(J-1)^2\).
+\end{theorem}
+\begin{proof}
+The converse follows from Theorem~\ref{read:switch}.
+Every feasible closure has a least attainable red hull.
+The extreme rays of its pointed cone are compulsory in
+every generating set, each containing just one signed
+grid lift. They generate the cone. Use the hull of their
+red points, empty if necessary.
+
+Rank closures by a linear extension of inclusion. Give
+each feasible one its pair count minus one as weight
+and failure zero. Weights are at most \(H\) and sum to
+\(J-q-(H-2)=(1-o(1))J\). In descending order collect
+successive intervals until weight reaches \(h\), then
+start the next, discarding any final remainder. Each
+weighs at most \(h+H\), giving the claimed number \(b\)
+after capping at \(L\).
+
+Process exact blocks in order, beginning with the first
+pair and ending with the primary answer. Schedule the
+intermediate merges in cycles of these \(b\) intervals,
+highest first. Join the stored pair and next block,
+resetting the red hull to the least one whenever the new
+feasible closure belongs to the scheduled interval.
+The table range saves at least \(h\) symbols. The closure
+remains exact. The stored hull stays inside the true hull.
+
+Prefix ranks are nondecreasing. In each cycle binary
+search for the first step reaching the lower endpoint
+of its interval. Check its upper endpoint and feasibility.
+Earlier steps miss low and after reaching even the lower
+endpoint all later steps miss high. Failure persists.
+For every hit read the preceding prefix and incoming
+block. Read both final operands. Every block entering
+on a reset is read, and every other contribution survives
+to the report just before the next reset or the final
+merge. Taking the hull recovers exactly the red hull.
+\end{proof}
+
+\ifdefined\WithProofs\filbreak\fi
+\begin{corollary}[Corner deficit]\label{grid:corner}
+For one corner \(p\) let \(E_p\) count closures admitting
+both occurrence bits for red \(p\), including failure if
+ambiguous. The exact uniform width is \(q+E_p\). For
+\(0<h_p=q+E_p-W\le E_p\) one needs at least
+\(l h_p/E_p\) readings and the preceding upper bound
+holds with \(b=\min\{L,\lfloor E_p/h_p\rfloor\}\).
+At most half the surplus \(E_p\) therefore leaves price
+\(\Theta(N/T)\). For feasible runs only, exclude failure
+in counting \(E_p\) and the same statements hold.
+\end{corollary}
+\begin{proof}
+Corner occurrence is membership and composes by OR.
+At each cut all \(q\) closures occur and at most \(W-q\)
+can split. Average over a pair of representatives for
+each ambiguous closure and switch at agreement regions.
+With failure exempt use just the feasible pairs. Schedule
+unit weights at ambiguous closures, resetting occurrence
+to zero and recovering by OR. For exempt failure keep
+one fixed state. Smaller alphabets already fail to solve
+the primary problem. Apply Theorem~\ref{grid:replace}
+for the small-surplus upper bound.
+\end{proof}
+
+The forecast of order \(T\) extra bits for bounded reading
+holds uniformly in length. Its prescribed-length version
+and the prediction of \(\Theta(N/T)\) probes throughout
+\(W\le q\exp(c_0T)\) remain open on arbitrary trees.
+In particular these bounds need not force divergence
+at \(2q\) on polynomial length chains. Theorem~\ref{read:short}
+tests the distinction on a different family.

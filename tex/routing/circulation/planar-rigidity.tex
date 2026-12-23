@@ -1,0 +1,517 @@
+\section{Planar rigidity and boundary estimates}\label{sec:planar-routing}
+
+\begin{theorem}\label{planar:profile}
+The coefficient \(\gamma_2\) is the positive root \(\lambda\) of
+\(\lambda\log(2\lambda)=1\).
+Put \(a=(2\lambda)^{-1}\), \(L=\log(1/a)\), \(c=1/(8a(1+L))\).
+The unique minimizing homogeneous field \(F_*\) is equivariant
+under signed coordinate permutations and satisfies
+\[
+ F_*(x,y)=\frac c x(1,t)\min(1,a/t),\qquad
+ t=y/x,\quad 0<y<x.
+\]
+Use continuous extension off the origin.
+On the square torus \(C_{N,2}=\lambda\log N+O(1)\).
+Under \(BU=B\) and square comparisons alone, the minima of the
+mean and maximum column costs agree and satisfy the same estimate.
+\end{theorem}
+\begin{proof}
+First average over signed permutations. The tangential component
+of the angular data is constant by surface divergence and vanishes
+by reflection. Thus in the stated sector
+\(F=x^{-1}(1,t)g(t)\) with \(8\int_0^1g=1\) by flux through a square.
+The radial extensions have matching traces on the sector boundaries.
+Using the maximum norm for the radius in
+Proposition~\ref{routing:energy}, the cost is
+\[
+ 8\big(\|M\|+\tfrac12\|Dg\|+\tfrac12\|P\|\big),\qquad
+ M=g\,dt+tDg,\quad P=2tg\,dt+t^2Dg.
+\]
+Indeed the entries of \(DF\) in row order, expressed in
+\((x,t)\), are the products of \(dx/x\) with
+\(-M,Dg,-P,M\) on \((0,1)\), respectively.
+Test the three variations, in order, by \(\sigma,\beta,1\), where
+\[
+ \sigma=1-\lambda(\log(t/a))_+,\qquad
+ \beta=-\min(2\lambda t,1),\qquad
+ p=t\sigma+\tfrac12\beta+\tfrac12t^2.
+\]
+The defining equation has just one positive root, above \(1/2\),
+by monotonicity there.
+It gives \(0\le\sigma\le1\), \(p(0)=p(1)=0\), and
+\(p'=\sigma+t-\lambda\) almost everywhere. The resulting bound is
+\(8\int_0^1((\sigma+t)g\,dt+p\,Dg)=\lambda\).
+Equality forces \(Dg=0\) below \(a\) and \(M=0\) above \(a\).
+At \(a\) the two tests force opposite weak signs on a jump.
+Thus \(g=c\min(1,a/t)\), which attains equality.
+
+For any minimizer, the group average attains equality in each
+triangle inequality for variation. Hence its original derivatives
+obey the signs and zeros of \(DF_*\) entrywise, including absence
+of mass on the sector rays. On \(x>0,\ |y|<ax\), the first component
+is independent of \(y\). Homogeneity and divergence give the two
+components \(C/x,\ Cy/x^2+D/x\). The \(x\) derivative of the second
+is nonpositive above the axis and nonnegative below, so \(D=0\).
+The constant tangential component vanishes globally.
+In \(ax<y<x/a\) both diagonal derivatives vanish, so the components
+are proportional to \(1/y,1/x\) with the same factor by radiality.
+Matching traces and applying the same argument in every signed frame
+fix all factors up to flux. For the square comparisons,
+averaging over translations and signed permutations equalizes
+the column costs without increasing their mean. Apply
+Theorem~\ref{routing:rank}.
+\end{proof}
+
+\begin{proposition}\label{planar:winding}
+Assume \(BU=B\) and all square comparisons on the coordinate
+torus, \(d\ge2\). Put \(H_{ij}(z)=N^{-d}\sum_xu_{ij}(z,x)\) and
+\(M=d^{-1}\sum_{z,i,j}|H_{ij}(z)|\). Then
+\[
+ E_N(U)\ge M+\gamma_d
+       \left(\log N-\frac{\log(1+M)}{d-1}\right)_+-O_d(1).
+\]
+In particular, \(E_N(U)\le\gamma_d\log N+O(1)\) implies \(M=O(1)\).
+\end{proposition}
+\begin{proof}
+Let \(R=N/(8(1+M)^{1/(d-1)})\). If \(R<2\) use \(E_N(U)\ge M\).
+Otherwise put \(D=\{|h|<R\}\) in centered coordinates.
+On each line of inputs parallel to \(e_j\) the sum of \(u_{ij}(z,x)\)
+is \(N H_{ij}(z)\) by the square identities.
+At most \((2R+1)^{d-1}\) of the \(N^{d-1}\) lines meet \(z-D\).
+Thus the part of \(E_N\) with \(z-x\notin D\) is at least
+\(M-O_d((R/N)^{d-1}M)=M-O_d(1)\).
+
+For the interior use the translation average in
+Proposition~\ref{routing:projection}. Its constant term in entry
+\(ij\) is \(N^{-d}\sum_zH_{ij}(z)\), so removing it in \(D\)
+costs at most \(|D|M/N^d=O_d(1)\). Add \(h_1/N^d\) to component one
+of the resulting primitive at displacement \(h\). Its boundary
+on \(D\) becomes \(\delta_0\), at additional cost \(O(1)\) there.
+Theorem~\ref{routing:transfer} bounds this corrected interior
+cost below by \(\gamma_d\log R-O_d(1)\). Averaging cannot increase
+the interior cost, so adding the two bounds proves the inequality.
+For the last assertion use \(M-\gamma_d\log(1+M)/(d-1)\to\infty\)
+as \(M\to\infty\).
+\end{proof}
+
+\subsection*{Electrical routing}
+
+\begin{theorem}\label{planar:electrical}
+For \(d\ge2\) let \(R_{\rm el}\) be the minimum Euclidean norm section
+on the coordinate torus. At centered representatives \(z\ne0\)
+the kernel of \(R_{\rm el}B\) has entries
+\[
+ \frac{\delta_{ij}-d\theta_i\theta_j}{|S^{d-1}|\,|z|^d}
+       +O_d(|z|^{-d-1}+N^{-d}),\qquad \theta=z/|z|.
+\]
+Every first difference of this kernel along a coordinate axis has bounded
+\(\ell^1\) norm uniformly in \(N\). With \(\Theta\) uniform on \(S^{d-1}\),
+\[
+ \|R_{\rm el}B\|_{1\to1}=c_d^{\rm el}\log N+O_d(1),\qquad
+ c_d^{\rm el}=\mathbb E|1-d\Theta_1^2|+2(d-1)/\pi>\gamma_d .
+\]
+In particular \(c_2^{\rm el}=4/\pi\) and
+\(c_3^{\rm el}=4/(3\sqrt3)+4/\pi\).
+On any \(C^1\) patch of a minimizing coordinate field, at least
+one derivative entry vanishes at each point.
+
+For any coordinate comparisons \(bW=0\), \(R_{\rm el}B\) uniquely
+minimizes the mean squared Euclidean column norm under \(BU=B\),
+\(UW=0\). The minimum is \((1-N^{-d})/d\).
+\end{theorem}
+\begin{proof}
+The orthogonal projection onto the row space of \(B\) minimizes
+each squared norm separately and kills every comparison.
+The sum of squared norms is its rank \(N^d-1\).
+This projection has multiplier
+\[
+ m_{ij}(\xi)=
+ \frac{(1-e^{\mathrm i\xi_i})(1-e^{-\mathrm i\xi_j})}
+      {\sum_k |1-e^{\mathrm i\xi_k}|^2}
+\]
+off zero, and zero constant mode. Split smoothly near zero into
+dyadic annuli of radii \(t\), leaving a smooth periodic remainder.
+On rescaling each annulus to unit size, Taylor expansion bounds
+\(m\) with every fixed number of derivatives by a constant and
+\(m_{ij}-\xi_i\xi_j/|\xi|^2\) by \(O(t)\).
+Thus integration by parts bounds each localized Fourier coefficient
+by \(C_p t^d(1+t|z|)^{-p}\), with an extra \(t\) for the difference.
+Sampling on the frequency grid sums coefficients at all \(z+Nk\).
+For \(t\gtrsim N^{-1}\) the terms \(k\ne0\) cost at most
+\(C_p t^d(tN)^{-p}\) together, since \(|z|_\infty\le N/2\).
+Smaller annuli miss all samples and their integral coefficients
+cost \(O(N^{-d})\) in total. Taking \(p>d+1\) gives sampling error
+\(O(N^{-d})\) and total difference error \(O(|z|^{-d-1})\).
+
+Put \(G(x)=x/(|S^{d-1}|\,|x|^d)\).
+The Euclidean inverse transform of the principal multiplier is
+\(DG\), since \(G\) is curl free with divergence \(\delta_0\)
+and homogeneity excludes a polynomial ambiguity. Removing high frequencies costs
+\(O_p(|z|^{-p})\) for \(|z|\ge1\) by the same estimates on annuli
+of radii bounded below. This proves the expansion.
+The central contribution is bounded by the multiplier norm.
+Integration over unit cubes replaces the remaining sum by the
+homogeneous integral with bounded error, since first derivatives
+decay as \(|z|^{-d-1}\). This decay and the summable error give the
+coordinate difference bound as well, with wrapping pairs each
+contributing \(O_d(N^{-d})\).
+The cross terms use \(\mathbb E|\Theta_1\Theta_2|=2/(d\pi)\)
+by conditioning on the radius of the first two coordinates.
+In the plane the diagonal term is the angular mean of \(|\cos 2t|\).
+In dimension three \(\Theta_1\) is uniform on \([-1,1]\).
+
+If all derivative entries were nonzero at a smooth point of a
+minimizer, they would have constant signs and be bounded away
+from zero on a smaller angular patch of the unit annulus.
+Add a small field \(r^{1-d}\psi(\theta)\theta\) with nonzero
+smooth nonnegative \(\psi\) supported there. Each added derivative
+integrates to zero on the annulus by cancellation of boundary fluxes.
+Thus the cost is unchanged but flux increases, contradicting
+minimality after normalization. The electrical field has such
+a patch with no zero entries, proving strictness.
+\end{proof}
+
+\subsection*{Boxes}
+
+\begin{theorem}\label{planar:box}
+On \(\{1,\ldots,N\}^d\), \(d\ge2\), take the coordinate edges and
+all squares contained in the box. Under \(BU=B\) and the square
+comparisons, the minimum mean and minimum maximum column norms
+in \(\ell^1\) are both \(\gamma_d\log N+O_d(1)\).
+\end{theorem}
+\begin{proof}
+Embed the box in the torus of side \(2(N-1)\). Retract by folding
+each coordinate to one plus its distance from zero. Every edge maps
+to a signed edge. Applying a torus section to the included demands
+and pushing the answers forward gives a box section with the required
+maximum bound by Theorem~\ref{routing:rank}.
+
+Write \(E\) for the mean. Integrate each row in the input variable
+and subtract its mean. Indeed monotone paths from the lowest corner
+agree by square interchanges. Path extension by one step gives
+\[
+ u_{ij}(z,x)=K_i(z,x)-K_i(z,x+e_j),\qquad
+ B_zK(z,x)=\mathbf1_{\{z=x\}}-N^{-d},
+\]
+where the second identity follows by differencing and taking means.
+Set missing output edges to zero. On the cube
+\(\Omega=(1/2,N+1/2)^d\) use unit cells centered at the vertices.
+Take \(K\) constant on input cells. In each target cell interpolate
+component \(i\) linearly in coordinate \(i\) between its two face
+values \(K_i(z-e_i,x),K_i(z,x)\), constantly in the other coordinates.
+The normal components match, so the divergence is the cellwise source.
+The sum of input variations is at most \(dN^{d-1}(N-1)E\), since
+each output edge receives two integrated half weights.
+
+Convolve separately in both variables with smooth probability densities
+supported in balls of radius \(1/8\), restricting to interior points
+where the convolutions stay in \(\Omega\). With \(W(z,y)=\widetilde
+K(z,z-y)\) for the resulting field,
+\[
+ (\nabla_z+\nabla_y)\cdot W=\rho_z(y)-N^{-d},\qquad
+ \frac1d\iint |D_y W|_1\,dy\,dz\le N^{d-1}(N-1)E .
+\]
+Here \(|\cdot|_1\) sums absolute entries. For \(z\) sufficiently far
+inside, \(\rho_z\) has integral one and is supported in \(|y|<r_0\),
+\(r_0=2\sqrt d+2\), since the equality cell has input volume one.
+
+Put \(D=\frac12\operatorname{dist}(z,\partial\Omega)\), \(R=c_0D\),
+\(0<c_0<1/4\), \(y=e^s\theta\), and
+\[
+ v=1-\exp\{-\alpha[\min(s-\log r_0,\log R-s)]_+\},
+ \qquad 0<\alpha<1 .
+\]
+Integrate on \(D>r_0/c_0,\ |y|<D\), where the convolution is defined.
+Extend \(v\) by zero. Then
+\[
+ M=\iint v\,ds\,dz\ge N^d(\log N-O_{d,c_0,\alpha}(1)),\qquad
+ |v_s|+e^s|\nabla_zv|\le 2\alpha(1-v).
+\]
+Indeed the lost length is at most \(2/\alpha\) per point on
+\(r_0<|y|<R\), and \(D/N\) has integrable logarithm after scaling
+to the unit cube.
+
+For \(f=e^{(d-1)s}W(z,e^s\theta)\) set
+\[
+ Y=\tfrac1d\int_{S^{d-1}}|Jf+\partial_s f\otimes\theta|_1,\qquad
+ g=\iint v f_{\rm odd}\,ds\,dz ,
+\]
+taking the odd part in \(\theta\). We claim
+\[
+ \gamma_d\Phi(g)\le
+ \iint \big(v+C_d\alpha(1-v)\big)Y\,ds\,dz .
+\]
+As in Lemma~\ref{routing:annulus}, tangential projection and
+Poincar\'e bound the angular \(W^{1,1}\) norm of \(f\) minus its
+spherical mean by \(C_d Y\). Integrating by parts in \(s\) bounds
+\(\int\nu(Jg)\) by \(\iint(v+C_d|v_s|)Y\).
+On the support of \(v\) the source equation reads
+\[
+ \partial_s(f\cdot\theta)+\operatorname{div}_S T(f)
+ + e^s\operatorname{div}_z f=-e^{ds}N^{-d}.
+\]
+Take the mean-free even part, multiply by \(v\) and integrate.
+Then \(\operatorname{div}_S T(g)\) is the mean-free even part of
+\(\iint(v_s f\cdot\theta+e^s\nabla_z v\cdot f)\,ds\,dz\).
+The angular mean of \(f\) contributes zero in both terms.
+Consequently the defect has \(W^{1,1}\) norm bounded by
+\(C_d\alpha\iint(1-v)Y\).
+By Lemma~\ref{routing:divergence} subtract a tangent field with
+this divergence and comparable norm. The flux is preserved and
+Proposition~\ref{routing:energy} proves the claim.
+
+To estimate the flux choose a smooth probability density \(\xi\)
+supported in \(1/2<|y|<3/4\) and put
+\[
+ \phi(z,y)=\int_{\log|y|}^\infty v(z,s)\,ds,\qquad
+ m(z)=\int\phi(z,y)\,dy,\qquad
+ P=\phi-m D^{-d}\xi(y/D).
+\]
+Use zero extension where \(D\le r_0/c_0\).
+Testing the source equation by this compactly supported Lipschitz
+function gives \(M\), since \(\phi\) is constant on the source
+and \(P\) has zero integral in \(y\).
+The term \(-\nabla_y\phi=\theta v/|y|\) pairs with \(W\) to
+give \(\Phi(g)\). The remaining terms of
+\(-(\nabla_z+\nabla_y)P\) have zero integral in \(y\) and are bounded by
+\[
+ C_dD^{-1}\big(\mathbf1_{\{|y|<R\}}
+ +c_0^d\mathbf1_{\{D/2<|y|<D\}}\big).
+\]
+Indeed \(\int|\nabla_z v|\,ds\le C/D\) by integrating the exponential
+on the outer half. Fubini gives
+\(|m|+D|\nabla_zm|\le C_d R^d\), uniformly in \(c_0,\alpha\).
+
+Subtract from \(W\) its mean \(W_0\) on \(D/2<|y|<D\). Then
+\[
+ \int_{|y|<R}|W-W_0|\,dy\le
+ C_d\int_{|y|<D}\min(|y|,R)|D_yW|_1\,dy .
+\]
+Indeed compare along each ray to the outer annulus, averaging
+with volume weights. At radius \(t\) the radial derivative costs
+at most \(C_d\min(t,R)^d/t^{d-1}\) times volume measure.
+The outer deviation from \(W_0\) costs at most \(C_dD\) times
+the variation there by Poincar\'e, multiplied by \(O((R/D)^d)\)
+in this comparison.
+Since \(1-v\ge\min(|y|/R,1)\), we obtain
+\[
+ |M-\Phi(g)|\le C_d c_0\iint(1-v)Y\,ds\,dz .
+\]
+Taking \(\alpha,c_0\) sufficiently small gives
+\(\gamma_d M\le\iint Y\,ds\,dz\le N^{d-1}(N-1)E\).
+\end{proof}
+
+\subsection*{One logarithmic scale}
+
+\begin{theorem}\label{planar:single}
+Use the hypotheses and fields of Lemma~\ref{windows:limits} in
+dimension two, with \(E_N\le(\lambda+o(1))\log N\).
+Thus on coordinate edges any fixed nonzero comparison matrix
+with \(bW=0\) is allowed.
+For independent uniform \(O\) on the continuous torus and
+\(\log R\) on \([\log\log N,\log(N/\log N)]\),
+\[
+ k^R\longrightarrow F_*(r),\qquad
+ -U^R(w,r)r\longrightarrow F_*(r)
+\]
+in mean against continuous compactly supported tests of \((w,r)\).
+Off \(r=0\), in the same sense,
+\[
+ U^R_{ij}\longrightarrow\partial_j F_{*,i}(r),\qquad
+ |U^R_{ij}|\longrightarrow|\partial_j F_{*,i}(r)|.
+\]
+These last limits hold through zero after multiplying both sides
+by \(|r|^\beta\) for any \(\beta>0\), using the resulting
+locally integrable densities on the right.
+
+For every smooth compactly supported probability density \(\eta\),
+\(\eta*_w k^R\to F_*(r)\) in mean in \(L^1_{\rm loc}(dw\,dr)\).
+For the translation average with primitive \(\bar K(z-x)\),
+\(R\bar K(\lfloor Rr\rfloor)\to F_*(r)\) in mean in
+\(L^1_{\rm loc}(dr)\), also with linear interpolation between
+normal face values in centered cells and any subsequent
+convolution by a fixed compactly supported probability measure
+in lattice units.
+\end{theorem}
+\begin{proof}
+Take any subsequential limit in Lemma~\ref{windows:limits}.
+By Theorem~\ref{planar:profile} the mean of \(k\) is
+\(dw\,F_*(r)\,dr\). Off zero, entrywise,
+\[
+ \mathbb E|D_r k|=dw\,|DF_*|,\qquad
+ (\nabla_w+\nabla_r)\cdot k=dw\,\delta_0(dr)
+\]
+with the second identity on the whole space.
+Thus each derivative obeys almost surely the signs and zeros of
+the corresponding entry of \(DF_*\), by taking expected positive
+and negative parts. No derivative charges any separating ray off zero.
+
+Write \(f=\eta*_w k\). On compact annuli in \(r\) this is smooth
+in \(w\) with values in \(BV\). Indeed each differentiated kernel
+controls both local mass and derivative measures by the local
+bounds for \(k,D_rk\), and mollification in \(r\) gives the \(BV\)
+density. The signs persist. Traces agree on the rays by the jump
+formula. With \(A_T=\{T<|r|<2T\}\), the mass and variation estimates
+give at each \(w\)
+\[
+ \mathbb E\int_{A_T}(|f|+|\nabla_w f|)\,dr\le C_\eta T,\qquad
+ \mathbb E|D_r f|_1(A_T)\le C_\eta .
+\]
+The same bounds apply at any fixed ratio of radii.
+
+Use any signed coordinate frame \(p,q\), writing \(r=xp+yq\),
+\(w=up+vq\). On \(ax<y<x/a,\ x>0\), the two diagonal derivatives
+vanish. Hence
+\[
+ f_p=B(w,y),\qquad f_q=D(w,x),\qquad
+ \partial_u B(w,y)=-\partial_v D(w,x)
+\]
+by the source equation. The common value is constant in \(x,y\),
+first on rectangles, then by overlap. Integration over this cone
+in \(A_T\) bounds its expected absolute value by \(C_\eta/T\).
+Taking \(T\to\infty\) makes it zero. This and the trace arguments
+below may first use a countable dense set of \(w\) and then
+continuity in \(BV\).
+
+On \(|y|<ax,\ x>0\), we have \(f_p=A(w,x)\) since
+\(\partial_y f_p=0\). Matching at \(y=ax\) gives \(A(w,x)=B(w,ax)\),
+independent of \(u\). Put \(C=f_q\) on this cone. Its trace on
+\(y=0\) is constant in \(x\). Indeed \(\partial_x C\le0\) above
+and \(\partial_x C\ge0\) below the axis. Averages over thin strips
+on each compact \(x\) interval give both inequalities for the
+common trace. On \(T<x<2T,\ 0<y<aT/2\), the trace inequality
+bounds the expected integral of its absolute value on the base
+by \(C_\eta\), using \(T^{-1}\) times mass plus variation.
+The constant trace is therefore zero.
+
+The equation on this cone becomes
+\[
+ (\partial_v+\partial_y)C=-\partial_x A .
+\]
+After differentiation in \(u\), \(\partial_u C\) is independent
+of \(y\) at fixed \(v-y\). Its trace at \(y=0\) vanishes, since
+traces commute with \(w\) derivatives by \(BV\) smoothness.
+Thus \(\partial_u C=0\). Matching at \(y=ax\) makes \(D\)
+independent of \(u\) as well as \(v\). Interchanging \(p,q\)
+does the same for \(B\). Now every \(A\) is independent of \(w\),
+so the same transport equation for \(\partial_v C\) removes the
+remaining dependence.
+
+Write \(A_p(x)\) for the axial component. Divergence and the axis
+trace give \(C=-yA_p'(x)\). Testing locally with a smooth \(y\)
+weight of nonzero first moment shows \(A_p'\in L^1_{\rm loc}(0,\infty)\).
+Matching \(D(x)\) at both edges of the diagonal cone gives
+\[
+ A_q(x/a)=-ax A_p'(x)
+\]
+for every ordered orthogonal pair, so \(A_q=A_{-q}\).
+Put \(Z_p(s)=e^s A_p(e^s)\). The expected integral of \(|Z_p|\)
+on every unit interval is bounded uniformly by the mass estimate
+on the corresponding axial sector. Summation with weights
+\((1+|n|)^{-2}\) gives tempered distributions almost surely.
+The equations become
+\[
+ Z_p'-Z_p+Z_q(\,\cdot+L)=0.
+\]
+For the sum and difference along the positive axes the Fourier
+multipliers are \(\mathrm i\xi-1\pm e^{\mathrm i\xi L}\).
+A real zero requires \(|1-\mathrm i\xi|=1\), hence \(\xi=0\).
+Only the plus sign has this zero and it is simple.
+By localization the difference vanishes and the sum is constant.
+All \(Z_p\) are equal constants, fixed by the unit source.
+The traces now give \(f=F_*\) everywhere as measures, since \(k\)
+has no mass at \(r=0\).
+
+A countable approximate identity gives \(k=dw\,F_*(r)\,dr\)
+almost surely. The resulting deterministic limits of \(U^R\)
+and its absolute entries give the test convergences by
+Lemma~\ref{windows:limits}, using uniform integrability of local
+primitive masses and annular variation, and the \(|r|^\beta\) bound
+near zero.
+Use \(DF_*(r)r=-F_*(r)\) for the vector assertion.
+
+For fixed \(\eta\), the bounds on local mass and annular
+\(r\)-variation in Lemma~\ref{windows:limits} give tightness of
+\(\eta*_w k^R\) in local \(L^1\) off zero by \(BV\) compactness,
+as the \(w\) derivatives are bounded by local masses.
+The expected mass near zero is uniformly small in the limit.
+Thus the deterministic limit holds in probability in local
+\(L^1\), hence in mean by uniform integrability. Apply it also to the translation
+average, which has no larger cost. Its two lattice arguments have
+difference within a bounded number of steps of \(\lfloor Rr\rfloor\).
+The same holds for all faces used in interpolation and for
+bounded shifts in lattice units. Thus the
+local \(L^1\) error from these replacements, also after convolution,
+is at most
+\[
+ \frac{C}{R}\sum_{z,i,j}|\Delta_j\bar K_i(z)|
+ \le C'\frac{\log N}{R},
+\]
+by bounded overlap of unit cell neighborhoods and the row variation
+bound. This tends to zero in mean since \(\mathbb E(1/R)=O((\log N)^{-2})\).
+\end{proof}
+
+\begin{counterexample}\label{planar:oscillation}
+Even for linear sections with maximum column cost
+\(\lambda\log N+O(1)\), none of \(k^R,U^R,-U^Rr\) need converge
+strongly in local \(L^1\) in probability away from \(r=0\).
+Here the comparisons are all squares.
+\end{counterexample}
+\begin{proof}
+For even \(N\) first construct a translation kernel \(K^0\) with
+\[
+ BK^0=\delta_0-N^{-2},\qquad
+ \sum_z K^0(z)=0,\qquad
+ \sum_{z,i,j,\ell}|\Delta_\ell\Delta_j K_i^0(z)|=O(1).
+\]
+On the unit torus cut off \(F_*\) by a smooth \(\chi\) equal to
+one near zero and supported in a small disk. For
+\(h=-1-\nabla\chi\cdot F_*\), \(m(y)=\int_0^1h(x,y)\,dx\),
+add the periodic Lipschitz field
+\[
+ \left(\int_0^x(h(t,y)-m(y))\,dt,\ \int_0^y m(t)\,dt\right)
+\]
+to \(\chi F_*\). This gives divergence \(\delta_0-1\).
+Dilate to side \(N\) with amplitude \(N^{-1}\), integrate the
+outgoing normal components on the positive faces of centered
+unit cells and subtract the spatial mean, of size \(O(N^{-1})\).
+
+At dyadic radius \(T\gg1\) the cutoff part is Lipschitz with
+constant \(O(T^{-2})\) and has piecewise second derivatives
+\(O(T^{-3})\). Only \(O(T)\) lattice neighborhoods meet a separating
+ray, so their total second differences cost \(O(T^{-1})\), as
+do those of the \(O(T^2)\) other neighborhoods. Central cells
+have bounded fluxes. The correction costs \(O(1)\) even in first
+differences. This proves the required bound. The same errors
+compare absolute first differences to integrals of absolute
+derivatives outside a fixed central disk. Hence each column costs
+\(\lambda\log N+O(1)\) by symmetry of \(F_*\).
+
+For fixed \(0<\epsilon<1\), take differences in the target and set
+\[
+ \psi(z,x)=\tfrac\epsilon2(-1)^{z_2}K^0_1(z-x),\qquad
+ K(z,x)=K^0(z-x)+(\Delta_2\psi,-\Delta_1\psi)(z,x).
+\]
+The added field has zero target divergence and zero source mean.
+Thus \(K\) defines a section by summation against the source.
+The first component acquires the factor \(1+\epsilon(-1)^{z_2}\),
+the second the factor one, up to linear combinations of first
+differences with bounded coefficients independent of \(x\).
+In each shipment these errors cost \(O(1)\) by the second difference
+bound. The factor is positive and, for each \(x,j\),
+\[
+ \left|\sum_z(-1)^{z_2}|\Delta_j K_1^0(z-x)|\right|
+ \le\tfrac12\sum_z|\Delta_2\Delta_j K_1^0(z)|=O(1)
+\]
+by shifting one step. This proves the maximum estimate.
+
+Choose a compact rectangle of positive area in \(0<r_2<ar_1\)
+and a fixed bounded box of positive area in \(w\).
+Uniformly on this product the first components of \(k^R,-U^Rr\)
+and the first row of \(U^R\) equal the corresponding limits
+in Theorem~\ref{planar:single} multiplied by
+\(1+\epsilon(-1)^{\lfloor O_2+Rw_2\rfloor}\), up to
+\(O(R^{-1}+R/N)\) by the derivative estimates off the rays.
+Each resulting \(L^1\) error tends to \(\epsilon\) times the
+positive integral of the absolute limiting component or row.
+\end{proof}

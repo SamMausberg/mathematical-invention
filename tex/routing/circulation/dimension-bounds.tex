@@ -1,0 +1,109 @@
+\section{Dependence on dimension}\label{sec:dimension}
+
+\begin{theorem}[Ordered coordinates]\label{dimension:ordered}
+Let \(d\ge2\). For any \(L\ge0\),
+\[
+ \max_{\substack{c_h\ge1\\\sum_{h<d}c_h\log c_h\le2}}
+ \frac1d\sum_{h=1}^{d-1}(d-h)c_h
+ \ \le\ \gamma_d\ \le\
+ \frac{d-1}{d}\left(\frac{2+e^L}{1+L}
+                 +(d-2)\frac{e^L-1/2}{(1+L)^2}\right).
+\]
+The maximizing \(c_h\) are
+\(\exp(((d-h)/\mu-1)_+)\), with \(\mu>0\) chosen to exhaust
+the constraint.
+\end{theorem}
+\begin{proof}
+For the lower bound first take a smooth admissible homogeneous
+field \(F\) off zero. In \(x_1>\cdots>x_d>0\) put
+\(X_i=\log x_i,\ l_h=\log c_h,\ \sigma=\sum_{h<d}(d-h)c_h\).
+Define
+\[
+\begin{split}
+ P&=\sum_{h<d}(d-h)c_h X_h+
+                  \sum_{h<j<d}c_h(l_h-X_h+X_j)_+,\\
+ S_{ij}&=-\min(1,c_i x_j/x_i)\quad(i<j),\qquad
+ S_{ij}=-1\quad(i>j),\\
+ S_{ii}&=1-\sum_{h<d}c_h\min\{X_k-X_d,(l_h-X_h+X_k)_+\},
+                 \qquad k=\max(h,i).
+\end{split}
+\]
+In the last sum each minimum lies in \([0,l_h]\), so
+\(|S_{ij}|\le1\) throughout. The negative row divergence equals
+\(\nabla P\). Indeed in row \(i<d\), after multiplication by \(x_i\),
+the off-diagonal terms supply \(c_i\) for each \(j>i\) with
+\(X_i-X_j>l_i\). The diagonal restores the contribution for
+\(j=d\) when \(X_i-X_d<l_i\), and adds \(c_h\) for each \(h<i\)
+with \(X_h-X_i<l_h\). Row \(d\) contributes zero.
+
+Extend \(P\) by symmetry and \(S\) by signed permutation conjugation.
+At a tie the diagonal entries coincide, the two crossing entries
+are \(-1\), and other rows have equal entries in the tied columns.
+Thus normal traces agree. At \(x_d=0\) all entries above the diagonal
+in column \(d\) tend to zero. The scalar traces also agree.
+Integration on \(A=\{1<|x|<e\}\) now gives
+\[
+ \int_A S:DF=\int_A F\cdot\nabla P=\sigma .
+\]
+The spherical terms cancel by scaling, using
+\(P-\sigma\log|x|\) in the second integration and unit flux.
+Remove tubes of radius \(\epsilon\) around common zeros of two
+coordinates. Their boundary costs \(O(\epsilon(1+|\log\epsilon|))\),
+and \(|\nabla P|\) is bounded by a multiple of the reciprocal of
+the second smallest absolute coordinate, locally integrable.
+For \(BV\) data average \(QF(Q^{-1}x)\) against smooth probability
+densities on rotations concentrating at the identity. These preserve
+the constraints. The entrywise variation sum has upper limit at
+most its original value by expanding \(Q(DF)Q^t\) on the round
+shell. This proves the lower bound. Maximizing each
+\((d-h)c-\mu c\log c\) on \(c\ge1\) gives the stated choice.
+The total expenditure decreases continuously from infinity to zero,
+strictly while positive.
+
+For the upper bound put \(a=e^{-L},\ g(t)=\min(1,a/t)\).
+On \(x_1>\max_{j>1}x_j>0\) in the positive orthant use
+\[
+ F(x)=\frac{x}{x_1^d}\prod_{j>1}g(x_j/x_1),\quad
+ m=\int_0^1 g=a(1+L),\quad
+ q=m^{-1}\int_0^1 tg(t)\,dt=(1-a/2)/(1+L).
+\]
+Extend by signed permutations and normalize by total flux.
+There are no jumps and radial homogeneity gives zero divergence
+off zero. Before normalization the face flux is \(m^{d-1}\).
+Per unit logarithmic radius the absolute diagonal sum divided
+by face flux is \(2(d-1)/(1+L)\). Indeed the first diagonal entry
+is nonpositive and the other entries on the diagonal contribute
+one copy of the common scalar factor per ratio below \(a\).
+
+The off-diagonal derivatives are nonpositive. Integrate their
+negatives as minus the divergence of the vector with components
+\(\sum_{i\ne j}F_i\) indexed by \(j\). The faces at \(x_1=1,e\)
+cancel and ties have zero normal component. Each of the \(d-1\)
+faces at \(x_j=0\) contributes \(m^{d-2}(1+(d-2)q)\).
+Divide by the face flux and by \(d\).
+\end{proof}
+
+\begin{corollary}\label{dimension:limit}
+For the sequence of fixed-dimension coefficients,
+\[
+ \gamma_d=\frac{d-1}{2}+2-\frac{8}{3\sqrt d}+O(d^{-1})
+ \qquad(d\to\infty).
+\]
+In particular \(c_d^{\rm el}/\gamma_d\to4/\pi\) for the electrical
+coefficient in Theorem~\ref{planar:electrical}.
+\end{corollary}
+\begin{proof}
+Put \(s=d^{-1/2}\), \(p(x)=(2-x)_+\) and take
+\(a_h=c_h\log c_h=2p(hs)/\sum_{j=1}^{d-1}p(js)\).
+On its support \(a_h=sp(hs)+O(s^2)\), \(h/d=O(s)\) and
+\(c_h=1+a_h-a_h^2/2+O(a_h^3)\). The gain over \((d-1)/2\)
+in the lower bound is therefore
+\[
+ 2-s\int_0^2\bigl(xp(x)+p(x)^2/2\bigr)\,dx+O(s^2)
+ =2-8s/3+O(s^2).
+\]
+Use \(L=2s\) in the upper bound and expand
+\((e^L-1/2)/(1+L)^2=1/2+L^3/6+O(L^4)\).
+The remaining expectation in Theorem~\ref{planar:electrical}
+is at most two since \(d\,\mathbb E\Theta_1^2=1\).
+\end{proof}

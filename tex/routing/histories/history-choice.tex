@@ -1,0 +1,198 @@
+\section{Choice of a history}\label{sec:foresight}
+
+Use the spaces \(S\subset W_s\), \(0\le s\le1\), of
+Section~\ref{sec:futures}. For \(l\ge0\) put
+\[
+ g_\eta(0)=0,\qquad g_\eta(l)=l\,d_N(\eta/l)\quad(l>0).
+\]
+This is nondecreasing. For a family \(\mathcal A\) of spaces
+containing \(S\), and \(m\ge1\), let
+\[
+ F_m(\mathcal A,\eta)=
+ \inf_{U^1,\ldots,U^m}\sup_{W\in\mathcal A}\min_{1\le j\le m}c_W^\eta(U^j)
+\]
+over correct sections on \(S\). One of the \(m\) histories is
+selected after \(W\) is known.
+
+\begin{lemma}\label{foresight:interval}
+For every closed interval \(I\subset[0,1]\) of length \(l\)
+and midpoint \(t\),
+\[
+ \min_U\sup_{s\in I} c_{W_s}^\eta(U)
+ =\sup_{s\in I}c_{W_s}^\eta(U_t)=1+g_\eta(l).
+\]
+The same minimum holds for just the two ends.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{futures:interval} gives the lower bound.
+For \(l\le\eta\) use \(J_s M\) on \(W_s\).
+Otherwise take the invariant minimizer \(Y\) at \(h=\eta/l\)
+and put
+\[
+ V_s T_s=J_s+(s-t)DY .
+\]
+The adjustment has zero boundary, and on \(S\) the distance to
+\(U_t\) is at most \(2|s-t|h\).
+At the input midpoint the two coefficients sum to one.
+The second is \(s-(s-t)a_Y=t+(s-t)(1-a_Y)\), which belongs
+to \(I\) since \(0\le a_Y\le2\).
+The rest costs at most \(2|s-t|d_N(h)\) on each unit input.
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Histories/Menus}{45}{A finite chain}]\label{foresight:chain}
+Let \(m\ge1\) and let \(c_i(x)\), \(0\le i\le n\), be real costs
+on a nonempty set.
+Put \(a=\lfloor n/m\rfloor\). Suppose every interval of indices
+of diameter at most \(a\) admits one \(x\) with all costs at most
+\(K\), and \(\max\{c_i(x),c_j(x)\}\ge K\) for every \(x\) when
+\(j-i\ge a\). Then
+\[
+ \min_{x_1,\ldots,x_m}\max_{0\le i\le n}\min_k c_i(x_k)=K .
+\]
+\end{lemma}
+\begin{proof}
+Use consecutive blocks of size \(a+1\), shortening the last if
+necessary. Since \(n+1\le m(a+1)\) this suffices.
+Among \(0,a,\ldots,ma\) two indices counted with multiplicity
+use the same choice.
+\end{proof}
+
+\begin{theorem}\label{foresight:menu}
+Let \(\mathcal W\) be the family of all superspaces of \(S\)
+admitting a norm-one section. For \(n\ge1\) put
+\(\mathcal W_n=\{W_{i/n}:0\le i\le n\}\). Then
+\[
+ \begin{aligned}
+ F_m(\mathcal W_n,\eta)&=1+g_\eta(\lfloor n/m\rfloor/n),\\
+ F_m(\mathcal W,\eta)&=F_m(\{W_s:0\le s\le1\},\eta)
+              =1+\frac{d_N(m\eta)}m .
+ \end{aligned}
+\]
+In the second line the price is one precisely for \(\eta\ge1/m\).
+At zero tolerance it is \(1+(\lambda-\alpha)/m\).
+For a fixed budget \(K>1\) and exact preservation the least
+number of choices is \(\lceil(\lambda-\alpha)/(K-1)\rceil\).
+If convex combinations are permitted after revelation, the two
+endpoints suffice for price one.
+\end{theorem}
+\begin{proof}
+Apply Lemmas~\ref{foresight:interval} and~\ref{foresight:chain}.
+For the continuum take \(n=m\) for the lower bound and use
+the midpoints of \(m\) equal subintervals for the upper bound.
+By Lemma~\ref{futures:rigidity} every space in \(\mathcal W\)
+is contained in some \(W_s\). Restrict the corresponding section.
+Use Lemma~\ref{futures:interval} for the price-one criterion.
+Interpolation gives \(U_s=(1-s)U_0+sU_1\).
+\end{proof}
+
+\subsection*{Information before the choice}
+
+Use base-two entropy. Let \(J\) be uniform on \(0,\ldots,n\),
+\(n\ge1\). The space \(W_{J/n}\) is revealed after commitment
+to one history \(U\). Before commitment a finite signal \(Y\)
+is available. Conditional on \(Y\), \(U\) is independent of \(J\).
+The continuation may be chosen after revelation at cost
+\(c_{W_{J/n}}^\eta(U)\).
+
+\begin{lemma}[\leanref{Routing/Histories/Menus}{122}{Interval weights}]\label{foresight:weights}
+Let \(n+1=qr+t\), \(1\le r\le n+1,\ 0\le t<r\).
+For \(0\le k<q\) give the two blocks of \(r\) consecutive indices
+starting at \(kr,kr+t\) weights \(q-k,k+1\), respectively.
+For each \(0\le i\le n\) the sum of the weights of the blocks
+containing \(i\), times the number of indices congruent to \(i\)
+modulo \(r\), equals \(q(q+1)\).
+\end{lemma}
+\begin{proof}
+For \(i=jr+u\), \(0\le u<r\), the first blocks contribute
+\(q-j\), including zero in the last incomplete row.
+The second contribute \(j\) if \(u<t\), and \(j+1\) otherwise.
+The respective multiplicities are \(q+1,q\).
+\end{proof}
+
+\begin{theorem}\label{foresight:signal}
+For \(K\ge1\) let \(r\) be the largest integer in \([1,n+1]\)
+with \(1+g_\eta((r-1)/n)\le K\). Under the almost sure cost
+bound \(K\) the least mutual information \(I(J;Y)\) is
+\[
+                 \log_2(n+1)-H(J\bmod r).
+\]
+For a deterministic signal \(Y=Y(J)\), writing \(n+1=qr+t\)
+as above, the minimum is
+\[
+ \log_2(n+1)-\frac{qr\log_2 r+t\log_2 t}{n+1}
+\]
+with \(0\log_2 0=0\). This is strictly larger if \(t>0\).
+For \(K=1\) one has \(r=\min(n+1,1+\lfloor n\eta\rfloor)\),
+also under an expected cost bound.
+\end{theorem}
+\begin{proof}
+For each signal value of positive probability, almost every
+associated history must serve the entire conditional support of
+\(J\), by conditional independence and finiteness.
+Its diameter is at most \(r-1\) by Lemma~\ref{foresight:interval}.
+Residues determine the index within that support, whence
+\(H(J\mid Y)=H(J\bmod r\mid Y)\le H(J\bmod r)\).
+
+Conversely draw a block with the weights of
+Lemma~\ref{foresight:weights} divided by \(q(q+1)\).
+Independently choose a residue with the required marginal
+law and take its unique representative in the block.
+The lemma gives the uniform law of \(J\).
+Send the block index and take the midpoint history for that
+block. This attains equality and meets the budget.
+
+For a deterministic signal the cells have sizes at most \(r\).
+By convexity their sum of \(x\log_2 x\) is maximized by \(q\)
+cells of size \(r\) and a remainder of size \(t\) if nonzero.
+Consecutive cells suffice. A nonempty remainder omits a residue
+of positive probability, precluding independence of the residue
+and signal, which was necessary for equality in the first bound.
+Costs are at least one, so a mean bound of one is equivalent to
+the almost sure bound.
+\end{proof}
+
+\begin{theorem}\label{foresight:expected}
+Under the expected cost bound \(K\ge1\), set
+\[
+ \mu=\frac{n\eta}2+\frac n\lambda\min\{K-1,(K+1)/2\},\qquad
+ w=\eta+(K-1)/\lambda.
+\]
+For each \(0<z<1\),
+\[
+ I(J;Y)\ge\log_2(n+1)-\log_2\frac{1+z}{1-z}
+                           -\mu\log_2(1/z).
+\]
+The minimum information up to an absolute additive constant is
+\[
+ \inf I(J;Y)=\log_2\min\{n+1,1+1/w\}+O(1)
+\]
+with \(1/0=\infty\). In particular for \(n=\lceil\lambda\rceil\)
+and \(\eta=0\) it is \(\log_2\log N+O_K(1)\).
+For the two endpoint spaces alone one bit suffices at price one.
+\end{theorem}
+\begin{proof}
+For a section \(V\) on \(W_s\) put \(C=\|V\|\).
+At each unit input \(e\) the total load off the star of \(m_e\)
+is at most \(C-1\). The difference \(VT_s e-J_s e\) is a
+circulation. Its load on that star is at most its load off it,
+by conservation at the four neighbours, no two adjacent.
+Thus \(\|R(J_s-VT_s)\|\le C-1\).
+Use this bound alongside the estimate \((C+1)/2\) in
+Lemma~\ref{futures:rounding}. It follows that
+\(\mathbb E|J-nb(U)|\le\mu\).
+
+For any real \(a\), \(\sum_{i\in\mathbb Z}z^{|i-a|}\le(1+z)/(1-z)\)
+by convexity between consecutive integers and equality at integers.
+For each \(Y\) compare the conditional law of \(J\) with weights
+proportional to \(z^{|i-nb(U)|}\), first fixing \(U\), then averaging
+over its conditional law. Relative entropy is nonnegative and
+the law of \(J\) given \(Y\) is unchanged by conditioning on \(U\).
+This gives the inequality without rounding the estimate of \(J\).
+
+For \(\mu>0\) use \(z=\mu/(1+\mu)\) and
+\(\mu\log_2(1+1/\mu)\le\log_2 e\). For \(\mu=0\) let \(z\downarrow0\).
+Since \(\mu\le nw\), the lower estimate follows, using also
+\(I(J;Y)\ge0\). Reveal the index or, for \(w>0\), specify one
+of \(\lceil1/w\rceil\) equal intervals and use its midpoint.
+The upper bound on \(d_N\) gives the required cost.
+\end{proof}

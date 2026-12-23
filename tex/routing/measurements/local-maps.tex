@@ -1,0 +1,209 @@
+\section{Measurements of local maps}\label{sec:measurements}
+
+Use the independent samples of Theorem~\ref{gradients:polar}.
+For a local map \(D:S\to\ell^1(E)\) write \(\widehat K_D\)
+for its measured symbols as in Section~\ref{sec:prices}.
+
+\begin{theorem}\label{measurements:bounded}
+The Fourier spaces for the global bounds of
+Theorem~\ref{counts:dimensions} with \(D_d^*\), both for fixed
+accuracy and with a diverging multiplier, can be chosen with
+\(p_{\rm loc}(S)\le C_d\). For these spaces
+\[
+ \max_{\xi\ {\rm selected}} |b(\xi)|\,|\widehat K_D(\xi)|
+ \le C_d\|D\|,
+\]
+with a reverse inequality up to a constant for maps commuting
+with translations.
+\end{theorem}
+\begin{proof}
+Keep the number of draws polynomial in \(T\).
+With probability tending to one, before adjoining negatives no
+nonzero integral relation of coefficient length at most four
+holds among them. At this length there is no wraparound. Condition
+on all but one draw in the relation, use the atom bound of
+Theorem~\ref{gradients:polar} and sum over polynomially many choices.
+
+Thus on vertex probability measure
+\(\|u\|_4^4\le3\|u\|_2^4\) on this spectrum. In the expansion
+only the three pairings can contribute. Each has absolute sum
+at most \(\|u\|_2^4\). Cauchy--Schwarz gives
+\(|u|\ge\|u\|_2/2\) on a fixed positive fraction of the vertices.
+For \(x\in S\) take an optimal individual lift \(v\) and its
+electrical projection \(Qv\). Apply this estimate componentwise
+and use Theorem~\ref{information:fourier}. In counting norms
+\[
+ \sqrt n\,\|Qv\|_2\le C_d\|x\|_X .
+\]
+This bounds the local price. The electrical symbol has length
+\(1/|b|\), so Parseval and Cauchy--Schwarz also bound every
+translation-invariant map by the displayed symbol maximum times
+\(C_d\). Conversely test the real and imaginary parts of \(e_\xi\).
+The complex electrical lift has load at most \(\sqrt d\,n/|b|\).
+Each measured coefficient is bounded by the output load divided
+by \(n\). This direction requires no commutation or correctness.
+\end{proof}
+
+Take a diverging multiplier. Use a countable family of real angular
+matrices dense in \(C^\infty\), for example restrictions of rational
+polynomials. Split each sampling weight equally over the draw and
+its negative, writing \(c_\xi\) for the resulting weights. For a
+smooth real matrix test \(P\) set
+\[
+ M_{N,P}(D)=T^{-1}\sum_\xi c_\xi a_{-\xi}(\chi P):
+                   (\widehat K_D(\xi)\otimes b(\xi))
+\]
+with bilinear contraction. These are the actual sampled coefficients,
+prior to any rounding.
+
+\begin{lemma}\label{measurements:tests}
+For fixed \(P\), \(|M_{N,P}(D)|\le L_P\|D\|\) uniformly in \(N\).
+For \(P\) in the chosen family and fixed \(C\),
+\[
+ M_{N,P}(R|_S)=\langle Q_N,P\rangle+o(1)\quad(\|R\|\le CT)
+\]
+uniformly, without correctness. Thus if each entry of \(P\) has
+modulus at most one the latter measurements are bounded by
+\(dC+o(1)\).
+\end{lemma}
+\begin{proof}
+Use the symbol bound and the \(O_P(T)\) absolute coefficient sum
+from the dyadic shells. For restrictions apply the error estimate
+in Theorem~\ref{norms:recovery} entrywise.
+\end{proof}
+
+\begin{theorem}\label{measurements:distribution}
+The samples may be fixed so that every sequence of correct local
+maps of bounded norm has a subsequence with convergent measurements
+on every smooth test. The possible limits, allowing any uniform
+bound, are exactly \(Jf\) for real homogeneous distributions
+\(F=r^{1-d}f(\theta)\) with Euclidean Fourier transform
+\[
+ \widehat F(\xi)=\frac{A(\omega)}{\mathrm i|\xi|},\qquad
+ \omega=\xi/|\xi|,\quad A\in L^\infty(S^{d-1};\mathbb C^d),\quad
+ \omega\cdot A=1,\quad A(-\omega)=-\overline{A(\omega)} .
+\]
+Each such limit is attainable along the full sequence.
+Here \(\operatorname{div}F=\delta_0\).
+\end{theorem}
+\begin{proof}
+Write \(\omega_\xi=\xi/|\xi|\). Require
+\[
+ \mu_N=T^{-1}\sum_\xi c_\xi|\xi|^{-d}\delta_{\omega_\xi}
+                 \rightharpoonup d\omega .
+\]
+Before normalization each shell has bounded mass and expectation
+on a smooth test \(a\) equal to
+\((\log 2)\int a\,d\omega+O_a(L^{-1})\)
+by the unit annulus Riemann sum. Shells are independent,
+so normalized variances are \(O_a(1/T)\). Their logarithmic
+length is \(T-o(T)\). Impose convergence by diagonal selection
+together with the previous conditions.
+
+The rescaled symbols \(A_\xi=\mathrm i(2\pi|\xi|/N)\widehat K_D(\xi)\)
+are bounded. They satisfy the stated symmetry and
+\(\omega_\xi\cdot A_\xi=1+o(1)\) uniformly by correctness and
+expansion of \(b\). Pass to a weak limit \(A\,d\omega\)
+of the vector measures \(A_\xi\mu_N\). The matrix symbols equal
+\(A_\xi\otimes\omega_\xi+o(1)\).
+
+Put \(h(x)=-|x|\psi'(|x|)P(x/|x|)\). With Euclidean phase
+\(e^{-\mathrm i x\cdot\xi}\), Poisson summation gives, for \(p>d\),
+\[
+ a_{-\xi}(\chi P)=
+ \int w_T(s)(e^s/N)^d\widehat h(-2\pi e^s\xi/N)\,ds
+     +O_{h,p}(N^{-d}e^{-2(p-d)\sqrt T}).
+\]
+Indeed all other images have length at least \(N|j|/2\) for
+\(0\ne j\in\mathbb Z^d\). For
+\(e^{5\sqrt T}\le|\xi|\le Ne^{-5\sqrt T}\) the integral equals
+\[
+ (2\pi|\xi|)^{-d}
+ \left(\int_0^\infty r^{d-1}\widehat h(-r\omega_\xi)\,dr+o(1)\right)
+\]
+uniformly by substitution and the plateau of \(w_T\).
+The remaining \(O(\sqrt T)\) shells contribute \(O_h(1/T)\)
+each after normalization. The limiting pairing is therefore
+\[
+ (2\pi)^{-d}\int (A(\omega)\otimes\omega):
+     \int_0^\infty r^{d-1}\widehat h(-r\omega)\,dr\,d\omega
+       =\langle DF,h\rangle=\langle Jf,P\rangle .
+\]
+Indeed the specified transform is locally integrable, tempered
+and gives the stated divergence by multiplication. Its inverse is
+real and homogeneous. In logarithmic radius its rescaling is
+translation invariant, hence constant in that variable, giving
+\(f\). There is no point-supported term of degree \(1-d\).
+Off zero polar differentiation gives \((dr/r)Jf\) in polar
+integration, and \(\int -r\psi'(r)\,dr/r=1\).
+
+Conversely approximate \(A\) in \(L^1\) by uniformly bounded
+continuous functions, restoring symmetry and projecting the
+difference from \(\omega\) tangentially. For a fixed approximant
+prescribe its values as \(A_\xi\), then add to \(\widehat K_D\)
+the vector
+\((1-b\cdot\widehat K_D)\overline b/|b|^2\).
+This restores correctness, respects reality and changes the
+rescaled symbols by \(o(1)\) uniformly. The maps given by these
+multipliers are bounded by Theorem~\ref{measurements:bounded}.
+Let the approximants advance sufficiently slowly, using weak
+convergence for each fixed approximant on a countable dense
+family of continuous tests.
+\end{proof}
+
+\begin{example}\label{measurements:lacunary}
+There are bounded correct local maps whose limiting \(Jf\)
+is not a measure. No sequence of extensions of these maps
+has norm \(O(T)\).
+\end{example}
+\begin{proof}
+Take \(m_j=2^{4j}\), \(\phi=\arg(\omega_1+\mathrm i\omega_2)\), and
+\[
+ A(\omega)=\omega+(-\omega_2,\omega_1,0,\ldots,0)
+                       \sum_{j\ge1}2^{-j}\cos(m_j\phi).
+\]
+The perturbation vanishes on the axis by continuity. This \(A\)
+is real and odd. With \(l=m_j+1,\ Y_l=(\theta_1-\mathrm i\theta_2)^l\),
+angular integration gives
+\[
+ \left|\int(A_1+\mathrm i A_2)Y_l\right|=
+  2^{-j-1}\int|\omega_1+\mathrm i\omega_2|^{l+1}
+  \ge c_d 2^{-j} l^{-(d-2)/2}
+\]
+by restricting the remaining coordinates to length at most
+\(l^{-1/2}\). If \(Jf\) were a measure, contraction with
+\(-\theta/(d-1)\) would make \(f\) and hence its tangential
+derivatives measures. Smoothing in charts and \(BV\) compactness
+give a \(BV\) density. Integration by parts in the rotation angle
+then gives \(|\int (f_1+\mathrm i f_2)Y_l|\le C_f/l\).
+
+Test the transform against the homogeneous polynomial \(Y_l\)
+times \(e^{-|\xi|^2/2}\). Its transform is the same function
+times \((2\pi)^{d/2}(-\mathrm i)^l\) by Gaussian differentiation,
+since the defining linear form has bilinear square zero. Thus
+\[
+ \left|\int(A_1+\mathrm i A_2)Y_l\right|
+ \le (2\pi)^{d/2}\frac{\int_0^\infty r^l e^{-r^2/2}\,dr}
+                         {\int_0^\infty r^{l+d-2} e^{-r^2/2}\,dr}
+          C_f/l
+ \le C_{d,f} l^{-(d-2)/2-1}
+\]
+by Stirling's formula, a contradiction. By Lemma~\ref{measurements:tests}
+an \(O(T)\) extension would give a bounded functional in the
+uniform norm on the dense smooth family, hence on all smooth
+tests by distributional continuity.
+\end{proof}
+
+\begin{corollary}\label{measurements:thin}
+The distributional limits of Theorem~\ref{measurements:distribution}
+alone require only \(s_N\to\infty\) pairs of modes, however slowly.
+\end{corollary}
+\begin{proof}
+Take \(s_N\le\sqrt T\) interior shells in the plateau range above,
+one uniform draw per shell, with its shell cardinality split
+between the two signs. Normalize by \(s_N\log 2\). The fourth
+moment event persists and the directional variances are
+\(O_a(1/s_N)\). The coefficient calculation is unchanged.
+The approximation of displacement measurements in
+Lemma~\ref{measurements:tests} is not asserted here.
+\end{proof}

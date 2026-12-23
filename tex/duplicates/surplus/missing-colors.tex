@@ -1,0 +1,275 @@
+\section{Prescribed missing colors with surplus}\label{sec:prescribed}
+
+\begin{theorem}[All the names]\label{missing:full}
+With \(q+s\) gates, \(s=o(q)\), and legal error
+\(\epsilon=o(1/q)\) as in Theorem~\ref{dup:local}, change its
+naming \(\alpha\) on \(o(q)\) colors to a bijection \(h\) to
+the same group. One can do this so that for each fixed \(t\ge1\)
+the conclusion of Theorem~\ref{edit:surplus} holds uniformly
+over the prescribed distinct missing colors \(c_1,\ldots,c_t\).
+The other \(t+1\) colors are uniform distinct outside these and
+the order is uniform. The one-edit assertion determines the
+operation on every color up to affine choice of coordinates.
+With high probability \(O(q\log q)\) private nonadaptive
+questions recover it, allowing \(\exp(o(q))\) work.
+\end{theorem}
+
+The proof returns to the injection estimates of
+\S\ref{sec:duplicate-arithmetic}. Conditioning the conclusion of
+Theorem~\ref{edit:surplus} would cost order \(q^t\).
+We first test a specified column, then bound the multiplicity
+of repairs ending at the known positions of the missing colors.
+
+Use the pieces in the proof of Theorem~\ref{edit:surplus},
+leaving a tail of \(d=\lfloor\delta q\rfloor\) positions,
+\(0<\delta<1/4\). Take \(q\) large first, then the piece
+parameter \(D\) large, then \(\delta\) small. Shortening the
+completed front preserves the injection marginals. The prefix
+root bound there still gives \(o(q)\) roots. Excluding any
+bounded list of colors from a front injection costs a bounded
+density at fixed \(\delta\). This applies also after omitting
+a bounded number of positions on which the signal does not depend.
+
+In each piece require a direct leaf \(y\) entering a gate \(g\)
+with a direct leaf \(x\) in its other branch and a direct leaf
+\(z\) outside its subtree in the piece. Each leaf with no direct
+leaf opposite charges a distinct nondirect entering wire. At most
+one other leaf can enter the split containing every direct leaf,
+since there are at least three. There are \(O_t(q/D)+o(q)\)
+nondirect entries by the cut count. Thus this requirement loses
+\(O_t(q/D)+o(q)\) positions. The remaining \(m\) pieces satisfy
+\(q/(8tD)\le m\le n/(2tD)\) for large parameters. Their geometry
+is independent of the specified colors.
+
+\begin{lemma}[A column at a prescribed color]\label{missing:column}
+For a piece \(P\) let \(h_P(c)\) be a mode of
+\(g(u,\alpha(c))-u\) on uniform \(u\) in the fixed labels, with
+\(y\) second. Uniformly for fixed \(c\), averaged over \(P\),
+this difference equals its mode except with probability \(o_q(1)\).
+Put \(c\) at one direct position, a free uniform letter at another,
+and inject the remaining front positions avoiding \(c\).
+With probability \(1-o_q(1)\) the exit label is the sum of
+the entering labels, using \(h_P(c)\) at the specified position.
+For any fixed \(c\ne c'\) the fraction of pieces giving them
+the same name is \(o_q(1)\), uniformly.
+\end{lemma}
+\begin{proof}
+Complete to a legal experiment with that free hole. For any
+one prescription of the two positions per piece the mean error
+is at most \(nq\epsilon/m=o_q(1)\), by conditioning the ordered
+locations of the hole and \(c\) in the permutation off it.
+Given the background let \(e\) be the wrong fraction of fillings.
+Any wire carrying all influence of the hole misses at most
+\(eq\) symbols and so has distribution within \(e\) of uniform.
+The decoder from the piece exit has at most \(eq\) answers with
+multiple preimages. Thus permutations of the direct positions
+preserve the exit with high probability. The decoder stays fixed
+and the two errors and ambiguous answers have negligible mass.
+
+Put \(c\) at \(y\) and the hole at \(x\). Off the hole path
+the other gates see the injection estimates at bounded cost.
+On the path, except at \(g\), the opposite operand depends on
+neither specified position. Against a uniform operand its mean
+bad fraction is \(o_q(1)\) by the original marginal and bounded
+conditioning. The hole operand costs an additional \(e\)
+conditionally. This tests even the gates above \(g\).
+
+Freeze the front except \(x,y,z\). Restrict \(x,z\) to a uniform
+distinct pair from the available pool \(S\) avoiding \(c\).
+Its size is \(d+O(1)\), so this costs a bounded factor.
+The correction to the ordinary sum with \(y\) omitted is now
+\(g(x+b,\alpha(c))-x-b\), in group coordinates, for a frozen
+\(b\) independent of the two placements. Interchange \(x,z\).
+The corrections agree except with probability \(o_q(1)\).
+Although \(b\) may depend on \(S\), the uniform pool samples
+every level set of every translate of this difference to
+frequency error \(o(1)\). Indeed expose the sample by successive
+draws. Coupling by transposition bounds the count martingale
+increments by one. As in Lemma~\ref{tree:change}, the tail at
+\(q^{2/3}\) is at most \(2\exp(-q^{4/3}/(2|S|))\).
+Sum over \(q^2\) tests. Omitting \(c\) costs \(O(1/q)\).
+The collision probability for two independent draws is at most
+the largest frequency. Replacement costs \(1/|S|\). This
+proves the mode estimate. Return to the free hole and use its
+near-uniform operand at \(g\), then permute direct inputs.
+
+Finally put the hole at \(y\) with no color specified. Averaged
+over pieces the expected number of wrong fillings is at most
+\(qn\epsilon/m=o_q(1)\). Thus most entire lines are correct,
+so the row of \(g\) is injective there. Its other operand has
+the ordinary near-uniform marginal. Apply both mode estimates
+at the same uniform row to separate \(c,c'\).
+\end{proof}
+
+\begin{lemma}[Reverse walks]\label{missing:walks}
+On \(m\) vertices give each side \(D\) ports per vertex, with
+a bounded number of ports deleted. Match a uniform partial
+matching conditional on size. For distinct prescribed endpoints
+let \(P_k\) count simple directed paths between them including
+their ports, divided by \(D^k\). For \(1\le k=O(\log m)\),
+\[
+                    \mathbb E P_k^2
+        \le C\left(k^2/m^2+1/(mD^k)\right).
+\]
+\end{lemma}
+\begin{proof}
+Run two independent walks given the matching, choosing among
+all \(D\) ports, failing on deleted or unmatched ports.
+At a fresh inspection even given previous failures, a matched
+partner is uniform among remaining opposite ports. The chance
+to hit a specified vertex is at most \(2/m\). The final step
+of a successful first walk needs such an inspection. Given
+its exposed path the second must follow it exactly, of probability
+\(D^{-k}\), or make a fresh inspection hitting one of its
+vertices. Until rejoining, simplicity precludes using an old
+edge. Sum over \(k\) steps and \(k+1\) vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{missing:full}]
+Use the marks \(I_1,\ldots,I_t,J\) of \S\ref{sec:routed-edits}.
+Fill the background by a permutation of the reduced palette
+and use unrestricted uniform additions. Write \(h_I\) for the
+piece name at a direct position, with fixed defaults elsewhere.
+Set \(\Delta_i=\alpha(a_i)-h_{I_i}(c_i)\). The shifts and
+\(\alpha(b)\) are independent uniform given the positions.
+We first show that the output in the old naming equals
+\[
+                    \alpha(b)+\sum_i\Delta_i
+\]
+except at probability \(O_t(\delta)+o_D(1)+o_q(1)\).
+
+\emph{Terminals.}
+Use distinct retained pieces and mark two auxiliaries with
+each terminal as before. Draw \(Y\) by injection on the front
+excluding the prescribed colors. Overwrite its terminals by the
+additions and put the displaced letters and unused background
+in the tail in uniform order. Couple \(X\) from the same
+reduced palette, identical off the triples, matching its triple
+sums to the overwritten sums with probability \(1-o_q(1)\).
+Given the exterior and parameters, these compare uniform
+triple sums to translated pair sums, both near uniform product
+in mean by the pool estimate of \S\ref{sec:routed-edits}.
+Here \(X\) has the exact injection marginal independent of
+locations and shifts, drawing it separately on ineligible
+placements.
+
+Use \(Y\)'s entering wires first. The overwrite alone is
+an independent uniform change of its letter. At \(J\) after
+repair the change \(\alpha(b)-Y_J+\sum\Delta_i\) together
+with the changes \(-\Delta_i\) elsewhere in that piece is
+independent of \(Y\). At a start after restoration of \(c_i\),
+the other changed position has an independent uniform filling
+\(Y_v+\Delta_i\). Apply Lemma~\ref{missing:column}, excluding
+the other missing colors at bounded cost. Piece size weighting
+has bounded density. Thus the effective sums agree before and
+after repair, for every port choice at fixed \(D,t\).
+To use \(X\)'s entering wires, freeze \(Y\) outside earlier
+terminal triples and retain all parameters. As in
+\S\ref{sec:routed-edits}, earlier exits are the same triangular
+function of earlier sums, evaluated on the original triples
+or overwritten triples respectively, up to unconditional
+\(o_q(1)\) error. Given the frozen data the sums again have
+close laws in mean. No later triple can feed these exits.
+This transfers the joint tests, including the frozen current
+inputs. The coupling now identifies both exits with the
+corresponding \(X\) exit.
+
+\emph{Paths.}
+Use the same \(D\) incoming and outgoing ports per route
+and test the ordinary transfers on \(X\) before locating
+terminals. Ignore zero shifts at cost \(O_t(1/q)\).
+For \(M=Dm\) the expected matching size for each route
+is at least \(M^2(q-2t)/((q-t)(q-t-1))\) since a nonzero
+difference loses at most \(2t\) ordered representatives.
+Its variance is at most \(16q\) by transpositions, each
+affecting at most four edges. Use \(\beta=1/(32t)\) and
+\(R=\lfloor D^{1-1/(20t)}\rfloor\) in the three matching
+estimates of \S\ref{sec:routed-edits}, which require
+\(R=o_D(D)\). Separate port symmetry gives uniformity
+conditional on size. The same pruning works. With high
+probability every ordered vertex pair has at most two edges
+in each graph, by the bound \(m^2\binom D3/m^3\).
+Thus deleting the other terminals in each graph as well as
+edges touching triples costs only \(O_t(1)\) in each degree,
+leaving both growth estimates intact.
+
+With \(T=\lceil\log_R m\rceil+3\), each route has at least
+\(m/2\) meetings yielding walks of length at most \(2T\).
+Except at vanishing cost no path even before pruning joins
+the specified endpoints in fewer than
+\(k_0=\lceil(1-1/(5t))\log_D m\rceil\) steps.
+Given graph and start, the end is uniform among the other
+positions and at most \(4tD\sum_{j<k_0}D^j=o(q)\) can be
+reached sooner. Erase loops, retaining meeting choices as data.
+As before the exchanges preserve the answer. Restore the
+\(c_i\) and add the shifts at \(J\). The resulting list \(V\)
+is legal with the asserted duplicate.
+
+\emph{Inverse count.}
+Fix witnesses for each eligible marked input and tuple of
+meetings. The marked inputs number \(n!q^{t+1}\), versus
+\(n!q\) legal lists with \(J\) marked. Each \(I_i\) is located
+by \(c_i\) off \(J\), even if \(J\) also holds that color.
+Fix shifts. In the reverse graph go from incoming port \(v\)
+to outgoing port \(u\) when \(V_u=V_v+\Delta_i\) in the old
+names, excluding all triples. Conditional on terminal locations,
+colors and even all values outside the remaining ports of this
+route, the matching is uniform given size, by separate port
+symmetry on the residual permutation. Distinct routes use
+disjoint port sets. Thus Lemma~\ref{missing:walks} applies with
+the other path counts fixed. Iterate conditional expectation.
+For \(k_0\le k_i\le2T\), Cauchy--Schwarz gives on the uniform
+legal experiment with marked \(J\)
+\[
+ \mathbb E\big[\mathbf1_{\rm error}\prod_i P_{i,k_i}\big]
+ \le \sqrt\epsilon\, [C(2T+1)]^t m^{-t+1/10}.
+\]
+Indeed \(D^{k_i}\ge m^{1-1/(5t)}\). Take zero counts for
+invalid endpoints.
+
+There are \(D^{k_i}P_{i,k_i}\) reverse paths per route.
+After all are chosen, invert the swaps and recover the marked
+letters from the shifts and provisional names. The recovered
+word is injective off the marks. A walk of length \(l\)
+before loop erasure therefore costs at most
+\((2T+1)\binom l{k_i}D^{l-k_i}\) choices for the meeting
+index, retained locations and other edges. Sum over lengths,
+cancel the \(q^t\) shift choices against the input ratio and
+divide by \((m/2)^t\) meetings. The remaining error is at most
+\[
+       \sqrt\epsilon\,
+       q^{\,2t(\log(2D)/\log R-1)+1/10+o_q(1)}.
+\]
+The limiting exponent \(2t/(20t-1)+1/10\) is below \(1/2\).
+
+\emph{One naming.}
+For \(t=1\) define \(h(c)\) intrinsically as a mode of
+\(\alpha(a)+\alpha(b)-\alpha(F(W))\), with \(F\) the circuit.
+If the provisional error is at most \(\rho\), both provisional
+names at \(I,J\) equal this random difference except with
+probability at most \(\rho\) each, by exchanging the marks.
+Their collision probability is at least \(1-2\rho\), also
+with replacement. Hence one provisional atom has mass at least
+\(1-2\rho\). The random difference equals it except at cost
+\(3\rho\), so it is \(h(c)\) for small \(\rho\).
+If two such names coincided, a positive fraction of pieces
+would identify that pair, contradicting the column lemma.
+Averaged over colors, the ordinary table estimates force
+\(h_P(c)=\alpha(c)\) except at vanishing cost, since a different
+mode requires half a bad column. Taking the successive limits
+gives \(h=\alpha\) off \(o(q)\) colors.
+
+For fixed \(t\) apply the one-route argument on the very same
+pieces with one port band, the same \(\beta,R,k_0\) and no
+larger exponent. Thus all the provisional names may be replaced
+by \(h\). So may the uniform added letters and the output,
+since the predicted group value is uniform by the independent
+\(b\). Condition on distinct allowed additions at cost
+\(O_t(1/q)\). Finally two such solutions align off \(o(q)\)
+names by Lemma~\ref{edit:align}. At any fixed missing color
+two random additions and their common predicted answer avoid
+the exceptions with high probability, using the answer atom
+bound \(1/(q-2)\). Subtraction forces that missing name as
+well. Use Proposition~\ref{edit:vote} with the decoder of
+Proposition~\ref{edit:decoder} for recovery.
+\end{proof}

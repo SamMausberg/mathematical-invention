@@ -1,0 +1,148 @@
+\subsection*{Fourier demands}
+
+On the coordinate torus put \(T=\log N\).
+For \(S\subset X\) a linear subspace let
+\[
+ p(S;I)=\min\{\|R:X\to\ell^1\|: BR|_S=I|_S\}.
+\]
+Write \(C=\|R\|=\|RB\|_{1\to1}\) for the global cost of such a map.
+A Fourier subspace is spanned over the reals by the sines and cosines
+at a set of nonzero frequencies.
+
+\begin{theorem}\label{routing:fourier}
+For fixed \(d\ge2\) and \(0<\epsilon<\gamma_d\), let \(k\) be
+the least dimension of a subspace with
+\(p(S;I)\ge(\gamma_d-\epsilon)T\). For all large \(N\),
+\[
+ (\gamma_d-\epsilon)^2 T^2\le k\le C_{d,\epsilon} T^3.
+\]
+The upper bound holds even for Fourier subspaces.
+\end{theorem}
+\begin{proof}
+The lower bound follows from Proposition~\ref{routing:price}.
+Take a Fourier subspace. Extend \(R\) by zero on constants
+and average its translates, obtaining convolution by a mean-zero
+vector \(K\). Write
+\[
+ U=Kb,\qquad g=BK=\operatorname{tr}U,\qquad
+ \sum_{ijz}|U_{ij}(z)|\le dC .
+\]
+Since translations preserve the subspace, \(g\) acts as the identity
+there. Hence for a real function \(H\) within \(\delta\) uniformly
+of a linear combination of the selected characters, their conjugates
+and the constant,
+\[
+ \left|\sum_z Hg-H(0)+\operatorname{mean}H\right|
+ \le\delta(dC+2).
+\]
+
+Choose a smooth radial cutoff \(\psi\), nonincreasing from one to zero
+between radii \(1/2\) and \(1\). For \(1\ll L\le\sqrt T\)
+use a smooth weight \(0\le v\le1\) supported on \([2L,T-2L]\),
+equal to one on \([3L,T-3L]\), with derivatives of orders one
+and two bounded by \(O(1/L)\). On shortest lifts put
+\[
+ r=|z|,\quad \theta=z/r,\quad
+ H_0(r)=\int v(s)\psi(e^{-s}r)\,ds,\qquad
+ \chi(r)=-rH_0'(r).
+\]
+Then \(H_0(0)=T+O(L)\), \(\operatorname{mean}H_0=O(1)\).
+The logarithmic convolution defining \(\chi\) averages \(v\)
+against a probability density. Thus \(0\le\chi\le1\), with the
+same logarithmic derivative bounds, supported in
+\(e^L<r<Ne^{-L}\).
+
+For \(H_0\) and each \(\chi h(\theta)\) with \(h\) smooth, the
+absolute sum \(A\) of Fourier coefficients is \(O_h(T)\).
+Indeed the integrands are weighted dilates \(q(z/M)\),
+\(M=e^s\), of fixed smooth compactly supported functions.
+With centered frequency indices their coefficients satisfy
+\[
+ |c_\xi|\le C_q (M/N)^d(1+M|\xi|/N)^{-d-1}.
+\]
+Use the trivial bound and \(d+1\) differences along a largest
+frequency coordinate, of total absolute sum \(O_q(M^{-1})\).
+Summation in \(\xi\) costs \(O_q(1)\) per scale.
+For \(A>0\) sample a character with probability proportional to
+the absolute coefficient and take the real part after multiplying
+by \(A\) and the coefficient phase. The sample has mean \(H\)
+and lies in \([-A,A]\). For \(l\) independent samples the probability
+of uniform error above \(\delta\) in their average is at most
+\(2N^d\exp(-l\delta^2/(2A^2))\), by the bounded-variable
+exponential inequality and a union bound.
+Thus any fixed finite list admits uniform approximation within
+fixed \(\delta>0\) on a common set of \(O(T^3)\) frequencies.
+Constants require no demands.
+
+Take \(L=\sqrt T\) and successively the first \(j\) functions
+of a countable smooth family dense in \(C(S^{d-1})\), together
+with \(H_0\), at accuracy \(1/j\). If no fixed \(j\) suffices
+for the upper bound on \(k\), there are \(j,N\to\infty\) and
+successful maps with \(C<(\gamma_d-\epsilon)T\).
+Then \(\sum_z H_0 g/T\to1\) and
+\(\sum_z\chi h g/T\to0\) for every continuous \(h\), by density.
+Pass to weak limits \(f,Q\) of the angular measures
+\[
+ f_N=\frac1T\sum_{z\ne0}\frac{\chi(r)}r K(z)\delta_\theta,
+ \qquad Q_N=\frac1T\sum_{z\ne0}\chi(r)U(z)\delta_\theta .
+\]
+They are bounded since
+\(\sum_z |K(z)|/(1+|z|)\le C_d C\)
+by the mean-zero row estimate in Lemma~\ref{windows:limits}.
+Summing by parts against \(H_0\) and \(\chi D(\theta)\) gives
+\[
+ \int\theta\cdot df=1,\qquad
+ \int D:dQ=-\int\operatorname{div} D^0\cdot df,\qquad
+ \operatorname{tr}Q=0
+\]
+for every smooth matrix \(D\), with \(D^0\) its degree-zero
+extension and row divergence evaluated on the sphere.
+Indeed second derivatives cost \(O_D(r^{-2})\) on the enlarged
+support, giving error \(O_D(e^{-L}C/T)\), and differentiating
+\(\chi\) costs \(O_D(C/(LT))\).
+
+Tangential integration by parts identifies \(Q=Jf\).
+Thus \(f\) and its tangential derivatives are measures, so \(f\)
+has a \(BV\) density by mollification in charts and compactness.
+The trace and flux constraints make it admissible in
+Proposition~\ref{routing:energy}. Lower semicontinuity gives
+\(\gamma_d\le d^{-1}\sum_{ij}|Q_{ij}|(S^{d-1})
+\le\liminf C/T\), a contradiction.
+\end{proof}
+
+\begin{corollary}\label{routing:angular}
+For any \(a_N\to\infty\) there exist Fourier subspaces \(S_N\) of
+dimension at most \(a_N T^3\) for large \(N\), and smooth radial
+cutoffs \(0\le\chi_N\le1\) supported in \(1<r<N/4\), with the
+following property. For any maps \(R_N\) correct on \(S_N\)
+with \(C_N=\|R_N\|=O(T)\), take \(U_N\) to be the convolution
+kernel of the translation average of \(R_N B\).
+Every subsequential weak limit \(Q\) of
+\[
+ Q_N=T^{-1}\sum_{z\ne0}\chi_N(|z|)U_N(z)\delta_{z/|z|}
+\]
+is \(Jf\) for admissible \(f=-Q\theta/(d-1)\) in
+Proposition~\ref{routing:energy}, with
+\(d^{-1}\sum_{ij}|Q_{ij}|(S^{d-1})\le\liminf C_N/T\)
+along that subsequence. Each fixed continuous test of \(Q_N\)
+can be evaluated to \(o(1)\) by linear functionals of \(R_N|_{S_N}\).
+\end{corollary}
+\begin{proof}
+Take \(j\to\infty\) sufficiently slowly in the preceding proof,
+so the constant multiplying \(T^3\) is at most \(a_N\).
+Along a convergent subsequence extract a further limit of \(f_N\),
+first realizing the lower limit of the costs. The same identities
+give the claim since \((Jf)\theta=-(d-1)f\).
+For each continuous matrix test approximate its entries by members
+of the first \(j\) functions. After multiplication by \(\chi_N\)
+the selected trigonometric sums thus give uniform error \(o(1)\),
+costing \(o(C_N/T)\) in the pairing. The requisite Fourier
+coefficients are known. For a selected character \(\zeta\),
+translation averaging and complex linear extension give
+\[
+ \sum_z\overline{\zeta(z)}(U_N)_{ij}(z)=
+ (1-\overline{\zeta(e_j)})N^{-d}
+ \sum_y\overline{\zeta(y)}(R_N\zeta)_i(y).
+\]
+The zero frequency vanishes.
+\end{proof}

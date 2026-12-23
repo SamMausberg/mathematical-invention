@@ -1,0 +1,191 @@
+\section{Circulation tests on one square}\label{sec:tilecodes}
+
+For a large integer \(J\) put
+\[
+ w=\lceil\log_2 J\rceil,\qquad q=2^w,\qquad
+ r_j=2^{j+4}\quad(1\le j\le J),\qquad
+ d_j(y)=\lfloor y/r_j\rfloor\bmod q.
+\]
+Write \(\mathcal I\) for the intervals of at most \(4w+4\)
+consecutive indices in \(\{1,\ldots,J\}\).
+
+\begin{lemma}\label{tilecodes:signs}
+For \(m=\lceil Cw^2\rceil\) there are vectors
+\(v_{j,d}\in\{-1,1\}^m\), \(d\in\mathbb Z/q\), spanning
+\(\mathbb R^m\) at each \(j\), such that for all heights \(y,y'\)
+and all \(I\in\mathcal I\),
+\[
+ \sum_{\substack{j\in I\\ d_j(y)\ne d_j(y')}}
+ \frac{|\langle v_{j,d_j(y)},v_{j,d_j(y')}\rangle|}{m}\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Take independent fair signs. On \(I=[a,b]\) the word
+\((d_j(y))_{j\in I}\) is determined by
+\(\lfloor y/r_a\rfloor\bmod(q2^{b-a})\).
+Fix two words and signs on their unequal positions.
+The signed sum of the corresponding inner products is a sum
+of at most \(m|I|\) independent fair signs. Its probability of
+exceeding \(m\) is at most \(\exp(-m/(2|I|))\) by the exponential
+moment bound. The number of choices, including the interval and
+signs, is at most \(J^2(q2^{4w+4})^2 2^{4w+4}\).
+Take \(C\) sufficiently large. The probability of any rank failure
+is at most
+\(J\sum_{r<m}\binom qr2^{r-q}=o(1)\).
+Indeed choose \(r\) rows spanning the rest. A fresh sign row lies
+in any fixed proper subspace with probability at most one half
+by conditioning away all but one coordinate.
+\end{proof}
+
+\begin{lemma}[Crossings at consecutive scales]\label{tilecodes:crossings}
+Let \(a_j:\mathbb R^2\to\mathbb R\) have Lipschitz constant
+at most \(1/r_j\), supported in vertical strips of width \(r_j\)
+and period \(qr_j\), with any offset at each scale. Suppose
+\[
+ \sup_{(x,y),\,I\in\mathcal I}\sum_{j\in I}|a_j(x,y)|\le1.
+\]
+For every closed polygonal path \(\Gamma\) of length \(D\),
+\[
+ \sum_{j=1}^J\left|\int_\Gamma a_j\,dx\right|\le C D .
+\]
+\end{lemma}
+\begin{proof}
+Take \(D>0\) and parametrize by arclength. At depth \(i\ge0\)
+join consecutive endpoints of the \(2^i\) subarcs of common
+length \(\ell_i=D2^{-i}\). For \(j\) use the first depth \(i_j\)
+with \(\ell_{i_j}\le r_j/J^2\). Replacing the path by these chords
+costs at most \(2D/J^2\) at scale \(j\), by subtracting the initial
+value on each subarc. The depth-zero chord is constant.
+
+Fix an abscissa \(x\) outside the countable set of subdivision
+abscissas. A chord crossing the vertical line through \(x\)
+has exactly one child crossing it. A noncrossing chord contributes
+two new crossings under subdivision if the subdivision point
+projects across \(x\), and none otherwise. Thus at depth \(i\ge1\)
+the new crossings occupy at most \(2^i\) horizontal intervals counted
+with multiplicity. The sum of all their lengths \(u\) over all depths
+is at most \(D\), since through any depth it is the total horizontal
+variation of the corresponding chord path.
+
+Follow each new crossing through its unique crossing descendants.
+The nested parameter intervals give one limiting point \((x,y)\)
+on \(\Gamma\). At depth \(i_j\) the crossing and this point are
+within \(2\ell_{i_j}\) of one another. In bounding the absolute
+chord integrals by integration over \(x\) with crossing multiplicity,
+replace the values by \(|a_j(x,y)|\) at these limiting points.
+The additional error is at most \(2D/J^2\) per scale.
+
+For a new interval at depth \(i\) only \(i_j\ge i\) contributes,
+so \(r_j\le 2J^2\ell_i\). In the range
+\(\ell_i/J^2\le r_j\le2J^2\ell_i\) the indices lie in one
+member of \(\mathcal I\). The common limiting point bounds their
+total contribution by \(u\). For the remaining smaller radii
+the overlap with the strips is at most \(u/q+2r_j\).
+The first terms cost at most \(JD/q\). At each \(j\) the second
+terms sum to at most
+\(2r_j\sum_{i:\,\ell_i>J^2r_j}2^i\le4D/J^2\).
+This proves the estimate.
+\end{proof}
+
+\begin{theorem}\label{tilecodes:physical}
+On a single ordinary square of \(n=2^{3J}\) steps per side let
+\(L\) be the edge space with common weight \(n^{-2}\), and
+\(Z=\ker\partial\). There are \(Jqm=O(J^2(1+\log J)^2)\)
+independent \(f_\nu\in Z\) and \(g_\nu\in L^*\) such that, for
+\(\rho=1/32\) and \(\mathcal L(Y)=\sum_\nu\langle g_\nu,Yf_\nu\rangle\),
+\[
+ \sum_\nu\|f_\nu\|\|g_\nu\|_*=\mathcal L(I)=\rho J,\qquad
+ |\mathcal L(Y)|\le C\|Y\|\quad(Y:L\to Z).
+\]
+\end{theorem}
+\begin{proof}
+Use the tile circulations \(z_Q\) and forms \(g_Q\) of
+Lemma~\ref{shared:tiles}, changing orientation signs together.
+Index the scale-\(j\) tiles \(Q\) by column \(a\) and row \(d\)
+starting at zero. For \(\nu=(j,l,p)\), \(1\le l\le m\),
+\(p\in\mathbb Z/q\), set
+\[
+ f_\nu=\sum_{a\equiv p\ (q),\,d}v_{j,d\bmod q,l}z_Q,\qquad
+ g_\nu=\frac1m\sum_{a\equiv p\ (q),\,d}v_{j,d\bmod q,l}g_Q ,
+\]
+where \(v_{j,d,l}\) denotes coordinate \(l\), and fields pair
+by edge integration with the common weight. Since \(qr_j\mid n\),
+the norms are \(\rho/q\) and \(1/m\) respectively and each pairing
+attains their product. In a dependence read the largest scale with
+nonzero coefficients. In each tile use a bottom perimeter edge
+starting at the tile's vertical midline and going right. Its
+abscissa is a tile boundary for all finer scales, whose circulations
+vanish there. Thus every tile coefficient at this scale is zero.
+Lemma~\ref{tilecodes:signs} excludes the dependence.
+
+Expand the test by input edges \(e\). The field paired with
+\(Y\delta_e\) is \(\sum_\nu f_\nu(e)g_\nu\).
+Fix a point of the edge at height \(y_0\), taking its midpoint.
+At each scale with nonzero input only one horizontal residue is
+selected. In an output tile of that residue and row \(d\), the
+coefficient of \(g_Q\) is
+\[
+ z_{Q_{\rm in}}(e)\,
+ \frac{\langle v_{j,d_j(y_0)},v_{j,d\bmod q}\rangle}{m},
+\]
+where \(Q_{\rm in}\) is the input tile at that scale.
+All coefficients have modulus at most one.
+
+It suffices to bound the integral on a simple oriented grid polygon
+of length \(D\), since any circulation splits additively in absolute
+load into weighted such polygons. Where \(d\bmod q=d_j(y_0)\)
+the tile centers have separation at least \(qr_j\).
+Lemma~\ref{shared:tiles} bounds their contribution by
+\(C\min\{r_j,D^2/r_j\}+CD/q\) per scale, summing to \(O(D)\).
+For the other tiles replace \(g_Q\) by its horizontal representative
+on cycles. The resulting form \(a_j\,dx\) has Lipschitz coefficient
+of constant \(O(1/r_j)\), since each bump vanishes near the tile
+boundary. Its support lies in the selected strips.
+At a point of height \(y\) the absolute coefficient is at most
+a constant times the summand of Lemma~\ref{tilecodes:signs},
+taken as zero at matching labels. Apply
+Lemma~\ref{tilecodes:crossings} after rescaling. Thus the field
+at each input edge pairs with every circulation at cost at most
+a constant times its weighted norm. Sum over \(e\), using
+\(\sum_e\|Y\delta_e\|\le2n(n+1)n^{-2}\|Y\|\).
+\end{proof}
+
+\begin{corollary}\label{tilecodes:intersection}
+For \(N\ge C_0\,2^{3J}\) the square torus contains an interval
+of spaces \(W_z\), \(0\le z\le1\), each admitting a norm-one
+section, whose pairwise intersections are the same old space
+\(S\) of dimension \(Jqm\). With \(r\ge1\) histories and relative
+revision \(\eta\ge0\), either on a specified basis separately or
+in operator norm on \(S\),
+\[
+ F_r(\{W_z:0\le z\le1\},\eta)-1\asymp J(1/r-\eta)_+ .
+\]
+For \(r=1\) this holds on the two endpoints alone.
+In particular these spaces give the dimension lower bound in
+Theorem~\ref{shared:dimensions}.
+\end{corollary}
+\begin{proof}
+Take \(G=0\) in Lemma~\ref{shared:branches}. For any projection
+\(P\) of \(L\) onto \(K=\operatorname{span}\{f_\nu\}\) take
+\(H=(I-P)/\|I-P\|\). The doubled grid and \(\dim L\) isolated
+edges fit by Lemma~\ref{selection:blocks}. Since \(K\subset Z\),
+the exact intersection is \(D_* K\). On the basis \(D_* f_\nu\),
+Theorem~\ref{tilecodes:physical} gives \(A=A'=\rho J\).
+By Lemma~\ref{shared:score}, a stored score \(b\) used at \(z\)
+costs at least \(1+cJ(|b-z|-\eta/2)_+\). Some point lies at
+distance at least \(1/(2r)\) from all \(r\) scores.
+
+For the converse take the canonical restrictions at the midpoints
+of \(r\) equal intervals. Given \(z\), let \(t\) be a nearest
+midpoint. Move \(z\) toward \(t\) by \((|z-t|-\eta/2)_+\),
+obtaining \(s\). Add \((s-z)(J_1-J_0)P_Z f\) to the canonical
+answer at \(D_z f\), where \(P_Z\) subtracts a minimum norm linear
+routing of \(\partial f\) in the coarse square. It fixes cycles and
+has norm \(O(J)\) by Theorem~\ref{planar:box}. The correction has
+zero boundary. Its restriction changes the canonical history to
+\(U_s\), within \(2|s-t|\le\eta\) of \(U_t\) in operator norm.
+Since \(\|D_z f\|\ge\|f\|\), this gives the upper bound.
+For the dimension assertion round down a sufficiently small
+multiple of the displayed minimum for \(J\), using the trivial
+price one when the minimum is bounded.
+\end{proof}

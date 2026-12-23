@@ -1,0 +1,484 @@
+\section{Comparisons with a fixed plan}\label{sec:partners}
+
+We use the transportation norm of \S\ref{sec:metriccubes}.
+A plan \(Q_s\) for \(Ts\), \(s\in\{\pm1\}^k\), consists of
+straight trips with positive masses. Keep trip identities at
+overlaps. Work is mass times arclength. In a decomposition of plans
+into closed walks with masses, allow finite subdivision and arbitrary
+pairings, requiring at almost every point of each trip that the
+traversal masses sum to its mass. Such decompositions exist when
+the boundaries sum to zero, by successive cycle removal.
+
+\begin{lemma}[Cutting walks]\label{planar:cuts}
+For \(0<a<1/4\), \(h>0\), a closed polygonal walk of length \(L\)
+in a normed space can be cut into closed walks, preserving every
+original traversal and adding connector length at most \(2aL/(1-a)\).
+Each output walk consists of at most three parts on each of which
+\[
+ \|\gamma(t)-\gamma(u)\|\ge a|t-u|\qquad(|t-u|\ge h)
+\]
+in arclength time. No output length exceeds \(L\).
+\end{lemma}
+\begin{proof}
+Use the chord cuts of
+\href{https://arxiv.org/pdf/2008.05639v2\#page=14}{Hernandez
+and Spector, \S5}. In the current walk choose a shortest cyclic
+arc of length \(\ell\) between \(h\) and half its length with
+chord length at most \(a\ell\), if one exists. Compactness gives
+attainment. Close this arc by its chord and set it aside. Replace
+it on the remainder by the opposite chord. Both copies remain
+connectors under later cuts. The remainder loses at least
+\((1-a)\ell\), giving termination and the budget. Split the
+removed arc into halves and use minimality on each, taking the
+chord as a third part. Split the final remainder into halves.
+\end{proof}
+
+Let \(M\) be a finite subset of a uniformly convex normed space.
+Let \(T:\mathbb R^k\to\mathcal F(M)\), \(k\ge2\).
+For each \(i\) use a 1-Lipschitz test \(f_i\) extended to the
+ambient space. On a trip of sign \(s\) with direction \(v\) put
+\(e_i=1+s_i\partial_v f_i\) almost everywhere.
+Consider the following two laws for columns \(s^1,\ldots,s^m\).
+The first column \(t=s^1\) is distinguished. All plans are fixed
+before sampling.
+\begin{itemize}
+\item For a coordinate, \(m=4\). Take the first row all positive
+and all other rows independently uniform among balanced sign rows.
+Set \(b=e_1\) in the domain of \(T\), \(\lambda=4\).
+\item For a sign \(b\), prescribe the antipodal class of \(t\),
+orienting it to agree with \(b\) on at least half the coordinates,
+with a fixed tie rule. In row \(i\) all entries equal \(b_i\)
+except one. If \(t_i\ne b_i\) the exception is first. Otherwise
+choose it independently and uniformly among the other columns.
+Use a sufficiently large fixed \(m\) and \(\lambda=m-2\).
+\end{itemize}
+In either law \(\sum_j Ts^j=\lambda Tb\). Combine the plans
+\(Q_{s^j}\) with a reversed plan \(P\) for \(Tb\) at \(\lambda\)
+times its masses, called the shared part.
+
+\begin{lemma}[Minority length]\label{planar:minority}
+On the sign plans use the density \(e=\sum_i e_i\).
+For the coordinate law one may instead use
+\[
+ e=e_1+(k-1)^{-1}\sum_{i>1}e_i .
+\]
+Except for matrices of probability \(o(1)\) as \(k\to\infty\),
+there are marks on the sign trips such that the following holds.
+On every arc of length \(R\) with fraction \(1-\delta\) from the
+first column, \(0<\delta\le10^{-3}\), write \(g\) for shared and
+connector length and \(P_I\) for the integral of \(e+1_{\rm marked}\)
+on the column pieces. Then
+\[
+ g\ge c\delta R-C P_I .
+\]
+The expected marked work is \(o(1)\) if each column's expected
+cost is bounded. All bounds are uniform in the prescribed class.
+Constants and the choice of \(m\) may depend on the modulus of
+convexity.
+\end{lemma}
+\begin{proof}
+For a piece of column \(j\) of sign \(s\), use the following
+indices and groups. For the coordinate law use \(i>1\), grouping
+by the row multiplied by \(s_i\). For the sign law take
+\(i\) with \(t_i=b_i=s_i\), grouping by the exceptional column.
+Conditional on \(s\) and any prescription, this index set is fixed
+and the groups are independent uniform choices among three types
+in the first law and \(m-1\) or \(m-2\) in the second.
+Indeed in the latter case the exception avoids both 1 and \(j\).
+With probability \(1-o(1)\) each such set has at least \(k/4\)
+indices and all types occur, each coordinate-law type with
+proportion at least \(1/4\). Use the binomial law on the agreement
+set of \(b,t\) in the second case.
+
+At a point \(z\) with direction \(v\), set
+\[
+ d_i(u)=1+s_i(f_i(z+uv)-f_i(z))/u .
+\]
+Use the maximum norm on the indices, or mean absolute norm
+when using the averaged density. In each direction take the first
+radius where the distance of \(d\) from the constants reaches
+\(1/4\), ignoring zero or infinite infima. Mark the point if at
+either crossing \(d\) is within \(1/16\) of a vector constant in
+each group. Skip this test for index sets smaller than \(k/4\).
+Conditional on the column, the plan and the crossing data are fixed
+before the grouping. For the maximum norm the group of an extreme
+entry must miss the opposite half of the range containing at least
+half the entries, choosing the extreme accordingly.
+For the mean norm, round the group values in \([0,2]\) to a fixed
+mesh of width \(1/16\). For each such assignment the expected
+mean error is at least \(1/4\), by averaging the lower bound for
+constant approximations. Hoeffding's inequality bounds the probability
+of error at most \(1/8\) exponentially in \(k\). Union over the
+fixed mesh gives \(o(1)\). These bounds integrate against the fixed
+plan.
+
+Let \(E\) be arc length minus chord length. The first coordinate
+in the coordinate law gives \(E\le2g+P_I\). In the sign law use
+a row exceptional in a least frequent column other than 1, multiplying
+the test by \(b_i\). This gives
+\[
+ E\le2g+P_I+2\delta R/(m-1).
+\]
+Let \(v_0\) be a unit chord direction, arbitrary for zero chord,
+and \(\phi\) a norming linear functional. The integral of
+\(1-\phi(\gamma')\) is \(E\). Set \(r=e\) on columns and \(r=2\)
+elsewhere. Outside length \(C_\xi(\int r+E)\), every subinterval
+through the point has average \(r+1-\phi(\gamma')\le\xi\).
+This is the uncentered maximal estimate, obtained by selecting
+disjoint offending intervals in decreasing length from a finite
+cover and tripling them, then using inner regularity.
+
+Choose \(\xi>0\) sufficiently small in terms of the modulus.
+At almost every passing point, \(v\) is within \(1/500\) of
+\(v_0\) and the mean of \(\|\gamma'-v_0\|\) on every such interval
+is at most \(1/250\). Indeed \(1-\phi(w)\) for a unit vector
+at distance at least \(1/500\) is bounded below by twice the
+modulus there, by testing the midpoint.
+Integrating the slopes on a step \(u\) in either direction
+therefore gives
+\[
+ \left\|d(u)-\left(1-\sum_l s_i s_i^l p_l\right)_i\right\|
+ \le 1/500+1/250+\xi<1/100 ,
+\]
+where \(p_l\) are the step's column fractions. The predicted
+entries agree within groups and vanish on short steps inside
+the piece. At an unmarked passing point no first crossing can
+occur. By averaging the two steps to the ends of any interval
+through it, the prediction for that interval has distance at
+most \(0.26\) from the constants.
+
+In the coordinate case no such point belongs to a column \(j\ne1\).
+On the whole arc the prediction differs by at most \(2\delta\)
+from \((1-s_i t_i)_i\), whose two values both have proportion
+at least \(1/4\). In the sign case bisect recursively, stopping
+when any auxiliary column \(l\ne1\) has fraction at least \(0.4\).
+Its fraction is at most \(0.8\). At a passing unmarked point
+of any other column \(j\), compare rows exceptional in \(l\)
+and in a column outside \(\{1,j,l\}\) of fraction at most
+\(1/(m-3)\). Their predictions differ by at least
+\(2(0.4-1/(m-3))>0.52\). Thus at least a fifth of each stopping
+interval is shared, connector, marked or exceptional.
+Almost all auxiliary time is covered. Consequently
+\(\delta R\le C_\xi'(g+P_I+2\delta R/(m-1))\), with the last
+term absent in the coordinate case. Choose \(m\) large enough
+to absorb that term in the sign case.
+\end{proof}
+
+\begin{lemma}[Covering one color]\label{planar:cover}
+On a periodic polygonal walk with fraction of a given color
+strictly below \(t\in(0,1)\), disjoint cyclic intervals of
+fraction exactly \(t\) cover almost every time of that color.
+\end{lemma}
+\begin{proof}
+A primitive of the color indicator minus \(t\) has negative
+drift. The open set where it lies below its future maximum
+contains every interior point of that color. Its complement
+meets every period by attainment of the maximum. On each component
+the future maximum is constant and the primitive takes equal
+values at the two ends.
+\end{proof}
+
+\begin{theorem}[Number of sites]\label{planar:sites}
+For a set \(M\) of \(n\ge2\) points in a uniformly convex normed
+space, put \(X=\mathcal F(M)\) and
+\[
+ \gamma_X(k)=\inf\frac{\mathbb E_s\|Ts\|}
+                {k^{-1}\sum_{i=1}^k\|x_i\|},
+ \qquad Te_i=x_i,
+\]
+over nonzero lists. For constants depending only on the modulus,
+\[
+ \gamma_X(k)\le1+\eta_0\quad\Longrightarrow\quad
+ n\ge\exp(\exp(ck))\qquad(k\ge k_0).
+\]
+A linear copy of \(\ell_\infty^k\) of distortion \(D\) thus requires
+\[
+ k\le\big(C\log(2+\log n)\big)^{C(1+\log D)} .
+\]
+In Hilbert space the constants are independent of dimension.
+\end{theorem}
+\begin{proof}
+Normalize an attaining list by \(\mathbb E_s\|Ts\|=1\).
+Each column norm is at most one by sign averaging, which also
+gives compactness, and their mean is at least \(1-\eta_0\).
+Put a largest first and take scalar tests norming the columns.
+Use optimal sign plans and the coordinate law, with
+\(P=\mathbb E[Q_s\mid s_1=1]\), retaining identities.
+This plan has boundary \(x_1\) and cost one. By sign orthogonality
+the averaged density of Lemma~\ref{planar:minority} has expected
+integral at most \(3\eta_0\) on a column and the same bound on \(P\).
+The first column cost \(Z=\|Tt\|\) on an event \(B\) satisfies
+\[
+ \mathbb E Z1_B\le\eta_0+\sqrt{2\Pr(B)} .
+\]
+Indeed \(Z-\langle Tt,f_1\rangle\) is nonnegative with expectation
+at most \(\eta_0\), and the scalar sign sum has second moment
+at most two by the scalar estimate in Proposition~\ref{work:signs}.
+Fixing the first sign preserves absolute moments.
+
+Choose \(0<\omega<0.01\) so small that \(4\omega\) is below two thirds
+of the modulus at \(1/2\). Fix \(\delta\le\min(10^{-3},\omega/10)\).
+Use Lemma~\ref{planar:cuts} with small fixed \(a\) and arbitrary
+\(h>0\). Expected added work is at most \(16a/(1-a)\).
+Call a chord from \(z\) of length \(r\) admissible for \(t\)
+if, up to one common orientation, the signed drops
+\(t_i(f_i(z)-f_i(w))\) for \(i>1\) average at least
+\((1-\omega)r\).
+
+Discard exceptional matrices in Lemma~\ref{planar:minority},
+then walks with first-column fraction at least \(1-\delta\).
+On these walks the integrated first-coordinate error is at least
+\(1-2\delta\) times their length by closure. Apply
+Lemma~\ref{planar:cover} to the rest at \(1-\delta\),
+discarding intervals with \(P_I>\delta R\).
+Total expected first-column work retained is at least
+\(1-C_\delta\eta_0-o(1)\) by the event estimate and disjointness.
+Thus by Lemma~\ref{planar:minority} the expected genuine shared
+work on these intervals is at least
+\(c\delta(1-C_\delta\eta_0-o(1))-C\eta_0-o(1)-16a/(1-a)\).
+Fix \(a\) and then \(\eta_0\) small enough to leave a fixed
+positive amount. At every shared time the chord to the farther
+endpoint in time is admissible, with \(0.49R\le r\le R\).
+Indeed over that step of length \(u\ge R/2\) the first signed
+drop and the mean signed drop each exceed or equal
+\(u-2\delta R-P_I\).
+
+For two labels with disagreement fraction at least \(1/4\)
+on \(i>1\) in either relative orientation, two admissible
+chords of lengths \(r,r'\) from one point have endpoints at
+distance at least \((1-4\omega)(r+r')\), by some disagreeing
+coordinate. In a common dyadic bin their unit directions
+\(v,v'\) thus satisfy \(\|v+v'\|<1/2\). Otherwise the normalized
+difference of displacements is a convex combination of \(v,-v'\)
+with at least \(2/3\) weight on their midpoint, contradicting
+uniform convexity. Three such directions are impossible by the
+triangle inequality. A maximal separated family therefore covers
+the labels in a bin by at most four ordinary Hamming balls of
+radius \(d/4\), \(d=k-1\). Their total size is at most
+\(4\cdot2^{d H_2(1/4)}\) by the binomial theorem, where \(H_2\)
+is binary entropy in bits.
+
+Sample the shared occurrence by work divided by four.
+Its projection onto \(P\), including its original trip and sign,
+is independent of the matrix by exact coverage.
+Except with probability \(2\tau+C\eta_0/\omega\) the point is
+at distance at least \(\tau\ell\) from both ends of its original
+trip of length \(\ell\), and the mean charge on each subinterval
+through it is at most \(\omega\), by the maximal estimate.
+Its own sign is separated from \(t\) as above except with
+probability \(o(1)\). Hence any admissible chord has \(r>\tau\ell\),
+as otherwise there are also two opposite admissible directions
+of radius \(r\) for its own sign, each forced to be nearly opposite
+to the new direction. Put \(H=\lfloor 2^{\kappa d}\rfloor\),
+\(0<\kappa<1-H_2(1/4)\). The bin count and uniformity of \(t\)
+exclude \([\tau\ell,2^H\tau\ell]\) with probability \(1-o(1)\).
+Taking \(\tau\) small and reducing \(\eta_0\) leaves positive
+expected shared work with \(\ell\le 2^{-H}R/\tau\).
+
+The expected total interval length with masses is at most
+\(1/(1-\delta)\), so some interval has a fixed positive fraction
+of such time. Set \(h<\tau 2^{-H}\min_{x\ne y\in M}d(x,y)\)
+before sampling. On this interval \(h<2^{-H}R\).
+The successful points lie within \(2^{-H}R/\tau\) of sites.
+The interval meets at most four successive parts of the cut lemma,
+each spending at most \(\max\{h,2^{1-H}R/(a\tau)\}\) time
+in any such ball. This gives \(n\ge c'2^H\).
+
+Finally \(\gamma_X\) is nondecreasing by averaging over sublists
+and conditioning away remaining signs, and supermultiplicative
+by signing equal blocks and their sums independently.
+For \(l=\lceil C\log(2+\log n)\rceil\) with \(C\) large,
+\(\gamma_X(l)>1+\eta_0\). Hence
+\(D\ge\gamma_X(k)\ge(1+\eta_0)^{\lfloor\log_l k\rfloor}\).
+\end{proof}
+
+\subsection*{Shared sign plans}
+
+Return to a normalized Euclidean embedding and its fixed plans
+as in \S\ref{sec:metricarcs}. Assume \(k\to\infty\), \(k\eta\to0\).
+Take \(P=Q_b\) in the sign law, or any plan of cost at most
+\(1+\eta\) for \(Te_1\) in the coordinate law.
+A chord from \(z\) to \(w\), of length \(r>0\), represents the
+antipodal class of \(t\) if for one sign \(\sigma\)
+\[
+ \sigma t_i(f_i(z)-f_i(w))\ge0.99r\qquad\text{for all }i .
+\]
+Its bin is \(\lfloor\log_2 r\rfloor\). Let \(\nu_P\) denote
+normalized work on \(P\), retaining trip identities.
+
+\begin{theorem}[Shared points]\label{planar:points}
+With probability \(1-o(1)\), in every decomposition a fixed
+positive fraction of the shared work can reach an endpoint of a
+chord representing \(t\) from its own position, along its walk in
+either direction within length \(r/0.99\). In the sign law this
+holds uniformly for every prescribed partner class.
+
+Fix any table of decompositions, one per matrix. Randomize the
+prescription uniformly in the sign law. At a fixed positive fraction
+of the points of \(P\) under \(\nu_P\), at least \(c2^{k-1}\)
+different classes are represented in this way across the table,
+with at most two per bin. Before seeing the matrix, any list of
+\(B\) bins chosen at a point has probability at most \(2B/2^{k-1}\)
+of containing such a bin for the sampled class.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{planar:minority} with the full sum of errors.
+Expected total charge, including marks, is \(o(1)\) by the
+hypothesis on \(k\eta\). For any fixed \(0<\delta\le10^{-3}\)
+discard walks with first-column proportion at least \(1-\delta\).
+As in Theorem~\ref{planar:sites}, their total work is \(o(1)\)
+with high probability. Extract disjoint intervals of proportion
+\(1-\delta\) by Lemma~\ref{planar:cover}, retaining
+\(P_I\le\delta R\). They cover \(1-o(1)\) of first-column work.
+They contain at least \(c\delta-o(1)\) shared work by the minority
+bound. For any shared point use the farther endpoint in time.
+Every signed drop there, oriented according to travel, is at least
+\((1-6\delta)\) times the time distance. All estimates use exact
+capacity and apply simultaneously to all decompositions.
+
+With \(\delta=10^{-3}\), sample the shared occurrence by work.
+Its projection \(X\) on \(P\) has law \(\nu_P\) independently
+of the matrix. Given the point and matrix, select occurrences
+proportionally to their traversal masses. By averaging there is a
+fixed positive conditional success probability on a set of fixed
+positive measure. Every distinguished class has prior probability
+\(2^{1-k}\) at \(X\). For two distinct classes in one bin, a
+disagreeing coordinate forces endpoint distance at least
+\(0.99(r+r')\). The unit directions have inner product below
+\(-1/2\) by squaring, precluding three. This proves both counts.
+\end{proof}
+
+\begin{corollary}[Information and detours]\label{planar:detours}
+With uniform distinguished class, sample a shared occurrence by
+work. Let \(S\) be success in Theorem~\ref{planar:points} and
+\(J\) any resulting bin. In bits,
+\[
+ I(t;J\mid X,S=1)\ge k-2-\log_2(1/\Pr(S)).
+\]
+At a fixed positive fraction of the shared points, for each fixed
+integer \(d\ge1\) one can retain \(2^{c_d k}\) successful comparisons
+such that any route from the point to within \(r/10\) of a retained
+endpoint using trips of any \(d\) other retained comparisons pays
+at least \(0.89r\). Payment is the integral of \(\sum_i e_i\) on
+sign pieces in either direction with repetitions, plus length on
+arbitrary connectors. Treat a shared coordinate plan as connectors
+unless it is a combination of a fixed bounded number of sign plans
+with the sign labels kept. One can instead retain \(ck\) comparisons
+and allow all the others at once.
+\end{corollary}
+\begin{proof}
+Given \(X=x,S=1\) each atom has weight at most
+\(2^{1-k}/\Pr(S=1\mid X=x)\). Average the entropy bound under
+the successful law, using concavity of \(u\log(1/u)\), then use
+the two-class bound given \(J\).
+
+The vector drop of \(f\) on any such route is within its payment
+in maximum norm of the span of the allowed signs. To make the
+payment necessary it suffices to exclude the target sign as a
+strict coordinate sign pattern of this span. A subspace of dimension
+\(D\) admits at most \(\sum_{j=0}^D\binom kj\) such patterns,
+by adding coordinate hyperplanes successively and counting new
+regions on the added hyperplane by induction. At a point with
+success probability bounded below, draw successful comparisons
+independently. Conditional on \(d\) other draws the forbidden
+probability is at most \(C2^{-k}\sum_{j\le md+O(1)}\binom kj\).
+A union bound works for \(\lfloor2^{k/(3(d+1))}\rfloor\) draws.
+For \(\lfloor ck\rfloor\) draws and all the others together take
+\(c\) small so the dimension is at most \(k/4\), and use the
+binary entropy estimate.
+\end{proof}
+
+Choose antipodal plans by reversal. On the \(N=2^{k-1}\) classes
+write \(\nu_t\) for normalized work on \(Q_t\), and
+\(\nu=N^{-1}\sum_t\delta_t\otimes\nu_t\). Put
+\[
+ \rho_t(x)=\min\{D,\inf\{|x-w|:[x,w]\text{ represents a class
+ different from }t\}\},
+\]
+where \(D\) exceeds the diameter of the plans. Positions and the
+corresponding work points are denoted by the same letters.
+Use \(\mathcal H^1_\infty\) for the infimum of sums of diameters
+of countable covers.
+
+\begin{theorem}[Transfer to one plan]\label{planar:transfer}
+For \(0<\epsilon<1/2\) let \(E_t\) be compact sets of positions
+carrying at least \(1-\tau_\epsilon\) of each \(\nu_t\).
+For any prescribed target \(b\) and all sufficiently large \(k\)
+there is a measure on \((t,x,y)\) of mass at least \(1-\epsilon\)
+with marginals bounded by \(\nu\) and \(C_\epsilon\nu_b\).
+Here \(t\ne b\), \(x\in E_t\), \(y\in E_b\), and the chord
+\([x,y]\) represents \(t\). With \(r=|x-y|\),
+\[
+ \begin{split}
+ 0<\rho_b(y)&\le 2^{-c_\epsilon N}r,\qquad
+ 0<r\le C_\epsilon\rho_t(x),\\
+ \min_{s\in\{b,t\}}\mathcal H^1_\infty
+ (E_s\cap\overline B(y,C_\epsilon r))&\ge c_\epsilon r .
+ \end{split}
+\]
+All constants are positive and depend only on \(\epsilon\).
+\end{theorem}
+\begin{proof}
+Use the sign law with shared plan \(Q_b\). Choose one good matrix
+and decomposition separately for each \(t\ne b\) by the proof of
+Theorem~\ref{planar:points}, with a uniform \(o(1)\) charge bound.
+Make the cuts of Lemma~\ref{planar:cuts}, counting connectors in
+\(g\). In the extracted intervals of proportion \(1-\delta\),
+require at least \(uR\) genuine shared time in \(E_b\) and \(R/2\)
+first-column time in \(E_t\), where \(u=c\delta/2\) from the
+minority estimate. Discarded first-column work is
+\(o(1)+O_\delta(a+\tau_\epsilon)\), uniformly in \(h\).
+Indeed the first failure costs at least \(uR\) in charge times
+\(C\), connectors or shared time outside \(E_b\), and the second
+costs at least \(R/4\) outside \(E_t\). The same charge bound
+justifies discarding \(P_I>\delta R\).
+
+Send first-column work in \(E_t\), divided by its plan cost,
+uniformly to the eligible shared times in the same interval.
+Count the walk mass once. Before weighting by \(1/N\), the
+receiving density is at most \(2\lambda/u\) against \(\nu_b\),
+by disjointness and shared capacity. Discard sources within
+\(\alpha R\) of the interval ends and pairs at time separation
+below \(\alpha R\). This costs at most \(4\alpha R\) in source
+time by integrating first at each receiver. Use density
+\(\sum e_i\) on first-column times and two elsewhere.
+Its integral is at most \(3\delta R\). Remove source times where
+some subinterval through them has average above \(0.01\), losing
+at most \(900\delta R\). Thus
+\(0.99\alpha R\le r\le R\) and the chord represents \(t\).
+Also \(\rho_t(x)\ge\alpha R\). Indeed for any step length
+\(l\le\alpha R\) in the two time directions the two endpoints
+and an endpoint of a foreign chord of radius \(l\) would be
+pairwise at least \(1.98l\) apart in a ball of radius \(l\),
+impossible by summing squared distances.
+Choose \(\alpha,\delta\) small and then \(a,\tau_\epsilon\)
+small, so all losses including omission of \(b\) total less
+than \(\epsilon/2\) for large \(k\).
+
+Almost everywhere on the target trips where \(\sum e_i<0.01\),
+\(\rho_b>0\) by the same two-sided argument at differentiability
+points, with \(0.98\) in place of \(0.99\) for small steps.
+Hence for each sufficiently large instance one can restrict to
+\(\rho_b\ge\zeta>0\) at loss below \(\epsilon/4\) using the
+receiving bound. The function is measurable by compactness on
+closed annuli. At any remaining receiver at most \(2(c' N+2)\)
+classes occur at distances between \(\rho_b\) and
+\(2^{c'N}\rho_b\) by the bin count. Each class contributes density
+at most \(2\lambda/(uN)\). Choose \(c'\) small to remove this
+range at loss below \(\epsilon/4\).
+
+Finally take \(h\) sufficiently small in this fixed instance.
+Otherwise, along counterexamples with \(h\downarrow0\), pass to
+convergent endpoints and lengths \(R\to R_*\), \(r\to r_*\ge\zeta\)
+for fixed labels. Each interval lies on at most four successive
+parts of the cut lemma. For each compact set a part has time
+at least \(uR/4\) there, reducing \(u\) below \(1/2\).
+Take uniform limits of these parts with convergent durations
+by compactness, extending constantly at the ends. The limits have
+lower Lipschitz bound \(a\) on their durations. By closedness and
+reverse Fatou at least \(uR_*/4\) time remains in each set.
+Pulling covers back to time gives content at least \(auR_*/4\).
+The limiting images are within \(R_*\) of the limiting receiver,
+hence in the balls of radius \(4r/(0.99\alpha)\) for all late
+members. This proves the content bound.
+\end{proof}

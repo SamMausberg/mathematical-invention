@@ -1,0 +1,51 @@
+\section{Avoiding decoders on a tree}\label{sec:avoiding-decoders}
+
+Take independent finite slots and a total primary answer depending
+on each. With \(n-1\) binary gates on \(n\) slots the computation
+is a full tree by edge count. Emit only the primary answer
+at the root. Later readers inspect slots and gate outputs.
+Recovery requirements are fixed before coding and preserved
+by refinement of observations on their specified domains.
+
+\begin{theorem}[Canonical rows with adaptive reading]\label{decoder:canonical}
+The following finite test gives exact minimum width under
+probe budgets and avoidance of any such requirements.
+Enumerate correct reader trees within budget asking at each
+node for a total function of some subset \(U\), with a raw
+slot at a singleton and only primary information at the root.
+Require all named subsets together to be nested or disjoint.
+At a proper internal cut \(A\) take rows on \(A\) for the
+primary answer and all named functions with \(U\supseteq A\),
+under every completion in their domains. Use these rows as
+symbols. Minimize the maximum alphabet size over trees containing
+the named cuts and passing avoidance, counting raw and root
+alphabets. Minimize also over the readers.
+\end{theorem}
+\begin{proof}
+Enumerate functions up to renaming with range bounded by
+local input count. Any solver supplies its actual queries
+on every branch, extended by their gate tables. A symbol
+determines all the stipulated rows by substitution. Thus
+coarsening to them preserves avoidance. Conversely each parent
+requirement occurs at both children, so replacing children
+in turn by row representatives preserves every parent row.
+The named queries are recoverable, including on mutually
+exclusive branches. For single-cut bans delete offending
+cuts and compute recursively the minimum over allowed splits
+of the maximum of both child costs and the current alphabet,
+never splitting a required proper descendant. For sequence
+bans keep partial matches or the entire annotated subtree.
+\end{proof}
+
+\begin{lemma}[Two observations]\label{decoder:root}
+If each slot has a private bit ignored by the primary answer
+and flipping it always changes a later answer, two probes for
+that answer require both root children. Thus at two probes
+for each such answer use joint continuation rows on every
+proper internal cut.
+\end{lemma}
+\begin{proof}
+Every transcript must cover all leaves by proper subtrees,
+or a missed flip defeats it. Only the root children cover
+with two. Substitute equal symbols below them in all contexts.
+\end{proof}

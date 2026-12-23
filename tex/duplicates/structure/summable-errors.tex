@@ -1,0 +1,319 @@
+\section{Summable errors in a minimum tree}\label{sec:sum-tree}
+
+Use the two laws of \S\ref{sec:duplicate-sums}. A one-edit question
+removes \(c\) from the palette, adds \(a,b\) and shuffles uniformly.
+The ordered triple is uniform distinct unless specified otherwise.
+For a group naming write \(T(a,b,c)=a+b-c\). All errors below count
+wrong colors, after decoding.
+
+\begin{theorem}[Minimum size and prediction]\label{tree:prediction}
+Suppose a fixed circuit of width at most \(q\) with copying and
+at most \(q\) binary gates has legal error \(\epsilon=o(1/q)\).
+It is a tree. There are bijective names in an abelian group of
+order \(q\), common on inputs and answer, with these properties.
+\begin{enumerate}
+\item In consistent bijective wire labels the sum over gates of the
+fractions of cells failing addition is \(O(q\epsilon)+M/q^2\).
+Subtract \(\sigma\) at the root. Here \(M\le q/4\) counts possible
+exceptions in Theorem~\ref{dup:exact-tree}. Outside those cells
+alone the bound is \(O(q\epsilon)\).
+\item The same first bound controls the probability of any wire
+disagreement with the ideal tree on independent letters. It holds
+up to an absolute factor even if an arbitrary fixed subset of the
+palette is put in once, the remaining slots filled by independent
+uniform letters and the whole shuffled. Legally the bound is
+\(O(q\epsilon)\).
+\item The one-edit error against \(T\) is \(O(\epsilon+q^{-3})\)
+on average and \(O(q\epsilon+q^{-2})\) uniformly in the missing
+color. The average remainder is needed even at zero legal error.
+\item The naming is unique up to affine isomorphism on every color
+among all sum predictions with vanishing independent error.
+With high probability \(O(q)\) nonadaptive one-edit questions
+recover the whole operation in polynomial time. Two batches
+suffice with \(q+o(q)\) questions. Randomness is private after
+fixing the circuit and replies are unaltered.
+\end{enumerate}
+\end{theorem}
+
+The proof of the first assertion occupies this section. The other
+assertions follow in \S\S\ref{sec:meet} and \ref{sec:recover-tree}.
+The proof does not sum the qualitative estimates of
+Theorem~\ref{dup:local}. Its unit of comparison is the map of
+\emph{all} fillings of one position.
+
+\begin{lemma}[Lines and exchanges]\label{tree:change}
+Write \(\epsilon_i\) for error with a permutation outside position
+\(i\) and a uniform letter there, \(\Gamma=\sum_i\epsilon_i=(q+1)\epsilon\).
+Put \(e_Z=\min_{i\in Z}\epsilon_i\) on a subtree with leaf set \(Z\).
+Let \(A,B\) be the root sides, of sizes \(a\ge b\). Set
+\(\mu_A=\epsilon+\exp(-cq),\ \mu_B=\Gamma/b+\exp(-cq)\) for an absolute \(c>0\).
+Pad all alphabets to size \(q\). For every proper subtree \(Z\subseteq J\),
+\(J=A,B\), there are bijections \(P^Z_S\) from colors to messages
+indexed by sets of \(|Z|-1\) letters. With \(d\) normalized Hamming
+distance and \(M^Z_{i,\omega}\) the actual line at \(i\) with uniform
+injective background \(\omega\) of set \(S\),
+\[
+ \mathbb E d(M^Z_{i,\omega},P^Z_S)=O(\epsilon_i+e_Z).
+\]
+In one group naming, with \(\tau_h(u)=u+h\),
+\[
+ \mathbb E d(P^Z_{L+y},P^Z_{L+x}\tau_{y-x})=O(e_Z+\mu_J)
+ \qquad (|Z|\ge2).
+\]
+Here \(L+x=L\cup\{x\}\), with \(L,x,y\) uniformly disjoint
+of sizes \(|Z|-2,1,1\).
+\end{lemma}
+\begin{proof}
+Ignoring \(i\) costs \(1-1/q\) there, impossible since
+\(\Gamma=o(1)\). Each of \(g\) live gates uses two slots, so
+\(2g\ge q+1+g-1\). Equality forces single use.
+
+\emph{Common encodings.}
+Two lines over the same set have a common decoder by filling the
+outside identically. With \(r,r'\) mistakes, at least \(q-r-r'\)
+arguments decode correctly on both. Their sets of encodings are
+disjoint, so at most \(r+r'\) of them can use different symbols.
+Also the first line is within \(r\) changes of a permutation.
+For each set minimize mean distance to the lines at a minimizing
+hole over bijections, averaging orders. Comparison to a random such
+line completed to a permutation gives the first estimate after
+averaging the set and outside order. Use identity on leaves.
+
+For \(V\subset Z\), extend a uniform background \(S\) at \(V\)
+by disjoint letters \(R\) in uniform order up to \(Z\). The intervening
+map \(D\) satisfies
+\[
+ \mathbb E d(P^Z_{S\cup R},DP^V_S)=O(e_Z+e_V)
+\]
+by composing raw lines at a minimizing hole of \(V\).
+Replace \(D\) by a closest permutation depending only on the ordered
+extension, at most doubling this cost. Put
+\(Q^Z_L(x,y)=(P^Z_{L+x})^{-1}P^Z_{L+y}\).
+Cancelling the same extension gives
+\[
+ \mathbb E d(Q^Z_L,Q^V_K)=O(e_Z+e_V)
+\]
+for \(|V|\ge2\) and a uniform \((|V|-2)\)-subset \(K\) of \(L\).
+Each of the two extensions has the required marginal.
+
+\emph{Two orders of exchange.}
+Inside \(A\) choose \(W\) of size \(w\in[q/8,q/4]\), inside
+\(W\) choose \(V\) of size in \([w/8,w/4]\), descending while a
+child reaches the lower cutoff. All three minima are \(O(\epsilon)\).
+Two disjoint samples \(K,K'\) in the same \(L\) at \(W\) give
+\(Q^V\)'s at mean distance \(O(\epsilon)\). This holds for independent
+samples outside \(x,y\) too, by comparing through a third uniform
+sample disjoint from both. Each comparison has uniform disjoint law.
+Thus for each pair take a permutation \(T_{xy}\) minimizing mean
+distance to \(Q^V\), with inverse on reversal and identity on the
+diagonal. Then \(\mathbb E d(Q^W_L,T_{xy})=O(\epsilon)\).
+
+Over three distinct letters \(x,y,z\) compare the backgrounds
+obtained by adding one of them to a common set, then those obtained
+by adding \(xy,xz,yz\) to a set one smaller. Cancellation gives
+both \(T_{xy}T_{yz}\) and \(T_{yz}T_{xy}\) within \(O(\epsilon)\)
+of \(T_{xz}\) in mean. Choose a good middle letter \(o\) by averaging
+and write \(U_y=T_{oy}\). By invariance of the metric,
+\[
+ \mathbb E d(T_{xy},U_x^{-1}U_y)
+ +\mathbb E d(U_xU_y,U_yU_x)=O(\epsilon).
+\]
+Repeated indices give exact identities. Also
+\(\Pr[U_x(y)\ne U_y(x)]=O(\epsilon)\).
+Indeed compare \(P^W_{L+x}\) to \(P^W_{L+z}U_z^{-1}U_x\) at
+a fresh \(y\), costing bounded density since \(w\le q/4\).
+Interchange \(x,y\). The two left evaluations agree up to the
+same error by reading the same uniform injection with either
+position free. Its evaluation avoids the background at bounded
+cost, and the mean hole error in \(W\) is \(O(\epsilon)\).
+
+\emph{Exact order.}
+A positive permutation distance costs at least \(1/q\). Discard
+\(o(q)\) indices so each remaining \(U_i\) commutes with all but
+\(o(q)\) others, uniformly, by a square-root cutoff. At all but
+\(o(q)\) points \(r\), evaluation \(y\mapsto U_y(r)\) is bijective
+since it equals \(U_r(y)\) everywhere. As in Theorem~\ref{dup:local}
+any \(q-o(q)\) retained indices act transitively. An orbit from
+such a point has size \(q-o(q)\). If it misses \(d_0>0\) points,
+each good point in the orbit requires \(d_0\) exits from omitted
+indices, which supply at most \(o(q)d_0\) in total.
+Lemma~\ref{dup:commute} gives commutation, using common commuting
+indices for each triple. The action is regular. Identify colors
+with its abelian group \(G\) using an origin.
+
+To retain the error scale put \(c_y(R)=d(U_y R,R U_y)\).
+For the retained set \(I\), every translation \(R\) has at least
+\(2|I|-q\) expressions \(U_iU_j^{-1}\) there. Subadditivity and
+inversion invariance give
+\[
+ \mathbb E_{y,R}c_y(R)
+ \le \frac{2|I|}{q(2|I|-q)}\mathbb E_y\sum_{i\in I} c_y(U_i)
+ =O(\epsilon).
+\]
+For fixed \(y\) this tests equality of \(U_y(x)-x\) at independent
+points. Its mode \(k_y\) gives mean distance \(O(\epsilon)\) to
+\(\tau_{k_y}\). Symmetry at \(x,y\) makes \(k_y-y\) constant up to
+the same error by another mode. Hence \(T_{xy}\) approximates
+\(\tau_{y-x}\) in mean to \(O(\epsilon)\). Compare \(W\) to \(A\)
+and then \(A\) to each descendant by nested cancellation.
+
+\emph{Crossing the root.}
+For \(b=1\) nothing remains. Otherwise take a uniform \((b-1)\)-set
+\(Y\), order its complement uniformly on \(A\), and denote the decoder
+of \(B\) by \(D_Y\) in group coordinates. Testing a minimizing hole
+gives \(\mathbb E d(D_Y,(P^B_Y)^{-1})=O(e_B)\).
+At distance \(\delta\) all but \(2q\delta\) targets have the
+correct unique preimage, by excluding old and new images of changes.
+
+Take \(h=\min(2,b-1)\). Remove \(h\) random members \(u_j\)
+of \(Y\) and add \(h+1\) random distinct complement letters \(w_j\).
+Order the resulting set \(S\) uniformly on \(B\), with message \(F\).
+Then
+\[
+             \Pr[D_Y(F)\ne\Delta]=O(\Gamma/b),
+ \qquad \Delta=\sum S-\sum Y.
+\]
+Indeed mark the position of \(w_1\) on \(A\), replace \(w_{j+1}\)
+there on side \(A\) by \(u_j\) and compensate at the mark by
+\(w_{j+1}-u_j\). The endpoint line estimates and \(h\) exchanges
+keep the message with this precision. Conditional on the marked
+position all background marginals are uniform by symmetry.
+Given the initial background, the other \(w\)'s and the \(u\)'s,
+\(w_1\) is uniform on \(b-h\) remaining letters, so evaluation
+costs at most \(3q/b\) times mean distance. The marked position
+averages \(O(\epsilon)\) error. The final word is legal with mark
+\(\Delta\). Given the mark position and final background, the
+\(w\)'s are uniform ordered in \(S\) and the \(u\)'s independently
+in its complement, by reversing the replacements. The background
+is a uniform permutation. Hiding the last \(u\) bounds each atom
+of \(\Delta\) by \(1/(a-h)\), so legal error costs \(O(\epsilon)\).
+
+A uniform subset of size at least \(q/3\) contains \(\gg q^2\)
+ordered distinct triples of every sum outside probability
+\(O(e^{-cq})\). Of \(q^2\) representations at most \(3q\) repeat.
+The expected count is therefore \(\gg q^2\), and transposing
+two letters changes it by at most \(6q\). Expose a permutation
+successively. Coupling completions by transposition bounds each
+martingale difference by \(6q\). The chord bound for the exponential
+gives conditional moment at parameter \(s\) at most
+\(\exp((6qs)^2/2)\). Optimizing gives tail
+\(\exp(-u^2/(72q^3))\) at half the expectation \(u\), enough
+for all targets. In a pool missing at most two letters, each sum
+has \(\gg q\) distinct ordered pair representations except possibly
+zero when \(2G=0\). At most four representations use missing letters,
+and a doubling fibre otherwise costs at most \(q/2\).
+
+For neighboring \(Y'=Y-x+y\) use independent complement orders
+and a common \(S\). For \(b\ge3\) take \(b-3\) members of the
+intersection and three outside the union. For \(b=2\) take two
+outside. Both tests have the preceding marginals. Given sets and
+complement orders, \(\Delta\) has mass \(\gg1/q\) at every target
+up to the stated exceptions. Required answers are \(\Delta\) and
+\(\Delta+x-y\) on the same symbol. Where both inverses are unique,
+different prescribed preimages force a failure. Thus the expected
+distance of \(P^B_Y(u)\) and \(P^B_{Y'}(u+x-y)\) as functions
+of \(u\) is \(O(\mu_B)\). A single missing test value costs at
+most a factor two since permutations cannot differ at just one
+argument. Nested cancellation completes the proof.
+\end{proof}
+
+\begin{lemma}[A gate in a random background]\label{tree:gate}
+For a proper node \(Z\) take a uniform injection \(\theta\)
+there. Write \(p_Z=\sum_Z\theta_i\) and
+\[
+ H_Z^i(t)=P^Z_{\theta(Z\setminus\{i\})}(\theta_i+t).
+\]
+Use any designated positions \(i\in T,j\in U\) in the two children
+of a gate \(Z\). At the root take instead a uniform permutation
+outside \(j\) and copy \(\theta_i\) to \(j\).
+For independent uniform \(t,s\) the gate on
+\(H_T^i(t),H_U^j(s)\) returns \(H_Z^k(t+s)\) for any fixed \(k\in Z\),
+or \(\theta_i+t+s\) at the root, except at cost
+\[
+ O(\epsilon_i+\epsilon_j+\mu_{J(T)}+\mu_{J(U)})
+\]
+in probability outside exceptional cells. Here \(J(V)\) is the root
+side containing \(V\). The tested cell has labels \(p_T+t,p_U+s\).
+\end{lemma}
+\begin{proof}
+Write the displayed cost as \(O(\beta)\).
+At a proper node, changing the designated position changes \(H\)
+by \(O(e_Z+\mu_{J(Z)})\) in mean distance, by one exchange.
+Replacing it by the actual line at \(i\) costs \(O(\epsilon_i)\)
+when evaluated on a uniform shift.
+
+First keep \(t\) free. Change \(h\le3\) fixed positions of \(U\)
+to distinct uniform letters outside \(\theta(U)\), when possible.
+Call the result \(\eta\), the net shift \(s\). With the actual
+message on \(\eta\) in place of \(H_U^j(s)\), failure costs
+\(O(\beta)\) everywhere. To see this, when a new letter comes
+from \(T\setminus\{i\}\), exchange it with the replaced letter.
+Let \(s_0\) be the contribution of these internal exchanges to \(s\).
+At \(i\) put \(\theta_i+t+s_0\). The background in \(T\)
+changes by \(-s_0\), that in \(Z\) outside \(i\) by \(s-s_0\).
+Both remain injective. Apply Lemma~\ref{tree:change} at both
+nodes with at most three exchanges and change the designated
+position at \(Z\). Conditional on which replacements are internal
+and their locations the background and exchange marginals are
+uniform by color symmetry, and the evaluation argument is uniform
+by \(t\). At the root every exchange is internal and the legal
+test at \(i\) suffices.
+
+Thus with \(s\) uniform as well, failures where
+\(\theta_j+s\) avoids the other letters of \(U\) cost \(O(\beta)\).
+First compare to the raw line before restricting, then use zero
+or one replacement. The probabilities of these alternatives do
+not depend on \(\theta\). Either side can play this role.
+
+For \(l=|U|,\ d_0=q-l\ge1\), the actual message in the
+replacement experiment differs from \(H_U^j(s)\) with probability
+\[
+                 O((q/d_0)(\epsilon_j+\mu_{J(U)})).
+\]
+Use the endpoint line and exchange all changed letters except
+at \(j\), compensating there. If \(j\) changed, hide its new
+letter, otherwise hide its unchanged letter. Given the remaining
+old and fresh letters, evaluations are translates of this one
+uniform choice among \(d_0+1-h\) possibilities. The density
+factor is at most \(3q/d_0\).
+
+Choose positions uniformly. When \(\min(l,d_0)\ge3\), take three
+changes. Given the reference, old and fresh triples are independent
+samples from complementary pools. Apply the triple count to the
+larger pool. Every shift has conditional mass \(\gg1/q\), except
+on references of probability \(O(e^{-cq})\). For minimum two,
+take two changes. The pair count does the same except possibly
+at \(p_U+s=0\) in exponent two, by complements and \(\sigma=0\).
+For \(d_0=1\) mix zero changes with probability \(1/q\) and one
+otherwise, giving a uniform shift.
+
+Below the root order the children with \(r=|T|\le l\), so
+\(r\le d_0\). It remains to treat only \(t\) making a collision
+at \(i\), of probability \((r-1)/q\). For \(r=1\) this is empty.
+For minimum two, \(r=2\) and the only possible missing test in
+exponent two then has both labels zero. For every other required
+cell compare uniform \(s\) to the replacement experiment by the
+lower mass bound. The actual gate test costs \(O(\beta)\).
+The discrepancy on \(U\) is decided before drawing \(t\), so
+its cost is multiplied by \((r-1)/q\), cancelling \(q/d_0\).
+Add \(O(e^{-cq})\) for bad references throughout.
+At the root use the leaf if \(b=1\), the same cancellation with
+\(r=2,d_0=1\) if \(b=2\), and three changes on \(B\) directly
+if \(b\ge3\), since \(q/(q-b)\) is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tree:prediction}, part 1]
+Use minimizing positions at every proper node and a single root
+reference as in Lemma~\ref{tree:gate}. Each side separately is
+a uniform injection. Name \(H_Z^{i_Z}(t)\) by \(p_Z+t\).
+Leaves keep their names. Since \(p_A+p_B-\sigma=\theta_{i_A}\)
+the root convention agrees. Also \(\sum_{Z\ne{\rm root}}e_Z\le
+2\Gamma\). Above each threshold the nodes lie in disjoint maximal
+subtrees with every leaf above threshold and fewer than twice as
+many nodes as leaves. Integrate. The two side charges sum to
+\(O(\Gamma+qe^{-cq})\) too. Thus some reference has total
+nonexceptional error this small, since independent shifts sample
+uniform cells. A positive sum is at least \(q^{-2}\), absorbing
+the exponential remainder. Use Theorem~\ref{dup:exact-tree} for
+the count of possible exceptions.
+\end{proof}

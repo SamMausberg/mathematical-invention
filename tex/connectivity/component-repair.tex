@@ -1,0 +1,190 @@
+\section{A connected graph or two components}\label{sec:graph-repair}
+
+Take the edge bits of \(K_n\), \(N=\binom n2\), and \(N-1\)
+gates. Write \(c(X)\) for the component count including isolates.
+Accept at one and reject at two. Use the spanning matroid of
+the incidence columns \(e_i+e_j\) over the binary field. Their
+span for \(X\) consists of vectors even on each component,
+by pairing marked vertices along paths. Thus the deficit is
+\(c(X)-1\). Theorem~\ref{span:residual} gives total connectivity
+by repair at no width cost. Let \(W(n)\) be this common minimum.
+For the single edge \(W(2)=2\).
+
+At \(A\) with outside \(B\) and selection \(X\), the cases
+\(c(X\cup B)=1,2,\ge3\) are respectively positive, live zero
+and nonlive zero. Use Lemma~\ref{span:compose} on positive rows.
+Equivalently project the cuts vanishing on \(X\) onto \(B\),
+using failure if projection has nonzero kernel. Indeed these
+are exactly the forms of Proposition~\ref{span:binary}.
+For two children at least one has connected complement since
+every nonempty cut is itself connected and spanning. Lift that
+child's projected space uniquely to full cuts. Filter the
+other's space to restrictions agreeing on the first child's
+positions with some such lift. This imposes exactly vanishing
+on the first selection too. Project to the outside, testing
+the kernel as before.
+
+With unrestricted unions of edges the charge from answer
+differences is trivial for \(n\ge3\), by comparing the clique
+with the clique minus each edge. The maximal changes are
+exactly two disjoint cliques covering the names, allowing
+singletons. This recovers the full partition by
+Lemma~\ref{packet:closure}. At a tree cut the positive state
+is just \(H=S\cap R\) from \S\ref{sec:span-rows}. For outside
+selection of span \(T\), the deficit is
+\(\dim R-\dim(H+T)\) by quotienting by \(S\). Count distinct
+positive \(H\)'s and add one for failure if \(B\) is
+disconnected in Proposition~\ref{live:minimum}.
+
+Within any component of \(B\), the recovered \(H\) tests
+whether \(u,v\) are joined in \(X\) by membership of
+\(e_u+e_v\). Across components with representatives already
+joined in \(X\), add the two representative vectors to the
+test. Thus for connected \(B\) the row count is the number
+of partitions connected blockwise in \(A\). With \(B=\{12,34\}\),
+choosing \(13,24\) or just \(13\) gives identical within-part
+pair tests but only the former connects on adding \(12\).
+Choosing \(14,23\) gives the same row as \(13,24\), despite
+a different partition.
+
+\begin{theorem}[Common graph repair]\label{graph:common}
+For \(n\ge4\) connectivity is the only total extension
+repairable from every width-optimal solver, even if every
+internal alphabet below the answer is padded to \(W(n)\).
+For \(n=3\) either extension is universally repairable.
+\end{theorem}
+\begin{proof}
+At an optimal root split \(A,B\) take \(A\) connected.
+Among subsets of \(B\) the row count increases weakly by
+partition inclusion. Thus take \(e\in B\) last by computing
+\(B\setminus\{e\}\) in any shape, retaining \(A\), and
+combining before \(e\), omitting the empty branch if necessary.
+The penultimate rows are \(00,01,11\) on this bit. They fit
+since a cherry has four rows for \(n\ge4\). Relabel to choose
+any last edge. Every root cell is visited legally. For \(00\)
+isolate a third vertex and connect the rest without \(e\),
+for \(01\) use two connected parts separating the endpoints,
+and for \(11\) connect without \(e\).
+
+For padding, some node below the penultimate wire needs the
+full width by optimality. From there up to that wire maintain
+all \(W(n)\) symbols legally used, with exactly one for zero
+whenever present. Pair each positive symbol with the full
+sibling. These distinct pairs have positive parent rows, and
+any zero persists. Thus enough positive pairs exist to fill
+the required positive symbols. Choose this many including a
+representative of every positive row, then route the remainder
+by row. A zero row has a live representative. Each positive
+penultimate symbol now occurs with the last edge present in
+a connected graph, still legal on its removal. The unique
+zero symbol has the earlier witnesses. Every root cell remains
+fixed under repair.
+
+Any common repair is therefore monotone in each edge. Enlarge
+any disconnected graph to two components to force rejection.
+On three vertices the empty assignment at the two-edge child
+is live and distinguished from every nonempty one. Its pair
+with last bit zero is unvisited, allowing either answer.
+\end{proof}
+
+\begin{theorem}[Untouched graph answers]\label{graph:chain}
+Fix feasible caps and a graph \(G\) with \(c(G)\ge3\).
+Call a block \(A\) blocking if
+\(c((G\cap A)\cup A^c)\ge2\), taking complements in \(E\).
+List proper blocking wires at equality of cap and row count
+in increasing order, appending the root. Every solver rejects
+\(G\) exactly when both tests pass.
+\begin{enumerate}
+\item At the first listed block the displayed count equals two.
+\item For consecutive \(A,B\) there exists \(X\subseteq A\) with
+\[
+        c(X\cup A^c)=
+        c(X\cup(G\cap(B\setminus A))\cup B^c)=2 .
+\]
+\end{enumerate}
+If either fails, one unvisited cell change in a suitable total
+solver within the caps achieves acceptance.
+\end{theorem}
+\begin{proof}
+A blocking block contains a whole cut of absent edges.
+Two such cuts intersect, so blocking nodes form a chain.
+At equality the zero symbol is unique. Passing the first test
+forces it. Substitute the witness \(X\) at this wire without
+changing its symbol. The second equality then forces zero at
+the next listed block. Iterate, using the root answer last.
+
+For a failed link ending at \(B\), track the zero symbol at
+\(A\) followed by the actual side rows of \(G\) up to \(B\).
+For a failed first test begin with the two actual child rows
+at the lowest blocking node. Every tested side row is positive.
+Mark the distinguished pair by a separate copy of zero at each
+intermediate blocking node as in Theorem~\ref{live:point}.
+Each has slack. Ordinary row computation still holds on
+forgetting marks. The distinguished pair at \(B\) cannot
+occur legally. Otherwise replace all tested side assignments
+by the prescribed ones. Positive rows preserve component counts
+against every exterior by Theorem~\ref{span:residual}.
+For a first test, even filling the outside of \(B\) leaves
+at least three components. For a link, the live zero assignment
+on \(A\) and maximal fillings outside \(A,B\) give the two
+required equalities, a contradiction. Change that pair to the
+constant positive row, available since \(B\) contains a
+spanning cut, or to acceptance at the root.
+\end{proof}
+
+\begin{corollary}[Choice of shape]\label{graph:shape}
+The minimum width permitting acceptance of any one prescribed
+nonlegal graph is \(W(n)\) or \(W(n)+1\), decidable by the
+recurrence of Proposition~\ref{live:minimum} and the chain test.
+\end{corollary}
+\begin{proof}
+Test feasible splits, following the unique blocking child and
+remembering the previous listed ancestor for the link test.
+When neither child blocks, test the first count there at the
+remembered node. Off-chain subtrees need only be feasible.
+One extra symbol suffices by Corollary~\ref{live:exceptions}.
+
+For a link one may split the components of \(A^c\) into two
+nonempty bundles. Test each for connectivity with
+\((G\cap(B\setminus A))\cup B^c\) and all within-bundle
+edges of \(A\). A witness cannot cross its final split and,
+conversely, all allowed edges suffice. A bundle of two or
+more components always works by completeness. Hence four
+components suffice automatically, three require a feasible
+singleton, and two require both singletons feasible.
+\end{proof}
+
+\begin{example}[Individual and simultaneous answers]\label{graph:six}
+Finite evaluation gives \(W(n)=2,3,5,10,16,43\) for
+\(n=2,\ldots,7\). The following columns count unspecified
+graphs by behavior across optimal shapes and give the width
+for accepting all of them simultaneously.
+\[
+\begin{array}{c|rrr|r}
+ n&\text{always forced}&\text{always flexible}&
+ \text{shape dependent}&\text{all accepted}\\\hline
+ 3&0&1&0&3\\4&0&7&0&5\\5&0&66&0&10\\6&0&1&965&26
+\end{array}
+\]
+\end{example}
+\begin{proof}
+These are finite checks. For each subset use its rows on all
+outside masks and minimize over proper splits. For the final
+column use rows of \({\bf1}_{c\ne2}\). For the middle columns
+apply Corollary~\ref{graph:shape}, retaining both possibilities
+over splits. At seven vertices only the ordinary width was
+computed, identifying subsets up to relabeling.
+
+For an explicit six-vertex distinction combine the clique on
+\(2,4,5,6\) with the edges between \(\{2,6\}\) and \(\{1,3\}\),
+then continue one edge at a time. The children cost at most
+15 each. On \(1,3,4,5\) the remaining edges form a connected
+graph. All 15 partitions occur by using \(2,6\) as centers
+for nonsingleton blocks, attaching unused centers to any part.
+Their rows and zero give 16, sufficient also higher up.
+The input just \(12\) forces rejection since its live zero at
+the merge agrees with \(12,23,24,25\), legal with empty
+outside. For just \(13\) the two empty child rows identify
+empty assignments and their joint cell is unvisited. Changing
+it to the connected row suffices.
+\end{proof}

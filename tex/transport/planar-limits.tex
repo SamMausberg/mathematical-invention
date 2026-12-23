@@ -1,0 +1,363 @@
+\section{Planar limits of balanced comparisons}\label{sec:planar-profiles}
+
+In the Euclidean plane take the experiment of
+\S\ref{sec:metricarcs} with \(K\to\infty\), \(\eta\to0\)
+and fixed even \(m\ge4\). Fix the plans of all signs before
+drawing any columns. For each matrix choose any decomposition
+of the \(m\) forward plans into closed walks, with exact coverage.
+This hypothesis on cubes would follow from failure of finite
+cotype by Lemma~\ref{metriccubes:criterion}.
+The table of decompositions may be arbitrary. Apply Lemma~\ref{planar:cuts}
+with \(h=K^{-2}\) times the shortest original trip length over
+all plans and \(a\downarrow0\) sufficiently slowly. Keep the
+connectors uncolored.
+
+Normalize each row to start positive. Let \(v_b\) be column \(b\)
+of the array of all \(q=\binom{m-1}{m/2-1}\) normalized types.
+For the group \(G_j\) of indices of type \(j\), set
+\[
+ F_j=-|G_j|^{-1}\sum_{i\in G_j}s_i^1 f_i,\qquad
+ \psi_b=-K^{-1}\sum_i s_i^b f_i ,
+\]
+using zero on empty groups. Thus each coordinate is 1-Lipschitz,
+\(\sum_b v_b=0\) and \(q^{-1}v_b\cdot v_c=-1/(m-1)\) for
+\(b\ne c\), by symmetry. Every proper subset of the columns
+is independent by this Gram matrix.
+
+At an original occurrence \(x\) on a cut walk of length \(L\)
+use periodic arclength time with origin there. For \(0<R\le L\)
+divide time and space by \(R\), centering space at \(x\).
+A profile consists of subsequential limits \(\gamma,H\) of the
+resulting paths and of
+\((F(x+R\,\cdot)-F(x))/R\), and time measures \(p_b(t)\,dt\)
+obtained as weak limits of the color indicators times rescaled
+time. Use locally uniform convergence of functions and weak
+convergence on bounded windows. Compactness follows from the
+Lipschitz bounds and bounded densities.
+
+\begin{lemma}[\leanref{Transport/Stopping}{30}{Surviving mass}]\label{planar:stopping}
+On a binary subdivision let \(t\) be nonnegative additive mass
+and let nonnegative length \(l\) and error \(e\) dominate the sums
+on children. For \(m\ge1,\ \theta\ge0\) declare a cell \(J\)
+failed when \(y(J)<\theta l(J)\). Suppose only on failed cells
+that
+\[
+ m t(J)\le l(J)+(m-1)y(J)+e(J).
+\]
+In any cell \(I\) delete all failed cells below it, including
+\(I\) itself if it fails. At every finite depth the surviving
+mass \(t_*\) satisfies
+\[
+ m(t(I)-t_*)\le (1+(m-1)\theta)l(I)+e(I).
+\]
+The same holds at infinite depth by a decreasing limit.
+\end{lemma}
+\begin{proof}
+Sum the failed-cell bound over the disjoint first failures.
+The length and error sums are bounded by their values on \(I\).
+\end{proof}
+
+Call \(r>0\) visible at \(x\) of color \(b\) with threshold \(\beta\)
+if
+\[
+ \sup_{|z-x|\le r}\operatorname{dist}_\infty
+ (F(z)-F(x),\mathbb R v_b)\ge\beta r.
+\]
+Bisect one period of each loop recursively from a fixed origin,
+repeating the division periodically. For \(0<\theta<1\) define
+\(S_\theta\) at a time to be the largest cell length for which
+every cell containing the time from that length down has
+\(\psi_b\)-increment at least \(\theta\) times its length.
+Use zero if there is none and ignore cell boundaries.
+
+\begin{lemma}[Affine lines]\label{planar:lines}
+Take \(S=L\) or \(S=S_\theta\). For fixed \(B,M\ge1\) and
+\(\beta,\epsilon>0\), outside \(o(1)\) expected original work
+every visible radius \(r\le MS\) admits a unit vector \(u\)
+and scalar \(|\lambda|\le1\) such that
+\[
+ \sup_{|t|\le B}
+ \|F(x+tru)-F(x)-tr\lambda v_b\|_\infty\le\epsilon r .
+\]
+For \(S=S_\theta\) one can require \(\lambda\ge\theta/2\),
+even without cutting the walks.
+\end{lemma}
+\begin{proof}
+Fix \(a>0\) first. Given \(s^b=s\), sample \(x\) with normalized
+work on \(Q_s\). Conditional on \(s,x\), draw two independent
+matrices with this column law, choosing occurrences of \(x\)
+proportionally to traversal mass. Use primes for the second sample.
+Exact coverage gives the correct work marginal in each sample.
+In particular the two lengths \(S,S'\) are conditionally independent
+and identically distributed. For \(0<\kappa<1\),
+\[
+ \Pr\big\{\Pr(S'\ge S\mid s,x,\text{first sample})<\kappa\big\}
+ \le\kappa
+\]
+by the upper tail bound with ties.
+
+The normalized row types of the first matrix, given \(s\), remain
+independent uniform. Write \(\psi=\psi_b\), common to both samples.
+In group \(j\), \(s_i^1=s_i(v_b)_j\). Thus for any \(z\) fixed
+given \(s,x\) and the second sample,
+\[
+ \mathbb E\|(F-v_b\psi)(z)-(F-v_b\psi)(x)\|_\infty
+ \le C_m |z-x|/\sqrt K ,
+\]
+where the expectation is conditional on those data.
+Indeed the group sum of the centered signed increments has
+second moment at most \(4K|z-x|^2\), and the group size is
+at least \(K/(2q)\) except with probability \(O_m(1/K)\).
+A net of mesh \(\beta r_0/8\) on the ball of radius \(2r_0\)
+therefore gives probability \(o(1)\) of visibility anywhere in
+a bin \([r_0,2r_0]\) specified by the second sample.
+The same holds for a list of bounded expected size.
+
+The derivative version on a second walk uses the bounded numbers
+\(-s_i\partial_v f_i\), also on connectors. Integrate over those
+walks with masses before comparing lengths. Their total work is
+bounded, so the expected integral of \(\|(F-v_b\psi)'\|_\infty\)
+is \(O_m(K^{-1/2})\). By the maximal estimate, with probability
+\(1-o(1)\) the variation on every interval through the second
+occurrence up to a period is at most \(K^{-1/4}\) times length.
+Use three periods and bound exceptional work of color \(b\)
+by the entire exceptional work. Its normalizing cost is at least one.
+
+We record the affine approximation estimate used on the primed
+path together with \(\psi\). For a 2-Lipschitz path \(Y\) on
+an interval of length \(l\), dyadic cells where deviation from
+endpoint interpolation exceeds \(\omega\) times cell length have
+total length at most \(C_\omega l\). Indeed the changes \(D_J\)
+of mean derivative from parent to child satisfy
+\(\sum_J |J||D_J|^2\le4l\) by telescoping squared means.
+Take \(d\) with \(4\cdot2^{-d}<\omega/2\).
+Interpolation \(d\) levels finer has error below \(\omega/2\)
+times the parent length. If each change in those generations is
+at most \(\omega/(2d)\), integrating the slope changes proves
+the desired approximation. Each larger change can be charged by
+at most \(d\) ancestors of length at most \(2^d|J|\).
+
+Use this estimate on the whole primed period for \(S_\theta\),
+and on its at most three parts for \(S=L\). Exclude occurrences
+within \(\sigma L'\) of part ends at probability cost \(O_m(\sigma)\).
+Fix \(D>100(1+B)/\min(a,\theta)\), omitting the unused parameter.
+For dyadic bins with \(100Dr_0<\sigma L'\), approximate on the
+window of radius \(2Dr_0\) through the primed occurrence.
+On a part of length \(l\), extend constantly and use the trees
+rooted at \([-jl/3,2l-jl/3]\), \(j=0,1,2\).
+At a common cell size in \([32Dr_0,64Dr_0]\) the grids have
+boundary offsets a third of that size apart modulo the size.
+Some cell contains the window. Except on a list of bins of
+bounded expected size this gives, after centering at the occurrence,
+errors at most \(128\omega Dr_0\) in space and scalar value.
+Indeed each failed bin uses a bad cell containing the occurrence,
+each cell accounts for boundedly many bins, and their lengths
+sum as above with walk masses. The affine slopes \(V,d\)
+in space and scalar value satisfy \(|d|\le|V|\le1\) by endpoint
+interpolation and spatial Lipschitz continuity.
+
+Include also the bounded list of bins meeting
+\([\sigma S'/(200D),MS']\) when \(S'>0\).
+Consequently, outside joint probability \(O_m(\sigma)+o(1)\),
+on \(S'\ge S>0\) every visible \(r\le MS\) satisfies
+\(r<\sigma S'/(200D)\) and admits the above approximation on
+\([-Dr,Dr]\). For \(S_\theta\), the primed cell through the
+point of length in \([r,2r)\) gives
+\(d\ge\theta-256\omega D\ge\theta/2\).
+For \(S=L\), \(r\ge h\), the cut bound at step \(Dr\)
+gives \(|V|\ge a/2\), taking \(\omega\) sufficiently small.
+
+For \(S=L\) smaller radii are invisible with probability \(1-o(1)\).
+Indeed the sampled point is at least \(1/K\) of its original trip
+length from either end except with probability \(2/K\).
+The maximal average of \(\bar e\) through it on that trip is
+\(o(1)\) with high probability since its work integral is at most
+\(\eta\). On the event of group sizes at least \(K/(2q)\), this
+also controls the signed slope error of each group average.
+For fixed \(A>2\) the points \(x\pm Arv\) are on the trip if
+\(r<h\). Comparing the signed group tests there with their values
+at \(x+w\), \(|w|\le r\), gives
+\[
+ (v_b)_j(F_j(x+w)-F_j(x))
+ =v\cdot w+O(r/A)+o(Ar)
+\]
+by expanding \(|\pm Arv-w|\). Choose \(A\) large in terms of
+\(\beta\) first.
+
+Take \(u=V/|V|\), \(\lambda=d/|V|\) and time step \(tr/|V|\).
+The total error is at most \((256\omega D+K^{-1/4}D)r\).
+If a first sample fails anywhere, every second sample with
+\(S'\ge S\) is exceptional. Its first-sample failure probability
+is thus at most \(\kappa+(O_m(\sigma)+o(1))/\kappa\).
+Use \(\sigma=\kappa^3\), let \(K\) grow and then decrease
+\(\kappa\). This proves the lemma for each fixed \(a\).
+Choose \(a\downarrow0\) slowly by diagonalization, taking
+\(B=M=j,\ \beta=\epsilon=1/j\) and thresholds
+\(\theta=1/i\), \(2\le i\le j\), at stage \(j\).
+\end{proof}
+
+\begin{theorem}[Monotone profiles]\label{planar:monotone}
+For any table, with probability \(1-o(1)\) over the matrix
+one can discard original occurrences of work \(o(1)\) before
+choosing any scales. In every profile through the remaining
+occurrences, for some color \(b\) and measurable \(0\le w\le1\),
+\[
+ p_b=\frac{1+(m-1)w}{m},\qquad p_c=\frac{1-w}{m}\quad(c\ne b),
+ \qquad Z'=w v_b,\qquad Z=H\circ\gamma .
+\]
+If \(Z\) is nonconstant there is a spatial unit normal \(n\)
+such that \(H(z)\) depends only on \(n\cdot z\) throughout the
+closed strip of heights attained by \(\gamma\).
+For bounded rescaled periods \(w=0\).
+\end{theorem}
+\begin{proof}
+Count as error the failure indicators of Lemma~\ref{planar:lines},
+the densities of Theorem~\ref{metriccubes:arcs}, \(\bar e\),
+and unit density on connectors. The expected integral with masses
+tends to zero. By Markov restrict to matrices with total error
+\(o(1)\), the arc estimates and all group proportions
+\(1/q+o(1)\). Discard centers where the maximal time average
+through the point exceeds a threshold decreasing sufficiently
+slowly. This costs \(o(1)\) work by the maximal estimate.
+On any chosen scale \(R\le L\) the rescaled error on every
+bounded time window tends to zero, by enclosing it in an interval
+through the center and using periodicity. Thus
+\[
+ \sum_c p_c=1,\quad Z'=\sum_c p_c v_c,\qquad
+ \frac{d}{dt}\frac{v_b\cdot Z}{q}=\frac{m p_b-1}{m-1}.
+\]
+Indeed on color \(c\) the derivative of \(F\) differs from \(v_c\)
+by at most \(2q\bar e\) in maximum norm. After centering and
+scaling, \(\psi_b\) converges to \(v_b\cdot H/q\) by group sizes.
+The identities follow by integration. On an open interval where
+at most two colors occur, the arc inequalities on compact
+subintervals force zero minority length since \(m/2\ge2\).
+Thus only one color occurs there.
+
+Let \(E_b=\operatorname{supp}(p_b\,dt)\).
+If \(Z\) is not contained in a translate of \(\mathbb R v_b\),
+every \(t\in E_b\) gives a whole line through \(\gamma(t)\)
+on which \(H\) is affine with slope in \(\mathbb R v_b\).
+Indeed approximate \(t\) by successful occurrences of \(b\),
+possible by the vanishing error. Another fixed time witnesses
+visibility at a fixed multiple of \(R\) with fixed positive
+threshold. Apply Lemma~\ref{planar:lines} with \(S=L\)
+and take limits of directions and slopes. Subsequences may depend
+on the point since all lines concern the same limiting map.
+
+If also \(p_b\) has mean greater than \(1/m\) on a bounded
+interval, some such line has nonzero slope.
+Partition that interval up to two end strips into actual dyadic
+cells of length between \(\zeta R/2\) and \(\zeta R\) in original
+time. Take \(\zeta\) small and fixed so that the strips cannot
+exhaust the surplus. One cell \(I\) has \(b\) fraction at least
+\(1/m+\delta\) for fixed \(\delta>0\). Apply
+Lemma~\ref{planar:stopping} with \(t\) the \(b\) length,
+\(y\) the \(\psi_b\)-increment and \(\theta=1/i\ll\delta\).
+The error can be taken as a constant depending on \(m\) times
+the integrated error above plus \(o(1)\) times length from group
+proportions, by the same slope computation before taking limits.
+It is \(o(|I|)\) on \(I\). A fixed positive proportion of
+\(b\) time therefore survives with \(S_\theta\ge |I|\).
+A weak limit of this surviving time after rescaling is nonzero
+and dominated by \(p_b\,dt\). At a point of its support repeat
+the preceding argument with \(S_\theta\), obtaining slope
+\(\lambda v_b\), \(\lambda\ge\theta/2\).
+
+We show that such an excess forces confinement of \(Z\) to
+a translate of \(\mathbb R v_b\). First suppose there is no
+confinement to any color line. Take the nonzero line at time
+\(t_0\) just obtained and let \(\pi\) quotient by \(\mathbb R v_b\).
+For \(t\in E_c,\ c\ne b\), the corresponding line cannot be
+parallel to this one since affine restrictions of a Lipschitz
+function to parallel lines have equal slopes in a common orientation.
+They therefore intersect in the plane. At their intersection,
+comparison of values gives
+\[
+ Y(t)=\pi(Z(t)-Z(t_0))\in\mathbb R\pi(v_c).
+\]
+These axes are distinct. Outside their union only \(b\) can occur,
+so \(Y\) is constant on each such open component, impossible
+by continuity and \(Y(t_0)=0\). Each component of \(Y\ne0\)
+lies on one axis, hence uses at most two colors and is pure.
+Pure \(b\) cannot leave zero. Pure \(c\) has constant nonzero
+projected derivative and cannot return. Thus any surviving component
+gives an unbounded pure ray.
+
+On a pure ray the spatial path is straight by coordinate saturation.
+If \(H(z_0+tV)=H(z_0)+tW\), \(t\ge0\), \(|V|=1\),
+\(W=\pm v_c\), comparison at infinity gives
+\[
+ W_j(H_j(z)-H_j(z_0))\ge V\cdot(z-z_0)
+\]
+for every \(z,j\). Taking both ends of any affine line with
+direction \(u\) forces its slope to be \(W(V\cdot u)\),
+contradicting the nonzero slope parallel to \(v_b\).
+
+It remains to examine a nonconstant \(Z=Z_0+q_0 v_c\).
+All other colors have equal densities and common support \(E\),
+and on its complementary intervals \(q_0'=1\).
+Every line furnished above at a time of \(E\) for any color
+other than \(c\) is constant, and all are parallel.
+Indeed an unbounded complementary interval gives this by the
+ray inequality. Otherwise \(q_0\) takes at least two values
+on \(E\), since every bounded gap strictly increases it.
+Compare times in \(E\) at different values, choosing distinct
+other colors. Intersection is impossible by independence of
+three columns. Parallelism forces equal slopes, hence zero.
+Comparing across values also gives parallelism at equal values.
+This excludes the nonzero line from an excess of \(b\ne c\).
+
+We have proved confinement for each color with excess.
+A nonconstant \(Z\) has some such color \(b\), by the derivative
+formula. On its line write \(Z'=w v_b\).
+The density identities follow by the Gram matrix, and \(w\)
+cannot be negative on positive measure since another color would
+then have excess. A constant \(Z\) gives uniform densities.
+Periodicity implies constancy by monotonicity.
+
+Finally take the parallel constant lines just proved for the
+minority support. In a bounded gap the path is a straight unit
+segment. The endpoint lines have separation at least the gap
+length by coordinate saturation, hence exactly that length.
+The Lipschitz bounds force linear interpolation along every normal
+between them. In an unbounded gap the perpendicular endpoint line
+gives the reverse bound to the ray inequality on the ray side.
+If there is no minority support, apply that inequality to the
+two opposite rays. Continuity fills any limiting heights.
+\end{proof}
+
+\begin{corollary}[Change of scale]\label{planar:scales}
+Outside loops of work \(o(1)\), the oscillation of \(F\) divided
+by loop length is \(o(1)\) along each loop, and the color
+distributions in time normalized to one converge weakly to
+\(dt/m\). At a retained center of color \(b\) take the first
+forward length \(R\) with \(b\) fraction \(t\in(1/m,1)\) fixed.
+Then \(R/L\to0\), and in every resulting profile
+\[
+ \int_0^1p_c=\frac{1-t}{m-1}\quad(c\ne b),\qquad
+ Z(1)-Z(0)=\frac{mt-1}{m-1}v_b .
+\]
+In particular for \(m=4,\ t=0.9\) the other shares are
+\(1/30\) and the coefficient is \(13/15\).
+Any fixed finite sequence of changes of color can be realized
+on nested such intervals with each new scale negligible relative
+to its predecessor.
+\end{corollary}
+\begin{proof}
+Take \(R=L\) and use compactness and the periodic conclusion
+of Theorem~\ref{planar:monotone} on loops with a retained center.
+The others have negligible work. At interior original points
+the fraction starts at one. At the first crossing the formulas
+follow from monotonicity, which also excludes bounded \(L/R\).
+At a new center of another color in the interval, every fixed
+positive forward length in these rescaled units has limiting
+fraction at most \(1/m\) for that color, even along moving
+centers by taking convergent subsequences. Thus its first crossing
+has length \(o(R)\). To secure eligible centers, add the indicator
+of the discarded set to the error density and repeat the maximal
+estimate a fixed number of times. At a surviving center the
+preceding bad set then occupies \(o(R)\) time on its interval.
+Select the next color away from the last
+\((1-t)/(2(m-1))\) fraction and iterate.
+\end{proof}

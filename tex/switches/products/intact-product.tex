@@ -1,0 +1,218 @@
+\section{Which prices select the intact product}\label{sec:switch-mean}
+
+Use \(q\) records. Unless indicated otherwise take \(G\)
+nonabelian. Put \(b_i=\min(i,n+1-i)\) and
+\(S_n=\sum_i b_i=\lfloor(n+1)^2/4\rfloor\).
+
+\begin{proposition}[Two cheap requests]\label{switch:two}
+For \(n\ge3\) the two endpoints together have minimum
+maximum cost one. Even for abelian \(G\) exactly two
+record partitions attain this, the intact product and the
+product of the middle \(n-2\) switches. For \(n\ge4\)
+minimizing first the maximum and then the second smallest
+cost selects \(H\) uniquely up to renaming. In the
+nonabelian case no nonconstant function is common to
+all minimax records.
+\end{proposition}
+\begin{proof}
+For each record use Lemma~\ref{switch:classes} for two
+requests \(i<j\) of cost at most one. Write the word
+\(P,a,M,c,R\) with \(a=x_i,c=x_j\) and the intervening
+stretches represented by products. The two success sets
+agree. If the first misses \(a\), membership ignores \(a\)
+so the second must read it. Membership then ignores \(c\),
+forcing the first to read \(c\). Likewise on reversal.
+Thus probes are either \(a,c\) respectively or \(c,a\).
+
+At the endpoints the equations in the first case are
+\(Mc=u(a),\ aM=v(c)\). For every \(a,c\) one can solve
+either and hence both, so \(a u(a)=v(c)c\) is constant.
+In the other case \(M=u(c)c^{-1}=a^{-1}v(a)\) is fixed.
+Each class is a whole fiber and opposite types always
+intersect. Both records work. The middle record costs
+two additional readings for interior requests, giving
+\(2+\lceil(n-2)/2\rceil\) in the worst case for nonabelian
+\(G\) by fixing the endpoints at identity and applying
+Theorem~\ref{switch:single} to the shorter line. In the
+abelian case two mandatory readings already exclude it.
+
+For nonabelian \(G\), fix \(a=e,c\) noncentral. If both
+\(PM,R\) vary freely, fixing \(PMR\) cannot fix \(PMcR\).
+Likewise \(c=e\) excludes free \(P,MR\). Only one stretch
+is nonempty. At the first two positions the uncrossed probes
+give \(ac^{-1}u(a)=v(c)\) for all \(a,c\), impossible by
+setting \(c=e\) and substituting back. Crossed probes fix
+just \(R\). This shorter record again loses a reading
+in the worst case. Reverse for the last two. This proves
+selection, since two zero prices are impossible.
+
+Split into equal halves up to rounding. Every Latin table
+of their two products attains minimax by reading the half
+containing the bypass. Pairs differing in both coordinates
+can be identified by permuting rows and columns of a group
+table. Any other distinct pair is linked by two such steps
+since \(q\ge3\). A function common to all records factors
+through the two products and is therefore constant.
+\end{proof}
+
+\begin{lemma}[Pair constraint]\label{switch:pair}
+For \(n\ge3\) and \(i<j\),
+\[
+            t_i+t_j\ge n-\max(i-1,j-i-1,n-j).
+\]
+\end{lemma}
+\begin{proof}
+The bound is automatic if either cost reaches \(n-1\).
+Choose \(a,c\) in distinct nonidentity central cosets,
+possible since a cyclic central quotient forces commutation.
+Use the preceding stretches with all other letters identity.
+Fix both transcripts at the true symbol. On the remaining
+subcube the two success tests coincide by
+Lemma~\ref{switch:classes}. Both \(i,j\) had to be read
+in their union. Otherwise vary just one. Unread positions
+in \(P,M\) would permit \(P=u,M=u^{-1}\), preserving
+the first answer and conjugating \(a\) in the second.
+Reverse for \(M,R\). In \(P,R\) take \(P=u,R=c^{-1}u^{-1}c\).
+This preserves the first answer and conjugates \(ac^{-1}\)
+before a final factor \(c\) in the second. Hence unread
+positions occupy at most one stretch.
+\end{proof}
+
+\begin{theorem}[Mean of separate worst costs]\label{switch:mean}
+For \(n\ge3\), \(\sum_i t_i\ge S_n\). For \(n\ge4\)
+equality forces the intact record and \(t_i=b_i\) throughout.
+At \(n=3\) saving \(F_1\) also attains equality.
+\end{theorem}
+\begin{proof}
+For \(n=2m\), pair \(i\) with \(m+i\). Each sum is at
+least \(m+1\). For \(n=2m+1\) take the odd cycle of step
+\(m\) modulo \(n\). Replace \(b_z\) at \(z=m+1\) by
+\(m\), obtaining \(b'\). The pair bounds along this cycle
+are exactly the edge sums of \(b'\). For ordinary distance
+\(m\) they are \(m+2\) except at the two extreme pairs
+where they are \(m+1\). For distance \(m+1\) they are
+\(m+1\). Thus the sum bound is initially \(S_n-1\).
+Equality would force \(t=b'\) by alternating differences
+around the odd cycle, contrary to Theorem~\ref{switch:single}.
+Integrality gives the claim. The intact strategy attains it.
+
+Assume equality and \(n\ge4\). A zero cost makes \(h\)
+a renaming of some \(F_j\) by surjectivity. All other
+readers must read \(x_j\). Fix it to identity and delete
+its probe for a total at least \(n-1+S_{n-1}>S_n\).
+In even length all opposite pairs are tight, so all prices
+lie between one and \(m\). Applying Lemma~\ref{switch:pair}
+to \(i,m+i-1\) for \(2\le i\le m\) gives
+\(t_i\ge t_{i-1}\). The second half is nonincreasing.
+Some cost reaches \(m\) by minimax, so a middle cost
+does and the opposite endpoint costs one.
+
+In odd length put \(v=t-b'\). The edge sums of \(v\)
+are nonnegative integers summing to two. Twice each entry
+is an alternating sum around the cycle, so
+\(v_i\in\{-1,0,1\}\). If neither endpoint costs one,
+\(v_1=v_n=1\). For \(v_z=1\) the incident edges spend
+four. For \(v_z=0\) they spend two, leaving a tight path
+of odd length between the endpoints. For \(v_z=-1\)
+the pair bounds against \(z\) give all other costs at
+least two. Minimax forces \(v_m=1\) or \(v_{m+2}=1\).
+In the former case \((m,n)\) spends two, hence
+\(v_{n-1}=-1\) by \((m,n-1)\), giving cost one there.
+Reverse for the other case.
+
+Take \(t_n=1\) by reversal. If \(h\) ignored \(x_n\)
+the same deletion argument would give \(n+S_{n-1}\).
+Some class therefore depends on \(x_n\), and its one-probe
+test must read it. By Lemma~\ref{switch:classes} this
+entire class is
+\[
+                      x_1\cdots x_{n-1}=u(x_n).
+\]
+On a fixed product fiber of \(L\ge3\) letters deleting
+position \(i\) costs at least \(\min(i,L+1-i)\).
+Choose a word with the deleted letter noncentral. Below
+that bound an unread survivor remains. An unread deletion
+could compensate a change to that survivor. If read, both
+sides have unread survivors. Between their free values
+let the intervening products with and without the deletion
+be \(A,B\). Holding \(xAy\) fixed lets
+\(xBy=xBA^{-1}x^{-1}(xAy)\) vary since \(BA^{-1}\)
+is conjugate to the inverse deleted letter.
+
+Fix \(x_n=e\) in this class. Thus \(t_i\ge\min(i,n-i)\)
+for \(i<n\). A deficit requires \(t_i=n-i<i\). Choose
+\(x_i=a\) noncentral, later letters identity, and solve
+the prefix in this class. Some prefix letter remains unread.
+Otherwise \(i-1\le n-i<i\), forcing the odd middle case
+with no probes left and a later survivor before \(n\)
+to compensate an unread deletion. The fiber variations
+now force reading \(i,\ldots,n-1\), exhausting the budget.
+Vary \(x_n=x\) freely, adjusting the unread prefix letter.
+Then \(u(x)a^{-1}x\) must be constant, so
+\(u(x)=u(e)a^{-1}x^{-1}a\). Repeating for two distinct
+nonidentity central cosets contradicts equality for all
+\(x\). Thus the entire profile is \(b\), and
+Proposition~\ref{switch:two} finishes.
+\end{proof}
+
+\begin{corollary}[\leanref{Switches/Products/IntactProduct}{44}{Unequal demand}]\label{switch:demand}
+For \(n\ge3\) and any \(j\ge2\) requests the sum of their
+prices is at least \(S_j\). Let \(n\ge4\), with positive
+weights nonincreasing as \(b_i\) increases. Either order
+within each tie is allowed. Reverse if needed so that
+\(w_1\ge w_n\), and set \(R=\sum_{i>(n+1)/2}w_i\).
+Then
+\[
+   \min_h\sum_i w_i t_i=\sum_i w_i b_i+\min(0,R-w_1).
+\]
+Up to renaming the only minimizer is \(H\) for \(w_1<R\)
+and \(F_1\) for \(w_1>R\). At equality exactly these two
+minimize. In particular equal endpoint weights select
+\(H\) uniquely.
+\end{corollary}
+\begin{proof}
+Fix all other letters at identity and simulate their probes
+for free. Apply Theorem~\ref{switch:mean} on the induced
+line, using Lemma~\ref{switch:pair} on the original line
+for \(j=2\). The latter detail matters since a line of
+length two alone permits prices zero and one.
+
+Order the weights decreasingly, breaking ties by increasing
+\(b_i\) and starting at position one. The first \(j\)
+intact prices sum to \(S_j\). Unless \(t_1=0\), prefix
+dominance holds also for the first position. Expand
+the objective as prefix sums times successive weight
+drops, ending at zero. The final drop is positive, so
+tying the intact bill forces equality of total prices
+and hence the intact partition.
+
+If \(t_1=0\), surjectivity forces the record \(F_1\).
+Every other request reads \(x_1\). Fixing it to identity
+leaves the shorter intact line. The fixed-fiber bound
+in Theorem~\ref{switch:mean} and cancellation give
+\[
+                t_i=1+\min(i-1,n+1-i)\qquad(i>1).
+\]
+Conversely prepend the observed letter to the shorter
+answer. The surcharge of one occurs precisely on the
+indicated right half. Thus the bill changes by \(R-w_1\).
+\end{proof}
+
+\begin{corollary}[Paying for preparation]\label{switch:prep}
+With access to a fixed preparatory set of at most \(p\)
+positions, \(2\le p\le n\), the optimal maximum is
+\(n-\lfloor p/2\rfloor\). For \(p\le1\) it is \(n-1\).
+Computing \(H\) costs \(n\) probes. Charging that once,
+the saving on \(d\) requests at worst prices, retaining
+nothing else across requests, is
+\(d(\lfloor n/2\rfloor-1)-n\).
+\end{corollary}
+\begin{proof}
+Pad to \(p\) and omit a position in the set. Every outside
+letter must be read. Set them to identity and use
+Theorem~\ref{switch:single} inside. A prefix product attains
+the bound. With one position bypass that very position.
+For \(H\) every letter matters on every input. Subtract
+the charges. At length 100 the third request gives strict
+net saving, the maximum price is 50 and the mean is 25.5.
+\end{proof}

@@ -1,0 +1,142 @@
+\section{Exact capacity and finite obstructions}\label{sec:capacity}
+
+Return to \S\ref{sec:cover-depth} with width \(W\).
+Tree results here require one leaf per position. Essentiality
+is needed when inferring a tree from the gate budget or
+counting copies. Allow several partial coordinates with
+finite ranges. Safety means at most one prescribed value
+in each coordinate. A final answer fills free coordinates
+arbitrarily. The proof of Theorem~\ref{cover:tower}
+uses only this safety test.
+
+\begin{theorem}[Exact capacity]\label{cap:poly}
+At depth at most \(d\) the maximum feasible leaf count
+\(N_W(d)\) is \(2^d\) for unbounded tower height. Otherwise
+it eventually equals a polynomial of degree the greatest
+tower height \(r\), including zero. Every smaller positive
+count is attainable. For a given finite monoid table
+the capacities and eventual law are computable.
+\end{theorem}
+\begin{proof}
+Pruning by blanks and absorbing unary maps into neighboring
+tables prove downward closure. Count one leaf by direct
+decoding. First let \(M\) be finite. Take the safe downward
+profiles containing the singleton profile \(I\) of letters,
+with at most \(W\) maximal members. They need not cover
+\(M\). Include \(I\) also as a leaf-only type if over
+budget. Write \(P+Q\subseteq R\) for inclusion of every
+member sum. This implies \(P,Q\subseteq R\). For signal
+profile contained in \(R\) the maximum is
+\[
+ F_R(0)=1,\qquad
+ F_R(d)=\max\bigl(\{1\}\cup
+   \{F_P(d-1)+F_Q(d-1):P+Q\subseteq R\}\bigr)
+\]
+with leaf-only capacity one. At the answer gate instead
+take all pairs with every sum safe. Indeed actual symbol
+fibers obey the recurrence, and containment suffices by
+sending indices of containing maximal sets as in
+Lemma~\ref{cover:shape}. A leaf presents its raw letter.
+
+A self-absorbing internal type covers \(M\) by adding letters
+from zero. Otherwise order types by inclusion. Strict splits
+into two smaller types and the constant one eventually
+have polynomial maximum \(a(d)\) by induction. If transitions
+\(R+S\subseteq R\) occur, their best increment \(F_S(d-1)\)
+eventually equals a positive polynomial \(b(d)\).
+Hence \(F_R(d)=\max(a(d),F_R(d-1)+b(d))\) eventually.
+Sum \(b\) in the binomial basis to obtain
+\(B(d)-B(d-1)=b(d)\). Then \(F_R-B\) is a running maximum
+of an initial constant and \(a-B\). Polynomial differences
+eventually have fixed sign, so the result is eventually
+polynomial of degree \(\max(\deg a,1+\deg b)\).
+Both degrees are lower bounds by iteration. Comparisons
+are effective by bounding the real roots of differences
+and checking the finite prefix. The final maximum is again
+eventually polynomial.
+
+A type of positive degree \(j\) contains the last profile
+of a height-\(j\) tower. Inherit it at a strict maximizing
+split. At an increment inherit height \(j-1\) from \(S\)
+(or \(I\) for \(j=1\)), then append \(R\), which absorbs
+letters and therefore covers \(M\). The final gate inherits
+the larger degree. Conversely a tower on \(j\) levels
+handles \(m^j\) slots in depth \(j(m-1)\) by iterated
+chains. Equivalently on the finite cover graph follow
+absorption arrows from \(I\), counting the first cover as
+level one. They increase by inclusion. A self-loop gives
+all heights.
+
+For infinite \(M\) use Lemma~\ref{cap:prune} below and
+the finite calculation. The degree is the original tower
+height by Theorem~\ref{cover:tower}, including its window
+limit and the no-level case.
+\end{proof}
+
+\begin{lemma}[Finitely many forbidden shapes]\label{cap:prune}
+For each width a finite bound on the number of nonblank
+letters suffices to preserve all feasible tree shapes
+when larger requirements are forgotten. If any fixed
+width works at arbitrarily large lengths, one bound suffices
+for all widths. Individual queries to an infinite table
+need not find such a bound.
+\end{lemma}
+\begin{proof}
+Order plane binary trees by pruning and contracting unary
+paths, allowing the root to move. Suppose an infinite bad
+sequence exists with no earlier term below a later one.
+Successively minimize each term's size subject to a bad
+continuation. Its immediate subtrees must be well-quasi-ordered.
+Otherwise take a bad sequence of those children with
+increasing parent indices by subselection. Prepend the
+original sequence before the first chosen parent. No prefix
+term embeds into such a child, contradicting minimality
+at the replacement.
+
+In a well-quasi-order each infinite sequence has a term
+with infinitely many later successors, since otherwise
+successively avoiding the finitely many successors gives
+a bad sequence. Iterate on those successors for a nondecreasing
+subsequence. Apply this to left then right children.
+Their parents become comparable, a contradiction since
+no leaf can start a bad tail.
+
+Thus the minimal infeasible shapes are finite in number.
+Take \(K\ge1\) bounding their leaf counts. Dropping requirements
+above mass \(K\) leaves these obstructions intact, hence
+every shape unchanged by pruning. Truncated counts with
+overflow form a finite monoid. For the simultaneous claim
+use a first-level reader. For each letter separately store
+the power of its finite state transformation at its count.
+Compose powers componentwise and finally apply the letter
+runs in fixed order. This gives a finite width for every
+shape. Maximize the truncation bounds below that width.
+Finally unary parity admits two states, but an arbitrarily
+late permanent change to zero gives more than two distinct
+continuation rows, while agreeing on any previously queried
+finite list.
+\end{proof}
+
+\begin{proposition}[Actual repeated profiles]\label{cap:actual}
+For a finite monoid and \(0<r<\infty\), a depth-\(d\)
+tree with \(\Omega(d^r)\) leaves contains a path with
+\(\Omega(d)\) steps having the same actual profile at
+parent and continuing child. At these steps a common side
+profile of degree \(r-1\) carries \(\Omega(d^{r-1})\)
+leaves each. This recurses down to degree one with the
+same scale \(d\).
+\end{proposition}
+\begin{proof}
+Start with a large child below the root. A type of degree
+above \(r\) would itself give a larger tower. Follow children
+of unchanged profile, unique if present. Side degrees
+are at most \(r-1\) by the recurrence. If the sides carry
+half the starting mass, the uniform polynomial bound forces
+linearly many sides of the stated size. Otherwise a strict
+child retains at least a quarter. Restart there, with only
+boundedly many strict descents. Finiteness permits common
+profiles on a positive fraction at each recursive stage.
+Actual maximal sets are symbol fibers. Included subprofiles
+suffice at each step, without uniqueness of the resulting
+records.
+\end{proof}

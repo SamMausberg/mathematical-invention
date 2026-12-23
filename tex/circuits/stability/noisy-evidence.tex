@@ -1,0 +1,631 @@
+\section{Testing addition with errors}\label{sec:evidence}
+
+Use the conventions of \S\ref{sec:stability}, with fixed
+\(q=2^d\ge2\) and odd \(n\to\infty\). Tests are legal lists
+chosen before the circuit. Only the final answer is scored.
+A fresh list is uniform on the ordered legal lists. Table error
+is the fraction of the full table disagreeing with addition
+after naming the wires. Names must agree at all uses and fix
+the original inputs. Call a gate additive if its table error
+is zero for the common law and names under consideration.
+
+\begin{theorem}[Samples with mistakes]\label{evidence:sample}
+For every \(\epsilon>0\) there are \(A,\sigma,\delta>0\) such
+that for all sufficiently large \(n\), some set of at most
+\(A n\log n\) distinct tests has the following property.
+Every circuit of size at most \(n-1+\sigma n\) with test error
+at most \(\delta\) has fresh error at most \(\epsilon\).
+With one choice of law and names, at least \((1-\epsilon)n\)
+gates are additive and have operand distributions within
+\(\epsilon\) of uniform product in total variation, both
+on fresh lists and empirically on the tests.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{stability:law} at tolerance
+\(\min(\epsilon/2,1/(2q^2))\). The fresh operand and table
+conclusions hold for sufficiently small fixed positive bounds
+on relative gate excess and fresh error. Otherwise a sequence with both bounds tending
+to zero would contradict that theorem. Table error below \(1/q^2\)
+is zero.
+
+There are \(\exp(O_q(n\log n))\) descriptions through size \(2n\),
+even specifying a gate and a pair of operand values. List tables
+and predecessors in topological order. On \(m\) independent
+uniform legal tests estimate final error and all operand cell
+probabilities. For fixed accuracy \(t>0\), the probability of
+any failure is at most \(\exp(O_q(n\log n))\,2e^{-2mt^2}\)
+by Hoeffding's inequality. Choose \(t,\delta\) so that
+\(\delta+t\) is within both fresh error bounds and
+\(q^2t/2\le\epsilon/2\). Take \(m=\lceil A' n\log n\rceil\)
+with \(A'\) sufficiently large. Repetitions have probability
+\(o(1)\), since even the lists using just two colors are legal.
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Stability/TwoCells}{18}{Two responsive cells}]\label{evidence:cells}
+If at two distinct cells of a Boolean table \(f\) changing
+either argument alone changes the value, then
+\[
+                 f(x,y)=x\oplus y\oplus f(0,0).
+\]
+\end{lemma}
+\begin{proof}
+The incident edges of the two cells connect all four vertices
+of the square. The values alternate along these edges.
+\end{proof}
+
+\begin{theorem}[Binary tests]\label{evidence:binary}
+For two colors, at most \(4n\) distinct tests force at least
+\[
+                  n/2-O(\delta n+s+\log n)
+\]
+additive gates at test error \(\delta\) and size at most
+\(n-1+s\), \(s\ge0\).
+For every \(\eta>0\), some set of \(O_\eta(n)\) distinct tests
+and some \(\delta_\eta>0\) force at least \((1/2-\eta)n\)
+additive gates with exactly uniform fresh operands at test
+error at most \(\delta_\eta\) and size at most \(n-1+o(n)\).
+\end{theorem}
+\begin{proof}
+In both arguments a used input belongs to one tree after cutting
+at forks. Its influence passes along a single path to that
+tree's root. No incoming copy in that tree can depend on it.
+For \(N\) used inputs and \(g\) gates the excess outdegree
+\(F=g-N+1\) gives at most \(F+1\) trees and \(2F\) copy leaves.
+Call a gate a join when both sides contain marked original
+positions in its tree. At any selected XOR or complemented XOR
+gate choose its output flip in topological order to cancel both
+incoming flips and the table constant. This labels all selected
+gates consistently.
+
+Reserve \(h=\lceil\log_2(2n)\rceil\) address bits.
+For each other position \(i\) and bit \(a\) give \((i,a)\)
+a distinct address. Set all other nonaddress positions to \(a\)
+and test both values of \(i\). At least \(m=n-h-4\delta n\)
+positions have all four tests correct. Mark these positions.
+They are used, so \(F\le n-m+s\). There are at least \(m-F-1\)
+joins by pruning to the marked leaves. Thus only \(O(n-m+s+1)\)
+gates are nonjoins. Except for at most \(F+1\) marks alone in
+their trees and at most two per nonjoin, every mark directly
+feeds a join. At each such gate let \(x\) be a direct mark
+and \(y\) a mark on the other side. The tests varying \(y\)
+with \(x=a\) force each row to be a permutation. The tests
+varying \(x\) force the rows to differ. This proves the first
+bound since each gate has at most two direct marks.
+
+For the second assertion choose \(0<\gamma<1/20\) and
+\(l=\lceil\gamma n\rceil\). There is a simple graph with
+\(O_\gamma(n)\) edges and at least \(n\) edges between any
+two disjoint \(l\)-sets. Indeed use edge probability \(D/n\).
+Each cut has mean at least \(D\gamma^2 n\), so for large
+\(D=D_\gamma\) the binomial lower tail beats \(3^n\) choices,
+and the total edge bound follows by concentration.
+On both constant backgrounds test each single flip and each
+edge double flip. Allow fewer than \(\gamma n\) errors.
+Call a vertex clean if both single flips are correct, and delete
+edges with either double flip wrong. Any two disjoint \(l\)-sets
+still have an edge. Any vertex with a clean neighbor is used
+by comparison of the neighbor's single flip with the double flip.
+Fewer than \(l\) vertices lack such a neighbor, by using a
+disjoint \(l\)-set of clean vertices. Thus \(F=O(\gamma n+s+1)\).
+
+Visit the trees in order, each in postorder with the child
+having more own leaves first. Stop just before the last \(3l\)
+original leaves. The completed forest has \(O(F+1+\log n)\)
+pieces. In the current tree each waiting first child on the
+path to the next original leaf corresponds to a descent into
+a second child of at most half the parent weight.
+Copy leaves have weight zero. No late original input can affect
+a completed computation.
+
+Choose \(l\) clean late leaves. Mark each earlier original
+leaf having an edge to one of them. Fewer than \(l\) earlier
+leaves are missed. For each mark \(i\) take such a neighbor
+\(j\). Flipping \(j\) alone and flipping \(i,j\) together give
+different answers on each background. Since \(j\) is invisible
+to completed gates, flipping \(i\) alone must change every
+completed signal on its path in its own tree on both constant
+backgrounds.
+
+Give each wire the bit indicating a difference between these
+two constant runs. At a completed join both ports are responsive
+separately on both runs. If at least one incoming bit is one,
+Lemma~\ref{evidence:cells} gives an XOR table up to complementation.
+Thus the outgoing difference bit is the XOR of incoming bits,
+also when both are zero. There are \(n-O(\gamma n+s+1)\) marks.
+Subtracting the number of completed pieces bounds the number
+of joins below, leaving \(O(\gamma n+s+\log n)\) completed
+nonjoins.
+
+Trace a one from each mark through completed joins having
+just one incoming one. At most \(O(\gamma n+s+\log n)\)
+paths stop at nonjoins or piece ends. At a join receiving
+two ones, an incoming one untraced from a mark must come from
+an unmarked leaf, a copy or a nonjoin. There are only
+\(O(\gamma n+s+\log n)\) such sources and paths do not branch.
+At least \(n/2-O(\gamma n+s+\log n)\) joins therefore receive
+two traced paths. Each operand is its starting bit plus a
+function of inputs excluding both starting bits, by the XOR
+tables on the paths and uniqueness of the paths. Conditional
+on the other inputs these bits are independent and uniform,
+since all binary lists are legal. The loss constants are
+absolute. Choose \(\gamma\) small and then \(\delta_\eta\)
+small enough to ensure the stated error count.
+\end{proof}
+
+\begin{proposition}[Ignored positions]\label{evidence:ignored}
+For two colors, at most \(n\sqrt{\log_2 n}\) distinct tests
+at error below \(1/4\) force dependence on all but
+\(O(n/\log\log n)\) positions, without a gate bound.
+\end{proposition}
+\begin{proof}
+Use \(\lceil\log_2 n\rceil\) bits to distinguish \(n\) addresses.
+At each address independently choose \(h=\lfloor
+(\log_2\log_2 n)/2\rfloor\) other positions uniformly and test
+all assignments there, with the rest zero. For any fixed set
+of \(t=\lceil2n/h\rceil\) nonaddress positions the probability
+of missing it at one address is at most \(e^{-ht/n}\le e^{-2}\).
+With probability \(1-e^{-\Omega(n)}\) at least half the addresses
+hit it. This holds simultaneously for all such sets for some
+choice since \(\binom nt=\exp(o(n))\). Ignoring the set would
+give exactly half errors at each hit address by pairing on
+one ignored bit.
+\end{proof}
+
+\section{Fitting prescribed examples}\label{sec:fit}
+
+Keep the assumptions of \S\ref{sec:evidence}. Write \(G=\mathbb F_2^d\)
+and let \(M\) be the number of distinct prescribed rows.
+For weighted tests use arbitrary positive row weights of sum one.
+Table lower bounds below allow independent bijections on all
+three ports of each gate. For arbitrary prescribed inputs,
+legal or otherwise, one may score against the sum in \(G\). Write
+\(\beta_q=(1-1/q)^2\). Logarithms in this section are binary.
+
+\begin{lemma}[Finite lookup]\label{evidence:lookup}
+Any prescribed colors on \(m\ge1\) distinct words of length
+\(r\ge1\) over \(G\) can be returned by
+\(O_q(r+m/\log(m+2))\) binary gates.
+\end{lemma}
+\begin{proof}
+Use bits with constant cost per color for extraction and packing.
+A random binary linear map into \(h=2\lceil\log(m+1)\rceil+1\)
+bits has expected number of collisions below one.
+For large \(m\) divide its output into chunks of at most
+\(\lfloor(\log m)/2\rfloor\) bits, filling all but the last.
+In each of the boundedly many chunks, group input bits by
+identical matrix column. Sum each group once, then combine these
+sums to form each output. This costs
+\(O_q(r+\sqrt m\log m)\) gates.
+
+On \(u\) unresolved compressed words use a linear map to
+\(l=\lceil\log(4u)\rceil\) bits putting at most \(u/4\)
+words into nonsingleton classes, by counting ordered collisions
+in expectation. Store a full table with the prescribed answer
+and a success bit on singleton classes, failure elsewhere.
+Repeat on unresolved words using the original compression and
+take the first success. The maps and selection cost
+\(O_q(\log^3(m+2))\) gates.
+
+A full table on \(l\) bits costs \(O_q(2^l/l)\). For large
+\(l\) take \(b\) with \(l/4\le2^b\le l/2\). Form all functions
+of the low \(b\) bits by unions of equality indicators at cost
+\(O(2^b2^{2^b})\). Form the high-word indicators by extending
+prefixes, then select and combine the required low functions
+at cost \(O_q(2^{l-b})\). Bounded sizes cost a constant.
+Summing \(O_q(u/\log(u+2))\) through the recursion gives
+\(O_q(m/\log(m+2))\) by splitting at \(\sqrt m\) and using
+geometric decay. This also absorbs the logarithmic costs.
+\end{proof}
+
+Suppose \(1\le M\le n\log n\). Take fixed \(0<\alpha<1/16\)
+and odd \(B\sim\log n\). Reserve disjoint blocks of \(B\)
+positions each. A row's key is the tuple of its block sums.
+For each class \(C\) of equal keys let \(w_C\) be its weight,
+\(V_C\) the number of unreserved positions varying on it and
+\(p_i^C\) the conditional probability of differing from a mode at
+position \(i\). Put \(J=\log\log n\).
+
+\begin{lemma}[Partition by sums]\label{evidence:partition}
+One can reserve between \(\alpha n/2-O(B)\) and \(\alpha n\)
+positions so that each class has Hamming diameter
+\(D_C\le D=O_\alpha(\log n)\) and
+\[
+ \sum_C V_C=O_\alpha(M),\qquad
+ \sum_C w_C\sum_{i\in I}p_i^C=O_\alpha(J)
+\]
+for a set \(I\) of unreserved positions missing only \(o(n)\)
+of them.
+\end{lemma}
+\begin{proof}
+Read successive blocks of a uniform permutation.
+Among \(N\ge(1-\alpha)n\) remaining vectors in a binary vector
+space, with \(V\) nonzero, the next sum is nonzero with probability
+at least \(c\min(1,BV/N)\). For \(V\le N/(2B)\) count draws
+with exactly one nonzero. Given a nonzero in one slot, the
+chance of another is at most \(1/2\). Otherwise some linear
+bit is one on at least \(V/2\) vectors by averaging. With replacement
+the odd probability is \((1-(1-2p)^B)/2\) for \(p>1/(4B)\),
+bounded below since \(B\) is odd. Replacement changes probability
+by at most \(\binom B2/N=o(1)\).
+
+Choose the prefix length uniformly from
+\(\lfloor\alpha n/(2B)\rfloor\) through
+\(\lfloor\alpha n/B\rfloor-1\).
+For rows at distance \(l\), the chance at least half the
+differences are reserved is at most \(2^l\alpha^{l/2}\).
+Until then each block separates them with conditional probability
+at least \(c'\min(1,Bl/n)\). Their chance of equal keys is at
+most \((2\sqrt\alpha)^l+\exp(-c_\alpha\min(l,n/B))\).
+Union over pairs gives the diameter bound with high probability.
+
+Within each class concatenate the differences from a representative
+over all its rows in each unreserved position. A nonzero block sum
+of these vectors splits the class. Expected increases in the
+number of classes telescope to at most \(M\), so
+\(\sum_C\min(V_C,n/B)=O_\alpha(M)\) in expectation over the prefix.
+Let \(Y\) be the next sum and take conditional entropies at a
+fixed next block, using \(\mathbb E_S\) for the average over
+that block. Under uniform row weights the key entropy increases
+by \(\sum_C (|C|/M)H_C^{\rm unif}(Y)\), with cumulative increase
+at most \(\log M\).
+
+For the given weights put \(s_C=\log|C|\) and
+\[
+ f(s)=
+ \begin{cases}
+ s&s\le10J,\\
+ 10J+\ln(s/(10J))&s>10J.
+ \end{cases}
+\]
+It is increasing, concave and \(O(J)\) on \([0,\log M]\).
+Use supporting slope \(b_C=1\) in the first range,
+\(b_C=1/s_C\) in the second. When a class splits with fractions
+\(u_y\) by size and \(v_y\) by weight, the drop of
+\(\sum_C w_C f(s_C)\) from this class is at least
+\[
+ w_C b_C\sum_y v_y\log(1/u_y)\ge w_C b_C H_C(Y)
+\]
+by concavity of the logarithm. Telescoping both entropy estimates,
+averaging over prefixes and using Markov's inequality, choose
+a prefix with the diameter and truncated count bounds and
+\[
+ \mathbb E_S\sum_C (|C|/M)H_C^{\rm unif}(Y)=O_\alpha(B\log n/n),
+ \qquad
+ \mathbb E_S\sum_C w_C b_C H_C(Y)=O_\alpha(BJ/n).
+\]
+
+In any class \(\sum_i p_i^C\le D\) by comparison with a
+representative. The modes differ from it in at most \(2D\)
+positions, so every row differs from the modes at most \(3D\)
+times. For \(s_C\le10J\), entropy bounds the probability that
+two independent conditional rows give different sums, since
+\(-\log p\ge1-p\). Their expected unreserved distance is at
+least \(\sum_{i\ \mathrm{unreserved}} p_i^C\).
+The splitting probability above, with \(BD=o(n)\), gives
+\[
+ \mathbb E_S H_C(Y)\ge(cB/n)
+                   \sum_{i\ \mathrm{unreserved}}p_i^C .
+\]
+
+For \(s_C>10J\) call an unreserved position rare if
+\(p_i^C\le2^{-s_C/2}\). At most \(D\sqrt{|C|}\) are nonrare.
+For blocks entirely rare, the probability \(e_S\) that the sum
+differs from the sum of the modes is at most \(B2^{-s_C/2}\).
+Thus \(H_C(Y)\ge e_S\log(1/e_S)\ge e_S s_C/4\).
+Set \(e_S=0\) on other blocks. For a row with \(h\) deviations
+in rare positions, the chance of picking one of these and otherwise
+rare nondeviations is at least \(Bh/(2n)\). After fixing that
+slot and position at most \(D\sqrt M+3D\) positions must be
+avoided, with \(B(D\sqrt M+3D)=o(n)\). Therefore
+\[
+ \mathbb E_S H_C(Y)\ge (Bs_C/(8n))\sum_{i\ \mathrm{rare}}p_i^C .
+\]
+Delete from \(I\) the nonrare positions of all large classes,
+at most \(DM/(\log n)^5=o(n)\) positions. The weighted entropy
+bound gives the assertion on \(I\).
+
+Finally for \(V_C>n/B\) we have \(|C|\ge V_C/D\), so
+\(s_C\ge(\log n)/2\). Apply the rare-position argument with
+uniform weights within each such class. Each varying position
+has \(p_i^C\ge1/|C|\). The uniform entropy bound thus counts
+\(O_\alpha(M)\) rare varying incidences. Nonrare ones contribute
+at most \(D\sqrt{BD/n}\,M=o(M)\). Add the truncated count bound
+for the other classes.
+\end{proof}
+
+\subsection*{Groups of positions}
+
+Fix small \(\tau>0\). Before grouping, omit any \(o(n)\)
+unreserved positions. Set aside at most \(\tau n\) further
+positions so that each remaining unreserved \(i\) varies on
+a list \(\mathcal C_i\) of at most \(L=O_{\alpha,\tau}(1+M/n)\)
+classes, by Lemma~\ref{evidence:partition}. Call these positions
+eligible. Choose a representative \(z^C\) of each class.
+Forbid a pair if on some row both positions differ from the
+representative. There are at most \(MD^2\) forbidden pairs.
+On other ordered pairs record
+\[
+         \left((z^C_j)_{C\in\mathcal C_i},
+               (z^C_i)_{C\in\mathcal C_j}\right),
+\]
+using fixed list orders and padding to length \(L\).
+
+\begin{lemma}[Packing]\label{evidence:groups}
+For each fixed \(k\ge2\) the following packings by disjoint
+groups leave between \(\tau n\) and \(\tau n+2k+1\) eligible
+positions unused. The positive constant \(c\) may depend on
+\(q,\alpha,\tau,k\).
+\begin{enumerate}
+\item If \(M\le c n\log n\), each group consists of \(k\)
+ordered pairs of positions. Between any two pairs all four
+edges are allowed with equal records oriented from the earlier
+pair to the later one.
+\item If \(M\le c n\log\log n\), each group consists of \(k\)
+positions in increasing order with all edges allowed and one
+common record in that order.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+While enough positions remain to remove a group and leave
+\(\tau n\), work in the remaining set. For the first assertion
+divide it into \(k\) nearly equal parts. A uniform tuple with
+one position per part avoids all forbidden edges with probability
+\(1-o(1)\). Some pattern of records occurs on allowed tuples of
+density
+\[
+                 p\ge(1-o(1))q^{-2L\binom k2}.
+\]
+Choose two independent positions per part with replacement.
+The probability that all \(2^k\) tuples have this pattern is
+at least \(p^{2^k}\). Indeed doubling one part squares the
+conditional probability given the other choices, so each
+doubling at least squares the probability. For small \(c\)
+the bound is at least a constant times \(n^{-1/2}\).
+This exceeds the \(O_{k,\tau}(1/n)\) chance of a repetition.
+
+For the second assertion the number \(r\) of records is at
+most \(\sqrt{\log n}\) for small \(c\). There are at least
+\(\sqrt n\) positions inducing no forbidden edges. Indeed among
+\(N\) remaining positions, those preceding all forbidden neighbors
+in a random order have expected number
+\(\sum_i(1+\deg i)^{-1}\ge N^2/(N+2MD^2)\).
+Color each allowed edge by its record in increasing index order.
+Choose a vertex and retain its largest single-color neighborhood,
+of relative size at least \(1/(2r)\). This can be repeated \(rk\)
+times since \((2r)^{rk+1}=n^{o(1)}\). Some \(k\) chosen vertices
+have the same retained color, giving the claim.
+\end{proof}
+
+\begin{lemma}[Correcting the sum]\label{evidence:correction}
+Compute each reserved block sum and on each packed group use
+a binary tree whose difference from its true sum is constant
+within each class and which transmits each individual input when
+the others are zero. Add these results and all remaining nonomitted
+positions by ordinary addition. With no omissions one can fit the sum on
+all \(M\) rows with at most
+\[
+                    n-1+T,\qquad
+ T=\left\lceil K_{q,\alpha}(n+M)/\log n\right\rceil
+\]
+gates, keeping every position essential even on legal inputs.
+If \(M=o(n\log n)\), one can instead omit \(T\) positions
+before packing, use at most \(n-1\) gates and have weighted error
+\(O_{q,\alpha}((1+M/n)J/\log n)\).
+
+On fresh lists the joint distribution outside the unused eligible
+positions is within \(o(1)\) of independent uniform. The final
+difference from the sum depends only on these other inputs.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{evidence:lookup} on the \(O_\alpha(n/\log n)\)
+key symbols to return the sum of group errors. Add it at the end.
+For \(m\le M\), \(m/\log(m+2)=O((n+M)/\log n)\) by splitting
+at \(\sqrt n\). To ensure essentiality take two disjoint sets
+of \(\lceil\log_q(M+1)\rceil\) key symbols. In each select
+an absent word. Return zero correction if either word occurs,
+costing \(O_q(\log n)\) gates. For a given input prescribe
+the absent word on the set avoiding its position. The block
+sums can be set independently.
+
+For a position in a group set the other group inputs to zero. Varying
+the designated input now varies the uncorrected sum of tree
+outputs bijectively. The unused eligible positions other than
+that input can make the other \(n-1\) multiplicities even by
+matching odd counts and filling with pairs. Thus the variation
+can be made on legal lists. All extra costs fit in \(T\) for
+large \(K_{q,\alpha}\).
+
+For omissions take the \(T\) positions of \(I\) with smallest
+\(\sum_C w_Cp_i^C\). Add their classwise modal sum to the
+correction table. The probability of any modal mistake is
+\(O_\alpha(TJ/n)\), since \(|I|\ge n/2\). The tree now uses
+\(n-T-1\) gates.
+
+Finally for \(l\) independent uniform colors the probability
+of a parity vector \(v\in\mathbb F_2^G\) is
+\[
+ 2^{-q}\sum_{S\subseteq G}(-1)^{\sum_{x\in S}v_x}
+                         (1-2|S|/q)^l
+\]
+by expanding the parity indicators. The empty and full sets
+give \(2^{1-q}\) for every compatible vector and the remainder
+is at most \((1-2/q)^l\) in absolute value. For fixed values
+off the \(l\ge\tau n\) unused eligible positions, legality allows
+\(q\) distinct compatible vectors there. Its probability is
+therefore \(q2^{1-q}+o(1)\) uniformly. These positions enter
+only as ordinary summands, so they cancel from the final error.
+\end{proof}
+
+\begin{theorem}[Half the tables]\label{evidence:half}
+For every fixed \(0<\eta<1/2\) and \(M\le c_{q,\eta}n\log n\),
+any \(M\) prescribed tests admit an exact fit with
+\(n-1+O_{q,\eta}((n+M)/\log n)\) gates, all inputs essential
+and fresh success \(1/q+o(1)\). At least \((1/2-\eta)n\)
+gates have table error at least \(\beta_q\) and disagreement
+probability at least \(\beta_q-o(1)\) on fresh operands.
+For \(M=o(n\log n)\) one may take the size \(n-1+o(n)\)
+and the number of such gates at least \((1/2-o(1))n\).
+
+At size at most \(n-1\), for \(M=o(n\log n)\) the same fixed
+\(\eta\) conclusions on gates and fresh success hold with
+weighted test error
+\[
+                   O_{q,\eta}\big((1+M/n)J/\log n\big),
+\]
+allowing omitted positions. In particular for each fixed positive
+error allowance this works through \(c' n\log n/\log\log n\)
+tests for sufficiently small \(c'>0\).
+\end{theorem}
+\begin{proof}
+Use the first packing of Lemma~\ref{evidence:groups}.
+Add within each pair, then fold the \(k\) sums from left to
+right by the selector \(P(x,y)=x\) for \(x\ne0\), \(P(0,y)=y\).
+If a row changes from its representative at position \(i\)
+in the group, only its pair can change. In each other pair
+the two representative values agree, by the two records at
+\(i\) read in that class. Thus all other pair sums are zero
+and the group is correct on both rows. With no change its
+error is also unchanged. Apply Lemma~\ref{evidence:correction}.
+
+There are at least
+\[
+           \frac{k-1}{2k}(1-\alpha-2\tau-o(1))n
+\]
+gates \(P\). Each nonzero row of \(P\) is constant, so at
+least \((q-1)^2\) entries disagree under any names. On independent
+raw inputs the right operand is independent uniform and the left
+is nonzero with probability at least \(1-1/q\). The same lower
+bound \(\beta_q\) holds for the error probability. Conditional
+on a nonzero first pair sum the group error is uniform, being
+the sum of the other \(k-1\) pair sums. Groups are independent
+of each other, the key and any omissions. Except with probability
+\(q^{-g}\) for \(g\) groups, at least one first sum is nonzero.
+Conditional on which ones are nonzero the resulting error is
+then uniform. For each fixed naming the fraction of selector
+equations failing on a single run is at least \(\beta_q-o(1)\)
+with high probability, by concentration across independent groups
+of bounded size. Transfer to legal lists by the preceding lemma.
+Take \(k\) large and \(\alpha,\tau\) small for the fixed loss.
+For \(M=o(n\log n)\) decrease the loss by diagonal selection
+slowly enough that the extra size stays \(o(n)\).
+\end{proof}
+
+\begin{proposition}[Sublinear families]\label{evidence:sublinear}
+If \(M=o(n)\), even at size at most \(n-1\) there are exact
+fits with \(n-o(n)\) gates of table error at least \(\beta_q\)
+and fresh success \(1/q+o(1)\), allowing omitted inputs.
+\end{proposition}
+\begin{proof}
+Choose at most \(M-1\) positions separating the rows by repeatedly
+splitting a nonsingleton class. Use their raw colors as the key.
+Omit \(\lceil C_q(M+\sqrt n)\rceil\) other inputs and keep
+\(\lceil\sqrt n\rceil\) further ones as ordinary summands.
+Fold all remaining inputs by \(P\). On the key prescribe the
+difference between the full sum and the result of the fold
+plus the ordinary summands. This fits the budget by
+Lemma~\ref{evidence:lookup}, using a constant correction for one
+row. On independent inputs an omitted color makes the final
+error uniform. The ordinary summands give the same transfer
+as in Lemma~\ref{evidence:correction}.
+\end{proof}
+
+\begin{theorem}[Four or more colors]\label{evidence:carry}
+Suppose \(q\ge4\). For each \(\eta>0\) and
+\(M\le c_{q,\eta}n\log\log n\), every prescribed set admits
+an exact fit with all inputs essential, size
+\(n-1+O_{q,\eta}((n+M)/\log n)\) and fresh success \(1/q+o(1)\).
+At least \((1-\eta)n\) gates have table error at least \(1/4\)
+and fresh operand distribution within \(o(1)\) of uniform
+product. The same gate and fresh conclusions hold at size at
+most \(n-1\) with weighted test error \(o(1)\), allowing omissions.
+For \(M=o(n\log\log n)\) one may take \(\eta=o(1)\) with
+excess size \(o(n)\) in the exact fit.
+\end{theorem}
+\begin{proof}
+Choose distinct bit indices \(a,b\). Use the operation
+\[
+             x*y=x+y+e_b x_a y_a ,
+\]
+ordinary addition modulo four on the two chosen bits, with
+\(a\) the low bit. Any binary vector table, even with independent
+names, has the property that equal outputs on one diagonal
+of a rectangle imply equal outputs on the other.
+For independent uniform \(x,y\) set \(x'=x*e_a\) and
+\(y'=y*e_a^{-1}\) with inverse under \(*\).
+Then \(x*y=x'*y'\) but \(x'*y\ne x*y'\) since \(e_a\)
+has order four. At least one of the four uniformly distributed
+cells fails, giving the bound \(1/4\), attained by the original
+names.
+
+Use the second packing with \(k=2t+3\), \(t\equiv2\bmod4\)
+positive. In order take a first endpoint, then \(t+1\)
+positions of type \(A\) alternating with \(t\) of type \(U\),
+then a last endpoint. Combine all \(A\)'s by \(*\), add the
+two endpoints by ordinary additions and fold in all \(U\)'s
+by \(*\). The difference from the true sum is
+\[
+        e_b\sum_{\{i,j\}\in E} (x_i)_a(x_j)_a ,
+\]
+where \(E\) contains the clique on the interior positions
+and all edges from endpoints to \(U\)'s.
+Indeed the low bit is always a sum, so each \(*\) contributes
+the cross terms between its two subtrees.
+
+Each position has an even number of earlier and of later
+neighbors. A \(U\) is universal of odd rank, an \(A\) has
+odd rank in the interior clique, and an endpoint has \(t\)
+neighbors on one side. Within a class a row differs from its
+representative at at most one group position \(i\).
+In case of a change all earlier representative values agree
+and all later ones agree, by reading the records at \(i\)
+in that class. The two common values need not coincide.
+The sum of neighboring low bits is thus zero, so the error
+is unchanged.
+
+On independent uniform inputs the error bit is fair.
+Flip the low bits at all \(A\)'s and the first endpoint.
+Each vertex has evenly many neighbors in this set, so the
+linear terms in the change vanish. The constant change is
+\(\binom{t+1}{2}=1\bmod2\). Use each high bit \(b\) in at
+least one group. The total error of the groups is then
+uniform on \(G\) independently of the key and omitted inputs.
+Both operations are Latin, so the disjoint subtrees at any
+gate inside a group supply independent uniform operands.
+Apply Lemma~\ref{evidence:correction}, which transfers both
+distribution estimates and bounds the weighted error with
+omissions by \(O_{q,\eta}(J^2/\log n)\).
+
+Each group uses \(k-3\) gates of type \(*\). Choose \(t\)
+large, then \(\alpha,\tau\) small so that
+\((1-\alpha-2\tau)(k-3)/k>1-\eta\). The final assertion
+follows by decreasing \(\eta\) sufficiently slowly.
+\end{proof}
+
+\begin{corollary}[Sample orders]\label{evidence:orders}
+For sequences of circuits of size at most \(n-1+o(n)\),
+with a sufficiently small fixed positive test error allowance,
+the order required to force fresh success at least \(p\)
+for any fixed \(1/q<p<1\) is \(n\log n\).
+For any fixed fraction strictly between \(1/2\) and one, forcing
+that fraction of \(n\) additive gates also costs order \(n\log n\).
+For two colors and any fixed fraction strictly between zero and
+\(1/2\) the order is \(n\). For \(q\ge4\) and fixed fractions
+in \((0,1/2]\) the bounds are \(\Omega_q(n\log\log n)\) and
+\(O_q(n\log n)\), with constants also depending on the fraction.
+The gate requirements may include fresh operand distributions
+within any fixed positive tolerance of uniform product.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{evidence:sample}, \ref{evidence:binary},
+\ref{evidence:half}, \ref{evidence:carry} and
+Proposition~\ref{evidence:sublinear}. If a lower ratio tends to
+zero on a subsequence, use the fitting construction there and
+ordinary addition elsewhere. The sublinear excess in the lower
+bounds may depend on the test sizes.
+\end{proof}
+
+\begin{question}\label{evidence:budget}
+With at most \(n-1\) gates and a small fixed positive error
+allowance, what is the order for forcing at least \(pn\)
+additive gates for fixed \(1/2<p<1\)?
+\end{question}

@@ -1,0 +1,154 @@
+\section{Symmetric repair for erasures}\label{sec:erasures-repair}
+
+Use \S\S\ref{sec:erasures}--\ref{sec:completions} with the
+patterns fixed, \(s=o(n)\), sufficiently large admissible
+length and minimum width \(m\). Fix a minimizing kernel
+\(H\), write \(Q=\Lambda/H\), \(X=\{x_i\}\), and score
+\(z=S-a_0\) as there. A decoder maps \(Q\) to colors with
+\(x_i\mapsto i\).
+
+\begin{proposition}[Relations and fixed answers]\label{erasure:immutable}
+At a single such length, differences of counts within any
+one prescribed survivor class generate exactly \(L_0\).
+Invisible edits preserve the kernel. Every permutation-invariant
+total behavior of a solver is a decoder of its score. Two
+different kernels allow no common total repair.
+\end{proposition}
+\begin{proof}
+Differences lie in \(L_0\). For each of the finitely many
+generators \(v\) in Proposition~\ref{rules:quotient}, the deep
+baseline \(r\) there permits both \(r+e_i\) and \(r+v+e_i\),
+since every pattern coefficient dominates every fixed required
+removal. Thus the additive presentation is read from answers.
+The step to a common minimum quotient uses
+Theorem~\ref{rules:arithmetic}. For \(AC,BBC\), four symbols
+suffice at any one cut by Proposition~\ref{charges:block} but
+five are necessary in a tree by Theorem~\ref{charges:five}.
+
+Intersect the two retained gate sets before and after edits,
+cutting at copies as in Corollary~\ref{rules:persistent}.
+A component has at least \(m\) direct single-use inputs.
+Fix everything else at a legal baseline. Its incoming external
+values agree and are unaffected by varying those inputs.
+Every pair used inside under these variations was legally
+visited somewhere by the full-product assertion, so the raw
+exit remains identical. It carries both sums up to fixed
+translations. Different kernels would give more than \(m\)
+joint sums already on \(m\) inputs, since the joint names
+generate \(\Lambda/(H\cap H')\), include zero and grow by at
+least one at each step until exhaustion. This is impossible.
+Proposition~\ref{rules:distinguish} now precludes common repair.
+
+By Theorem~\ref{rules:answers} a block of at least \(m\)
+positions can be changed at fixed sum. Symmetry permits any
+such change on at most \(m\) positions. Between words of equal
+score, the paired differences sum to zero. Split them into
+zero-sum sublists of length at most \(m\) by finding equal
+partial sums among \(m+1\) successive partial sums whenever
+at least \(m\) terms remain. Apply the changes separately.
+Named totals already have their required values.
+\end{proof}
+
+\begin{theorem}[Three translates]\label{erasure:three}
+For \(s=0\) every tree selecting \(H\) admits every decoder
+by edits to the final table alone exactly when
+\[
+                 X\cap(X-u)\cap(X-v)\ne\varnothing
+                         \quad (u,v\in Q).
+\]
+Then the decoders are exactly the common total repairs.
+If the condition fails there is no common total repair, even
+order dependent. One tree with just one wire merging different
+sums admits no permutation-invariant repair.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{rules:answers} realizes any prescribed
+attainable sums on a bounded number of blocks with named
+total on a legal word. One may prescribe individual letters
+on boundedly many short blocks by using singletons. For any
+split with both sides of length at least \(m-1\), use pure sum
+trees. All attainable cells below the root are legally used,
+since outside any such gate at least \(m-1\) letters can supply
+any sum and the three-block realization applies. Any repair
+depends only on the two sums. Each pair of positions can lie
+on the same side of such a split. Thus a common repair is
+invariant under every transposition and is a decoder by
+Proposition~\ref{erasure:immutable}.
+
+With \(t\) positions outside, an adjusted inside sum \(u\)
+has naming continuations
+\[
+                    A_t(u)=\{y\in tX:u+y\in X\}.
+\]
+If two distinct sums have a common continuation their symbols
+on \emph{all} assignments must differ. Use the same outside
+word and the named-score conclusion of Theorem~\ref{rules:answers}.
+Conversely on the wire entering the root, sums with pairwise
+disjoint supports may be merged. An outside sum then identifies
+the member whenever required. Form that wire from two large
+sum trees. This construction selects the given kernel by
+Corollary~\ref{rules:persistent}.
+
+Under the three-translate test even \(t=1\) suffices, and
+\(0\in X\). All sums at length at least \(m-1\) exhaust the
+symbols. For a pair of child assignments at a nonroot gate,
+prescribe each large child's sum and all letters on smaller
+children. Choose an outside sum naming the total and realize
+legally. The actual pair is witnessed since each large child's
+symbol depends only on its sum. At the root the same argument
+witnesses precisely the pairs with named total. Its other cells
+may implement any decoder.
+
+If \(X-X\ne Q\), leave \(m-1\) positions outside and merge
+\(u,v\) with \(v-u\notin X-X\). Both have live representatives
+but disjoint supports. Their identical symbol persists under
+repair. Symmetry would give a decoder with period \(v-u\).
+Its cyclic subgroup contains a nonzero name difference, since
+otherwise the quotient would contradict minimality.
+
+Suppose \(X-X=Q\) and some triple \(T\) has no translate
+in \(X\). It has three distinct points. For each \(p\in T\)
+the two members of \((T-p)\setminus\{0\}\) have disjoint
+one-letter supports. Two of these mergers can be made together.
+Equal or disjoint pairs suffice. Three distinct intersecting
+pairs form a triangle, which can be merged as one, or have a
+common point \(h\). In the latter case translation by \(h\)
+permutes \(T\) without fixed points, hence cycles it, making
+the pairs identical.
+
+Translate so the chosen bases are \(0,u\), with third point
+\(v\). Merge \(u\sim v\) and \(-u\sim v-u\) on the penultimate
+wire. Choose \(a,a+u\in X\). On total score \(a+v\) ending
+in \(a\) the first merger forces the answer named \(a+u\).
+Ending in \(a+u\) the second forces \(a\). All used cells
+below the root are legally witnessed by the three-block
+argument since \(X-X=Q\), and the root cells are witnessed
+using \(u,-u\) respectively. The remaining letters can attain
+any sum, so these are two immutable orderings of one multiset.
+\end{proof}
+
+\begin{example}[Two tests of symmetry]\label{erasure:instances}
+For equal-pair deletion on five colors every fixed kernel
+allows all decoders in all optimal trees, yet across kernels
+no off-promise answer is compulsory. For \(AC,BBC\) one
+penultimate merger already prevents symmetric repair.
+\end{example}
+\begin{proof}
+For pairs the quotient has exponent two and five distinct
+names require and suffice for the binary three-space. The
+three missing points lie in a plane. Three translates cannot
+cover both parallel planes, each needing at least two. With
+all five multiplicities odd the score is the fourth point of
+the missing plane, assignable to any color. With three odd,
+choose their names so the fourth point of their plane is
+missing. Translating all names to normalize the origin works
+since length is odd. These exhaust the nonlegal parity types.
+
+For the second example use residues \(3,4,2\) modulo five
+for \(A,B,C\) as in Corollary~\ref{charges:last}. Merge 1 and
+3 with supports \(\{2,3\},\{4\}\). A word of total zero ending
+in \(C\) gives \(A\), and ending in \(B\) gives \(C\).
+Both orders occur, for instance by reserving one copy of
+each ending and completing to the chosen sum. They are
+immutable by the same argument.
+\end{proof}

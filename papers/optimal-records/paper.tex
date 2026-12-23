@@ -1,0 +1,38 @@
+\input{preamble}
+\hypersetup{
+  pdftitle={Group isomorphism and the cost of converting optimal records},
+  pdfsubject={Decision trees, Latin squares and decompositions of multiary quasigroups},
+  pdfauthor={Samuel Mausberg}
+}
+\title[Converting optimal records]{Group isomorphism and the cost\\of converting optimal records}
+\author{Samuel Mausberg}
+\begin{document}
+\begin{abstract}
+Exchanging two slots out of a hundred can cost two reads or 51.
+Each slot holds two letters. Two readers share one stored letter
+and inspect opposite halves to compute functions of the respective
+columns, each bijective in every argument.
+Move \(a\) of \(2m\) slots each way, with \(0<a<m\), and minimize
+the cost of converting the stored letter over both recording rules.
+The minimum is \(2a\) at every feasible crossing or \(m+a\) at
+every feasible crossing. Tabulating both requests on two positions at
+one crossing gives two group laws. The lower cost holds exactly when
+the groups are abelian and isomorphic. Each such isomorphism gives
+one choice of rules attaining all the minima.
+We characterize the families of divisions that force both requests
+to be abelian sums and give a sharp bound on the number of exceptional
+slots in terms of the number of feasible divisions.
+\end{abstract}
+\maketitle
+\input{opening}
+\input{records}
+\input{overlap}
+\input{transfer}
+\input{tests}
+\input{inverse}
+
+\medskip
+\noindent AI models were used in the development of this paper.
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

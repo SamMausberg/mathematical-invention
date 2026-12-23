@@ -1,0 +1,207 @@
+\section{The budget and the linear term}\label{sec:ring-width}
+
+Write \(W_k(n)\) for minimum width at \(N-1\) gates.
+Use \(\ell,h,D,m,s\) of \S\ref{sec:clique-cuts} and put
+\(c=(\log 2)/3\). The next bounds are in natural logarithms.
+
+\begin{theorem}[Two budget ranges]\label{ring:width}
+For all budgets including \(*\), writing
+\(E_k=\log W_k(n)-m\log m\), we have
+\[
+ -o(n)\le E_k\le cn/3+o(n).
+\]
+More precisely for fixed \(\epsilon>0\),
+\[
+\begin{array}{ll}
+ k\le n/6-(c/6+\epsilon)n/\ell
+          & E_k=cn/3+o(n),\\
+ k\ge n/6+c n/\ell\ \text{or }k=*
+          & E_k=o(n).
+\end{array}
+\]
+Thus the first range costs \(n/9+o(n)\) additional bits
+over unlimited rings. For \(k=n/6+d n/\ell+O(1)\) with
+\(c/3\le d\le c\), \(E_k\le(c-d)n/2+o(n)\).
+\end{theorem}
+
+\begin{proof}
+A visible name may still meet an outside card. Store
+charges and the traces on visible names of used components,
+including singleton traces. A nonzero forgotten charge
+is fatal. Count used components losing their last visible
+point up to \(k+1\), taking \(k\le n\) without loss.
+These data compose by adding, joining, then forgetting.
+
+For \(t\) nonempty traces label them temporarily. Record
+their size arrays by class, including counts of forgotten
+helpers. There are at most \(\binom{n+t}t^{O(1)}\) arrays
+for a fixed number of classes. If a name in block \(i\)
+has at most \(w_i\) charge choices, a class of \(p\) visible
+names contributes at most \((1+\sum_i w_i)^p\), allowing
+unused names. Divide the product over classes by \(t!\)
+after summing arrays. Thus for bases at most \(c_j+O(t+1)\)
+with \(c_j=\Theta(n)\), log count is bounded by
+\(\sum_j p_j\log c_j+o(n)\). For \(t\le n/\sqrt\ell\)
+the array and base errors cost \(o(n)\), and above this
+\(\log(t!)\gg n\). In particular \(2n\) works universally
+by twice the whole block size plus one for \(w_i\).
+
+Split into \(X_i\) of sizes \(s_i=s+O(n/\ell)\), and put
+\(a_i=n-s_i\). Use both directions between \(X_2,X_3\)
+and within \(X_3\) in \(A_1\), between \(X_1,X_3\) in \(A_2\)
+and the remaining clique in \(A_3\). First form the two
+inputs \(A_1,A_2\) and their union \(F_3\). Use their full
+supports, forgetting \(X_3\) at the union. The class bases
+in increasing order of class index are
+\[
+  (2s_3,2(s_2+s_3)),\qquad (2s_3,2s_1),\qquad (2s_3,2s_3).
+\]
+Indeed use twice the number of possible neighbors in the
+block plus one. Thus the log bounds are \(a_i\log m+o(n)\)
+with an extra \(cn\) on input one, throughout those
+subtrees. Choose
+\[
+ s_1=s+2cn/(3\log m),\qquad s_2=s_3=s-cn/(3\log m).
+\]
+To finish, first compute separately the cards of \(A_3\)
+touching \(r=\lceil n/\sqrt\ell\rceil\) designated names.
+Combine with \(F_3\), forgetting these names, then finish
+with the clique on the remaining names. In the separate
+tree for \(t\le r\) the ordinary names have base \(O(r)\)
+and the designated ones \(O(n)\). For \(t>r\) the factorial
+saves \(\omega(n)\). After forgetting, even \(2n\) on
+\(a_3-r\) points suffices, also within the final clique.
+
+For large budgets refine input one. Start with the clique
+on \(X_3\), then add stars to \(X_2\) one center of \(X_3\)
+at a time by a comb. For completable charges a name with
+\(b\) incident positions inside has at most
+\(1+\min(b,2(n-1)-b)\) choices by intersecting the inside
+and negated outside intervals. Except at the current center
+this is \(m+o(n)\) or less on the support. Thus rows with
+\(M\le k\) from Theorem~\ref{ring:budgets} cost at most
+\(a_1\log m+o(n)\), including the one possible failure.
+For \(*\) this finishes with equal sizes.
+
+For \(M>k\) let \(z\) of the \(a_1\) names be unused and
+let \(t\) be the number of active blocks. Then
+\(t+z/2>k-s_1/2\). Retain the factorial saving and choose
+the unused names separately. If either count exceeds
+\(n/\sqrt\ell\), the saving exceeds every constant times
+\(n\), since unused names lose \(\log n-O(1)\) each and
+arrays and subsets cost \(O(n)\). Otherwise the subset
+choice costs \(o(n)\), and
+\(\log(t!)\ge t\ell-o(n)\) uniformly by integration.
+The earlier input-one bound therefore drops by at least
+\((k-s_1/2)_+\ell-o(n)\) in the latter case.
+Equal sizes give the high range. In the intermediate upper
+estimate take \(u=(c-d)/2,\ s_1=s+2un/\ell,\
+s_2=s_3=s-un/\ell\). The first input costs at most
+\(m\log m+(c-2u-(d-u))n+o(n)\) on these rows, as required.
+
+For the lower bound take a minimizing tree and the gate
+of Proposition~\ref{clique:split}. Now use full degrees
+and discard the \(O(h)\) names with some complement degree
+at most \(2h\), by the sink construction. Reclassify the
+others into \(X_i\) of degree below \(h\) in \(A_i\) and
+\(T\) of all three degrees at least \(h\). The \(X_i\) are
+disjoint of sizes \(s_i=s+o(n)\), \(t=|T|=o(n)\).
+Write \(a_i=s_j+s_l\) for the complementary sizes.
+On \(T\) use Lemma~\ref{clique:mixed} for each cut.
+Remove from the \(X_i\) all three auxiliary sets and all
+names missing more than \(n/\ell^2\) prescribed double edges
+to another class. The remaining \(C_i\) lose \(O(n/\ell^2)\)
+points overall since at most \(O(nh)\) cross pairs are wrong.
+
+On \(C_j,C_l\) take independent families of
+Lemma~\ref{ring:dense} with \(l\) there equal to \(s\).
+Realize them on \(A_i\) and their negatives in \(F_i\)
+against zero on \(C_i\). Attach the auxiliary construction
+by a fixed reciprocal pair between a helper and a main name,
+using each card on its own side. These connected balanced
+tests distinguish all choices on either side of the cut,
+since the two charges are opposites. Thus for log alphabets
+\(w_i\) and \(M_0=\lfloor n/\ell^{16}\rfloor\),
+\[
+ w_i\ge a_i\log m+t\log M_0-o(n),\qquad
+ \sum_i w_i\ge 2n\log m+t(3\log M_0-2\log m)-o(n).
+\]
+This proves the general lower bound. It also gives
+\(t=O(n/\ell)\) and, by the individual estimates,
+\(s_i\ge s-(c/3+o(1))n/\ell\).
+
+In the low range consider input \(i=1,2\), writing \(j\)
+for the other. In \(F_i\) on \(C_i\) reserve \(k-1\)
+isolated reciprocal pairs. This is possible greedily since
+each name misses at most \(h\) neighbors there and
+\(\Omega(n/\ell)\) names remain even at the last step.
+These remaining names will serve as helpers. Put
+\(Q=C_j\cup C_3\), and let \(d_i(v)\) count incident
+\(A_i\) cards within the own class of \(v\in Q\).
+We claim
+\[
+ w_i\ge a_i\log m+t\log M_0+
+              \sum_{v\in Q}\log(1+d_i(v)/m)-o(n).
+\]
+
+Independently assign each name of \(Q\) to one of
+\(K=\lceil\ell^3\rceil\) blocks uniformly. Almost surely
+in the limit, each block receives \(s/K+o(n/K)\) from
+each class, each vertex misses \(o(n/K)\) double neighbors
+across its block and has own-class degree
+\(d_i(v)/K+o(n/K)\) there. Condition on its label and use
+the indicator estimate of Lemma~\ref{ring:dense} with
+additive tolerance \(n^{3/4}\) separately for multiplicities
+one and two. Dividing by \(K!\) leaves log partition count
+\(|Q|\log K-o(n)\).
+
+Within each block reserve a connected spanning graph of
+double edges of maximum degree \(O(\sqrt{n/K})\) as before.
+Apply Lemma~\ref{ring:forests} on the remaining cards.
+The degrees are at least \((m+d_i(v))/K-o(n/K)\).
+The total loss \(O(K\ell^2)\) in the forest estimate is
+\(o(n)\). The partition count cancels the factors \(K\).
+All charges have block totals zero and magnitude \(O(n/K)\)
+per name. Lemma~\ref{ring:bundles} therefore applies with
+the remaining helpers, even after splitting them into four
+comparable pools, since missing degrees are at most
+\(n/\ell^2\). Use one bundle for liveness. At equal charges
+and unequal partitions choose a block of one crossed by the
+other, possible since both have \(K\) blocks. Use that block
+and its complement as the bundles. One test gives \(k+1\)
+components, the other \(k\). The auxiliary construction with
+one fixed realization per choice attaches to only one bundle.
+This proves the claim.
+
+On \(C_3\), \(d_1(v)+d_2(v)=m+o(n)\) uniformly. Thus the
+extra sums total at least \(s\log 2-o(n)\) by
+\((1+x)(1+y)\ge1+x+y\). Average the strengthened estimates
+and the output bound.
+\end{proof}
+
+\begin{corollary}[Rigidity and restriction]\label{ring:rigidity}
+At the stated sharp upper bounds the split sizes agree with
+the corresponding constructions up to \(o(n/\ell)\).
+In the low range the locations of all but \(o(n^2)\) cards
+agree as well, up to exchanging inputs. Independently,
+\(W_k(n)\ge W_1(n-2(k-1))\) when at least two names remain.
+\end{corollary}
+\begin{proof}
+The summed bounds force \(t=o(n/\ell)\) and individual
+tightness to \(o(n)\), giving the high range immediately.
+In the low range the extra sums off \(C_3\) are \(o(n)\),
+so almost all cards internal to \(C_1,C_2\) lie in \(A_3\).
+On \(C_3\) the slack in the product inequality gives
+\(\sum d_1d_2=o(n^3)\), since the log excess dominates
+a constant times \(d_1d_2/m^2\). Thus the smaller degrees
+sum to \(o(n^2)\). Group by larger degree. Every card across
+groups either uses a smaller degree or belongs to \(A_3\).
+Hence one group is \(o(n)\). The entire premium up to \(o(n)\)
+falls on one input, giving the claimed sizes.
+
+Finally pin \(k-1\) reciprocal pairs and exclude every other
+card at their names. Prune constants and absorb unary tables
+in the surviving tree. All remaining bits are essential,
+giving exactly the minimum gate count there. This argument
+uses no monotonicity in the budget.
+\end{proof}

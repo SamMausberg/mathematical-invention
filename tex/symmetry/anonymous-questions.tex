@@ -1,0 +1,92 @@
+\section{Anonymous questions}\label{sec:questions}
+
+For \(q\ge2\) let \(Q_q(X)\) consist of partitions of a nonempty finite
+set \(X\) into at most \(q\) classes. Maps act by inverse image,
+discarding empty classes.
+
+\begin{theorem}\label{middle:questions}
+For \(m\ge1\) the operations \(Q_q^m\to Q_q\) natural under all maps
+of finite nonempty sets are as follows.
+For \(q=2\) there are \(2^m\) operations, obtained by adding any subset
+of the answers modulo two under arbitrary binary labellings.
+For \(q\ge3\) the only operations are the constant one-class partition
+and the \(m\) projections.
+\end{theorem}
+\begin{proof}
+On \(\{1,\ldots,q\}^m\) take the coordinate partitions. Every input is
+a pullback of this one. The output here must be invariant under
+independent permutations of each alphabet. For \(q=2\) this means
+translation invariance, so the classes are cosets of a subgroup of
+index at most two. Conversely the resulting parity partitions are
+independent of the labellings.
+
+For \(q\ge3\), suppose two equivalent words differ at position \(i\).
+Move the first letter there while fixing the second. Transitivity of
+equivalence now gives a pair differing only at \(i\). By symmetry all
+changes at \(i\) preserve equivalence. Repeating this argument shows
+that the relation is equality on a subset of coordinates. The class
+bound permits at most one such coordinate.
+\end{proof}
+
+A binary answer table on \(m\) questions is a multiset on
+\(\mathbb F_2^m\), considered up to translation. Reading \(r\) parities
+means taking its image under a linear map to \(\mathbb F_2^r\),
+again up to translation.
+
+\begin{theorem}\label{middle:parity}
+For \(m\ge r\ge2\) the smallest common size of two tables distinguished by
+\(r\) parities but by no \(r-1\) parities is
+\((r+1)2^{r-1}\).
+\end{theorem}
+\begin{proof}
+Pass to a distinguishing image in dimension \(r\).
+The multiplicity functions have Fourier coefficients of equal absolute
+value, by the one-dimensional tests. Their relative signs on the
+common support do not extend to a character, since such an extension
+would give a translation. A minimal collection of frequencies summing
+to zero with sign product \(-1\) is a circuit. It spans the whole dual
+space by minimality of the image dimension. Hence it consists of a
+basis and its sum. Any further nonzero frequency in the support would
+split the circuit into two smaller circuits, one with negative sign
+product.
+
+After translation and a change of basis, the two functions therefore
+have the form
+\[
+ f_\pm(x)=c+\sum_{i=1}^r a_i(-1)^{x_i}
+             \ \pm b(-1)^{x_1+\cdots+x_r}.
+\]
+Their difference gives \(2b\in\mathbb Z\). Comparing values of \(f_+\)
+across a single bit flip gives \(2a_i\in\mathbb Z\). Since the two
+functions are nonnegative, \(c\ge\sum_i|a_i|+|b|\ge(r+1)/2\).
+Equality holds for \(a_i=b=1/2\) and \(c=(r+1)/2\).
+These functions are integer valued. On every proper subspace of the
+dual the surviving circuit elements are independent, so their relative
+signs extend to a character there.
+\end{proof}
+
+\begin{theorem}[\leanref{Symmetry/AdjacentTests}{44}{Adjacent tests}]\label{decision:probes}
+Let \(a,b\in\mathbb N\), \(a\le b\), and \(S\subseteq\mathbb N\).
+Every \(f:\mathbb N\to\{0,1\}\) with \(f(a)\ne f(b)\) satisfies
+\(f(i)\ne f(i+1)\) for some \(i\in S\) if and only if
+\([a,b)\cap\mathbb N\subseteq S\).
+\end{theorem}
+\begin{proof}
+If \(k\in[a,b)\) is missing, use \(f(i)=\mathbf1_{\{i>k\}}\).
+Conversely equality at every adjacent pair implies equality at the endpoints.
+\end{proof}
+
+\begin{corollary}\label{decision:adaptive}
+Given the two distinct values of \(f\) at \(a<b\), the optimal worst-case number
+of additional adaptive evaluations of \(f\) required to locate an adjacent
+change in \([a,b]\) is \(\lceil\log_2(b-a)\rceil\). If only \(f(a)\ne f(b)\) is given,
+each evaluation returns one absolute bit, and \(b-a\ge2\), the optimum
+is \(1+\lceil\log_2(b-a)\rceil\).
+\end{corollary}
+\begin{proof}
+Bisection retains a subinterval with unequal endpoint values. The
+\(b-a\) thresholds in the preceding proof require distinct leaves.
+In the second case first read \(f(a)\). Conversely for any first
+query, each threshold or its complement gives either prescribed
+answer, so both branches retain all \(b-a\) possible locations.
+\end{proof}

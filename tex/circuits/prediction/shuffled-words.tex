@@ -1,0 +1,147 @@
+\section{Prediction on shuffled words}\label{sec:shuffles}
+
+Keep the assumptions of Theorem~\ref{balanced:joins}. Write
+\(\epsilon_c\) for legal error at survivor \(c\),
+\(\Delta=\Pr(f\ne L)\) on independent uniform inputs and
+\(a=(s+1)/n\).
+
+\begin{theorem}[Relative errors]\label{shuffle:relative}
+For a constant \(K\) depending only on the palette size,
+\[
+ e^{-Ka}\epsilon\le\Delta\le(e^{Ka}\epsilon)^{1/(1+Ka)},
+ \qquad |\Delta-\epsilon|=O_q(a).
+\]
+The errors are within a factor \(\exp(O_q((s+1)^2/n))\).
+Either \(f=L\) everywhere or
+\(\epsilon\ge q^{-3s-1}\exp(-O_q((s+1)^2/n))\).
+For counts \(v\) with \(D_v\le A\sqrt n\), the error on
+a uniform ordering relative to \(c=L(v)\) differs from
+\(\epsilon_c\) by at most \(O_{q,A}(a+\sqrt{s+1}\,D_v/n)\).
+It is also at most \(O_{q,A}(\Delta)\). In particular bounded
+\(s\) and vanishing legal error give eventual equality everywhere.
+\end{theorem}
+\begin{proof}
+On a central slice the density is bounded relative to uniform
+at that total, of independent probability \(1/q\).
+Use the exact blocks and Lemma~\ref{balanced:counts}. For the
+individual lower bound each block tuple has independent mass
+at least \(q^{-3s-1}\). On refining to triples and singletons,
+the proof there gives legal mixture density at least
+\(\exp(-C_q(r+1+\|D\|^2)/n)\) relative to independent sums,
+with \(r\le 2(3s+1)\). Independent singletons satisfy
+\(\Pr(\|D\|^2>t)\le 2q e^{-c_qt/r}\) for \(r>0\) by bounded
+independent increments. On the discrepancy event of mass
+\(\Delta>0\), integration gives conditional second moment
+\(O_q(r\log(e/\Delta))\). Jensen gives
+\(\epsilon\ge e^{-Ka}\Delta^{1+Ka}\).
+\end{proof}
+
+\begin{theorem}[Biased frequencies]\label{shuffle:bias}
+Let \(s=o(n)\) and fix a sequence of count vectors \(v\).
+Every sequence of solvers with \(\epsilon=o(1)\) agrees with its
+law \(L\) with probability \(1-o(1)\) on a uniform ordering of
+\(v\) if and only if
+\[
+                          (s+1)(D_v/n)^2=O(1).
+\]
+If this quantity diverges, disagreement can tend to one for any
+chosen law.
+\end{theorem}
+\begin{proof}
+Write \(p_x=v_x/n,\ \delta=D_v/n\). If some \(p_x<1/(2q)\)
+and the parameter is bounded, \(s\) is bounded, so
+Theorem~\ref{shuffle:relative} gives eventual equality.
+Otherwise assume \(p_x\ge1/(2q)\). For the \(b\) blocks write
+\(u,l\) for the singleton and nonsingleton counts. Then
+\[
+ \frac{\nu_v(y)}{U_v(y)}\le C_q Z^l
+             \prod_{j\ {\rm singleton}} qp_{y_j},
+ \qquad Z=q\sum_xp_x^2\le1+q^2\delta^2 .
+\]
+Indeed condition independent draws of law \(p\) on counts \(v\),
+of probability \(\gg_q n^{-(q-1)/2}\) by Stirling. Put
+\(z_\chi=\sum_xp_x\chi(x)e^{i\theta_x}\), \(\theta_0=0\),
+\(\rho=\max_\chi |z_\chi|\). For a block of size \(h\ge2\)
+the count generating function restricted to sum \(y_j\)
+is \(q^{-1}\sum_\chi\overline{\chi(y_j)}z_\chi^h\),
+of modulus at most \(q^{-1}Z\rho^{h-2}\) by orthogonality.
+The integral of \(\rho^{n-u-2l}\) is \(O_q(n^{-(q-1)/2})\).
+Bound the maximum by summing powers and translate each character
+to the trivial one. There \(1-|z_1|^2\gg_q\sum_{x\ne0}\theta_x^2\)
+on the principal cube by retaining pairs with zero.
+Coefficient extraction proves the display.
+Under \(U_v\) the singleton letters are independent uniforms.
+Thus the density has second moment \(O_q(Z^{2l+u})\).
+Cauchy--Schwarz and the legal comparison at the same total give
+error \(O_q(e^{q^2 b\delta^2}\sqrt{\epsilon_c+b/n})\).
+
+Conversely sample the first \(\lfloor s/32\rfloor\) positions
+for a color of maximal bias. Derange \(L\) when the frequency
+deviates by more than \(\delta/2\) in the chosen direction.
+Compress three bits of equal weight to a sum bit and a carry
+using five gates. Each compression removes a bit, leaving two
+rows of logarithmic length. Adding and comparing costs
+\(O(\log s)\) more gates. The frequency variance is \(O(1/s)\)
+under either shuffle by sampling without replacement. Chebyshev
+proves the conclusion, using exact trees elsewhere if only a
+subsequence diverges.
+\end{proof}
+
+\begin{theorem}[One shuffled question]\label{shuffle:four}
+Let \(q=4\), with \(A=0\), \(s=o(n)\) and \(\epsilon=o(1)\).
+Index the four laws by their answers to Theorem~\ref{rules:abcd}.
+Fix the solver before drawing a uniform shuffle \(Q\) of that
+question. If its law is \(i\), write \(\epsilon_{ij}\) for the
+probability of answer \(j\ne i\) at legal survivor \(i\).
+Then \(\Pr(f(Q)=j)=(1+O(a))\epsilon_{ij}\).
+For an independent uniform word \(W\),
+\[
+ \Pr(L_{f(Q)}(W)\ne f(W))
+     =\Delta+\sum_{j\ne i}d_{ij}\epsilon_{ij}
+                            +O((a+\Delta)\epsilon_i),
+\]
+where \(b_n=1/2+2^{-(n+1)/2}\),
+\(d_{Aj}=d_{jA}=1-b_n\), and \(d_{ij}=1-b_n^2\) for distinct
+cyclic laws. The two-draw error lies between \(\Delta\) and
+\(\Delta+(3+o(1))\epsilon\). For \(s=o(\sqrt n)\) the sharp asymptotic upper
+factors relative to legal error are three for the binary law
+and four for cyclic laws.
+\end{theorem}
+\begin{proof}
+The bounded-offset density ratio compares the probe to \(u_i\)
+pointwise. For cyclic law \(j\), use binary coordinates with
+\(j\) the high bit. The correction to the binary answer is
+\(j\) times \((\lfloor T_j/2\rfloor-k)\bmod2\), with \(T_j\)
+the number of low bits set. Two different low bits are independent
+linear forms. Each \(T_j\sim\mathrm{Bin}(n,1/2)\), and the
+zero correction has probability \(b_n\) by taking the real plus
+imaginary parts of \(((1+i)/2)^n\) with sign \((-1)^k\).
+Thus \(d_{ij}\) is the disagreement probability and prediction
+by a different law costs \(d_{ij}+O(\Delta)\).
+Use \(\epsilon_i\le4\epsilon\) and Theorem~\ref{shuffle:relative}.
+
+For equality take \(s=t\to\infty,\ t=o(\sqrt n)\).
+On an all-\(A\) prefix of length \(t\) change answer \(i\)
+alone to another cyclic index \(j\ne i\). This costs \(t\)
+extra gates and gives \(\Delta=4^{-t}/4,\ \epsilon_{ij}=4\epsilon\).
+\end{proof}
+
+\begin{example}[Prescribed order]\label{shuffle:prefix}
+For \(t\to\infty,\ t=o(n)\), a surplus of \(t\) gates can
+change the answer on any prescribed word with legal error
+\(\exp(-\Omega_q(t))\). For an all-zero prefix test one has
+\[
+ \log(\epsilon/\Delta)
+       =-\frac{(q-1)t(t-1)}{2n}+O_q(t/n+t^3/n^2).
+\]
+\end{example}
+\begin{proof}
+Recognize the first \(t\) letters in a chain and derange the
+answer on a match. Each required letter has conditional probability
+at most \((k+1)/(n-t+1)\) given the survivor and earlier draws.
+For zeros, \(\Delta=q^{-t}\) and the legal probability conditional
+on the survivor is \((k')_t/(n)_t\) with \(k'=k\) or \(k+1\).
+Expand the logarithm of each factor. Thus a deterministic ordering
+of the probe may fail, and relative errors can diverge beyond
+the square root scale.
+\end{proof}

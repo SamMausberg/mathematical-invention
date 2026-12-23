@@ -1,0 +1,500 @@
+\section{Radial fields and circulation in three dimensions}\label{sec:cubic}
+
+Let \(x=r\theta\), \(r=|x|\), and \(F(x)=r^{-2}f(\theta)\), where
+\(f\in BV(S^2;\mathbb R^3)\) and \(\operatorname{div} F=\delta_0\).
+Write
+\[
+ \mathcal E(f)=\frac13\sum_{i,j}|D_jF_i|(\{1<r<e\}),\qquad
+ \gamma_3=\min_f\mathcal E(f).
+\]
+Thus \(\int_{S^2}f\cdot\theta\,dS=1\). By homogeneity the annulus
+can equally be taken in the maximum norm. Use coordinates
+\(x=(X,Y,Z)\), \(t=Y/X,\ u=Z/X\) on \(X>0,\ 0<Y,Z<X\).
+
+A radial field is parallel to \(x\) almost everywhere.
+
+\subsection*{A signed variation inequality}
+
+For real \(t,u,f,x\) put
+\[
+ C(t,u,f,x)=|x|+|ux|+|f+tx|,\qquad
+ K(t,u)=t^2+2t+tu-1-u .
+\]
+Use adjustments \(0\le d\le2(1+u)\), \(-2\le g\le0\)
+and \(0\le e\le2(1+t)\), \(-2\le h\le0\).
+Write \(G=d+tg,\ H=e+uh\).
+
+\begin{lemma}[\leanref{Routing/Circulation/RadialVariation}{107}{Radial derivatives}]\label{cubic:calibration}
+For \(z=tx+uy\) and \(t,u>0\),
+\[
+\begin{split}
+ &|2f+z|+(t+u)|3f+z|+C(t,u,f,x)+C(u,t,f,y)\\
+ &\quad\ge(4+3t+3u+g+h)f+(K(t,u)+G)x+(K(u,t)+H)y.
+\end{split}
+\]
+\end{lemma}
+\begin{proof}
+Bound \(C(t,u,f,x)\) below by
+\((-1-u+d)x+(1+g)(f+tx)\) and interchange \(t,u\)
+for the other column. Use \(|v|\ge v\) on the first two terms.
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Circulation/RadialVariation}{63}{Equality in a column}]\label{cubic:equality}
+Let \(t>0,\ d<2(1+u),\ g>-2\).
+If \(C(t,u,f,x)=(-1-u+d)x+(1+g)(f+tx)\), then
+\[
+ d>0\ \Longrightarrow\ x=0,\qquad
+ g<0\ \Longrightarrow\ f+tx=0,\qquad
+ f=0\ \Longrightarrow\ x=0 .
+\]
+\end{lemma}
+\begin{proof}
+Equality requires \(x\le0,\ f+tx\ge0\). Each vanishes
+when its multiplier is interior. At \(f=0\) the two signs suffice.
+\end{proof}
+
+\subsection*{Radial minimum}
+
+\begin{theorem}\label{cubic:radial}
+For radial fields, allowing signed densities, the minimum of
+\(\mathcal E\) is \(\Lambda/3=1.916530898\ldots\), where
+\[
+ \Lambda=1+2/a,\qquad L=4/\Lambda,\qquad b=e^{-L},\qquad
+ (\Lambda+2)b+\log a=3,\qquad 0.42108<a<0.42109 .
+\]
+There is a unique normalized radial minimizer. Up to normalization,
+it is the extension by signed coordinate permutations of
+\[
+ F_*(X,Y,Z)=X^{-2}(1,t,u)\,h_*(t,u),\qquad
+ h_*=\min\{1,a/t,a/u,ab/(tu)\}.
+\]
+\end{theorem}
+\begin{proof}
+The scalar equation changes sign from positive to negative between
+\(0.42108873935\) and \(0.42108873936\) after subtracting three.
+The derivative is negative throughout the stated interval since
+\(b'<0\) and \(2b>a\). We use \(0.498<b<0.499\),
+\(5.749<\Lambda<5.751\). Here and below scalar bounds can be
+checked by summing the odd series for \(\log z\) in
+\((z-1)/(z+1)\) through degree 39 with geometric tail bound,
+and bounding \(e^{-s}\), \(0<s<1\), by its alternating sums
+through degrees 16 and 17.
+
+On each of the 24 wedges use \(F=X^{-2}v h\), \(v=(1,t,u)\),
+in the corresponding frame. Its flux through \(X=1\) is
+\(\int_Q h\) for \(Q=(0,1)^2\). The columns of the derivative
+after removing the logarithmic factor \(dX/X\) are
+\[
+ A_2=D_t(vh),\qquad A_3=D_u(vh),\qquad
+ A_1=-2vh-t A_2-u A_3.
+\]
+Here densities include \(dt\,du\). This follows distributionally
+from the Jacobian \(X^2\). The variation on the wedge is the sum
+of the variations of the entries, and \(h\in BV(Q)\).
+
+Start with a matrix \(S\) with diagonal \((-1,1,1)\) and all
+other entries \(-1\). Modify column two using a function
+\(-2t\le G\le2(1+u)\). For \(G\ge0\) add \(G/(1+u)\) to its two
+off-diagonal entries. For \(G<0\) add \(G/t\) to its diagonal entry.
+Modify column three by transposition of the variables, with
+\(H(t,u)=G(u,t)\). With \(G_-=\min(G,0)\), similarly for \(H\),
+Lemma~\ref{cubic:calibration} with \(d=\max(G,0)\),
+\(g=G_-/t\) and the transposed choices bounds the variation below by
+\[
+ S:A=(4+3t+3u+G_-/t+H_-/u)h
+ +(K(t,u)+G)D_t h+(K(u,t)+H)D_u h .
+\]
+We construct \(G,H\) satisfying
+\[
+ G(0,u)=1+u,\quad G(1,u)=-2,\qquad
+ \partial_t G+\partial_u H-G_-/t-H_-/u=-\Lambda .
+\]
+Then \(K+G\) vanishes at \(t=0,1\), and
+\(\partial_tK(t,u)+\partial_uK(u,t)=4+3t+3u\).
+Integration by parts gives \(\int_Q S:A=\Lambda\int_Q h\).
+
+For \(t,u<a\) use \(G=(1+u-t/2)(1-t/a)\).
+For \(t,u>b\) take \(G=-(\Lambda/2)t\log(t/b)\).
+In each square use \(H(t,u)=G(u,t)\). On
+\(a<t<1,\ 0<u<\min(t,b)\) put
+\[
+ G=t g(t,u),\qquad
+ H=1+t-\Lambda u-t\int_0^u\partial_t g(t,y)\,dy .
+\]
+Reflect this pair across \(t=u\), interchanging components.
+For \(a<t\le b\) set
+\[
+ g(t,u)=\int_{\max(a,u)}^t (1/y-\Lambda+1)\,\frac{dy}{y}.
+\]
+Then \(H=(1+t)(1-u/t)\). For \(t>b\) use
+\[
+ \mu(t)=-2+(1/b-\Lambda)\log t+(t-1)/b,\quad
+ d(u)=g(b,u)-\mu(b),\quad
+ g(t,u)=\mu(t)+\frac{1-t}{1-b}d(u).
+\]
+The parameter equation gives
+\[
+ b\mu(b)=3b-1-L
+ =\log(b/a)+(1-\Lambda)(b-a)=\int_0^b g(b,u)\,du .
+\]
+Hence \(H=(1+t)(1-u/b)+t\int_0^u d(y)\,dy/(1-b)\).
+For \(a<t\le b\) we have
+\(-g\le(\Lambda-1-1/b)\log(b/a)<0.6\). Thus \(|d|<0.6\).
+For \(t>b\), \(\mu'\le2/b-\Lambda<-1.7\), so \(g\) decreases to
+\(-2\). Since \(|\int_0^u d|\le0.6\min(u,b-u)\),
+the mixed region has \(-2t<G<0,\ 0<H<2(1+t)\).
+The two squares give the strict coefficient bounds directly.
+Substitution verifies the differential identity.
+
+In the \(t\)-direction \(G\) is continuous and piecewise Lipschitz
+with bounded slopes on almost every slice. In particular \(G\)
+matches at \(t=b\) even where \(H\) jumps. The transposed property
+holds for \(H\). Thus the integration by parts is valid by
+one-dimensional \(BV\) slicing. The entries of \(S\) are bounded by
+one. The positive profile \(h_*\) attains the inequality entrywise
+and its extension has matching traces.
+
+By Lemma~\ref{cubic:equality}, at equality there is no singular part of \(D_t h\). Indeed on
+that part the absolute column sum has coefficient \(1+t+u\)
+against \(|D_t h|\), whereas the signed coefficient is \(t-1-u+G\),
+strictly smaller in absolute value on the open slices, even at
+\(G=0\). Likewise for \(D_u h\). The strict interior bounds on
+the modified entries force \(h_t=0\) where \(G>0\) and
+\(h+t h_t=0\) where \(G<0\), with the transposed conditions in \(u\).
+Thus \(h/h_*\in W^{1,1}(Q)\) has zero gradient. The constant is the
+same on adjacent wedges, since equality leaves no interface variation
+and \(h_*\) has positive matching traces. The flux fixes this constant.
+\end{proof}
+
+\begin{theorem}\label{cubic:upper}
+There is a locally Lipschitz field off the origin, equivariant under
+signed coordinate permutations, with \(\mathcal E(f)<1.91597\).
+In particular no minimizer is radial.
+\end{theorem}
+\begin{proof}
+Work in \(0<u<t<1\), extending by symmetry. Write \(m\) for the
+flux in this chamber and \(E\) for its entrywise variation before
+division by three. The normalized cost is \(E/(3m)\).
+Set \(s=\log(t/\sqrt b)\), \(I=[-L/2,L/2]\).
+Take even polynomials \(K,M\) in the degree-16 Bernstein basis in
+\(h=1/2+s/L\). The first nine coefficients, multiplied by \(10^6\),
+are given below. Reflect the lists about index eight.
+\begingroup\small
+\[
+\begin{array}{c|rrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8\\ \hline
+K&0&0&0&3175&6848&5624&9697&17961&11533\\
+M&0&0&-31961&-37995&6838&-22185&-67270&17951&11523
+\end{array}
+\]
+\endgroup
+Primes denote \(s\)-derivatives. Set
+\[
+ P=M+K'/2,\qquad D_0=K-P(-s),\qquad B=K+3D_0/97,\quad D=-100D_0/97.
+\]
+On \(b<t<1,\ 0<u<b\), let \(v=u/b\) and put
+\[
+ j=(50v-47)_+/3,\quad p=v^{-1}\int_0^v j(y)\,dy,\quad
+ H=B+jD,\quad G=H+B'+pD'.
+\]
+Add \(a(H,0,uG)/(X^2t)\) to \(F_*\) there.
+On \(b<u<t<1\) add
+\[
+ (R(Y,Z),R(X,Z),R(X,Y)),\qquad
+ R(y,z)=\frac{ab}{yz}P\left(\log\frac{z}{y\sqrt b}\right).
+\]
+Leave \(F_*\) unchanged elsewhere.
+
+Since \(\int_0^1j=3/100\), the mean of \(H\) in \(v\) is \(K\).
+At \(v=1\) we have \(H=P(-s)\), \(G=P(-s)+K'=P(s)\), giving
+matching traces at \(u=b\). The functions \(K,K',K'',M,M'\)
+vanish at both endpoints. Thus the strip perturbation vanishes
+at \(t=b,1\), and the added normal component vanishes at \(u=0\).
+On the other piece equal coordinates give equal components.
+The extension is locally Lipschitz off zero. The three terms
+involving \(R\) have zero diagonal derivatives. On the strip
+\(G+vG_v=H+H'+vH_v\), proving zero divergence there.
+
+All off-diagonal derivatives are nonpositive in the chamber.
+The strip diagonal signs are weakly \((-,0,+)\).
+Indeed, differentiating on \(b<u<t<1\) requires
+\(\pm P'-P\le1\). On the strip one has \(D_0\ge0\), hence
+\(H_v\le0\). The remaining checks, with \(z=v\,dj/dv\), are
+\[
+ H'-H,\quad -H-H'-zD,\quad G'-G,\quad
+ -G-\tfrac12\{G'+zD+(j-p)D'\}\ \le 1 .
+\]
+All four expressions are affine in \((j,z,p)\). It suffices to
+test
+\[
+ (0,0,0),\quad(0,47/3,0),\quad(1,50/3,0),\quad(1,50/3,3/100),
+\]
+since on the ramp \(z=j+47/3\) and \(0\le p/j\le3/100\).
+
+Here are details of the rational check. For coefficients \(c_i\)
+the derivative has elevated coefficients
+\(\omega[i(c_i-c_{i-1})+(16-i)(c_{i+1}-c_i)]\), omitting terms
+of zero weight, where \(\omega=\Lambda/4\).
+The coefficients of \(D_0\) are affine in \(\omega\) and nonnegative
+at both endpoints of the interval given by the narrow bracket for
+\(a\) in Theorem~\ref{cubic:radial}. The 18 polynomials above have
+degree at most three in \(\omega\). On this interval and each
+eighth of \(0\le h\le1\), their Bernstein coefficients of bidegree
+\((3,16)\) are all below \(0.981\). To reproduce this, convert
+values \(v_0,\ldots,v_3\) at the endpoints and trisection points
+in order to cubic coefficients. The first two are \(v_0\) and
+\((-5v_0+18v_1-9v_2+2v_3)/6\). Reverse the data for the other end.
+On the eighth starting at \(k/8\), coefficient \(i\) of a list
+\(c_j\) is
+\[
+ 8^{-16}\sum_{j=0}^{16} c_j [z^j]
+ (8-k+kz)^{16-i}(7-k+(k+1)z)^i .
+\]
+This follows by expanding the Bernstein basis under affine
+substitution. The calculation uses nonnegativity and partition
+of unity of the basis and is implemented in \texttt{cubic.py}.
+
+The initial flux is \(m_0=ab(1+L+L^2/2)-a^2/2\).
+The strip adds \(ab\int_I K\), and the second piece adds
+\(ab\int_I(s+L/2)P(s)\,ds\) by substituting \(u/t\).
+The diagonal cost changes by \(2ab\int_I M\), by integrating
+twice the third diagonal derivative on the strip. For the
+off-diagonal cost integrate the negative off-diagonal derivatives.
+The two homothetic faces cancel, the coordinate ties cancel by
+symmetry, and the face \(Z=0\) contributes
+\(\int_0^1(F_1+F_2)(1,t,0)\,dt\), a change of \(a\int_I B\).
+Using \(\Lambda L=4\) and integrating \(K'\) by parts gives
+\[
+ m=m_0+\tfrac{ab}{2}\int_I(K+LM),\qquad
+ \Lambda m-E=a\int_I(\tfrac12\Lambda bK-B).
+\]
+Each basis element integrates to \(L/17\), giving
+\(0.317<m<0.319\), \(\Lambda m-E>0.000543\) and the claim
+after normalization by \(48m\).
+\end{proof}
+
+\begin{theorem}\label{cubic:observable}
+There is a fixed smooth matrix field \(S_0\) homogeneous of degree
+zero off the origin, with entries bounded in absolute value by
+\(1.000007\). With row divergence define
+\[
+ \Psi(\theta)=-r\operatorname{div} S_0(x),\qquad
+ W(\theta)=\Lambda\theta-\Psi(\theta).
+\]
+Then \(W\) is tangent to \(S^2\), equivariant under signed coordinate
+permutations, and
+\[
+ \int_{S^2}W\cdot f\,dS\ge\Lambda-3(1.000007)\mathcal E(f).
+\]
+In particular the integral exceeds \(0.0015\) whenever
+\(\mathcal E(f)\le1.91597\).
+\end{theorem}
+\begin{proof}
+Extend the matrix \(S\) in Theorem~\ref{cubic:radial} to the sphere
+by signed permutation conjugation. For every smooth scalar
+\(\varphi\) on the sphere the radial calculation gives
+\[
+ \int_{1<r<e} S(\theta):D(r^{-2}\varphi(\theta)\theta)
+ =\Lambda\int_{S^2}\varphi\,dS .
+\]
+This identity is preserved on replacing \(S\) by
+\(Q S(Q^{-1}\theta)Q^t\) for any rotation \(Q\).
+Average these matrices against Haar measure on \(SO(3)\)
+with density proportional to \(\exp[-1/(1-10^{12}z)]\) for
+\(z=(3-\operatorname{tr}Q)/4<10^{-12}\), zero otherwise.
+Rotation convolution gives a smooth \(S_0\), equivariant under
+signed permutations by conjugation invariance. Each absolute row
+sum of \(Q\) is at most \(1+2\sqrt{3z}\), so its square is less
+than \(1.000007\).
+
+Integrating by parts on the shell cancels the two boundary
+integrals by homogeneity and gives
+\[
+ \int_{1<r<e} S_0:DF=\int_{S^2}\Psi\cdot f\,dS
+\]
+also for \(BV\) profiles. The radial identity now says
+\(\theta\cdot\Psi=\Lambda\) pointwise. The entry bound and unit
+flux prove the inequality. In particular, for any nonnegative
+smooth compactly supported \(\eta(w),\chi(r)\) of integral one
+against \(dw,dr\), with \(\chi\) supported in \((0,\infty)\),
+the test \(\eta(w)\chi(r)W(\theta)\) paired with \(F(x)\) against
+\(dw\,dx\) gives precisely the displayed angular integral.
+\end{proof}
+
+\begin{theorem}\label{cubic:lower}
+The unrestricted minimum satisfies \(\gamma_3>1.910\).
+\end{theorem}
+\begin{proof}
+By averaging, assume signed permutation symmetry. It suffices to
+treat fields smooth off zero. Averaging \(QF(Q^{-1}x)\) over
+rotations near the identity preserves divergence and flux and
+increases the variation by a factor at most \(1+o(1)\), by
+conjugation of the derivative on a spherical shell. Use smooth
+densities and restore the finite symmetries by averaging.
+
+On \(X>Y>Z>0\) use
+\[
+ \rho=\log(X/Y),\quad \tau=\log(X/Z),\quad q=\tau-\rho,\quad
+ D=(\partial_\rho+\partial_\tau,-\partial_\rho,-\partial_\tau).
+\]
+Put \(w_i=XYZ F_i/x_i,\ E_{ij}=x_i/x_j\).
+Then \(\sum_i D_i w_i=0\). By the Jacobian \(XYZ\) in
+\((\log X,\rho,\tau)\), the flux and undivided variation are
+\[
+ m=\int w_1,\qquad
+ E=\int\left(\sum_i |D_i w_i|+\sum_{i\ne j} E_{ij}|w_i-D_j w_i|\right)
+\]
+over \(0<\rho<\tau\) with measure \(d\rho\,d\tau\).
+Choose coefficients \(\alpha_i\) of pointwise range at most two
+and \(0\le B_{ij}\le1\), \(i\ne j\). It suffices to arrange
+\[
+ -D_i\alpha_i+\sum_{j\ne i} E_{ij}D_j B_{ij}=c\mathbf1_{\{i=1\}},
+ \qquad c>5.730 ,
+\]
+with cancelling boundary terms. Indeed pair \(\alpha_i\) with
+\(D_i w_i\) and \(B_{ij}\) with \(E_{ij}(w_i-D_jw_i)\).
+Subtracting a common midpoint from the \(\alpha_i\) leaves the
+sum unchanged. Integration by parts using \(D_j E_{ij}=-E_{ij}\)
+then gives \(E\ge cm\).
+
+Let \(u(s)=1.68s+0.46s^2,\ v(s)=cs-u(s)\),
+\(A=\log((c-1)/2)\), and let \(R\) be the smaller root of
+\(v(R)=2\). Choose \(5.730<c<5.731\) so that
+\[
+ \int_R^A (v'(s)-1)e^{-s}\,ds=1-e^{-R}.
+\]
+Indeed \(0.525<R<0.526,\ 0.860<A<0.862\), and the difference
+\((v'(R)-0.92)e^{-R}+(u'(A)+0.92)e^{-A}-3\)
+changes from negative to positive. For \(0\le s\le A\),
+\(Q(s)=\log u'(s)-s\) decreases and
+\[
+ 0<Q(s)<R,\qquad u(s)+v(Q(s))<2 .
+\]
+For details, at \(s=0,0.1,\ldots,0.9\) we have \(0<Q(s)<0.519\)
+and the last sum is below \(1.986\) even at \(c=5.731\).
+Its second derivative has absolute value below \(3.1\), using
+\(|Q'|<1,\ |Q''|\le(0.92/1.68)^2\), so linear interpolation
+adds at most \(3.1(0.1)^2/8\). These rational bounds and the two
+signs for \(c\) follow by the same series as above and twenty
+bisections of the bracket for \(R\).
+
+Unspecified \(B_{ij}\) equal one. For \(0\le\rho\le A\) set
+\[
+ \begin{aligned}
+ d(\rho,q)&=v(\min(q,R))+
+  \int_0^\rho u'(s)\mathbf1_{\{q<Q(s)\}}\,ds,\\
+ \alpha_3&=-v(\rho),\qquad \alpha_1=\alpha_3-d(\rho,q),
+ \qquad B_{13}=\min(1,u'(\rho)e^{-\tau}).
+ \end{aligned}
+\]
+The integral is over an initial segment. If nonempty with endpoint
+\(s\), then \(q\le Q(s)\) and \(d\le v(Q(s))+u(s)<2\).
+Otherwise \(d\le2\), and always \(d\ge0\). Differentiation at fixed
+\(q\) gives \(D_1d=u'(\rho)\) where \(B_{13}=1\) and zero elsewhere,
+up to null sets. This proves the first and third identities.
+
+For \(\tau<R\) set \(\alpha_2=-v(\tau)\). For \(\tau\ge R\) put
+\[
+ h(\tau)=\frac{\int_R^{\min(\tau,A)}(v'(s)-1)\,ds}{1-e^{-R}},\qquad
+ g(s,\tau)=v'(s)-
+ \begin{cases}
+ e^{-s}h(\tau)&s<R,\\
+ 1&s\ge R .
+ \end{cases}
+\]
+Set
+\[
+ \alpha_2=\alpha_3-2+\int_0^\rho g(s,\tau)\,ds,\qquad
+ B_{23}=
+ \begin{cases}
+ \int_\tau^\infty e^{-s}h(s)\,ds&\rho<R,\\
+ e^{\rho-\tau}&\rho\ge R .
+ \end{cases}
+\]
+Since \(0\le h<2.3\), \(g\) is positive on \([0,\min(\tau,A)]\)
+and its integral to
+\(\min(\tau,A)\) is two. Thus \(\alpha_3-2\le\alpha_2\le\alpha_3\).
+The equation defining \(c\) gives \(\int_R^\infty e^{-s}h(s)\,ds=1\)
+by reversing integration. Hence \(B_{23}\le1\) and its trace at
+\(\tau=R\) matches. Directly
+\(\partial_\rho\alpha_2=e^{\tau-\rho}\partial_\tau B_{23}\).
+
+For \(\rho\ge A\), let \(x'=e^{A-\rho},\ y'=e^{A-\tau}\) and take
+\[
+ \begin{aligned}
+ \alpha_2=\alpha_3&=-v(A)-2(1-x')(1-y'),&
+ \alpha_1&=\alpha_3-d(A,q),\\
+ B_{23}&=2y'-(y')^2,& B_{32}&=2x'-(x')^2,\\
+ B_{12}&=x'+\frac{x'(1-x')(1-2y')}{2e^A},&
+ B_{13}&=y'+\frac{y'(1-y')(1-2x')}{2e^A}.
+ \end{aligned}
+\]
+The bounds follow from \(x',y'\in[0,1]\). Substitution gives zero
+in rows two and three and
+\(2x'+2y'-4x'y'+2e^A+(1-2x')(1-2y')=c\) in row one.
+
+At \(\rho=A\) the \(\alpha_i,B_{12},B_{32}\) match. Any jumps of
+\(B_{13},B_{23}\) across constant \(\rho\) are tangential to their
+differentiation direction. At \(\rho=0\),
+\(\alpha_1=\alpha_2,\ B_{12}=B_{21},\ B_{31}=B_{32}\).
+At \(\rho=\tau\),
+\(\alpha_2=\alpha_3,\ B_{23}=B_{32},\ B_{12}=B_{13}\).
+Together with field symmetry these equalities cancel the boundary terms.
+At \(\tau=T\) the products \(E_{ij}B_{ij}\) are bounded and
+\(w_i=O(e^{-T})\), using oddness of \(F_3\) across \(Z=0\).
+The remaining boundary integral therefore vanishes as \(T\to\infty\).
+This proves the bound after division by \(3m\).
+\end{proof}
+
+\begin{proposition}\label{cubic:approximation}
+For integers \(k\ge0\), restrict the angular problem for \(\gamma_3\)
+to polynomials of degree at most \(n-1=2(k+1)\).
+After rescaling \(f\) by \(4\pi\) and using normalized area,
+replace only the objective integral by a sum with area weights,
+one point per cell of geodesic diameter at most \(\delta\).
+The resulting linear program has value \(P\) satisfying
+\[
+ \frac{P}{(1+\epsilon)C_k}\le\gamma_3\le\frac{P}{1-\epsilon},
+ \qquad
+ C_k=1+(4\sqrt3+12)\sqrt{\frac{3}{2k+4}},\quad
+ \epsilon=n(n+1)^3\delta<1 .
+\]
+Thus finite linear programs with algebraic coefficients give
+two-sided bounds of arbitrarily small width.
+\end{proposition}
+\begin{proof}
+Average a minimizer as in Theorem~\ref{cubic:observable}, using
+\(Qf(Q^{-1}\theta)\) with density proportional to
+\(((1+\operatorname{tr}Q)/4)^k\). For a uniform unit quaternion
+the squared scalar coordinate \(a=(1+\operatorname{tr}Q)/4\)
+has beta law with parameters \(1/2,3/2\) by spherical slicing.
+The rotation is Haar by invariance under quaternion multiplication.
+Weighting by \(a^k\) gives \(\mathbb E(1-a)=3/(2k+4)\).
+Conjugation increases the entrywise norm by a factor at most
+\((1+2\sqrt{3(1-a)})^2\), with mean at most \(C_k\).
+Divergence and flux are preserved.
+
+At \(\theta=S e_3\) substitute \(Q=SR\). The average is polynomial
+of degree at most \(k+1\) in \(S\) since the argument of \(f\)
+is \(R^{-1}e_3\). Average over \(S=(u,\theta\times u,\theta)\)
+with \(u\) uniform on the perpendicular unit circle. Its odd
+moments vanish and those of order \(2j\) have degree at most
+\(2j\) in \(\theta\), by polarizing
+\(\mathbb E(v\cdot u)^{2j}=c_j(|v|^2-(v\cdot\theta)^2)^j\).
+This gives degree at most \(2(k+1)\).
+
+Each entry \(p\) of \(Jf\) has degree at most \(n\).
+The reproducing kernel of this polynomial space has constant
+diagonal \((n+1)^2\) by rotation invariance and dimension, so
+\(\|p\|_\infty\le(n+1)^2\|p\|_1\) by Cauchy--Schwarz.
+On any great circle its Fourier coefficients are bounded by
+\(\|p\|_\infty\), hence the derivative is bounded by
+\(n(n+1)\|p\|_\infty\). The sum therefore incurs relative
+error at most \(\epsilon\), giving both bounds.
+
+Use equal steps in longitude and height with midpoint samples.
+The weights are rational and positions algebraic. Angular
+divergence is imposed modulo \(|\theta|^2-1\), flux uses rational
+spherical moments, and auxiliary variables bound the absolute
+entries. Let \(k\to\infty\) and refine so \(\epsilon\to0\).
+\end{proof}

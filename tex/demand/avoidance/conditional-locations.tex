@@ -1,0 +1,130 @@
+\section{A symbol can change the price}\label{sec:seven}
+
+\begin{theorem}[\leanref{Demand/Avoidance/HardClasses}{31}{Two conditional lower bounds}]\label{seven:lower}
+Keep the simultaneous caps and \(m=B+E<n\).
+For arbitrary records and adaptive readers,
+\[
+                         C\ge7n-m+1 .
+\]
+If optimal locations on \(D'\) can be fixed given request
+and symbol, then
+\[
+                     C\ge 6m+\left\lceil54(n-m)/7\right\rceil .
+\]
+The second bound is sharp whenever \(14\mid n-m\).
+In particular at \(n=2,\ B=E=0\) the unrestricted price is
+exactly sixteen, against twelve for either limit alone. At \(m\ge n\) the minimum is \(6n\).
+\end{theorem}
+\begin{proof}
+Write \(X,Y\) for savings on the five remaining requests
+of \(P,Q\) respectively and \(S=X+Y\). Equality at \(S=5n\)
+would give \(t_b+t_c\le n\) by the common cache argument,
+contradicting the caps. Thus \(C\ge12n-m-(5n-1)\).
+
+For the second bound suppose \(S>4n\), the other case immediate.
+Take a class hard for \(b\), with conditional cost at least
+\(n-B\). Among its positions let \(h,p\) count all high
+positions and high \(P\) positions respectively. Then
+\(h\ge S-4n,\ p\le B\) by Lemma~\ref{avoid:five}.
+A low position with four \(P\) requests also spans \(P\).
+Let \(f\) count these low positions. If \(p>0\), reserve a
+high \(P\) position. Its intersection with any of these skipped
+lists spans \(P\), so the same two-position argument gives
+\(f+p\le B\). If \(p=0\), each of the five possible four-lists
+occurs at most \(B\) times, by caching the four readers.
+In either case \(f+5p\le5B\). High \(Q\) positions contribute
+nothing to \(X\). Hence
+\[
+ X\le3(n-h)+f+5p\le3(5n-S)+5B .
+\]
+Interchange the sides on a class hard for \(c\), possibly a
+different class. Adding gives \(7S\le30n+5m\).
+Use \(C\ge12n-m-S\). For two slots every optimal reader can fix
+locations given the symbol, since only a one-probe reader has
+a choice. Apply Theorem~\ref{avoid:fixed} for attainment at two
+and above threshold. For the divisibility assertion use the
+next construction.
+
+There is a direct two-slot argument at zero caps. If \(S>8\)
+every class has a high position. If one side occurs high in
+every class, its missing form costs at most one. Otherwise
+both sides occur somewhere. Each of the ten requests therefore
+skips at least once somewhere and by padding saves at least
+one everywhere. Thus \(S=10\), and both positions are high
+in every class. They cannot be of the same type since all
+ten requests occur. Again both missing forms cost at most one.
+\end{proof}
+
+\begin{theorem}[\leanref{Demand/Avoidance/ConditionalLocations}{40}{Switching on a common bit}]\label{seven:upper}
+For all \(m\le n\) a record with eight symbols and locations
+depending just on request and symbol achieves
+\[
+                 C=8n-2m-4\lfloor(n-m)/14\rfloor .
+\]
+In particular at zero caps fourteen slots cost at most 108.
+The price 112 with request alone fails even before adapting
+to probes.
+\end{theorem}
+\begin{proof}
+Put \(d=a+b,\ e=a+c\) and
+\[
+ (U_0,U_1,U_2,U_3)=(u,u+d,u+a,u+b),\qquad
+ (V_0,V_1,V_2,V_3)=(v,v+e,v+a,v+c).
+\]
+Use two tables of linear records with row labels \(x,y,z\).
+Entries specify the form evaluated by each row on a slot.
+For \(\pi=(1\ 3)\) fixing \(0,2\), put
+\(Y_i=U_i+V_{\pi(i)},\ Z_i=Y_i+d\).
+Take \(X_i=U_i+L_i\), where \(L_i\) is respectively
+\(Y_i,Z_i,0,Y_i+Z_i\) for \(i=0,1,2,3\).
+The first table on fourteen slots is
+\[
+\begin{array}{c|ccc}
+ \text{multiplicity}&x&y&z\\ \hline
+ 4&v&a&e\\
+ 1\ \text{per }i&X_i&Y_i&Z_i\\
+ 3&u+b+c&b+c&e\\
+ 3&u+a&b+c&e
+\end{array}
+\]
+Exchange \(b,u\) with \(c,v\) and replace the index of
+the second row by \(\pi(i)\) for the second table.
+Both tables have the same \(y\) row. Sum over all slots
+and use that row's bit to choose the table. Save its three
+bits. Each nonempty fiber is a whole fiber of the selected
+linear map since the selector is itself a row. Both branches
+occur. Lemma~\ref{totals:linear} thus gives the conditional
+savings and the global saving is their minimum.
+
+In the first table \(b\) never occurs. The first four slots
+give \(Q\). Each other slot gives \(d\) and a pair of \(U\)'s
+differing by \(d\), together with \(V_{\pi(i)}\) in the indexed
+slots or \(e\) in the last six. Indeed the labels of \(d,e\)
+are \(y+z,z\), those of the \(U\)'s and \(V\)'s respectively
+\[
+         (x+y,x+z,x,x+y+z),\qquad (x,x+z,x+y,x+y+z)
+\]
+where present. The indexed pair contains \(U_i\), and
+the label of \(V_{\pi(i)}\) differs from its label by \(y\).
+Thus both \(d,e\) save ten, each \(U,V\) saves five and
+the savings of \(b,c\) are zero and four. The other branch
+exchanges the sides. This gives \(168-60=108\).
+
+Repeat full blocks with a single selector. Add \(B\) copies
+of \(P\), \(E\) of \(Q\) and fill remaining slots by
+\(\langle a,u,v+e\rangle\). In both branches use label \(y\)
+for \(a\) there and the displayed labels on the other
+demands, exchanged in branch two. These agree by linearity
+on each added space and span the labels. Thus both branches
+gain six skips per added winner and four per filler, with
+the best savings for \(b,c\) exactly \(B,E\).
+The common row is nonzero on every kind of slot.
+\end{proof}
+
+\begin{question}[Remaining prices]\label{seven:open}
+Can probe-dependent locations further lower the simultaneous
+price, or lower the single \(t_a\) price above half?
+At zero caps the unrestricted asymptotic cost per slot lies
+between \(7\) and \(54/7\). The upper endpoint is exact
+asymptotically for symbol-dependent fixed locations.
+\end{question}

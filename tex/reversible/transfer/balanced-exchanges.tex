@@ -1,0 +1,117 @@
+\section{What an exchange detects}\label{sec:balanced-exchanges}
+
+Use the core and the family specified by equalities and pins
+in Theorem~\ref{core:sharp}. Write \(G,H\) for the recovered
+groups of \(f,g\), respectively.
+
+\begin{theorem}[Across allocations]\label{transfer:all}
+For distinct cuts in this family with \(l>0\), the fast pairs
+form a matching of size \(|\operatorname{Iso}(G,H)|\), even
+when exceptional allocations differ. Each isomorphism gives
+one simultaneous choice of record at every cut realizing
+mismatch distance on every pair.
+\end{theorem}
+\begin{proof}
+Use normalized names from Lemma~\ref{core:allocations}.
+The ring property makes exceptional intersections and
+differences available on their respective sides. Additivity
+therefore gives the hidden pairs
+\[
+ (X_I+X_U,Y_J+Y_V),\qquad (X_I+X_V,Y_J+Y_U),
+\]
+where each sum includes its isolated exceptional contribution.
+Any nonempty mismatch part realizes all shifts in the
+corresponding two arguments independently. Apply
+Theorem~\ref{transfer:regular}. Use \(y-\phi(x)\) throughout,
+with zero for empty labels. At \(l=0\) every pair is fast.
+\end{proof}
+
+\begin{theorem}[Two balanced tests]\label{transfer:balanced}
+Let \(n=2m\) with exact deficit \(o(n)\). For large \(n\)
+choose balanced feasible cuts exchanging one position each
+way. Minimize over the two optimal records. Separately minimize
+over any distinct records meeting both half budgets, modulo
+output naming. The results are
+\[
+\begin{array}{c|cc}
+ &G\simeq H&G\not\simeq H\\ \hline
+ \text{one prescribed exchange}&2&m+1\\
+ \text{any distinct balanced optima}&2&m
+\end{array}
+\]
+The price concerns existence of choices. Individual pairs
+may be expensive even in the first column.
+\end{theorem}
+\begin{proof}
+Since \(e<m\) all balanced cuts split the core, and any
+one admissible exceptional allocation allows a balanced
+core exchange. At distinct balanced cuts \(d'\ge2\) and
+\(d'+l=m+d'/2\), including complementary cuts. At a single
+cut distinct classes cost \(m\). In the nonisomorphic case
+\(K\ge3\), and swapping two rows of a Latin square while
+fixing a third gives a different partition.
+\end{proof}
+
+\begin{example}[Four letters]\label{transfer:four}
+Use sums with cyclic groups of order four, Klein groups,
+or one of each. Every cut works. Across a balanced exchange
+at \(m\ge2\) the numbers of fast pairs are \(2,6,0\),
+respectively. At one hundred slots the minimum exchange
+prices are \(2,2,51\).
+\end{example}
+\begin{proof}
+A cyclic generator has two possible images and an ordered
+Klein basis has six. The mixed groups have different exponents.
+\end{proof}
+
+\begin{theorem}[Information in all fast records]\label{transfer:fixed}
+Fix an interior cut with a neighbor as in
+Theorem~\ref{transfer:all} and an isomorphism \(\phi_0:G\to H\).
+The tuple of all its fast records identifies partial pairs
+exactly modulo
+\[
+ \{(u,\phi_0(u)):u\in D\},\qquad
+ D=\bigcap_{\alpha\in\operatorname{Aut}(G)}\operatorname{Fix}(\alpha).
+\]
+At most three fast records always give the entire tuple.
+The price of obtaining the pair from it is zero for \(D=0\),
+and \(\min(|B|,|B^c|)\) otherwise. The latter case occurs
+exactly when the largest cyclic factor in the nontrivial
+\(2\)-primary part has multiplicity one. Then \(|D|=2\).
+\end{theorem}
+\begin{proof}
+All fast laws are \(y-\phi_0\alpha(x)\). Equality for the
+identity and each \(\alpha\) gives exactly the displayed
+kernel. A nonzero shift stays possible until one side is
+exhausted, and one known component permits inversion.
+
+For completeness split off the odd and binary primary parts
+by coprime multiples. On the binary part write cyclic generators
+\(e_i\) of orders \(2^{a_i}\) in nondecreasing order. Such a
+splitting follows by taking an element of maximum order \(q\)
+and extending its identification with \(\mathbb Z/q\) to a
+retraction. On adjoining \(x\) of order \(d\) modulo the
+current subgroup, the prescribed image of \(dx\) is killed
+by \(q/d\), hence is divisible by \(d\). Choose a preimage
+and continue, then induct on the kernel.
+
+Take the identity and the triangular automorphism
+\(e_i\mapsto e_i+2^{a_{i+1}-a_i}e_{i+1}\) before the last
+generator, fixing the last and negating the odd part.
+Its fixed subgroup is just the last cyclic factor, or zero
+if absent. When the two largest orders agree also use their
+swap, leaving no common nonzero fixed point. Otherwise use
+negation, leaving just the involution in the largest factor.
+It is fixed by all automorphisms since the image under
+multiplication by \(2^{a_{\rm last}-1}\) on the binary part
+has order two. This proves the three-record assertion.
+\end{proof}
+
+For cyclic order four every fast record together still misses
+the simultaneous shift by two. For the Klein group the identity
+and a three-cycle on the nonzero elements already separate.
+Three can be necessary for full recovery, for example on
+\(\mathbb Z/2\times(\mathbb Z/4)^2\). Indeed on elements
+killed by two the quotient by the doubles has dimension one.
+Every automorphism has eigenvalue one there and hence on the
+whole two-torsion, so no two fast records suffice.

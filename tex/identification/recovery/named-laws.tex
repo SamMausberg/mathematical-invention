@@ -1,0 +1,192 @@
+\section{Identifying a named abelian law}\label{sec:law-questions}
+
+Fix a neutral color on a palette of \(q\to\infty\) colors.
+Candidates are the functions \(L\) of \S\ref{sec:balanced},
+assumed on every word. A question has counts \(k\mathbf1+x\),
+\(\sum x_i=1\), and returns the color of \(\sum x_i a_i\)
+in the candidate naming \(a\). Taking \(x=e_i+e_j-e_0\)
+recovers any binary entry. Legal words distinguish no candidates.
+We use three distributions.
+\begin{itemize}
+\item Ordinary questions consist of \(q+1\) independent uniform
+letters, \(k=1\).
+\item For deletion questions take \(k=1\) and choose the nonneutral
+\(x_i\) independently from \(0,-1\) with equal probabilities.
+\item For residue questions choose these coefficients uniformly
+and independently modulo \(q\). Representatives in \([1-q,0]\)
+work for \(k\ge q-1\).
+\end{itemize}
+In the last two cases complete the mass at zero. For
+\(k\ge q\) one can require every residue question to be
+outside the promise. In the all-zero residue case use
+\(-q\) for one nonneutral coefficient.
+Use \(m\) questions, \(0\le\rho<1/2\),
+\(t=\lfloor\rho m\rfloor,\ z=2\rho\),
+natural logarithms and \(p\) the least prime divisor of \(q\).
+Corruption may change any \(t\) answers after seeing the questions
+and law. Simultaneous correction for a fixed suite is equivalent
+to pairwise distances greater than \(2t\), by splitting differences.
+
+\begin{proposition}[Residue questions]\label{law:residue}
+For two namings \(a,b\) in \(G,H\) let
+\(K=\langle(a_i,b_i):i\in C\rangle,\ d=|K|/q\).
+Agreement has probability \(1/d\), and \(d=1\) exactly for
+the same law. The largest possible minimum relative distance
+of a predetermined suite is \(1-1/p+o(1)\) when \(k\ge q-1\).
+Distance \(1-1/p-\epsilon\) is attainable with
+\(O_\epsilon(q\log q/\log p)\) questions. Any correcting
+suite requires \(m-2t\ge(1-o(1))q\).
+\end{proposition}
+\begin{proof}
+Uniform residues map onto uniform \(K\). Exactly the \(q\)
+name pairs agree. The projection kernels have size \(d\mid q\),
+and trivial kernels give an isomorphism. Factoring each group
+by the kernel lying in it gives the largest common quotient
+respecting the names. Any such quotient identifies the two
+projections on generators and hence on all of \(K\). At most
+\(\exp(O(\log^2 q))\) abstract groups occur by recording the
+indices and carry relations on adjoining at most \(\log_2 q\)
+generators. Multiply by \((q-1)!\) for names. For distinct laws
+a Bernoulli upper tail beyond \(1/p+\epsilon\) costs
+\(\exp(-\Omega_\epsilon(m\log p))\), by the bounded tail bound
+for bounded \(p\) and \(2^m p^{-\epsilon m}\) otherwise.
+Take a union bound.
+
+Permute names within cosets of a subgroup of order \(p\) in
+the cyclic group, fixing zero. At least \((p!)^{q/p}/(pq)\)
+laws result since at most \(q\) permutations are automorphisms.
+Each column uses at most \(p\) answers in this family.
+Averaging squared counts bounds the minimum relative distance
+by \((1-1/p)N/(N-1)\) for \(N\) such laws. Finally all
+\((q-1)!/\varphi(q)\) cyclic laws must remain distinct after
+any \(2t\) deletions. For prime \(q\) the noiseless leading
+constant one is attained by asking all multiples of one
+nonzero color.
+\end{proof}
+
+\begin{lemma}[Counting near agreements]\label{law:score}
+Fix a true law \(G\), and write a competing naming as
+\(f:G\to H\) fixing zero. Put
+\[
+ A_{\chi\psi}=\mathbb E_x\chi(x)\psi(f(x)),\qquad
+ \eta=48\log(q)/q .
+\]
+For ordinary questions let \(b\) count the pairs with
+\(|A|\ge1-\eta\), for deletion questions those with
+\(\Re A\ge1-\eta\). Agreement is at most \(b/q+q^{-10}\).
+At most \(\exp(q\log(q/b)+o(q))\) competitors have this \(b\).
+For \(b\ge\alpha q\), fixed \(\alpha>0\), competitors split
+into classes indexed by \(d\mid q,\ b\le q/d\), each of size
+at most \(\exp(q a_d+o(q))\), \(a_d=\log(d!)/d\).
+For \(d=1\) each naming is affine off \(O_\alpha(\log q)\)
+letters, linear there for deletion questions.
+\end{lemma}
+\begin{proof}
+The graph indicator has Fourier coefficients \(\overline A/q\)
+in the expansion by characters. For ordinary questions multiply
+each by \(A^{q+1}\overline{\chi(\sigma_G)\psi(\sigma_H)}\).
+For deletion questions the multiplier is
+\(\prod_x(1+\overline{\chi(x)\psi(f(x))})/2^q\),
+of modulus at most \(e^{-q(1-\Re A)/4}\). This proves the
+agreement bound. Squared moduli of \(A\) sum to one per row
+and per column. Thus the counted pairs form a matching.
+Their character products differ in mean square from phases by
+at most \(2\eta\), using phase one for deletions.
+
+Average \(\Re(\bar\omega\chi(x)\psi(y))\) over these pairs with
+their phases \(\omega\). The resulting score has sum of squares
+at most \(q/b\) over \(y\) for each \(x\). The deficit at \(f(x)\)
+has mean at most \(\eta\). For \(\gamma=1/\log q\), a sample
+of \(O(\gamma^{-2}\log q)\) pairs approximates every score within
+\(\gamma\) by the bounded tail bound. Round phases within
+\(\gamma\). This costs polylogarithmically many bits. Off
+\(q\eta/\gamma\) exceptions, the approximate score is at least
+\(1-3\gamma\), leaving at most \((q/b)/(1-5\gamma)^2\) choices.
+The exceptions cost \(o(q)\) bits, proving the count.
+
+For \(b\ge\alpha q\), products of at most \(3/\alpha+1\)
+first coordinates fill their generated subgroup. On a shortest
+path, translates of the symmetric generating set at every third
+vertex are disjoint. Two bounded products with equal first
+coordinate have equal second coordinate. Otherwise their ratio
+is a nontrivial character of \(f(x)\), yet within \(O_\alpha(\sqrt
+\eta)\) in quadratic mean of a constant phase. Apply this also
+to concatenations and interchange the two factors. The generated
+subgroup is a graph of order \(q/d\). By duality its second
+projection has annihilator \(B\) of size \(d\), and the paired
+first characters inverted give a surjection \(\phi:G\to H/B\).
+Every character of \(f-\phi\) on this quotient has mean of
+modulus \(1-O_\alpha(\eta)\). Orthogonality gives collision
+probability \(1-O_\alpha(\eta)\), hence a translate constant
+except on \(O_\alpha(\log q)\) inputs. For deletions the means
+have real parts \(1-O_\alpha(\eta)\), giving translate zero.
+Maps, groups and exceptions cost \(O_\alpha(\log^2 q)\) bits
+by generators. Each fibre has at most \(d!\) injections into
+its designated coset after omitting exceptions.
+\end{proof}
+
+\begin{theorem}[Closest laws]\label{law:closest}
+Put \(c_j=1-\cos(2\pi j/p)\) and
+\[
+ B_p=p^{-1}\sum_{j=0}^{p-1}e^{-2c_j},\qquad
+ K_p=p^{-1}\sum_{j=0}^{p-1}e^{-2c_j}(4c_j+2c_j^2).
+\]
+For each law the largest ordinary agreement with a different
+law is \(B_p-K_p/q+O(q^{-2})\), uniformly. Transpositions at
+a difference of order \(p\), recentered at zero, attain this
+expansion. For fixed \(p\) all other competitors have a fixed
+gap below \(B_p\). For deletion questions the maximum is
+at most \(1/2+o(1)\).
+\end{theorem}
+\begin{proof}
+Write \(B_d(t)=d^{-1}\sum_{j<d}\exp(t(\cos(2\pi j/d)-1))\)
+for indices starting at zero. For \(t=2,3\) it decreases strictly
+with \(d\ge2\). Indeed the Laurent coefficients
+\(e^{-t}\sum_{h\ge0}(t/2)^{2h+l}/(h!(h+l)!)\)
+decrease for \(l\ge1\), and the average retains multiples of
+\(d\). In particular \(B_\infty(2)=e^{-2}\sum_{h\ge0}(h!)^{-2}
+>0.30\). Directly at \(p=2,3\) and by this bound otherwise,
+\(B_p\) uniformly exceeds \(\max(1/4,1/p)\).
+By Lemma~\ref{law:score} with \(\alpha=1/4\) only the affine
+case remains.
+
+Identify the groups and write \(f(x)=x+v+e(x)\), with
+\(l=|\operatorname{supp}e|=O(\log q)\), at least two.
+For deletion questions \(v=0\), the first sum is exponentially
+close to uniform by the product bound, and one nonzero increment
+gives probability at most \(1/2\) of zero total increment.
+Allow \(O(l/q)\) for the output meeting the support.
+For ordinary questions agreement means
+\(\sum e(X_i)=e(Y)\), \(Y=\sum X_i-\sigma_G\).
+Ignoring the output exception, Fourier inversion at zero bounds
+agreement by
+\[
+       l^{-1}\sum_{e(x)\ne0} B_{\operatorname{ord}(e(x))}(l)
+                                  +O(l^2/q).
+\]
+Indeed the increment character mean raised to \(q+1\) has
+modulus at most
+\(\exp(\sum_x(\Re\chi(e(x))-1)+O(l^2/q))\).
+Apply the arithmetic-geometric mean inequality to the \(l\)
+factors and average over characters. For \(l\ge3\) use
+\(B_p(3)\), uniformly below \(B_p\) by strict decrease in \(t\)
+and the positive limiting gap.
+
+For \(l=2\) the permutation \(f-v\) transposes two letters
+at difference of order \(d\). Joint characters of a letter
+and increment with nontrivial first character have mean of
+modulus at most \(4/q\). Thus replacing \(Y\) by an independent
+uniform letter costs at most \(q^2(4/q)^{q+1}\).
+The resulting agreement is
+\[
+       d^{-1}\sum_{j=0}^{d-1}
+         (1-2(1-\cos(2\pi j/d))/q)^{q+2}.
+\]
+This is the probability of a multiple of \(d\) after \(q+2\)
+integer steps of probabilities \(1/q,1-2/q,1/q\) at \(-1,0,1\).
+Their sum is symmetric unimodal by convolution of mixtures
+of uniform symmetric intervals. Hence \(d=p\) maximizes it.
+An order-\(p\) difference exists, and a transposition cannot
+be affine for \(q>4\) by its fixed set. Taylor expansion gives
+the formula. For fixed \(p\) the next order loses a fixed gap.
+\end{proof}

@@ -1,0 +1,751 @@
+\section{Cubes in transportation spaces}\label{sec:metriccubes}
+
+For a metric space \(M\), write \(\mathcal F(M)\) for the completion
+of the finitely supported real demands of mass zero in the norm of
+\S\ref{sec:work}. The dual consists of real Lipschitz functions
+modulo constants, by testing differences of point masses.
+The norm on a subset agrees with the ambient norm by scalar Lipschitz
+extension. A trip \(p\to q\) has boundary \(\delta_p-\delta_q\).
+Its work is its mass times its length. Write \(T a=\sum_i a_i x_i\).
+For an embedding normalized by
+\[
+ \|a\|_\infty\le\|Ta\|\le(1+\eta)\|a\|_\infty
+\]
+fix 1-Lipschitz functions \(f_i\) with
+\(\langle x_j,f_i\rangle=\delta_{ij}\), by Hahn--Banach.
+For a sign \(s\) a trip of length \(\ell\) has coordinate slacks
+\(\ell-s_i(f_i(p)-f_i(q))\). Each is nonnegative and sums with
+trip masses to the cost of a plan for \(Ts\) minus one.
+
+\begin{theorem}[Three coordinates]\label{metriccubes:three}
+There is a countable compact subset of the Euclidean plane with
+three accumulation points whose free space contains a norm-one
+complemented isometric copy of \(\ell_\infty^3\).
+Let \(d_j^{\rm E}(n)\) be the infimal linear distortion of
+\(\ell_\infty^j\) in free spaces over at most \(n\) planar sites.
+Then
+\[
+ d_3^{\rm E}(n)-1=\exp(-\Theta(n)).
+\]
+The lower bound \(e^{-40n}/3\) holds in every Euclidean dimension.
+\end{theorem}
+\begin{proof}
+Take the ordered signs
+\(\mathcal S=(+++,+--,-+-,--+)\). Orient a unit equilateral
+triangle cyclically. On each half-side use distance to the nearer
+corner and partition into blocks
+\([2^{-j-1},2^{-j}]\), \(j\ge1\). Divide each block into four
+equal trips in perimeter order, labeled by \(\mathcal S\).
+Use the trip endpoints and corners as sites. Give each trip mass
+\(4/3\). For each \(s\) the sum \(y_s\) of the weighted boundaries
+converges absolutely in transportation norm with work one.
+Also \(\sum_s y_s=0\), since the boundary after \(J\) levels is
+the negative boundary of gaps of total length \(3\cdot2^{-J}\)
+with the same mass.
+
+Set \(f_i\) to zero at corners and block ends, with slope \(-s_i\)
+on the trip of label \(s\). The four slopes sum to zero.
+On each side \(f_i\) is 1-Lipschitz, and its modulus is at most
+half the block length, hence at most half the distance to either
+corner. For two sides with distances \(u,v\) from their common
+corner the chord has length
+\(\sqrt{u^2+v^2-uv}\ge(u+v)/2\).
+Thus \(\langle y_s,f_i\rangle=s_i\) with 1-Lipschitz tests.
+Put \(x_i=\frac14\sum_s s_i y_s\). The mutual inner products
+of distinct signs are \(-1\), so \(Ts=y_s\). These four signs
+and their negatives are all vertices. Convexity and the coordinate
+tests give the isometry and the projection
+\(x\mapsto T(\langle x,f_i\rangle)_i\).
+The coefficients of \(x_2\) at isolated sites have infinite
+absolute sum by the sign changes in every block.
+
+Truncate the formula for \(x_i\) at level \(J\), using \(24J+3\)
+sites. Write \(t=2^{-J}\). The coordinate matrix becomes
+\((1-t)I\). Each truncated \(y_s'\) costs at most \(1-t\).
+The three gaps have chords of length \(t/2\), so
+\(\|\sum_s y_s'\|\le2t\). The new sign image is
+\(y_s'-\tfrac14\sum_u y_u'\). This gives distortion at most
+\((1-t/2)/(1-t)\).
+
+Conversely, combine optimal plans for \(Ts\), \(s\in\mathcal S\).
+The total boundary vanishes. Decompose into simple directed cycles
+by repeatedly subtracting the minimum mass around a cycle.
+On a cycle with \(p\le n\) trips let \(\ell_j,v_j,h_j\) be length,
+unit direction and sum of coordinate slacks. Write \(L=\sum\ell_j\),
+\(H=\sum h_j\). We claim that for \(0<t\le L\), \(H\le t\),
+\[
+ \sum_j\min\{\sqrt{\ell_j/t},\sqrt{t/\ell_j}\}\ge1/10 .
+\]
+Otherwise trips shorter than \(t\) have total length \(R<t/10\).
+Successive retained trips \(i,j\) share a signed coordinate.
+Its drop across both trips and the gap between them gives
+\[
+ \ell_i+\ell_j-|\ell_i v_i+\ell_j v_j|\le H+2R,\qquad
+ |v_i-v_j|^2\le2(H+2R)(1/\ell_i+1/\ell_j)
+\]
+by the difference of squares. For a sole retained trip the direction
+change is zero. The sum of the direction changes is less than
+\(2\sqrt{2.4}/10\). Projection on the first retained direction
+now gives displacement at least \((L-R)/2>R\), precluding closure.
+Each summand integrates to four over \(t>0\) against \(dt/t\).
+Hence \(H\ge Le^{-40p}\). Summing with the cycle masses yields
+\(12\eta\ge4e^{-40n}\).
+\end{proof}
+
+\begin{theorem}[Compact supports]\label{metriccubes:support}
+Suppose a compact subset of a strictly convex normed space supports
+a linear isometric copy of \(\ell_\infty^k\) in its free space.
+For \(k=3\) it has three noncollinear accumulation points.
+For \(k\ge4\) every minimal compact support of the coordinate
+demands has no isolated points. In particular the set is uncountable.
+\end{theorem}
+\begin{proof}
+Take a minimal compact set \(K\) supporting the demands, meaning
+they belong to the closed span of differences on \(K\).
+For the general pointed intersection theorem see
+\href{https://arxiv.org/pdf/1909.08843v1\#page=3}{Aliaga,
+Perneck\'a, Petitjean and Proch\'azka, Theorem 2.1}.
+Here a nonempty compact set supports the demands precisely when
+they annihilate all Lipschitz functions vanishing on it.
+A descending chain has nonempty intersection. If \(f\) vanishes
+there, \(\operatorname{sgn}(f)(|f|-\epsilon)_+\) vanishes on a
+member by compactness. Uniformly Lipschitz pointwise convergence
+implies convergence of pairings by approximation by finite demands.
+Thus the intersection supports the demands and minimality follows
+by Zorn's lemma.
+
+At an isolated \(z\in K\), \(b_i=\langle x_i,1_{\{z\}}\rangle\)
+cannot all vanish by minimality. Flipping a largest coordinate
+in modulus gives at least \(2^{k-2}\) antipodal classes orientable
+so that \(s\cdot b>0\). For each, \(g_s=k^{-1}\sum s_i f_i\)
+norms \(Ts\). Some \(w\in K\setminus\{z\}\) satisfies
+\(g_s(z)-g_s(w)=d(z,w)\), since otherwise compactness allows
+increasing \(g_s(z)\). All signed coordinates attain the same
+drop. For two different signs one coordinate disagrees, so the
+distance between witnesses equals the sum of their distances to
+\(z\). Strict convexity forces opposite rays. Thus there are at
+most two signs. For \(k\ge4\) the conclusion follows by Baire's
+theorem.
+
+For \(k=3\) every such tight segment at \(z\) lies on the line
+of the two witnesses, by comparison with a different sign.
+At an isolated far endpoint the reversed segment is tight for the
+negated sign. One witness ray there continues strictly forward.
+Continue in each direction until reaching a nonisolated point or
+taking a monotone bounded sequence converging to one. Thus each
+isolated point lies between two accumulation points. If all
+accumulation points were collinear, \(K\) would lie on a line.
+On a line the cumulative mass function embeds the free space
+isometrically in \(L^1\), by the unique path flow on ordered finite
+supports. The four images \(Ts\) from the preceding proof would
+have pairwise sums and differences of norm two, forcing pairwise
+disjoint supports. They cannot sum to zero.
+\end{proof}
+
+\begin{proposition}[Finite measures]\label{metriccubes:measures}
+In Euclidean space an isometric \(\ell_\infty^3\) cannot be generated
+by finite signed measures of mass zero and finite first moment.
+\end{proposition}
+\begin{proof}
+For each of the four sign images take a least-cost coupling of the
+positive and negative parts. The fixed marginals give tightness
+and preserve the marginals in a weak limit. Lower semicontinuity
+of cost gives attainment. The cost is the free space norm by
+approximating each marginal in mean distance by a finite measure
+(truncate and round), using the triangle inequality for transport
+and for the norm. Almost every trip has positive length by mutual
+singularity and zero coordinate slacks.
+
+The sum of these couplings has equal marginals since the four
+images sum to zero. Normalize it to a probability and join two
+copies at their common marginal by conditioning there. Consecutive
+trips \(X\to Y\to Z\) have a common signed coordinate decreasing
+at unit rate, so they have the same unit direction \(V\) by strict
+convexity. But \(X\cdot V\) and \(Y\cdot V\) have the same law
+and the latter is strictly larger almost surely.
+\end{proof}
+
+\subsection*{Odd sign sums}
+
+Use \(A,W,a_k\) from \S\ref{sec:signs}. On a finite metric space
+or connected graph with positive edge lengths take independent
+\(x_1,\ldots,x_k\), \(k\ge3\) odd. Put
+\[
+ n_s=\|Ts\|,\qquad \lambda=a_k/k,\qquad G=a_k A-W .
+\]
+
+\begin{theorem}[A common potential]\label{metriccubes:dual}
+There are 1-Lipschitz functions \(H_i\) with
+\(M_{ij}=\langle x_j,H_i\rangle\), \(\operatorname{tr}M=W\), and
+\[
+ |M_{ii}-\lambda A|\le G,\quad |M_{ij}|\le2G\quad(i\ne j),\qquad
+ \lambda\max_s|n_s-A|\le(2^{k-1}+2k-1)G .
+\]
+Write \(\Delta_s(p,q)=a_k d(p,q)-s\cdot(H(p)-H(q))\).
+On every shortest route from \(p\) to \(q\) every ordered subtrip
+\(u\to v\) satisfies
+\[
+ \|H(u)-H(v)-\lambda s\,d(u,v)\|_\infty
+ \le\Delta_s(u,v)\le\Delta_s(p,q).
+\]
+For arbitrary separate plans of mean cost \(A+e\), the mean sum
+of slacks \(\Delta_s\) with masses is \(G+a_k e\).
+\end{theorem}
+\begin{proof}
+For a fresh random sign \(t\), the support function of
+\(Z=\{\mathbb E_t t b_t: |b_t|\le1\}\) is
+\(w\mapsto\mathbb E_t|t\cdot w|\).
+By independence the rows of a lift of the columns incur precisely
+this norm times edge length, subject only to the boundary equations.
+Quotient duality therefore maximizes \(\operatorname{tr}M\)
+subject to normalized edge differences of \(H\) lying in \(Z\).
+Pin one value for compactness. Convexity gives the same constraint
+on normalized pair differences, also after linear interpolation.
+For \(g=\mathbb E_t t b_t\), symmetry gives
+\(\mathbb E_t t\operatorname{sgn}(s\cdot t)=\lambda s\).
+Since \(|s\cdot t|\ge1\),
+\[
+ \|g-\lambda s\|_\infty
+ \le\mathbb E_t|b_t-\operatorname{sgn}(s\cdot t)|
+ \le a_k-s\cdot g.
+\]
+This proves the subtrip bound by additivity. The cost identity
+follows by telescoping and sign orthogonality.
+
+For an optimal plan set \(g_s=a_k n_s-s\cdot Ms\).
+Then \(0\le g_s=g_{-s}\le 2^{k-1}G\) and
+\[
+ |\lambda n_s-s_i(Ms)_i|\le g_s .
+\]
+Average to bound the diagonal. For \(i\ne j\) use a row outside
+\(i,j\) and multiply by \(s_i s_j\) before averaging, obtaining
+\(\lambda|\mathbb E s_i s_j n_s|\le G\). Repeating with row \(i\)
+bounds \(M_{ij}\). Substitute in the display.
+\end{proof}
+
+\begin{corollary}[Routes and relations]\label{metriccubes:relations}
+For subtrips \(u\to v,u'\to v'\) from distinct antipodal classes
+with parent slacks \(\Delta,\Delta'\),
+\[
+ \lambda(d(u,v)+d(u',v'))\le\Delta+\Delta'
+ +\min\{d(u,u')+d(v,v'),d(u,v')+d(v,u')\}.
+\]
+For a minimally dependent set of sign classes, orient representatives
+so that \(\sum_j c_j s^j=0\), \(c_j>0\), \(\sum c_j=1\).
+Combine arbitrary plans for \(Ts^j\) with masses scaled by \(c_j\).
+On every directed cycle in any decomposition, with lengths \(\ell_j\)
+in each label, total length \(L\) and summed slack \(\Delta\),
+\[
+ \sum_j|\ell_j-c_j L|\le C_k\Delta/\lambda .
+\]
+For optimal plans and \(G/A\to0\) the mean absolute deviation
+of the proportions from \(c\), weighted by work, is \(O_k(G/A)\).
+\end{corollary}
+\begin{proof}
+Use a disagreeing coordinate, also after reversing the second
+trip and negating its sign. On a cycle, telescoping gives
+\(\|\sum_j\ell_j s^j\|_\infty\le\Delta/\lambda\).
+The column map is injective on coefficients of sum zero by
+minimal dependence, with finitely many maps for fixed \(k\).
+Use the resulting lower norm bound on \((\ell_j-c_j L)_j\).
+The total slack with masses is at most \(2^{k-1}G\), and total
+work is \(A+O_k(G)\), by Theorem~\ref{metriccubes:dual}.
+\end{proof}
+
+\subsection*{Removal of sites}
+
+\begin{lemma}[\leanref{Routing/Signs/SiteRemoval}{31}{Halving the support}]\label{metriccubes:halving}
+Let \(A,H\) be real quantities on objects of size \(n\ge0\)
+integral, both zero for \(n\le1\). Suppose each object with
+\(n>1\) admits one of size at most \(n/2\), with
+\[
+ |A-A'|\le w,\qquad H-H'\le w,\qquad w\le B(A-H)
+\]
+for some \(w\) and fixed \(B\ge0\). If \(n<2^{j+1}\), then
+\[
+                 2A\le((1+2B)^j-1)(A-H).
+\]
+\end{lemma}
+\begin{proof}
+In one step \(A'-H'\le(1+2B)(A-H)\). Apply induction to the
+smaller object and use \(2A\le2A'+2B(A-H)\).
+\end{proof}
+
+\begin{theorem}[Separate approximations]\label{metriccubes:sites}
+Consider the following cases.
+\begin{itemize}
+\item In a Euclidean space take an embedding with \(k=4\) as above,
+possibly in the completion. Put \(D=A-1\) and \(Q=257\).
+\item On a square coordinate torus of any side take five independent
+demands. Put \(D=A-W/a_5\), \(a_5=15/8\), and \(Q=81\).
+\end{itemize}
+If the union of the supports has size at most \(n\), then
+\[
+ D/A\ge 2/(Q^{\lfloor\log_2 n\rfloor}-1).
+\]
+In particular \(d_4^{\rm E}(n)-1\ge 2n^{-\log_2 257}\), also in
+higher ambient dimension. Without a support bound put
+\[
+ E_n=\mathbb E_s\inf_{|\operatorname{supp}z|\le n}\|Ts-z\| ,
+\]
+where \(z\) ranges over finite demands, separately for each \(s\).
+Then
+\[
+ D+2a_k E_n\ \ge\ 2A\,Q^{-\lfloor\log_2(2^{k-1}n)\rfloor}.
+\]
+For any separate plans the same bound holds with \(E_{2p}\)
+replaced by the mean work left after retaining any \(p\) trips
+per sign, including for countable plans of summable work.
+\end{theorem}
+\begin{proof}
+Fix 1-Lipschitz tests \(g_s=k^{-1}\sum_i s_i f_i\) in the first case
+and \(g_s=s\cdot H/a_k\) in the second, from
+Theorem~\ref{metriccubes:dual}. For any new finite tuple \(T'\)
+use \(A'=\mathbb E_s\|T's\|\),
+\(D'=A'-\mathbb E_s\langle T's,g_s\rangle\). These give \(A,D\)
+on the original tuple. Independence of the new tuple is unnecessary.
+
+At an occupied site \(z\) let \(r\) be the distance to the nearest
+other occupied site. Take optimal positive-to-negative plans with
+opposite plans for opposite signs. Orient each incident trip
+outwards, negating the sign when reversing. Call it good if
+\(\ell-g_s(z)+g_s(w)<\tau r\), with \(w\) the far endpoint.
+In the Euclidean case use \(\tau=1/32\). For two good trips
+in different antipodal classes of lengths \(u,v\) and outward
+unit directions \(a,b\), a disagreeing coordinate gives
+\[
+ |ua-vb|>u+v-2k\tau r,\qquad
+ |a+b|^2<4k\tau r(1/u+1/v)\le1.
+\]
+Three such directions are impossible by squaring their sum.
+On the torus use \(\tau=1/10\). A shortest lift has a signed
+coordinate displacement at least \(r/2\) in magnitude.
+Take that initial segment on a shortest path. Its drop in \(H\)
+is within \(a_k\tau r\) strictly in sup norm of
+\(\lambda s r/2\). Two different classes cannot use the same
+signed axis since \(2a_k\tau=\lambda\). Thus at most four
+classes have good trips.
+
+These exceptional classes carry at most half the incident mass.
+For four coordinates this is the two-label bound in the proof
+of Theorem~\ref{signs:square}. For five, order the coordinate
+magnitudes at \(z\) as \(u_1\ge\cdots\ge u_5\). Orient the four
+largest classes to make their values nonnegative. The absolute
+coordinates of their sum of sign vectors in decreasing order are
+bounded by \((4,4,4,0,0)\) or \((4,4,2,2,2)\), since if three
+are constant the other two run through all patterns.
+Both bounds give a total at most \(8\mathbb E_s|T's(z)|\)
+by the two estimates in the proof of Corollary~\ref{signs:five}.
+Every label has incident mass exactly \(|T's(z)|\). Counting
+slacks at both ends gives
+\[
+ \sum_z r_z\mathbb E_s|T's(z)|\le(4/\tau)D'=B D'.
+\]
+
+Direct each occupied site to a nearest neighbor, resolving ties
+by a fixed ordering of unordered pairs. The undirected graph is
+a forest, since on a directed cycle longer than two the chosen
+pair would improve strictly in distance and tie order at each step,
+and each vertex has one outgoing edge. Move the larger class of
+a bipartition onto its chosen neighbors. At most half the sites
+remain. The mean change in sign images in norm is at most \(BD'\),
+so the new deficit is at most \(QD'\), \(Q=1+2B\).
+The change in mean pairing is bounded by the same work.
+Lemma~\ref{metriccubes:halving} with \(H'=A'-D'\) and
+\(J=\lfloor\log_2 n\rfloor\) gives \(2A'\le(Q^J-1)D'\).
+
+Finally choose approximants \(z_s\) antipodally with mean error \(E\),
+and take \(x_i'=\mathbb E_s s_i z_s\).
+This uses at most \(2^{k-1} n\) sites. For an independent sign \(t\),
+\[
+ \mathbb E_t\|T't-Tt\|\le
+ \mathbb E_{s,t}|s\cdot t|\,\|z_s-Ts\|=a_k E.
+\]
+Thus \(A'\ge A-a_k E\) and \(D'\le D+2a_k E\).
+Substitute and take the infimum. Retained trips have boundary
+supported on at most \(2p\) sites.
+\end{proof}
+
+\section{Comparison of sign transports}\label{sec:metricarcs}
+
+In a Euclidean space take a normalized embedding as in
+\S\ref{sec:metriccubes}, now with \(K\) coordinates and finite
+support. For every sign \(s\) fix a finite plan for \(Ts\)
+of cost at most \(1+\eta\), drawing trips as straight segments.
+On each directed trip with unit direction \(v\) use
+\[
+ e_i(z,v)=1+s_i\partial_v f_i(z),\qquad
+ \bar e=K^{-1}\sum_i e_i .
+\]
+The derivatives are taken almost everywhere along the trip.
+Each \(e_i\) is nonnegative and integrates against work to at
+most \(\eta\) on that plan. Work on a trip means its mass times
+arclength, counted separately for each trip.
+
+\begin{lemma}[Cube criterion]\label{metriccubes:criterion}
+If the free space over the Euclidean plane has no finite cotype,
+such embeddings and plans exist for every \(K\) and every \(\eta>0\).
+\end{lemma}
+\begin{proof}
+This is the cube implication of
+\href{https://matwbn.icm.edu.pl/ksiazki/sm/sm58/sm5814.pdf\#page=6}{Maurey
+and Pisier, Th\'eor\`eme 1.1}.
+Indeed in the proof of Theorem~\ref{signs:cotype} use \(L(r)\)
+directly in the Euclidean free space. Any \(L(K)<K\) gives finite
+cotype by the same argument. In nearly maximizing lists normalized
+by \(A=1\), every column norm tends to one as each is at most one.
+For norming functionals \(\phi_i\) the nonnegative quantities
+\(\|Ts\|-s_i\phi_i(Ts)\) therefore tend to zero uniformly in \(s\)
+for fixed \(K\). Thus \(s_i\phi_i(Ts)-s_j\phi_j(Ts)\to0\).
+For \(K\ge3\) every nonconstant coefficient of these quadratic
+functions of \(s\) vanishes in the limit, by comparing with a row
+outside the relevant pair. Hence \(\phi_i(Te_j)\to\delta_{ij}\)
+and all sign norms tend to one. Convexity gives the upper bound
+and the functionals the lower bound. Approximate by finite demands,
+rescale and take optimal plans. Smaller dimensions follow by restriction.
+\end{proof}
+
+Fix an even \(m=2b\ge4\). Independently in each coordinate \(i\)
+choose a uniform row \(B_i\in\{\pm1\}^m\) with \(b\) plus signs.
+For the columns \(s^a\) put \(y_a=Ts^a\), so \(\sum_a y_a=0\).
+A walk \(I\) may use any forward subsegments of the \(m\) selected
+plans in any order, with arbitrary polygonal connectors. Write
+\(\ell_a\) for the length in label \(a\), \(g\) for connector length,
+\(L=\sum_a\ell_a+g\), and
+\[
+ D(I)=\sum_a\ell_a-\max_a\ell_a,\qquad
+ E(I)=L-|\gamma(L)-\gamma(0)|,
+\]
+where \(\gamma\) is parametrized by arclength.
+
+\begin{theorem}[Arcs]\label{metriccubes:arcs}
+There are nonnegative densities \(p_a\) on the selected trips with
+total integral \(P_*\) against work satisfying, for
+\(q=\binom{m-1}{b-1}\),
+\[
+ \mathbb E P_*\le 4mq\eta+2m(1+\eta)\exp(Cq-cK).
+\]
+Except on an event of probability at most \(2q\exp(-cK/q)\),
+each balanced row occurs with frequency at least \(1/(4q)\),
+the only relation on the \(y_a\) is
+their sum up to multiples, and simultaneously on every walk
+\[
+ \begin{split}
+ D(I)&\le C(P(I)+g+E(I)),\\
+ E(I)&\le P(I)+2g+2\min_{|J|=b}\sum_{a\notin J}\ell_a .
+ \end{split}
+\]
+Here \(P(I)\) integrates \(p_a\) over the subsegments with arclength,
+counting repetitions. All constants are numerical. In particular
+for fixed \(m\), \(P_*\to0\) in probability as \(K\to\infty\)
+and \(\eta\to0\).
+\end{theorem}
+\begin{proof}
+With the indicated probability every row type occurs with frequency
+at least \(1/(4q)\) by the binomial lower tail bound. Differences of
+rows span the zero-sum hyperplane. In particular for scalars \(c_a\)
+the norm of \(\sum c_a y_a\) lies between
+\(\max_{|J|=b}|\sum_{a\in J}c_a-\sum_{a\notin J}c_a|\)
+and \(1+\eta\) times that number.
+
+For label \(a\), condition just on its column \(s=s^a\).
+At \(z\) on one of its trips with unit direction \(v\), put
+\[
+ d_i(t)=1-s_i\frac{f_i(z)-f_i(z+tv)}{t},\qquad
+ \rho(d)=\min_{u\in\mathbb R}K^{-1}\sum_i|d_i-u|.
+\]
+In each direction take the first radius \(r>0\) where
+\(\rho(d(\pm r))\ge h=1/128\), ignoring zero or infinite infima.
+Continuity gives equality at a retained radius. These tests are
+measurable by taking maxima on compact radius intervals.
+Mark the point if at either retained radius
+\[
+ \min_{w}K^{-1}\sum_i|d_i(\pm r)-w(s_i B_i)|\le h/4 ,
+\]
+where \(w\) ranges over functions on the \(q\) normalized row
+types with values in \([0,2]\).
+
+The radius and \(d\) are fixed under this conditioning.
+The \(s_i B_i\) are independent uniform normalized rows.
+For a fixed \(w\) the expected average in the test is at least
+\(h\), by averaging the definition of \(\rho\) over a common row
+type. Round \(w\) to a mesh of width \(h/4\). Hoeffding's inequality
+for the independent terms in \([0,2]\) and a union bound over
+at most \((1+8/h)^q\) grid functions give marking probability at
+most \(2\exp(Cq-cK)\). Set \(p_a=4q\bar e+1_{\rm marked}\).
+Integration on the conditionally fixed plans proves the expectation
+bound. No row frequency event was imposed in this calculation.
+
+Now assume the row frequencies hold. For each balanced row type
+average the \(f_i\) with that row. Its signed slope error on each
+label is bounded by \(4q\bar e\). Integration for the row positive
+on \(J\) gives the second walk inequality. In particular on a
+closed walk with no connectors every row imbalance
+\(|\sum_a B_{ia}\ell_a|\) is at most \(P(I)\).
+
+For the first inequality take a unit vector \(u\) along the chord,
+arbitrary for a closed walk. Then
+\(\int|\gamma'-u|^2=2E(I)\). Put \(r=\bar e\) on labeled pieces
+and \(r=2\) on connectors. Outside a set of length at most
+\(C\xi^{-1}(\int r+2E(I))\), every interval containing the point
+has average \(r+|\gamma'-u|^2\) at most \(\xi=10^{-10}\).
+Indeed from any finite family of violating intervals select disjoint
+ones in decreasing length, whose triples cover the family, then use
+slight enlargements and inner regularity.
+
+Consider an unmarked point at time \(t_0\) passing this test inside
+a segment of label \(a\), so \(|v-u|\le\sqrt\xi\).
+For every signed time step \(t\) within the walk, the endpoint
+differs from \(z+tv\) by at most \(2\sqrt\xi|t|\) by Cauchy--Schwarz.
+If \(\pi_c\) are the fractions of this time interval in the labels,
+integration of the \(f_i\) in either direction gives
+\[
+ K^{-1}\sum_i\Big|d_i(t)-
+       \Big(1-\sum_c s_i^a s_i^c\pi_c\Big)\Big|
+ \le 2\sqrt\xi+\xi=\epsilon<h/4 .
+\]
+Indeed the mean absolute slope error is bounded by \(r\), also
+on connectors with predicted derivative zero. At small times the
+predicted vector vanishes. At a first crossing of \(h\) the prediction
+is a function of the normalized rows, which would mark the point.
+Thus its predicted vector has \(\rho\le h+\epsilon\) at all times.
+By convexity the same holds for fractions in every interval
+containing \(t_0\), combining the two sides.
+
+For \(c,d\ne a\) distinct, under the uniform normalized row law
+the entries at \(c,d\) differ with probability at least \(1/2\).
+Swapping them changes the prediction by \(2|\pi_c-\pi_d|\)
+on this event. The empirical law dominates half the uniform law.
+Comparison with any constant and the triangle inequality therefore
+give
+\[
+ |\pi_c-\pi_d|\le4(h+\epsilon)<1/25 .
+\]
+Call the points just considered good. Their complement has length
+at most \(C(P(I)+g+E(I))\). On any interval where a label occupies
+at least \(2/5\), no other label can have a good point, since a
+third has fraction at most \((3/5)/(m-2)\le3/10\).
+If this holds on the whole walk we are done. Otherwise bisect,
+stopping at the first such interval in each branch. Its largest
+fraction is at most \(4/5\), so at least a fifth is outside the
+good set. Almost every labeled point is eventually covered.
+This proves the first inequality.
+\end{proof}
+
+\begin{proposition}[Two signs]\label{metriccubes:pairs}
+Without random selection, to each point on each directed trip
+one can assign at most two other antipodal sign classes.
+On every walk using two signs \(s,t\) distinct modulo antipodes,
+\[
+ \min(\ell_s,\ell_t)
+ \le C\left(\int_{\rm labeled}\sum_i e_i+g+R_{s,t}\right),
+\]
+where \(R_{s,t}\) counts length where the assigned classes include
+the other sign. With one representative per class, the mean work
+of such points on both plans of a uniform distinct pair is at most
+\(4(1+\eta)/(2^{K-1}-1)\).
+\end{proposition}
+\begin{proof}
+In the first-radius construction replace \(\rho\) by the range of
+the coordinates. At either crossing flip the signs whose entries
+are above the midpoint of the range. Assign the resulting class.
+A common signed coordinate gives \(E\le\int_{\rm labeled}\sum e_i+2g\).
+Use the maximal test above with \(\sum e_i\) in place of \(\bar e\).
+The prediction error is now at most \(\epsilon\) in each coordinate.
+At an anchor of sign \(s\) the predicted values in disagreeing
+coordinates exceed the others by twice the fraction of \(t\).
+At a crossing the two groups are exactly recovered by the midpoint
+since \(4\epsilon<h\). Without an assignment of \(t\) its fraction
+on either side of the anchor is at most \((h+2\epsilon)/2\).
+If connectors take less than half the length, every minority point
+passing the maximal test must therefore assign the majority class.
+Otherwise the bound follows from \(g\) alone. Average the two
+assignments per point to obtain the work estimate.
+\end{proof}
+
+\begin{example}[Manhattan distance]\label{metriccubes:manhattan}
+The four-coordinate matching in Proposition~\ref{signs:four}
+allows two consecutive unit trips of different labels with no
+chord loss and zero coordinate slacks.
+\end{example}
+\begin{proof}
+Take the balanced
+columns \((a,b,ab,a)\), \(a,b=\pm1\), in the coloring there.
+On either side the two active entries run through all sign pairs
+exactly once, so just one column is positive and one negative
+at each site. Matching the four plans gives cycles with distinct
+successive labels. Two successive trips share a signed coordinate
+decreasing at unit rate, so their chord has length two.
+The cycles have even length by bipartiteness. Pairing consecutive
+steps shows that the first arc inequality would require charge
+bounded below in proportion to work. On cutting open the torus
+the repairs have work \(O(1/N)\). Pairing successive unrepaired
+steps leaves at most one unpaired step per run between repairs.
+\end{proof}
+
+\subsection*{Closed walks}
+
+Take a realization on the row frequency event of
+Theorem~\ref{metriccubes:arcs}. Combine the selected plans into
+directed closed walks \(C\) with masses \(\mu_C\), subdividing
+trips if desired. Such a decomposition exists since the total
+boundary vanishes. More generally take any finite family of
+closed walks with connectors, provided the sum of the masses of
+traversals of almost every point on each individual directed trip
+does not exceed its mass. Write
+\[
+ A'=\sum_C\mu_C L_C>0,\qquad
+ G'=\sum_C\mu_C g_C,\qquad \omega=(P_*+2G')/A'.
+\]
+Sample a walk with probability \(\mu_C L_C/A'\) and a uniform
+time on it. Let \(\ell\) be the length of the constituent piece
+there, \(Q_n(C)\) the supremal perimeter of an inscribed polygon
+with at most \(n\) sides in cyclic order, \(Q_1=0\).
+
+\begin{theorem}[Short trips and inscribed polygons]\label{metriccubes:polygons}
+There are numerical \(c_0\in(0,1/2)\), \(c,C>0\) such that,
+for \(\theta_m=\log(1/c_0)/\log(m/2)\),
+\[
+ \Pr(\ell\le r L_C)\ge c r^{\theta_m}-C\omega\quad(0<r\le1),
+ \qquad
+ \mathbb E(1-Q_n(C)/L_C)\ge c n^{-\theta_m}-C\omega .
+\]
+The first estimate also holds with a numerical exponent
+\(\theta_*<1\) for every \(m\). The latter exponent applies to
+the second estimate for polygons of \(B^j\) equal arclength
+intervals, with a fixed integer \(B>2\).
+
+For fixed \(m\) as \(\omega\to0\),
+\(\mathbb E(L_C/\ell)^\alpha\to\infty\) whenever
+\(\alpha>\min(\theta_m,\theta_*)\). For the unit tangent \(v_C\)
+in constant-speed time on \([0,1]\),
+\[
+ \mathbb E\int_0^1\int_0^1
+ \frac{|v_C(t)-v_C(u)|^2}{|t-u|^{1+2s}}\,dt\,du
+ \longrightarrow\infty\qquad
+ \big(\min(\theta_m,\theta_*)<2s<1\big).
+\]
+\end{theorem}
+\begin{proof}
+Give each connector any label and density two. Its slope error
+for any row average is at most two. The minority length \(D\)
+increases by at most \(g\), and the length outside the largest
+\(b\) labels cannot decrease. Absorbing constants, for each
+interval the preceding bounds become
+\[
+ D\le C(P+E),\qquad
+ D\le C\left(P+\min_{|J|=b}\sum_{a\notin J}\ell_a\right).
+\]
+Here \(P\) includes the new charges, so
+\(\sum_C\mu_C P(C)\le A'\omega\) by the capacity constraint.
+On a closed walk any balanced row has imbalance at most \(P(C)\)
+by integrating its averaged potential. Consequently
+\(D(C)\ge(L_C-P(C))/2\).
+
+For a partition of \(I\) into at most \(b\) children \(I'\)
+include a largest label of each child in \(J\). Then
+\[
+ \sum_{I'}D(I')+P(I)\ge c_0 D(I),\qquad
+ c_0=\min(1/C,1/4).
+\]
+At depth \(j\) the sum of minority lengths is at least
+\(c_0^j L_C/2-3P(C)\) by geometric summation. For equal subdivisions
+into \(b\) parts start at a piece boundary. Each depth-\(j\)
+interval meets at most two pieces longer than \(b^{-j}L_C\)
+in positive length. Include their labels in \(J\).
+The second interval inequality bounds the sum from above by
+\(C\) times the short length plus \(CP(C)\).
+Take \(j=\lceil\log_b(1/r)\rceil\) and average.
+
+For any inscribed polygon, group consecutive sides in a tree
+of depth \(\lceil\log_b n\rceil\) and branching at most \(b\),
+allowing unary nodes. Start at a polygon vertex.
+The first interval inequality on the leaves gives the perimeter
+bound since their chord losses sum to the loss in perimeter.
+The bound survives the supremum separately on every walk.
+
+For a numerical \(B>2\) and \(B\) equal children we claim
+\(\sum D(I')+P(I)\ge(2/B)D(I)\). Otherwise take failures with
+\(B\to\infty\), normalizing \(|I|=1\). Replace each child by its
+largest label. The changed length \(U\) satisfies
+\(U+P(I)<2D(I)/B\). Some adjacent labels differ, since otherwise
+\(U\ge D(I)\). On any such adjacent pair the original minority
+length is at least \(1/B\) minus the local changed length.
+Taking both labels in \(J\), the local changed length plus charge
+is at least \(1/((C+1)B)\).
+Hence \(D(I)\) is bounded below and the number of changes
+bounded above, as each child occurs at most twice.
+Relabel the boundedly many runs consistently along a subsequence
+and pass to limiting endpoints. The limiting coloring is nonconstant
+since \(U\to0\) and \(D(I)\) stays positive. A fixed interval
+straddling a genuine change with equal lengths of its two colors
+contradicts the second interval inequality, since the charge and
+the length outside these two labels tend to zero.
+Repeating the equal subdivisions with \(B,2/B\) proves the claims
+with \(\theta_*=1-\log_B 2\).
+
+The inverse moment is at least
+\(r^{-\alpha}\Pr(\ell\le rL_C)\). Let \(\omega\to0\) and then
+\(r\downarrow0\). On a time interval \(J\) of length \(1/n\) with
+mean tangent \(\bar v\), the normalized chord loss is
+\[
+ \frac{1-|\bar v|}{n}\le\frac{1-|\bar v|^2}{n}
+ =\frac n2\iint_{J^2}|v_C(t)-v_C(u)|^2\,dt\,du .
+\]
+Summing gives at most \(n^{-2s}/2\) times the displayed fractional
+integral. Compare with the equal subdivision bounds and let
+\(n\) tend to infinity after \(\omega\to0\).
+\end{proof}
+
+\begin{corollary}[Long arcs]\label{metriccubes:zoom}
+Give each connector any label. Outside walks of total
+work fraction at most \(Cm\omega\), every cyclic interval \(I\)
+of length \(R\ge4L_C/m\) has chord length at most \((1-c)R\).
+If \(\pi_I(a)=\ell_a(I)/R\), every \(b\)-element set has
+\(\pi_I\)-mass at least \(c\). For any two such intervals on
+the same walk,
+\[
+ \sum_a\min\{\pi_I(a),\pi_{I'}(a)\}\ge c.
+\]
+\end{corollary}
+\begin{proof}
+Compare imbalances of two rows differing by a swap to get
+\(|\ell_a(C)-\ell_d(C)|\le P(C)\). Thus
+\(|\ell_a(C)-L_C/m|\le P(C)\).
+Discard walks with \(P(C)>L_C/(16Cm)\), taking \(C\ge1\) as
+in the interval inequalities. On those remaining \(D(I)\ge R/2\).
+The two inequalities give both assertions with \(c=1/(4C)\).
+On at least \(b\) labels the same distribution is smaller or equal.
+\end{proof}
+
+\ifdefined\WithProofs\pagebreak\fi
+\begin{corollary}\label{metriccubes:consequences}
+Suppose the planar free space has no finite cotype.
+For every \(\alpha>0\) there is a fixed even \(m\) and a sequence
+of balanced comparisons with \(\eta\to0\) for which the mean
+relative loss of the best inscribed \(n\)-gons is at least
+\(c n^{-\theta_m}-o(1)\), with \(\theta_m<\alpha\).
+The mean inverse moment of order \(\alpha\) diverges, even for
+decompositions using only whole trips. The conclusions hold
+uniformly for families retaining a fixed positive fraction of the
+work with connector work tending to zero.
+
+One can also take \(m\to\infty\) slowly. In complete decompositions,
+outside walks of vanishing work fraction, take any arc of length
+\(R\le L_C\) with \(mR/L_C\to\infty\).
+After translating its start to zero and dividing space and
+arclength by \(R\), all uniform limits on \([0,1]\) are
+\((1-c)\)-Lipschitz.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{metriccubes:criterion} with \(K\to\infty\)
+and \(\eta\to0\). Choose \(m\) with \(\theta_m<\alpha\).
+Theorem~\ref{metriccubes:arcs} permits selection with \(P_*=o(1)\)
+and the row frequency condition, for any plans fixed before selection.
+Apply Theorem~\ref{metriccubes:polygons}. For the second assertion
+choose \(m\) by diagonalization with \(P_*=o(1)\). In complete
+decompositions without connectors \(A'\ge m\), so \(m\omega=o(1)\).
+Every fixed positive subinterval of the rescaled arc eventually
+meets the length threshold in Corollary~\ref{metriccubes:zoom}.
+Uniform subsequential limits exist by equicontinuity.
+\end{proof}

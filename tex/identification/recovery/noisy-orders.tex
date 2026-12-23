@@ -1,0 +1,76 @@
+\section{Errors under random ordering}\label{sec:order-cost}
+
+\begin{theorem}[Cost of a maximum error bound]\label{learn:noise}
+Use private questions and unaltered replies.
+Among fixed oracles with known upper bound \(0<\eta=o(1)\)
+on one-edit error at each missing color, the worst-case query
+cost for exact recovery with high probability is
+\[
+        \Theta\left(q\max\{1,\log q/\log(1/\eta)\}\right).
+\]
+The upper bound is nonadaptive. The lower bound allows adaptation
+and holds even with the error bound on each individual triple
+under a uniform shuffle. It also applies to predicting the
+corresponding sum on independent lists with vanishing error.
+\end{theorem}
+\begin{proof}
+Put \(z=\max(\eta,q^{-1/2})\). In the balanced design of
+Theorem~\ref{edit:balanced}, independent trials have expected
+error fraction at most \(\eta\), hence fraction at most \(2z\)
+with high probability by the variance bound. The decoder in
+Proposition~\ref{edit:decoder} has \(O(qz)\) exceptional names.
+Prepare independently
+\(k=\lceil16\log q/\log(1/z)\rceil\) votes per missing color
+as in Proposition~\ref{edit:vote}. Conditional on this first
+success the failure probability per color is at most
+\(2^k(Cz)^{k/2}\le z^{k/4}\). The query bound allows the
+deletion search, which takes \(\exp(o(q))\) time with high
+probability.
+
+It suffices by Theorem~\ref{learn:budget} to consider
+\(\eta\ge1/q\). In a cyclic naming use
+\(N=\lfloor q/8\rfloor\) disjoint pairs and independent fair
+bits choosing which to transpose. These are different laws,
+since an affine map fixing a majority is the identity.
+For any edited multiset the answer depends on a known set
+of at most eleven bits. Three input bits yield at most eight
+sums, each using at most one further bit to decode. Hence there
+are at most sixteen possible answers.
+
+Independently for each ordered word enter its ideal answer
+except with probability \(\eta/2\), when a uniform possible
+answer is entered instead. Freeze the table. Each multiset has
+\(n!/4\) orders, so by a binomial tail and a union bound the
+per-triple promise holds with high probability.
+
+Fix learner coins. A transcript has likelihood the product of
+the answer probabilities at first visits only. Each factor
+changes by a ratio at most \(32/\eta\), and only for changes
+to its at most eleven bits. After \(m\) queries at least half
+the bits occur at most \(22m/N\) times. Thus any proposed
+string, by comparison with those single flips, has posterior
+probability at most
+\[
+               (1+(N/2)(\eta/32)^{22m/N})^{-1}.
+\]
+This tends to zero below a sufficiently small constant times
+\(q\log q/\log(1/\eta)\). Average over coins and discard the
+vanishing mass of invalid tables. Proposition~\ref{tree:unique}
+gives the prediction claim by separation.
+\end{proof}
+
+\begin{corollary}[Uniformly accurate orders]\label{learn:majority}
+For fixed integer \(j\ge0\), if each distinct triple has shuffle error at most \(\eta\),
+repeating each step of Theorem~\ref{learn:budget} independently
+\(2j+1\) times gives polynomial time recovery except with
+probability at most
+\[
+           (q-1)\binom{2j+1}{j+1}\eta^{j+1}.
+\]
+\end{corollary}
+\begin{proof}
+Follow the ideal path, breaking ties arbitrarily. Failure
+requires at least \(j+1\) errors at one step. Sum over their
+possible locations and the steps. The algorithm completes on
+every ideal path.
+\end{proof}

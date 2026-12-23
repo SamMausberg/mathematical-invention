@@ -1,0 +1,524 @@
+\section{Connectivity of the hypercube}\label{sec:percolation-cubes}
+
+On \(Q_n\), \(n\ge3\), let \(c\) denote the probability of connectivity
+under a \(1\)-independent law with opening probabilities at least
+\(p>1/2\). Put
+\[
+ N=2^n,\qquad q=1-p,\qquad r=1-2q,\qquad
+ \theta=\frac{1+\sqrt r}{2},\qquad g_n=\theta^N+(1-\theta)^N.
+\]
+The \emph{signs law} assigns independent signs to the vertices with
+plus probability \(\theta\) and opens exactly the edges of agreement.
+It has common marginal \(p\) and \(c=g_n\).
+Write \(\nu_{s,t}\) for the same rule with sign means \(s,t\in[r,1]\)
+on the two parity classes, \(st=r\). Let \(\delta\) be the probability
+that the closed set is not a cut. A cut consists of all edges between
+a vertex subset and its complement, allowing the empty cut.
+
+\begin{theorem}\label{cubes:main}
+The signs law is the unique minimizing edge law and \(f_{Q_n}(p)=g_n\)
+for
+\[
+ n=3,\quad p\ge5/6,\qquad\text{or}\qquad n\ge3,\quad p\ge9/10 .
+\]
+On \(Q_3\) for \(p\ge5/7\), the minimum among laws invariant
+under all graph automorphisms is \(g_3\), attained only by the signs law.
+\end{theorem}
+\begin{proof}
+For common marginal \(p\), Theorem~\ref{cubes:three} gives the
+three-dimensional bounds and Theorem~\ref{cubes:induction} gives
+the general bound. Equality forces \(\delta=0\), so
+Lemma~\ref{cubes:moments} gives \(\nu_{s,t}\). Its connectivity
+probability is
+\[
+ \left(\frac{1+r+s+t}{4}\right)^{N/2}
+ +\left(\frac{1+r-s-t}{4}\right)^{N/2}.
+\]
+This increases strictly with \(s+t>0\) at fixed product \(r\),
+so equality requires \(s=t=\sqrt r\).
+
+Independent thinning to marginal \(p\) preserves symmetry when
+present. At equality the thinned law must be supported on cuts.
+If some edge had larger marginal, on an atom where it is open both
+retaining every open edge and deleting just that edge have positive
+probability. The two closed sets cannot both be cuts, by parity on
+a square through that edge.
+\end{proof}
+
+\href{https://doi.org/10.1002/rsa.20972}{Day, Falgas-Ravry and
+Hancock, Problem~64}, ask for the full functions.
+\href{https://arxiv.org/pdf/2206.12335v2\#page=28}{Balister, Johnston,
+Savery and Scott, Conjecture~6.2 and Problem~6.3}, conjecture
+optimality of the signs law on \(Q_3\) for \(p>0.55\) and ask
+whether it holds in all dimensions \(n\ge3\) at sufficiently high
+density. Theorem~\ref{cubes:main} gives a uniform sufficient bound.
+It leaves the optimal endpoint undetermined.
+For \(P\subseteq E(Q_n)\), write \(\partial P\) for its vertices of odd
+degree and \(Z(P)=\prod_{e\in P} Z_e\), with \(Z_e=1\) on open edges
+and \(-1\) otherwise. On a cut, \(Z(P)\) is the product of the vertex
+signs on \(\partial P\). Thus equal boundaries give expectations
+differing by at most \(2\delta\).
+
+A wedge is a path of two edges. Label a three-face as \(K_{4,4}\)
+minus the pairs \(i,i'\) of antipodes, \(0\le i\le3\).
+
+\begin{lemma}\label{cubes:moments}
+Suppose the marginal is \(p\) on every edge. For \(q\le1/10\)
+there is a law \(\nu=\nu_{s,t}\) such that, for
+\(K_n=(5n+6)2^{\lfloor(n-2)/2\rfloor}\),
+\[
+ |\mathbb E Z(P)-\mathbb E_\nu Z(P)|
+ \le
+ \begin{cases}
+ \tfrac12|\partial P|(K_n+2)\delta&\partial P\ne\varnothing,\\
+ 2\delta&\partial P=\varnothing .
+ \end{cases}
+\]
+In particular \(\delta=0\) implies equality of the edge laws.
+This last conclusion holds also for \(q\le2/7\).
+\end{lemma}
+\begin{proof}
+In a three-face take two wedges with endpoints \(i,j\) and \(i,k\),
+where \(i,j,k\) are distinct in one part. Append respectively
+\(i'k\) and \(i'j\), each disjoint from its wedge. The boundaries
+now agree and independence multiplies both expectations by \(r\).
+Thus the wedge moments differ by at most \(2\delta/r\). Equal
+endpoints cost at most \(2\delta\), and complementary pairs cost
+at most \(4\delta/r\) via an intermediate pair.
+
+Each wedge lies in a square. Link two squares by changing the free
+coordinate pair one index at a time, then changing fixed bits one
+at a time. At most \(n\) steps suffice and consecutive squares lie
+in a common three-face. Thus all wedge moments for a given endpoint
+parity differ by at most \(5n\delta\) when \(q\le1/10\).
+
+At an edge of a three-face take the two wedges consisting of the
+other edges there at its ends. Their moments \(\alpha,\beta\)
+satisfy \(|\alpha\beta-r^2|\le2\delta\), as the four endpoints
+can also be paired by disjoint parallel edges. Both moments are
+at least \(1-4q>0\). If \(\alpha\ge\beta\), set
+\(s^2=\max\{\alpha,r\}\), \(t^2=r^2/s^2\), assigning \(s\) to the
+endpoint parity of the first wedge. The changes in the two moments
+are at most \(2\delta/r\), since for \(\alpha<r\) we have
+\(r(r-\beta)\le r^2-\alpha\beta\). Interchange the roles otherwise.
+For \(\delta=0,\ q\le2/7\), the two moments are constant by parity
+and have product \(r^2\). Each is at least \(-1/3\) by squaring the
+sum of the four vertex signs of one parity in a three-face and
+taking expectations. Since \(r>1/3\), both are positive.
+
+Write \(E_j\) for the maximum error over edge sets with two
+boundary vertices at distance \(j\). We have \(E_1\le2\delta\)
+and \(E_2\le(5n+6)\delta\), including a change of representative.
+For \(j\ge3\) join \(\varnothing\) to \([j]\) in their subcube
+by adding \(j\) first and \(1\) last. Disjointly join \(\{1\}\)
+to \([j-1]\) retaining \(1\) and omitting \(j\).
+The same four endpoints can be paired by two edges.
+Thus the product of the two path moments differs from \(r^2\)
+by at most \(2\delta\). Replace the inner path moment by its
+value under \(\nu\), at cost at most \(E_{j-2}\). The two target
+moments multiply to \(r^2\) and each is at least \(r^2\), whence
+\[
+ E_j\le 2\delta+(2\delta+E_{j-2})/r^2 .
+\]
+For \(q\le1/10\), induction using \(1/r^2\le25/16\) gives
+\(E_j\le (5n+6)2^{\lfloor(j-2)/2\rfloor}\delta\) for \(j\ge2\).
+For \(\delta=0\) the recurrence gives zero for any \(r>0\)
+once the distance-two moments agree.
+
+Pair consecutive boundary vertices in the order of a Hamiltonian
+path, as in Fang, \S3.1. Such a path is obtained by following a
+path through one half and its reverse through the other.
+The intervening paths are vertex-disjoint. Changing representative
+costs at most \(2\delta\), and the errors in the independent factors
+add. Finally the edge moments determine the law by expanding
+products of \((1\pm Z_e)/2\).
+\end{proof}
+
+On \(Q_3\) with common marginal \(p\), let \(h\) be the mean of
+the 24 probabilities of closing both edges of a wedge. At each edge
+take the wedges formed by the two other edges at each endpoint.
+Let \(J\) be the mean probability that all four edges close,
+averaged over the 12 choices. Put \(D=h^2-J\). An alternative \(J\)
+uses antipodal centres \(i,i'\) and wedges \(ij',ik'\) and
+\(i'j,i'k\), averaged over \(i\) and unordered pairs \(j,k\)
+different from \(i\). Let \(U\) be the corresponding joint mean
+for the 24 vertex-disjoint pairs of wedges with centres in one
+parity class, counting both classes.
+
+\begin{theorem}\label{cubes:three}
+For either choice of \(J\), put \(A=2-4q+3q^2/2\),
+\(d_x=x^2+rx/2\). If \(q\le2/7\) and \(0\le x\le q^2/2\), then
+\[
+ \min_{D\ge d_x}c=g_3+Ax+x^2/2 .
+\]
+Among \(1\)-independent laws the minimizers are precisely \(\nu_{s,t}\) with
+\((s-t)^2=8x\). Without the constraint on \(D\), \(c\ge g_3\)
+for \(q\le1/6\). In either bound equality forces \(\delta=0\).
+For \(q\le1/10\) we have \(c\ge g_3+\delta/8\).
+
+The bounds still hold if \(1\)-independence is replaced by
+independence of each edge from all edges avoiding its endpoints,
+together with the two equations equating \(J,U\) to the respective
+means of products of wedge probabilities.
+\end{theorem}
+\begin{proof}
+For a wedge of closure probability \(a\), its moment is
+\(1-4q+4a\). Under \(\nu_{s,t}\) this is the squared mean on its
+endpoint part. Thus for \(x=(s-t)^2/8\), which traverses the
+specified interval, we have
+\[
+ h_x=q/2+x,\quad J_x=h_x^2-d_x,\quad U_x=h_x^2+d_x,\quad
+ c_x=g_3+Ax+x^2/2.
+\]
+Indeed the wedge probabilities differ from \(h_x\) by
+\(\pm(s^2-t^2)/8\). The formula for \(c_x\) follows by expanding
+the probability of constant signs.
+
+Let the mean wedge probabilities by centre part be \(h\pm b\),
+and \(V\) the mean of the two within-part variances. The two
+product equations and Cauchy--Schwarz give
+\[
+ |J-h^2+b^2|\le V,\qquad |U-h^2-b^2|\le V .
+\]
+Each wedge occurs equally often in each average. We claim
+\(V\le q\delta/(8r)\). By the first paragraph of the proof of
+Lemma~\ref{cubes:moments}, probabilities with intersecting endpoint
+pairs differ by at most \(\ell=\delta/(2r)\), using only single-edge
+independence. The range \(R\) in a part is at most \(\min(2\ell,q)\).
+For \(R\le\ell\) the variance is at most \(R^2/4\).
+Otherwise the extreme pairs are complementary. Eight of the
+twelve wedges have endpoint pairs meeting both. The second moment
+about the midrange is at most
+\[
+ R^2/12+\tfrac23(\ell-R/2)^2\le R\ell/4
+\]
+by convexity on \([\ell,2\ell]\).
+
+For \(q/2\le T\le5q/3\), let
+\[
+ e=\tfrac12-2q+T,\quad B=(3A-3/8+3T/4)/e,\quad
+ \sigma=15/16-13q/5 .
+\]
+The finite calculation below gives, using only single-edge independence,
+\begin{equation*}\tag{*}
+ 3(c-c_x)\ge\tfrac34[U-U_x-T(h-h_x)]
+   -B[J-J_x-T(h-h_x)]+\sigma\delta .
+\end{equation*}
+Take \(T=h+h_x\), in range since \(0\le h\le q\). Then
+\[
+ 3(c-c_x)\ge(B+3/4)(D-d_x)-\tfrac32 V+\sigma\delta .
+\]
+Here \(B>0\), \(\sigma>1/8\) and \(V\le\delta/12\).
+Equality under the constraint forces \(D=d_x,\ \delta=0\).
+For genuine \(1\)-independence Lemma~\ref{cubes:moments} now gives
+the asserted laws. Invariance under automorphisms gives \(D=0\).
+
+For \(x=0\) the same two variance bounds give directly
+\[
+ 3(c-g_3)\ge(B+3/4)(b^2-V)+\sigma\delta .
+\]
+Since \(e\ge(1-3q)/2\), substitution gives \(B+3/4\le16\)
+for \(q\le1/6\), when \(V\le\delta/32\) and \(\sigma>1/2\).
+For \(q\le1/10\) use \(V\le\delta/64\) and \(\sigma>5/8\).
+
+To verify \((*)\), number edges \(ij'\), \(i\ne j\),
+lexicographically starting at bit zero. Identify an edge set with
+its binary mask. Let \(I_m(S)\) be the fraction of the 48 simultaneous
+index permutations and part exchanges sending \(m\) into \(S\).
+For the closed set \(S\), \(I_3,I_{29},I_j\) have expectations
+\(h,U,J\), respectively, with \(j=228\) or \(75\).
+Put \(L=|S|-3\mathbf1_{\{\text{disconnected}\}}\) and
+\(F=\mathbf1_{\{S\text{ is not a cut}\}}\).
+Write \(m^-\) for deletion of the first isolated edge of \(m\),
+where defined. Then \(\mathbb E(I_m-q I_{m^-})=0\).
+
+Use \(T=\tau q\), \(\tau=1/2,5/3\), and substitute
+\(q=2z/d,\ d=1+7z\). Define the polynomial of degree at most six
+\[
+ Y_S=d^6 r e
+ \left[L-\sigma F-\tfrac34(I_{29}-T I_3)+B(I_j-T I_3)\right].
+\]
+Let \(\mathcal R\) be the increasing list of least masks in their
+orbits and \(\mathcal M\) its sublist with an isolated edge.
+Their lengths are 144 and 43. The following table supplies
+polynomials \(P_m\) of degree at most five such that
+\[
+ Y_S-\sum_{m\in\mathcal M}P_m(z)
+ \bigl(d I_m(S)-2z\,\mathbf1_{\{m\ne1\}} I_{m^-}(S)\bigr)
+\]
+has nonnegative coefficients, all zero on cuts.
+
+After \(j,k\) come two pairs of hexadecimal integers, for the two
+values of \(\tau\) in order. Index both lists from the low bit,
+starting at zero. The first integer selects \(m\in\mathcal M\)
+whose coefficient \([z^k]P_m\) is unknown. Set all others to zero.
+The second selects \(S\in\mathcal R\) for which coefficient \(k\)
+of the difference is set to zero.
+\par\medskip\noindent\begin{minipage}{\linewidth}\scriptsize
+\begin{verbatim}
+228 0 0210053b4ce 004000000018010000041020000000022000 0201053b4ce 000000000018018000001120000000022000
+228 1 021107f97df 804040000008018830001320000000022000 321047fbedf 804068000018018830001720000000022000
+228 2 0a0107ffedf 80404400000801893000136000000002200a 522147fbedf 80404c00000801c930081360000000022008
+228 3 0a41c7ffedf a04044000008018d30001a6000000002200a 0267a7ffedd 80404400001801cd30081360000000022008
+228 4 0a11c5ffedd 80c040000018008d30001b6000000002200a 0223e7ffedd 80404c000008018d30081360000000022008
+228 5 7eff7ffffff 80c04000080809c931000b6200000002200a 4a01d7fbedd 80406800001c018db0081b60000000022008
+228 6 00000000000 88405100895809cd31801a7282480102211a 00000000000 a0424800080c098d30001960000000122008
+ 75 0 021105fb2de 00c000000018018400041020000400022000 021105f9bde 00c000000018018400001120000000022000
+ 75 1 0a1107fd2df a0c040000008018830001320000400022000 4241c7fbedf a04048000018018c30001760000000022000
+ 75 2 0a0107fffdf a0404000000800893000136000000002200a 526147fbf9f a0404c00080801c930081360000000022008
+ 75 3 0a3185ffbdf 804040000018018db000116000000012200a 32e3c7fb69f 80404000001801c930081360000000022008
+ 75 4 1831ddfbe7f a04040000010008cb000186000000012200a 004397ffedf 80404c00001801cd30081360004000022008
+ 75 5 1bffffffeff a0404000001809cdb0801ae000000002240a 4801b7fbeff a04068000818018db0081b60000000022008
+ 75 6 00000000000 a0405000081c09cd70909a6282442102210a 00000000000 a04040000818018db0001960000000122008
+\end{verbatim}
+\end{minipage}\par\medskip
+For each \(j,\tau\) solve the selected equations together over the
+rationals. In reading order the four systems have full ranks
+\(154,147,159,154\). Substituting gives the asserted coefficient signs.
+For an explicit check, calculate \(48I_m\) by counting the 48 images
+with multiplicity at their masks, then for each bit add the value
+at each mask lacking it to the value at the mask with it set.
+Generate cuts by taking all symmetric differences of vertex stars.
+Disconnection is containment of a nonempty cut. In row \((S,k)\)
+put \([z^k]Y_S\) on the right. A column for \([z^i]P_m\) has entries
+\(I_m\) at \(k=i\), \(7 I_m-2\mathbf1_{\{m\ne1\}} I_{m^-}\)
+at \(k=i+1\), zero elsewhere. These operations are implemented
+in \texttt{cubes.py}.
+
+For \(0\le q<2/7\) we have \(z\ge0\). Take expectations and subtract
+equality for \(\nu_{s,t}\), supported on cuts. The row \(m=1\)
+cancels since \(\mathbb E I_1=q\), and
+\(\mathbb E L=12q-3+3c\). Dividing by \(d^6 r e>0\)
+gives \((*)\). The inequalities on masks also
+hold at \(q=2/7\) after division by \(d^6\) and passage to the
+limit on each mask. Multiplying \((*)\) by \(e\)
+makes it affine in \(T\), since \(e(B-3/4)\) is independent of \(T\).
+\end{proof}
+
+\begin{proposition}\label{cubes:orbit}
+For \(5/7\le p<1\), keep common marginal \(p\) and single-edge
+independence on \(Q_3\). Even among invariant laws, requiring
+factorization of the all-closed probability over the components
+of every edge set in any one automorphism orbit permits \(c<g_3\).
+\end{proposition}
+\begin{proof}
+Average \(\nu_{s,t}\) over the two choices of part order to obtain
+\(\mu_x\). Take a signed combination at \(0<x_1<x_2\le q^2/2\)
+and at zero, with total weight one and formal moments \(X,Y\) for
+\(x,x^2\). All sufficiently small \(X,Y\) give probability laws.
+Indeed the two nonzero parameters give an invertible moment matrix
+and \(\mu_0\) is positive on every cut. The linear conditions persist,
+and \(c=g_3+AX+Y/2\).
+
+Remove isolated edge factors by the linear conditions. At most two
+components with edges remain. If fewer, take \(X=0,Y<0\).
+Otherwise each uses at most five vertices. For a connected component
+using \(i,j\) vertices in the two parts, the probability under
+\(\nu_{s,t}\) that it closes is
+\[
+ 2^{-i-j}\bigl[(1+s)^i(1-t)^j+(1-s)^i(1+t)^j\bigr]
+ =\alpha+\beta x+\gamma(s^2-t^2)/8.
+\]
+For \(i\ge j\) the possible pairs \((\beta,\gamma)\) are
+\[
+\begin{array}{c|cccc}
+(i,j)&(2,1)&(2,2)&(3,1)&(3,2)\\ \hline
+ \beta&1&1&(3-r)/2&(2-r)/2\\
+ \gamma&1&0&(3-r)/2&(1-r)/2 .
+\end{array}
+\]
+Swapping parts negates \(\gamma\). Since \((s^2-t^2)^2/64=d_x\),
+the required factorization reduces to
+\[
+ Y-X^2+\lambda(Y+rX/2)=0,\qquad
+ \lambda=\gamma_1\gamma_2/(\beta_1\beta_2)\in[-1,1].
+\]
+For \(\lambda=-1\) take \(X=0,Y<0\). Otherwise take small \(X<0\)
+and solve for \(Y\). The linear coefficient in \(c-g_3\) is
+\(A-\lambda r/(4+4\lambda)\ge A-r/8>0\).
+\end{proof}
+
+\begin{lemma}\label{cubes:join}
+Split \(Q_n\), \(n\ge4\), into coordinate halves of order
+\(m=2^{n-1}\). With common marginal \(p\ge9/10\), the probability
+that both halves are internally connected but all crossing edges
+are closed is at most
+\[
+ 2(q/2)^m+\epsilon_n\delta,\qquad
+ \epsilon_n=\tfrac m2(K_n+2)10^{-m/2}
+       +2\binom n2 2^{n-2}10^{-(m-4)} .
+\]
+\end{lemma}
+\begin{proof}
+Write \(I\) for the indicator that all crossing edges close and
+\(W\) for the indicator of the event in the lemma. Index the
+crossing edges by columns of a base \(Q_{n-1}\).
+For each even subset \(T\) of the base take a set \(P_T\) of
+top edges with boundary \(T\). On cuts,
+\[
+ W=2^{1-m}\sum_{|T|\ {\rm even}} I Z(P_T).
+\]
+Indeed when \(I=1\) the bottom signs are opposite to the top signs.
+The average over even subsets indicates constancy of the top signs,
+by expanding the two constant patterns.
+
+For each \(T\) partition the base into two connected blocks of size
+\(m/2\), each meeting \(T\) evenly. Start with coordinate halves.
+If the counts are odd each half has both kinds of vertices.
+Exchange two of opposite membership which are not matching partners.
+Such a pair exists since the complete bipartite graph between the
+halves minus the matching is connected. Deleting one vertex leaves
+each half connected, by routing to the antipode of the deleted
+vertex. Each newcomer retains its matching neighbour.
+Choose \(P_T\) separately within the blocks by pairing the marked
+vertices and taking symmetric differences of paths, using no edges
+for an empty marking.
+
+Thus \(I Z(P_T)\) factors over vertex-disjoint blocks of columns.
+Under either the given law or \(\nu\) from Lemma~\ref{cubes:moments}
+each factor has expectation of absolute value at most \(q^{m/2}\),
+since the crossing edges form a matching. In one block expand the
+crossing indicators as \((1-Z_e)/2\). The absolute weights sum to
+one. A marked column contributes one boundary vertex in every term,
+an unmarked column zero or two equally often. The mean boundary size
+is \(m/2\), with empty boundary only for an empty product.
+Hence the error in each factor expectation is at most
+\(m(K_n+2)\delta/4\), and the product error is at most
+\(q^{m/2}m(K_n+2)\delta/2\).
+
+A closed set is a cut precisely when every square has even closure
+parity. Indeed commuting consecutive coordinate steps and cancelling
+repetitions then makes the sign along a path independent of the path.
+An odd square has probability at most \(\delta\) and meets at most
+four columns. Its event is independent of crossing edges in all other
+columns. The two sides of the displayed identity differ by at most
+two, and only if \(I=1\) and some square is odd. Summing over the
+\(\binom n2 2^{n-2}\) squares gives the second error term. Finally
+\[
+ \mathbb E_\nu W
+ =2\left(\frac{(1-s^2)(1-t^2)}{16}\right)^{m/2}
+ \le 2(q/2)^m
+\]
+since \(st=r\) and \(s^2+t^2\ge2r\).
+\end{proof}
+
+\begin{theorem}\label{cubes:induction}
+For common marginal \(p\ge9/10\) and \(n\ge3\),
+\[
+ c\ge g_n+a_n\delta,\qquad a_n=8^{2-n}(15/16)^{2^n-8}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{cubes:three} gives the base. The two halves in
+Lemma~\ref{cubes:join} are independent. Writing \(\delta_i\) for
+their probabilities of failing to be cuts, induction gives
+\[
+ c\ge g_{n-1}^2-2(q/2)^m+
+ g_{n-1}a_{n-1}(\delta_1+\delta_2)-\epsilon_n\delta .
+\]
+The first two terms sum to \(g_n\) since \(\theta(1-\theta)=q/2\).
+Average over the splitting coordinate. Every odd square remains
+in one half for \(n-2\) choices, so the mean of
+\(\delta_1+\delta_2\) is at least \((n-2)\delta/n\).
+Thus the positive term contributes at least \(4a_n\delta\),
+using \(\theta\ge15/16\).
+
+Now \(\epsilon_4=0.0264<3a_4\). Since \(K_{n+1}/K_n\le5/2\),
+the ratios of successive terms in the two summands of \(\epsilon_n\) are at most
+\(5\cdot10^{-m/2}\) and \(4\cdot10^{-m}\), respectively.
+Both are below \(a_{n+1}/a_n=(15/16)^{2m}/8\) for \(m\ge8\).
+\end{proof}
+
+\subsection*{Laws supported on cuts}
+
+\begin{theorem}\label{cubes:cuts}
+Among laws supported on cuts, the signs law uniquely minimizes \(c\)
+if
+\[
+ p>p_n=\frac{1+\tan^2(\pi/(2N))}{2}.
+\]
+For \(1/2<p\le p_n\) there is a law supported on cuts with common
+marginal \(p\) and \(c<g_n\). Above \(p_n\), every law supported on
+cuts with common marginal \(p\) has the form \(\nu_{s,t}\).
+\end{theorem}
+The case \(n=3\) of the cutoff is
+\href{https://doi.org/10.5281/zenodo.24548165}{Fang, Theorem~2}.
+The proof extends the spin moment argument of his \S3.
+The construction below is the complemented restriction of
+the extended Red--Blue law of
+\href{https://doi.org/10.1002/rsa.20972}{Day, Falgas-Ravry
+and Hancock, \S7.1}, as in Fang, \S3.3.
+\begin{proof}
+Choose uniformly between the two signings of each cut and write
+\(h_{uv}\) for the expected product at distinct vertices \(u,v\).
+On edges \(h_{uv}\ge r\). Opposite edge moments on each square
+multiply to the same four-vertex moment by independence. Thus
+\(h_{uv}=b_u b_v\) on edges for some \(b_v>0\). Indeed, starting
+from any positive value, propagate \(b_v=h_{uv}/b_u\). Interchanging
+two consecutive coordinate steps preserves the result by the square
+identity, and repeated steps cancel.
+
+For arbitrary pairs set \(a_{uv}=h_{uv}/(b_u b_v)\). Pairings of the
+same vertices by vertex-disjoint paths have equal products of \(a\),
+since each path product is the product at its endpoints.
+Write a three-face as \(K_{4,4}\) with antipodal pairs \(i,i'\)
+removed. For distinct \(i,j,k\) in one part, the pair \(i,j\)
+can be joined through a common neighbour disjointly from the edge
+\(i'k\). Comparing with the pairing \(i,k\) and \(i'j\) gives
+\(a_{ij}=a_{ik}\). Hence distance-two ratios are constant for each
+parity in the face. These constants agree across faces sharing a
+square. Indeed any two squares lie in a chain of squares with
+successive members in one three-face. Replace their two free
+coordinates one at a time and then change the fixed bits one at a time.
+The constants for the two parities multiply to one, by comparing
+the pairs \(i,j\) and \(i',j'\), routed through \(k'\) and \(k\),
+with the edges \(ij'\) and \(ji'\). Rescaling \(b_v\) reciprocally
+on the two parts makes both constants the same sign \(\epsilon\).
+
+For distance \(j\ge3\) identify the endpoints with
+\(\varnothing,[j]\) in their subcube. Join them by adding \(j\)
+first and \(1\) last. Disjointly join \(\{1\}\) to \([j-1]\)
+within the face containing \(1\) and omitting \(j\). Pairing instead
+by the two end edges gives product one for the two ratios.
+Induction gives \(a_{uv}=1\) across parts and \(\epsilon\) within parts.
+
+Put \(\lambda_v=b_v\) when \(\epsilon=1\). Otherwise put
+\(\lambda_v=i b_v\) on one part and \(-i b_v\) on the other,
+where \(i^2=-1\). Every even set \(U\) has moment
+\(\prod_{v\in U}\lambda_v\). Pair successive members in the order
+of a Hamiltonian path, obtained recursively by traversing a path
+in one half and its reverse in the other. The intervening paths
+are disjoint. Odd moments vanish.
+
+In the imaginary case the probability of a signing \(\xi\) is
+\[
+  2^{-N}\operatorname{Re}\prod_v(1+\xi_v\lambda_v)
+\]
+by expansion. Thus \(\sum_v\arctan b_v\le\pi/2\). Otherwise,
+starting with all arguments negative and reversing them one at a
+time, their sum would enter \((\pi/2,3\pi/2)\) in steps smaller
+than \(\pi\). Each matched edge contributes at least
+\(2\arctan\sqrt r\), by \(r\le b_u b_v\le1\) and
+\(b_u+b_v\ge2\sqrt{b_u b_v}\). A perfect matching gives \(p\le p_n\).
+
+Conversely, for \(p\le p_n\) choose the imaginary parameters with
+all \(b_v=\sqrt r\). The displayed probabilities are nonnegative,
+sum to one and give the stated moments by expansion. Products of
+edge signs on vertex-disjoint sets therefore factor, which implies
+\(1\)-independence by Lemma~\ref{cycle:moments} after expanding the closure indicators. The edge
+marginals are \(p\), and constant signs have total probability
+\[
+ 2^{1-N}(1+r)^{N/2}
+ <2^{1-N}\sum_k\binom N{2k}r^k=g_n ,
+\]
+since unions of matched pairs form a proper subfamily of the even sets.
+
+In the real case \((\prod_v b_v)^{1/N}\ge\sqrt r\) by a perfect
+matching. The arithmetic mean of the products on \(2k\)-sets
+is at least their geometric mean, hence at least \(r^k\). Summing
+over even sets gives \(c\ge g_n\) by the same expansion. Equality
+forces all pair products equal to \(r\), determining the signs law.
+For common marginal \(p\), each edge product is \(r\), so the
+\(b_v\) are constant on each part. Both constants are at most one
+by the same-part pair moments. This gives \(\nu_{s,t}\).
+\end{proof}

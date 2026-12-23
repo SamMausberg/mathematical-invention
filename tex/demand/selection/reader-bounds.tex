@@ -1,0 +1,92 @@
+\section{Two bounds for the same reader}\label{sec:demand-slices}
+
+\begin{lemma}[Global frequencies and local skips]\label{sel:slice}
+Fix a nonempty record class with indicator \(f\) and
+uniform density \(p\). At slot \(j\), fixing the other
+slots, let \(S\) be its slice, \(u=|S|/|V|\) and
+\(L=\operatorname{span}(S-S)^\perp\) for nonempty \(S\).
+With uniform averages and empty slices contributing zero,
+\[
+ \begin{split}
+ p^2s_b&\le\sum_\alpha N_b(\alpha)|\widehat f(\alpha)|^2
+       =\sum_j\mathbb E|\widehat{1_S}(b)|^2,\\
+ p s_b&\le\sum_j\mathbb E\,u\,1_{\{b\in L\}},
+ \end{split}
+\]
+where \(N_b\) counts labels \(b\) in the frequency tuple.
+In particular \(\sum_{b\ne0}s_b\le(K-1)n\). For
+\(a\ne0\) take at most one member of each pair
+\(\{b,b+a\}\) outside \(\{0,a\}\) to form \(T\). Then
+\[
+                   \sum_{b\in T}s_b+(K/2)s_a\le(K-1)n .
+\]
+\end{lemma}
+\begin{proof}
+Complete impossible branches for this symbol within the
+depth bound. Multiply its sign prediction by the true
+sign \((-1)^{b(\sum X_j)}\). Each leaf fixes at most
+\(t_b\) coordinates. Its contribution has frequency
+\(b\) in every free slot by character orthogonality.
+Thus the product is supported on \(N_b\ge s_b\).
+It has norm one and inner product \(p\) with \(f\).
+Cauchy's inequality on the supported coefficients proves
+the first bound by Parseval, applied also in the other
+slots for the equality. Skipping on one member of a slice
+forces the same path throughout it, hence constancy of
+\(b\). Count skips for the second bound.
+
+Use a largest class. Off the constant coefficient the
+mass is \(p-p^2\), giving the total bound by \(p\ge1/K\).
+For the paired bound, when \(a\in L\), the squared
+coefficients at \(b,b+a\) coincide, since the extra sign
+is constant. Hence the mass on \(T\) is at most
+\(u/2-u^2\), elsewhere at most \(u-u^2\).
+Use \(\mathbb E u^2\ge p^2\) and the skip bound at \(a\).
+This gives
+\(p^2\sum_T s_b\le n(p-p^2)-ps_a/2\).
+Use \(1/p\le K\) on the nonnegative \(n-s_a/2\).
+\end{proof}
+
+\begin{proposition}[Two end capacities]\label{sel:ends}
+The subspace menu suffices for \(k=1\) and \(k=d-1\).
+In the latter case the least cost is \(nm\), where
+\(m=\min_{v\ne0}\sum_{b(v)=1}w_b\).
+\end{proposition}
+\begin{proof}
+For one bit use the total bound. For codimension one,
+on a slice of size \(z\) with difference span of dimension
+\(r>0\), sum the bound for \(m\) over its nonzero
+differences in the span. Each nonconstant request occurs
+\(2^{r-1}\) times. Its whole nonconstant demand, multiplied
+by \(z\), is therefore at least
+\(z(2-2^{1-r})m\ge(2z-2)m\). This also holds on singletons.
+Sum over at most \(2^{d-1}\) cells and divide by \(2^d\).
+Nonconstant requests have to inspect the slot. Sum over
+slots and take separate worst costs. The perpendicular
+space of a minimizing \(v\) attains the bound.
+\end{proof}
+
+\begin{example}[Two insufficient tests]\label{sel:fail}
+In four bits with unit weights on the seven inside forms
+of the first three bits and weight two on the last bit,
+local compulsory probes alone can give just \(23/4\)
+per slot against a target of six. Even the total and
+paired inequalities together need not certify the menu.
+\end{example}
+\begin{proof}
+Give two inside values one cell each, both last bits
+allowed. Split the rest by last bit. The two six-element
+cells fix only the last bit, the two small cells fix all
+seven inside forms. Average fixed weight is \(13/4\).
+Applied to the total, this partition saves nothing in
+worst cost since each request varies on some cell.
+
+For independent \(a,b,c\) give proposed savings \(3n/5\)
+to \(a,b,a+b,c,a+c\), zero elsewhere. They sum to \(3n\).
+Every supported direction belongs to a supported triple,
+so at most three other supported representatives survive
+in its transversal. All paired bounds hold. But half
+weights on the last four directions give \(6n/5\) saving
+and no plane has mass above one. These numbers cannot
+be prices by the preceding proposition in dimension three.
+\end{proof}

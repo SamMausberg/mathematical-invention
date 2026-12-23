@@ -1,0 +1,575 @@
+\section{Spatial limits of sign plans}\label{sec:neighborhoods}
+
+Use the planar embeddings and tests of \S\ref{sec:metricarcs},
+with \(K\to\infty\), \(\eta\to0\). Choose the plans before
+sampling, with antipodes related by reversal. Failure of finite
+cotype would supply such sequences by Lemma~\ref{metriccubes:criterion}.
+Work projected to the plane is a positive measure. Multiplying on
+each trip by the forward unit tangent and summing gives a vector
+measure whose distributional divergence is the demand.
+
+Fix \(k\ge3\). For \(1\le i\le K\) choose uniform indices
+\(j_i\in\{1,\ldots,k\}\) and fair signs \(\tau_i\), all
+independently. Restrict \(T\) by
+\[
+ (Ax)_i=\tau_i x_{j_i},\qquad
+ S=\{s\in\{\pm1\}^k:s_1=1\},\qquad
+ \mathcal R=\{c\in\mathbb R^S:\textstyle\sum_s c_s s=0\}.
+\]
+Write \(m_s,J_s\) for work and vector measures of the fixed plan
+for \(TAs\), and \(m=\sum_s m_s\). Let \(g_j\) be the average
+of \(-\tau_i f_i\) over \(j_i=j\). When all indices occur,
+\(A\) is isometric for the maximum norm, each \(g_j\) is
+1-Lipschitz and \(\langle TAx,-g_j\rangle=x_j\).
+
+For \(B=B(x,r)\) use coordinates \((z-x)/r\) on the open unit
+disk \(D\). Push measures forward and divide by \(d>0\).
+Take limits against compactly supported continuous functions on
+\(D\), denoting the limits by \(M_s,P_s\). Take also locally
+uniform limits \(G\) of \((g(x+r\,\cdot)-g(x))/r\) on the plane.
+Write \(P(c)=\sum_s c_sP_s\).
+
+\begin{theorem}[One exceptional class]\label{neighbors:work}
+There are sets of restrictions of probability \(1-o(1)\) with
+all indices present such that along any sequence from these sets
+there are positive measures \(e\) of total mass \(\|e\|=o(1)\)
+with the following property.
+For every sequence of balls and divisors with
+\[
+ m(B)=O(d),\qquad e(B)=o(d),
+\]
+every such limit has, for one \(b\in S\) and measures \(M,N\ge0\),
+\[
+ M_s=M+\mathbf1_{\{s=b\}}N,\qquad |P_s|\le M_s .
+\]
+For \(c\in\mathcal R\),
+\[
+ \operatorname{div}P(c)=0,\qquad
+ \operatorname{div}(G_j P(c))=c_b b_j N .
+\]
+If \(N\ne0\), there is a common unit vector \(u\) such that
+\[
+ c_b=0\ \Longrightarrow\
+ P(c)=u\lambda_c,\qquad
+ \partial_u\lambda_c=\partial_u(G_j\lambda_c)=0
+ \quad(1\le j\le k).
+\]
+In this case \(P\) on \(\mathcal R\) has rank one modulo vector
+measures \(u\lambda\) satisfying these derivative identities.
+\end{theorem}
+
+\subsection*{Comparisons on a common probability space}
+
+On a fixed finite probability space \(\Omega\) of positive atom
+weights take sign functions \(a\), identified up to sign when
+speaking of their classes. Sample independent \(\omega_i\) and
+independent fair signs \(\tau_i\). Label \(a\) uses the column
+\(s^a_i=\tau_i a(\omega_i)\). Set
+\[
+ F_\omega=\operatorname{avg}_{\omega_i=\omega}(-\tau_i f_i),
+ \qquad \psi_a=-K^{-1}\sum_i s_i^a f_i .
+\]
+Ignore samples without full coverage. A quadruple of oriented
+labels is called regular if its row multiplied by a fair sign
+is uniform on the six balanced rows. Use any fixed finite list of regular comparisons
+and the cuts of \S\ref{sec:planar-profiles}, each decomposition
+determined by its four columns. In common spatial units \(R\)
+take locally uniform limits \(H\) of the centered, divided field
+\(F\). By convergence of frequencies the corresponding scalar
+limit for \(\psi_a\) is \(h_a=\mathbb E_\Omega aH\).
+Consider profiles through original occurrences at bounded rescaled
+distance from the spatial origin, with period \(L\) satisfying
+\(R/L=O(1)\). Use time units \(R\).
+
+\begin{lemma}[Common direction]\label{neighbors:direction}
+With probability \(1-o(1)\), after discarding \(o(1)\) occurrence
+work before choosing centers and scales, each such profile satisfies
+Theorem~\ref{planar:monotone} with columns the four functions \(a\)
+and test map \(H\). If the trace \(H\circ\gamma\) is nonconstant
+with direction \(a\), either \(H(\mathbb R^2)\) lies on a
+translate of \(\mathbb R a\)
+or \(h_a\) is affine on the whole plane with nonzero gradient.
+All nonconstant traces in common spatial units have the same
+class and parallel level lines.
+\end{lemma}
+\begin{proof}
+For a regular comparison the four functions have pairwise inner
+products \(-1/3\), sum zero and every triple independent.
+The three usual row groups are now subdivided, with possible
+sign changes. At full asymptotic frequencies the slope error of
+\(F\) on label \(a\) is bounded by \(C_\Omega\bar e\) in maximum
+norm, by averaging the nonnegative individual errors.
+In particular its work integral is \(O_\Omega(\eta)\).
+
+Here are the changes in the proof of Lemma~\ref{planar:lines}.
+Given \(s^a\), the types remain independent with their original
+law and \(\tau_i=s^a_i a(\omega_i)\).
+For spatial increments \(\Delta\) fixed given that column,
+the original trip point and the independent second sample,
+\[
+ \mathbb E\|\Delta F-a\Delta\psi_a\|_\infty
+ \le C_\Omega K^{-1/2}|\Delta z|.
+\]
+Indeed within each type average the centered numbers
+\(-s^a_i\Delta f_i-\Delta\psi_a\). The sum has second moment
+at most \(4K|\Delta z|^2\), and the group size is at least
+half its expectation except with probability \(O_\Omega(1/K)\).
+Use zero for empty groups in this estimate. The same proof
+applies to derivatives on the second walks before any length
+restriction. Thus the net estimate on bins, maximal variation
+estimate and interpolation proof apply to the full field,
+using the bound \(C_\Omega\bar e\) below the cutting threshold.
+The two-color exclusion still uses the ordinary three groups.
+
+The proof of Theorem~\ref{planar:monotone} now applies to
+the four vectors in \(\mathbb R^\Omega\) with the weighted
+inner product. In particular the scalar slope is
+\((4p_a-1)/3\), the quotient axes are distinct and saturation
+uses coordinates of absolute value one. Bounded changes of scale
+allow \(R/L=O(1)\). On the strip of a moving trace the field
+has values in a translate of \(\mathbb R a\) and takes distinct
+constant values on two whole parallel lines.
+
+Suppose the image on the plane escapes that translate.
+Repeat the excess argument of Theorem~\ref{planar:monotone}
+on an interval of mean \(p_a>1/4\).
+Lemma~\ref{planar:stopping} gives positive rescaled \(a\) time
+with \(S_\theta\ge cR\) for some fixed \(\theta,c>0\).
+A fixed spatial point off the translate witnesses visibility
+at a fixed multiple of \(R\) near a support point of that time.
+In the proof of Lemma~\ref{planar:lines} require the second
+occurrence also to pass the preceding profile conclusion.
+This costs \(o(1)\) by its marginal, before the upper tail
+selection. First establish the profile exclusions without this
+extra test, then add failures of this second selection to the
+error density and repeat the maximal estimate. The same cuts
+work in both draws, taking the accuracy thresholds slowly enough
+for the finite list of comparisons.
+
+The interpolation there gives on bounded time windows, in units
+\(R\), a limiting second path \(z+tV\) with scalar increment
+\(td\), where \(1\ge|V|\ge d\ge\theta/2\).
+Indeed the visible radius is \(o(L')\) by the bin cutoff for
+the second period \(L'\), and the interpolation errors divided
+by \(R\) tend to zero on growing windows. The scalar is shared
+exactly before taking limits. Positive slope forces the second
+moving color to be the shared one. Its straight path crosses
+every height of its own strip since its scalar varies.
+That strip is therefore the whole plane, and the scalar,
+affine along this path and constant on each level line, is
+globally affine.
+
+For two different moving classes \(a,c\) both scalars must
+therefore be globally affine. On the open strip for \(a\),
+\(h_c-\rho h_a\) is constant, where \(\rho=\mathbb E_\Omega ac\).
+The reverse holds on the strip for \(c\). Hence
+\(\nabla h_c=\rho\nabla h_a\) and \(\nabla h_a=\rho\nabla h_c\),
+impossible since \(|\rho|<1\). Every constant line must be parallel
+to the two lines with different values.
+\end{proof}
+
+In particular two first crossings at proportion \(0.9\) from
+Corollary~\ref{planar:scales}, with comparable radii and centers
+at bounded distance in those units, must eventually have the same
+class. This uses no lower bound on the masses of the two walks.
+
+Take \(\Omega\) to include a uniform \(j\in\{1,\ldots,k\}\)
+and let the target labels be \(a_s=s_j\).
+For a square face of \(S\) use its four labels with alternating
+signs, so their sum vanishes. Form walks determined by those
+four columns, without cuts.
+
+\begin{lemma}[Faces]\label{neighbors:faces}
+With the exclusions of Lemma~\ref{neighbors:direction} and
+\(o(1)\) additional exceptional work on the faces, suppose a
+trace moves in the class of \(a_b\). On a face omitting \(b\),
+at retained occurrences in the same spatial units with
+\(R/L=O(1)\), one has \(L/R\to\infty\).
+Every limiting path is affine with velocity parallel to the level
+lines, allowing zero velocity. The field is constant along it.
+\end{lemma}
+\begin{proof}
+Normalize the face by its first label \(a_0\). Its three row
+groups are the two varying indices separately and the remaining
+indices together. The span \(W\) of its columns consists of
+\(a_0\) times functions constant on these groups, since flipping
+either varying index isolates its indicator. Its only sign classes
+are the four on the face. Thus \(a_b\notin W\).
+
+Condition on the entire face array. It specifies the group
+and the signed first entry at each index. Hidden types remain
+independent with their conditional group laws because of the fair
+signs. When each group has at least half its expected size,
+the variance estimate in Lemma~\ref{neighbors:direction} within
+each group gives
+\[
+ \mathbb E\operatorname{dist}_\infty(\Delta F,W)
+ \le C_\Omega|\Delta z|/\sqrt K
+\]
+for increments fixed under this conditioning. Indeed after
+multiplication by \(a_0\), each type average approximates
+the group average signed by the first column.
+
+Apply the dyadic interpolation estimate of Lemma~\ref{planar:lines}
+to the spatial path and the four integrated color indicators
+together on a period. For fixed accuracy and window size,
+discard a fraction \(O(\sigma)\) near the period ends.
+At a work occurrence the bins with failed approximation on the
+window have bounded expected count below a sufficiently small
+fixed multiple of \(\sigma L\), by summing bad cell lengths.
+Include all bins from that cutoff up to any fixed multiple of
+\(L\). This list and the occurrence are determined without the
+hidden types. The net estimate from the displayed bound excludes
+visibility modulo \(W\) in all listed bins except on \(o(1)\)
+expected work. Decrease \(\sigma\) and the visibility and error
+thresholds slowly while increasing the windows and upper multiples.
+Include the maximal charge exclusions as before. Markov's inequality
+gives the simultaneous assertion outside a matrix event of
+probability \(o(1)\).
+
+Two fixed points on the distinct level lines have field difference
+outside \(W\). From any bounded rescaled center at least one
+therefore witnesses visibility at a fixed multiple of \(R\).
+Hence \(L/R\to\infty\), and path and primitives have affine
+limits. Integrating the slope estimate gives an affine trace
+of slope in \(W\). A crossing of both level lines is impossible.
+On a parallel line the trace is bounded, by comparing to one
+constant line, hence constant.
+\end{proof}
+
+\subsection*{Work on a disk}
+
+For measures on \(D\) use the distance obtained by testing differences
+against compactly supported Lipschitz functions of absolute value and
+Lipschitz constant at most one. For tuples use the maximum over
+components. On sets of bounded mass this distance metrizes convergence
+against compactly supported continuous functions, by uniform
+approximation and compactness of the zero-extended test family
+in the uniform norm after taking its closure.
+
+\begin{proof}[Proof of Theorem~\ref{neighbors:work}]
+Enlarge the finite type space. For each pair of target classes
+choose orientations \(a,c\) with \(p=\Pr(a=c)\ge1/2\).
+Draw a fresh sign \(z\) of conditional mean \(-a/(3p)\)
+on agreement and zero otherwise. Its correlation with either
+label is \(-1/3\). Complete each pair \((a,z),(z,c)\) to
+a quadruple by appending two opposite signs in independent fair
+order on disagreement, and two copies of the opposite sign on
+agreement. Both comparisons are regular since the first pair
+agrees with probability \(1/3\) and the row has an independent
+overall sign. Use fresh randomness conditional on \(j\) for each
+target pair. The auxiliary classes are distinct and disjoint
+from the targets. Indeed \(z\) is random given \(j\), and each
+appended label has fresh conditional randomness on disagreement.
+Within a quadruple this also follows from regularity.
+
+Join the four classes of each quadruple pairwise. The graph on
+the entire list stays connected after deletion of any one class.
+Surviving targets have paths through their intermediate \(z\)'s,
+with at most one such link lost and at least four original
+targets. Each surviving intermediate is adjacent to a surviving
+target. Each remaining appended class is adjacent to its target
+or its intermediate.
+
+Include also the overall reversals of the comparisons. Apply
+both lemmas simultaneously. Project the good samples
+to the restrictions \((j_i,\tau_i)\), choosing one good completion
+for each restriction in the projection. Let \(\Lambda\) sum
+all label work and all walk work including faces and connectors.
+Let \(E\) sum the projected excluded occurrence work, connectors
+and integrated \(\bar e\) on all plans. Then
+\(\|\Lambda\|=O_k(1)\), \(\|E\|=o(1)\). All these choices
+precede the balls. For the targets \(G_j=\mathbb E(H\mid j)\)
+by the empirical frequencies.
+
+First assume \(\Lambda(B)=O(d)\), \(E(B)=o(d)\).
+Take limits for all labels. If a nonconstant trace occurs on
+any subsequence at scale \(r\) through retained centers inside
+the disk with \(r/L=O(1)\), fix it by further extraction.
+Lemma~\ref{neighbors:direction} then permits only its class
+to move. In each regular comparison the other work limits are
+equal, and that class, if present, dominates them. If no such
+trace occurs the four limits agree.
+
+To justify the passage, test with a nonnegative Lipschitz function
+compactly supported in \(D\). Fix \(\delta>0\) smaller than half
+the distance of its support to the boundary. Divide periods of
+rescaled length at least \(\delta\) into equal pieces of lengths
+in \([\delta/2,\delta]\). All pieces meeting the support are in
+a fixed compact subset of \(D\). Those with a retained point
+satisfy the asserted integral comparisons up to \(o(1)\) times
+piece length, uniformly for fixed \(\delta\). Otherwise center
+there, take limiting endpoints and integrate the limiting color
+densities against the test along the limiting path. Their
+pointwise comparisons follow from the profile formula, a contradiction.
+Pieces with no retained point cost at most their excluded work
+including connectors. Use whole periods below \(\delta\).
+Those with a retained point have equal proportions up to \(o(1)\)
+by scaling to one period, and test oscillation \(O(\delta)\).
+Summing with masses after restoring the length unit costs
+\(o_\delta(1)+O(\delta)\) after division by \(d\).
+Let \(\delta\downarrow0\). Exact coverage gives the original
+work of each label. A reversal leaves it unchanged.
+
+Connectivity after deletion now gives the asserted form of the
+work measures on the entire list. We make this uniform before
+changing divisors. Let \(\Delta(B)\) be the distance in this
+metric, after spatial rescaling alone, of the entire
+work tuple to the cone
+\[
+ \big\{(M+\mathbf1_{\{s=b\}}N)_s:M,N\ge0,\
+                b\text{ any class in the list}\big\}.
+\]
+There are \(\epsilon_K\to0\) and \(C_K\to\infty\) such that
+\[
+ \Delta(B)\le\epsilon_K\Lambda(B)+C_KE(B),
+ \qquad C_K\|E\|\to0 .
+\]
+Indeed choose \(C_K\) slowly with the last property.
+If the first inequality fails for a fixed positive coefficient
+along a subsequence, then \(E(B)/\Lambda(B)\to0\) since
+\(\Delta(B)\le\Lambda(B)\). Divide by \(\Lambda(B)\)
+and take limits, contradicting the result just proved.
+
+Set \(e=\epsilon_K\Lambda+(C_K+1)E\).
+Under the stated hypotheses approximate the entire rescaled
+work tuple within \(o(d)\) by cone elements. On restricting to
+the targets and taking limits we obtain the claimed form, by
+fixing the exceptional class along a subsequence and testing
+equality and domination. If target limits differ, the exceptional
+class must be their unique larger class \(b\). On every compact
+subset of \(D\) the rescaled auxiliary work divided by \(d\)
+is then bounded, by testing a cutoff against any nonexceptional
+target. In fact it converges locally to \(M\).
+Repeat the piece argument with these local bounds. There must
+be a moving trace, since otherwise the connected graph gives
+equal target limits. Its class is \(b\) by connectivity after
+deletion and dominance.
+
+For each face omitting \(b\), test the component perpendicular
+to its common level direction \(u\) in the alternating sum
+of vector measures. This sum is precisely the face walk current.
+On the same pieces Lemma~\ref{neighbors:faces} gives zero
+perpendicular integral in the limit. Indeed the velocities of
+uniformly converging unit-speed paths converge weakly against
+continuous time tests by integration by parts and approximation,
+and the position-dependent tests converge uniformly.
+On short periods use zero net displacement and test oscillation.
+Thus every such face current is parallel to \(u\).
+
+These faces span all relations omitting \(b\). Identify labels
+with sets of flipped indices relative to \(b\), so their columns
+are equivalent by a linear change of coordinates to
+\((1,\mathbf1_A)\), with \(b\) the empty set. A function
+annihilating all alternating faces on nonempty sets has constant
+difference on adjoining index \(i\), since nonempty sets avoiding
+\(i\) form a connected graph under single flips. Subtracting
+these slopes leaves a constant by connectivity. Hence the
+annihilator consists of affine functions, proving the span claim.
+
+Finally \(|P_s|\le M_s\) and every relation has zero divergence
+by the exact boundaries. In the product rule along trips the
+endpoint terms cancel for a relation. On label \(s\) the
+derivative of \(g_j\) along each trip differs from \(s_j\)
+by at most \(2k\bar e\) for large \(K\), also in the rescaled
+units since values and lengths scale alike. Local uniform
+convergence therefore gives
+\[
+ \operatorname{div}(G_jP(c))=\sum_s c_s s_j M_s=c_b b_j N .
+\]
+For parallel currents this gives the derivative identities.
+When \(N\ne0\) they exclude every \(c\) with \(c_b\ne0\)
+from the kernel in the quotient. A square through \(b\)
+gives such a relation.
+\end{proof}
+
+\begin{corollary}[Parallel chords]\label{neighbors:chords}
+If \(N\ne0\), either \(G\) has image in a translate of
+\(\mathbb R b\) or \(k^{-1}b\cdot G\) is globally affine with
+nonzero gradient. On rectangles inside \(D\) in coordinates
+\(tu+yu^\perp\), for \(c\in\mathcal R\) with \(c_b=0\),
+\[
+ \lambda_c=dt\,d\sigma_c(y),\qquad
+ dt\,d|\sigma_c|(y)\le\Big(\sum_s|c_s|\Big)M .
+\]
+If \(M\) dominates no nonzero positive measure of this product
+form on any such rectangle, \(s\mapsto P_s\) for \(s\ne b\)
+extends linearly to \(\mathbb R^k\).
+
+If \(M=0\), there is a unit \(v\perp u\) such that
+\[
+ P_b=vN,\qquad \partial_vN=0,\qquad
+ G(z)=G_0+b(v\cdot z)
+\]
+where the last formula holds on the full strip of heights
+\(v\cdot z\) attained by \(\operatorname{supp}N\) in \(D\).
+Thus the surviving work runs in one orientation on parallel
+chords of the disk.
+\end{corollary}
+\begin{proof}
+Project Lemma~\ref{neighbors:direction} by conditioning on \(j\)
+at the moving target found in the proof of
+Theorem~\ref{neighbors:work}. The product form follows from
+\(\partial_u\lambda_c=0\). Indeed a smooth compactly supported
+test of integral zero in \(t\) at each \(y\) has a compactly
+supported \(t\)-primitive. Subtract from any test its \(t\)-integral
+times a fixed smooth compactly supported function of integral one
+in \(t\). The domination follows from \(|P_s|\le M_s\).
+If every such product vanishes then every relation on the stated
+sublist has zero current, proving linear extendibility.
+
+Suppose \(M=0\). Use a regular comparison containing \(b\)
+with forward orientation.
+All other labels in it have zero local work limit.
+At \(x\in\operatorname{supp}N\) take \(\ell>0\) with
+\(B(x,5\ell)\subset D\). Mark all time other than \(b\)
+in \(B(x,4\ell)\), including connectors. Its work divided by
+the divisor tends to zero. By the cyclic maximal inequality,
+outside vanishing divided work the marked fraction through the
+center is \(o(1)\) on every interval up to a period.
+Choose retained centers tending to \(x\) satisfying this bound,
+using the positive limiting work in each smaller neighborhood.
+Periods of length at most \(2\ell\) in these units would lie
+in \(B(x,4\ell)\) and violate the full-period proportions.
+Thus on \([-\ell,\ell]\) a limit is pure \(b\).
+
+The path on that window is straight at unit speed by saturation.
+Its direction is one of the two normals \(\pm v_0\) to \(u\)
+by the strip conclusion. On the corresponding open slab
+\(G\) has slope \(\pm b\) in direction \(v_0\) and is constant
+transversely. A relation with \(c_b=1\) now gives
+\(\pm v_0\cdot P_b=N\) there by the product rule.
+Equality forces \(P_b=\pm v_0N\) on that slab.
+These slabs cover the support. Hence \(P_b=v_0\lambda\),
+\(|\lambda|=N\), \(\partial_{v_0}\lambda=0\).
+The local product form extends the support along whole open
+chords by connectedness. All chords meet height zero in the disk.
+Overlapping slabs along each chord fix its orientation and
+intercept, and all slabs through height zero agree.
+\end{proof}
+
+\begin{corollary}[Uniform approximation]\label{neighbors:uniform}
+In each ball of positive \(m\) divide by \(m(B)\). Let \(D_B\)
+be the distance of the work and vector measures to tuples
+satisfying the conclusions of Theorem~\ref{neighbors:work}
+for some centered coordinatewise 1-Lipschitz field, with total
+work at most one. For every family of balls of bounded overlap
+\[
+ \sum_B m(B) D_B=o(1)
+\]
+uniformly at fixed overlap bound. Outside \(o(1)\) of \(m\),
+\(D_B=o(1)\) simultaneously for all balls centered at the point.
+\end{corollary}
+\begin{proof}
+If \(e(B)/m(B)\to0\), compactness and the theorem give \(D_B\to0\).
+For ratios above \(\alpha=\sqrt{\|e\|}+1/K\) the total work
+in the family is bounded by the overlap times \(\|e\|/\alpha\).
+The distances are bounded since the zero tuple qualifies.
+
+The set of centers admitting any ball with \(e(B)>\alpha m(B)\)
+has \(m\)-measure at most \(6\|e\|/\alpha\). For bounded centers
+and a finite list of radii choose witnessing open balls in order
+of decreasing radius, skipping covered centers. Separation by
+the smallest radius ensures termination. In a common intersection
+the directions to distinct centers are separated by at least
+\(60^\circ\), since each pair of centers has distance at least
+the larger radius. A center itself belongs to just one selected
+ball. Sum the inequalities, then exhaust bounded centers and
+rational radii, using continuity from below.
+\end{proof}
+
+\subsection*{Refinement of spatial averages}
+
+\begin{lemma}[\leanref{Transport/ExcessColor}{24}{Change of color}]\label{neighbors:spread}
+Suppose real scores \(F_s,G_s\) on a finite set satisfy
+\[
+ |F_s-F-\mathbf1_{\{s=a\}}U|\le\delta,\qquad
+ |G_s-G-\mathbf1_{\{s=a\}}V|\le\delta,\qquad
+ 0\le V\le4U .
+\]
+If \(b\) maximizes \(F_s\) and \(G_c\ge G_b\) for some
+\(c\ne b\), then \(\max G_s-\min G_s\le10\delta\).
+\end{lemma}
+\begin{proof}
+If \(a=b\), then \(V\le2\delta\). Otherwise \(U\le2\delta\),
+so \(V\le8\delta\). The spread is at most \(V+2\delta\).
+\end{proof}
+
+For \(h\in2^{\mathbb Z}\), \(z\in\mathbb Z^2\) put
+\[
+ w(x)=\prod_{i=1}^2(1-|x_i|)_+,\qquad
+ w_{h,z}(x)=w(x/h-z),\qquad I_s(h,z)=\int w_{h,z}\,dm_s .
+\]
+Choose any maximizer \(b=b(h,z)\) of these integrals.
+For the nine \(z'\) with \(c_{zz'}=w(z'/2-z)>0\)
+define
+\[
+ \ell(h,z,z')=c_{zz'}\big(\max_s I_s(h/2,z')-I_b(h/2,z')\big),
+ \qquad L(h,z)=\sum_{z'}\ell(h,z,z').
+\]
+
+\begin{theorem}[Gain across scales]\label{neighbors:gain}
+For the restrictions of Theorem~\ref{neighbors:work},
+\[
+ \sum_{h,z} L(h,z)=|S|-1+o(1).
+\]
+The sum over any indices whose balls \(B(hz,3h)\) have bounded
+overlap is \(o(1)\), uniformly at fixed overlap bound.
+For every fixed \(A>3\sqrt2\), except on edges of total gain
+\(o(1)\), all edges of positive gain satisfy uniformly
+\[
+ \max_s I_s(h/2,z')-\min_s I_s(h/2,z')
+     =o\big(m(B(hz,Ah))\big).
+\]
+\end{theorem}
+\begin{proof}
+The hats partition unity. Bilinear interpolation gives
+\(w_{h,z}=\sum_{z'}c_{zz'}w_{h/2,z'}\), and each child has
+total coefficient one over parents. Thus the level sum of
+\(L\) is the increase of \(\sum_z\max_s I_s(h,z)\) on halving
+\(h\). At the coarse end this tends to the largest total cost
+since all plans have bounded support for each instance.
+At the fine end the limit is \(|S|+o(1)\). Indeed discard
+work where a signed derivative \(s_j\partial_v g_j\) is at most
+\(1/2\), costing \(o(1)\) by the integrated slope bounds.
+Remaining work measures are mutually singular since on overlapping
+segments the tangents agree up to sign, and simultaneous strict
+signs would give the same class. Transverse intersections are
+null. Capture arbitrarily nearly the retained masses on disjoint
+compact sets. Sufficiently fine hats meet at most one such set,
+and total cost gives the upper bound.
+
+For later use the distance of the work tuple alone, in ball
+coordinates without mass division, to the cone in the proof of
+Theorem~\ref{neighbors:work} restricted to targets is at most
+\(e(B)\). The child hats inside \(B(hz,3h)\) have uniformly
+bounded test norms in ball coordinates. One class maximizes all
+child integrals of a cone tuple. Using it instead of the parent
+maximizer only increases the computed gain. Thus
+\(L(h,z)\le C e(B(hz,3h))\), proving the overlap assertion.
+
+For any measurable set \(U\), edges with parent support contained
+in \(U\) have total gain at most \(m(U)\). On a finite range of
+levels reserve at each finest node the measure \(w_{h,z}m_b\).
+Their sum is bounded by \(m\). Split the reserves of each child
+among its parents by \(c_{zz'}\). A parent spends the edge gain
+out of each share by proportional division and keeps the rest.
+Each share suffices, and refinement ensures support inside the
+closed parent support. The remaining mass is precisely the
+parent maximum. Thus all spent measures together are bounded by
+\(m\). Finite partial sums prove the assertion for all levels.
+
+Use the exceptional set of centers in the proof of
+Corollary~\ref{neighbors:uniform} as \(U\). Outside total gain
+at most \(6\|e\|/\alpha\), each parent support contains a point
+\(x\) where \(e(B)\le\alpha m(B)\) at every centered ball.
+Choose \(2\sqrt2<D_0<A-\sqrt2\). In \(B=B(x,D_0h)\)
+the parent and child hats are compactly supported with uniformly
+bounded test norms. Thus their scores satisfy
+Lemma~\ref{neighbors:spread} with error at most \(C_Ae(B)\)
+up to arbitrarily small approximation. Indeed the two excesses
+are integrals against the same positive measure and
+\(c_{zz'}\ge1/4\). Positive edge gain gives the required change
+of maximizer. The resulting spread is at most
+\(10C_A\alpha m(B(hz,Ah))\), as claimed.
+\end{proof}

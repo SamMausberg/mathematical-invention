@@ -1,0 +1,127 @@
+\section{Avoiding every middle parity}\label{sec:middle-floor}
+
+\begin{theorem}[Separated variables]\label{middlefloor:price}
+On separate bits, \(m=2r,\ 1\le d\le r\), impose
+\(t_S\ge r+d\) for every \(r\)-set. The minimum excess satisfies
+\[
+ c\log_2(d+1)\le \sigma(m,d)
+  \le \min\{2d,C_0(\log_2(m+1)+d^2/m)\}.
+\]
+Affine records cost exactly \(2d\), and \(\sigma(m,1)=2\).
+The order is logarithmic in \(m\) for
+\(m^\epsilon\le d\le\sqrt{m\log m}\) at fixed \(\epsilon>0\),
+and logarithmic in \(d+1\) on odd multiples of the smallest
+power of four at least \(4d^2\).
+\end{theorem}
+\begin{proof}
+A nearest middle set to the variable support of an affine
+correction has distance at most \(r\), so at least \(d\)
+common probes are necessary in each extreme beyond their
+variable supports. Just \(d\) common bits suffice as correction.
+
+For excess one complement the selector supports and prospective
+target off the address together if necessary, leaving supports
+of size \(a\le r-1\). Take a set of size \(r-1\) for even \(a\)
+or \(r\) for odd \(a\), containing \(\lceil a/2\rceil\) points
+from each support at least. Their chosen portions fit and
+both distances are at most \(r-1\). Add the address if needed.
+This contradicts the floor by Lemma~\ref{parityfloor:rigid}.
+
+For general excess use Theorem~\ref{paritylist:bound}.
+Start with a vector of halves. Preserve its total and all
+\(a\le2^s\) list sums, moving in a null direction among fractional
+positions until at most \(a+1\) remain. Round preserving the total.
+The resulting middle set lies within \(r+2(a+1)\) of every
+center. Thus \(d\le2(a+1)+E\), and zero excess is impossible.
+
+For the upper bound a random middle center has distance at
+least \(r+d\) from each fixed middle target with probability
+at least
+\[
+ \binom r{\lfloor(r-d)/2\rfloor}^2/\binom{2r}r
+ \ \ge\ (r+1)^{-2}\exp(-O(d^2/m)).
+\]
+For \(d\le r/2\) start at a central coefficient at least
+\(2^r/(r+1)\) and use the consecutive ratios with logarithmic
+loss \(O(i/r)\) at step \(i\). Otherwise the complementary set
+alone suffices. More than \(m\log 2\) divided by the bound in
+independent trials cover all targets with positive probability
+by the union bound. Use the converse list construction.
+
+For the odd multiples let \(u\) be the stated power of four.
+Repeat each position of the binary character table of order
+\(u\) exactly \(m/u\) times. A balanced target sign vector
+sums within the groups to odd numbers with sum zero and squared
+norm at least \(u\). Orthogonality gives a nonconstant row,
+possibly negated, of inner product at most \(-\sqrt u\).
+Thus \(2(u-1)\) balanced supports suffice. At \(m=4096,d=32\)
+this gives excess at most 26 against 64 for affine records.
+\end{proof}
+
+\begin{proposition}[Dependence on the common word]\label{middlefloor:affine}
+Fix \(d\). On all sufficiently large multiples of a suitable
+even integer, if \(g(Y,\cdot)\) is affine for each \(Y\),
+the minimum excess lies in \([d/2,2d]\).
+\end{proposition}
+\begin{proof}
+For fixed \(k\), any \(k\) equal-size supports on such multiples
+admit a middle set within distance \(r\) of each. Indeed decompose
+their column multiset by subtraction into minimal nonempty
+multisets with equal row sums. The minimal multiplicity vectors
+are finite in number by incomparability, since every infinite
+sequence in \(\mathbb N^{2^k}\) has a nondecreasing subsequence
+by successive extraction. Bundle copies of each type to the
+common multiple \(l\) of their lengths, leaving fewer than
+\(l\) columns per type. For sufficiently large multiples of
+\(2l\) choose half the columns in whole bundles. Each row
+meets this half equally. Choose it or its complement to take
+at least half the ones of each row.
+
+Suppose \(s<d/2\). Run the two trees virtually at \((Y,0)\).
+Their variable sets \(U,V\), overlap \(I\) and common probe
+counts \(a,b\) satisfy \(a+b+|I|=s\).
+The actual affine support \(A\) contains \(A_0=U\setminus V\)
+and lies in \(U\), since each tree probes its entire support.
+Shrink \(A_0\) of size \(m-q+b\) deterministically to size
+\((m-q)_+\). There are at most \(2^s\) possibilities by
+the virtual common probes. Apply the preceding result, repeating
+supports to a fixed number depending only on \(d\). One middle
+\(S\) has \(|S\triangle A_0|\le r+b\) on every path.
+The virtual runs and reading \(X_I\) cost at most \(s\).
+Evaluate \(g\) with variables off \(I\) set to zero, costing
+at most \(p-|A|\le s-b\) more common probes. The remaining
+correction is \(P_{S\triangle A_0}\), contradicting the floor.
+\end{proof}
+
+\begin{proposition}[Majority on letters]\label{middlefloor:majority}
+Use odd \(m\), letters \((x,y)\) and \(H=\operatorname{Maj}(y)\).
+For all \(\lfloor m/2\rfloor\)-sets require cost at least
+\(\lfloor m/2\rfloor+\lfloor\sqrt m/3\rfloor\).
+Excess \(O(\log m)\) suffices at every large odd length.
+A matching lower bound holds if \(p=D(h\oplus H)\).
+\end{proposition}
+\begin{proof}
+Take an odd \(a=O(\log m)\) address length and \(l=m-a\).
+The random list above on \(l\) positions at shift
+\(\lceil\sqrt m/3\rceil+2a\) has polynomial size at most
+\(O(m^3)\) for any fixed logarithmic constant. Choose that
+constant large enough to index the list by the address \(x\)'s.
+After deletion a target differs from a middle set on the data
+by at most \(a\). Choose a branch whose support \(A\) has
+data distance at least the floor. Save \(H\oplus P_A\) on
+each branch, paying at most \(a+l/2\) per extreme.
+Fix that address, and off the data difference fix the other
+bits to leave a nonconstant majority threshold on the difference.
+Balance replies to its last slot and use the last-bit argument
+of Theorem~\ref{meeting:price}. On \(l=4^j,a=2j+1\) the signed
+character rows alone suffice for large \(j\), since the constant
+coefficient has magnitude at most \(a+1\), leaving squared sum
+at least \(l(l-1)\) on the nonconstant rows.
+
+For the conditional lower bound use \(B=4^s\) in the list
+argument and round the half-vector down in total to
+\(\lfloor m/2\rfloor\). The distance bound becomes
+\(m/2+2(B+1)\), giving the logarithm. At general depths
+the two prescribed readers for majority may agree. See
+Theorem~\ref{majority:all} for the unrestricted bound.
+\end{proof}

@@ -1,0 +1,204 @@
+\section{Erasure rules}\label{sec:erasures}
+
+Let \(P_1,\ldots,P_p\) be nonempty multisets on \(q\ge2\)
+colors. Erase any copy of a pattern, irrespective of order. Write
+\(e_i\) for one occurrence of \(i\) and \(|v|=\sum_i v_i\). Put
+\[
+ M=\sum_j\mathbb N P_j,\quad L=\sum_j\mathbb Z P_j,\quad
+ \Lambda=\ker|\cdot|\subset\mathbb Z^q,\quad L_0=L\cap\Lambda,\quad
+ g=\gcd_j|P_j|.
+\]
+A list of counts \(a\) can leave \(i\) precisely if \(a-e_i\in M\).
+Suppose every color occurs in a pattern and no list can leave two
+different singletons. Require the answer \(i\) whenever it can remain.
+Use the binary circuits of \S\ref{sec:width} with at most \(n-1+s\)
+gates. Lengths are admissible if \(n\equiv1\bmod g\).
+
+\begin{proposition}[Separating quotients]\label{rules:quotient}
+Consistency is equivalent to \(e_i-e_j\notin L\) for \(i\ne j\).
+The minimum
+\[
+ m=\min\{[\Lambda:H]: L_0\subseteq H\le\Lambda,\
+                     e_i-e_j\notin H\ (i\ne j)\}
+\]
+is finite and computable. In \(E=\Lambda/H\) name color \(i\)
+by \(x_i=[e_i-e_o]\) for a fixed color \(o\). Put \(S(a)=\sum_i a_ix_i\).
+At every sufficiently large admissible length choose \(r\in M\)
+of mass \(n-1\). Then
+\[
+                     z_H(a)=S(a)-S(r)
+\]
+is independent of this choice. Decoding \(x_i\) as \(i\) gives a
+width-\(m\) tree for every minimizer.
+\end{proposition}
+\begin{proof}
+Split an integer expression for a forbidden difference into its
+positive and negative parts, or subtract two reductions.
+The finitely generated abelian group \(\Lambda/L_0\) has a finite
+quotient retaining all the nonzero color differences, by reducing
+its free coordinates modulo a sufficiently large integer.
+For an explicit search take \(u\in L\) of mass \(g\).
+The vectors \(P_j-(|P_j|/g)u\) generate \(L_0\).
+Enumerate finite abelian tables by order with distinct generating
+names, \(x_o=0\), annihilating these vectors.
+
+Modulo \(\sum_j|P_j|\) choose a fixed signed representation by pattern
+lengths for each possible residue of \(n-1\). Increase all coefficients
+equally to reach \(n-1\). The resulting coefficients of \(r\) grow
+linearly with \(n\) and differ by bounded amounts. In particular every
+coordinate grows linearly. Two choices of \(r\) differ in \(L_0\),
+as does any erased vector of that mass from \(r\).
+Combine subtraction and decoding with the last addition. Varying
+one position with counts \(r\) elsewhere proves essentiality.
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Erasures/HiddenDifferences}{89}{Independent switches}]\label{rules:switches}
+Suppose each of several count differences \(\delta\) occurs in
+\(T\) independent pairs of settings. Switching from the first to
+the second changes counts by \(\delta\). All histories with the
+same filling of the unused positions give the same output.
+If
+\[
+       e_i-e_j=l+\sum_\delta c_\delta\delta,\qquad |c_\delta|\le T,
+\]
+and \(r,r+l\in M\), then \(i=j\) provided every history admits
+a filling to \(e_i+r\).
+\end{lemma}
+\begin{proof}
+For positive coefficients switch that many pairs in the first
+history and for negative coefficients switch their absolute number
+in the second. Complete the first history to \(e_i+r\). The same
+filling gives \(e_j+r+l\) in the second.
+\end{proof}
+
+\begin{theorem}[Minimum alphabet and addition]\label{rules:arithmetic}
+Put \(d=m-q+1\). Constants depend only on the patterns.
+For admissible \(n\ge\max(1,d-1)s+C_0\) the least width is \(m\).
+For admissible \(n\ge ds+C_1\) at width \(m\), one minimizing \(H\) gives
+consistent labels on at least
+\[
+                       n-(2d-1)s-C_2
+\]
+gates. At each such gate \(\ell(f(u,v))=\ell_1(u)+\ell_2(v)\)
+on the product of the actual ranges. Every pair occurs on a
+promised list. Each input range has all the color names among
+its labels, with the stated naming on original positions.
+
+For admissible \(n\ge C(s+1)\) one may keep \(n-O(s+1)\) gates in trees
+with bijective exits. Simultaneous replacement by addition, using
+the input maps and inverse exit maps, preserves the entire answer
+function. At \(\Omega(n)\) gates one child and the output are
+bijectively labeled. There the permutations comparing slices at
+the other port generate a regular copy of \(E\).
+\end{theorem}
+\begin{proof}
+By essentiality we may cut at the \(b\le s\) forks as in Lemma~\ref{colors:calibration}.
+Order trees from producers to consumers and list their own positions
+from left to right. Each subtree gives an interval within its tree.
+
+Put \(h=2d\) and \(\Delta=\{v\in\Lambda:\|v\|_1\le4h\}\).
+For every \(S\subseteq\Delta\) such that
+\(H(S)=L_0+\sum_{\delta\in S}\mathbb Z\delta\) contains a forbidden
+difference, choose one expression as in Lemma~\ref{rules:switches}
+with \(l\in L_0\). Take \(T\ge1\) bounding all absolute coefficients
+of the differences, and set \(J=T|\Delta|\). Use the \(r\) of
+Proposition~\ref{rules:quotient}, so \(r+l\in M\) for all these
+finitely many expressions at sufficiently large length.
+
+For a baseline of counts \(e_o+r\), repeat a word containing each
+pattern once, then append the bounded remainder. Some fixed length
+\(B\) ensures that every interval of that length contains at least
+\(h(J+1)+2\) of every color. A reserve of \(R=(J+4)B\) or more
+untouched positions in at most \(J+4\) intervals therefore permits
+any history of at most \(h(J+1)\) alterations elsewhere to be
+completed to \(e_i+r\), for every \(i\). Indeed the required removals
+are available and equal in number to the insertions.
+
+Process one cut tree at a time with incoming symbols fixed. Call
+the uncontracted own positions fresh. A vertex is eligible if at
+least \(R\) positions remain among the fresh positions outside it
+and the own positions of later trees. Try all changes of at most
+\(h\) fresh positions below it. Initially \(S=\varnothing\).
+If at an eligible vertex equal symbols can hide a count difference
+outside \(H(S)\), choose a lowest such vertex. Record both child
+trees in their current settings as separate pieces. Save the pair
+of trials and contract the vertex to its common symbol. Add its
+oriented difference to \(S\) on its \(T\)-th occurrence. Repeat.
+When there is no such vertex, record the remainder as one piece
+and set its fresh positions to baseline.
+
+All saved differences lie in \(\Delta\). No difference is saved
+again after entering \(H(S)\), so there are at most \(J\) saves.
+Each new trial uses only fresh positions. Even in a nested trial
+the earlier choices reach it through fixed symbols. At a cut root
+all copies receive the same value under either choice. The choices
+are therefore independent and invisible to the output under any
+common filling of the reserve. At a save the reserve lies outside
+all current contractions or in later trees. Removing the tested
+interval and at most \(J\) holes leaves at most \(J+4\) intervals.
+Lemma~\ref{rules:switches} now excludes every first violation of
+separation. In every recorded piece equal trial symbols at vertices
+eligible at recording imply equality modulo the final \(H=H(S)\),
+since the subgroups only grow.
+
+There are at most \(b+1+2J\) pieces with \(n\) fresh positions
+counted once each and at most \(b+s+J\) fixed leaves. A join has
+fresh positions on both sides. At most \(2R\) joins are ineligible.
+Indeed only final remainders can have such joins. At the first
+one with any, let \(u<R\) positions belong to later trees and
+\(t=R-u\). With \(k\) fresh positions the offending joins cover
+more than \(k-t\) each. If \(k\ge2t\) they are nested and number
+at most \(t\). Otherwise there are fewer than \(2t\). The later
+trees contribute at most \(u\).
+
+Pruning to fresh inputs and cutting those ineligible joins leaves
+at most \(s+1+2J+2R\) branches. If no eligible vertex contains
+\(a\ge2\) fresh positions or more, then
+\[
+                         n\le(a-1)(s+1+2J+2R).
+\]
+In the possibly infinite group \(F=\Lambda/H\) the set \(X\)
+of color names contains zero and generates. Thus
+\(|tX|\ge\min(q+t-1,|F|)\) for \(t\ge1\), since equality in a
+successive inclusion makes the finite sumset invariant under all
+generators. Varying \(a\le h\) positions at an eligible vertex
+requires at least \(|aX|\) symbols. With \(a=\max(2,d)\) this
+excludes width below \(m\) under the first bound. With \(a=d+1\)
+it proves \(|F|=m\) at width \(m\) under the second.
+
+Label trial symbols by the sum over all fresh positions below the
+wire. At \(d\) or more positions every label is reached by varying
+just \(d\), exhausting the alphabet. With fewer positions every
+assignment in context is a trial. Combine two representatives
+using at most \(2d=h\) changes. This proves the addition equation
+at every eligible join in context. A history producing the recorded
+settings used at most \(Jh\) changes. The reserve at recording
+completes the tested cell to a promised list.
+
+Omit joins with a child containing both a fixed leaf and fewer than
+\(d\) fresh positions. Each fixed leaf costs at most \(d-1\)
+joins by strict growth along its branch. Each remaining child either
+exhausts its alphabet or is pure, so the product is unconditional.
+Each port includes the names by setting all but one fresh input
+to \(o\). No retained gate consumes a cut leaf directly. For equal pairs \(L_0=2\Lambda\), giving
+the binary spaces of \S\ref{sec:width}.
+The count is at least
+\[
+             n-(b+1+2J)-2R-(d-1)(b+s+J).
+\]
+
+There are \(O(s+1)\) connected retained trees since their exits
+feed omitted gates or cuts. Discard trees with fewer than \(d+1\)
+incoming leaves. Each remaining exit is bijective, as these leaves
+contribute disjoint nonempty sets of fresh positions. Replacement
+preserves the exit symbol by induction, including on illegal lists.
+Within a tree one may also redirect an internal symbol to another
+of equal label, since product validity propagates the unchanged label.
+
+Contract maximal subtrees with fewer than \(d+1\) incoming leaves.
+In a tree with \(a\) leaves at least \(a/d-1\) gates remain, all
+with full output. Excluding exits and counting at most two children
+per parent proves the asserted linear count for large \(C\).
+For slices \(f_v,f_w\) on a full child, \(f_v f_w^{-1}\) is
+translation by \(\ell(v)-\ell(w)\). The differences generate \(E\).
+\end{proof}

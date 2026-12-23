@@ -1,0 +1,30 @@
+\section{Projective packing}\label{early:graph}
+
+For a nonempty finite simple graph \(G\), assign a subspace
+\(U_i\subseteq\mathbb C^d\) to each vertex \(i\), with
+\(U_i\perp U_j\) on every edge. Let \(\alpha_p(G)\) be the supremum
+of \(\sum_i\dim U_i/d\) over all such assignments and \(d\ge 1\).
+Let \(\xi_f(G)\) be the infimum of \(d/b\) over assignments with
+\(\dim U_i=b\ge 1\) at every vertex.
+
+\begin{proposition}\label{early:packing}
+To \(G\) on vertices \(v_1,\ldots,v_n\) adjoin a clique
+\(e_1,\ldots,e_n\) and a vertex \(w\).
+Add the edges \(v_i e_j\) for \(i\ne j\) and \(v_i w\) for every
+\(i\), with no other new edges. The resulting graph \(H\) satisfies
+\[
+ \xi_f(H)=n+\frac{1}{\alpha_p(G)}.
+\]
+\end{proposition}
+\begin{proof}
+For common rank \(b\) take the complement \(R\) of the clique
+spaces, of dimension \(a\). Each space \(V_i\) at \(v_i\)
+lies in \(E_i\oplus R\). Put \(U_i=V_i\cap R\) and
+\(t=\dim\sum U_i\). Projecting onto the clique spaces gives
+\(\dim\sum V_i=nb-\sum\dim U_i+t\). Room for \(w\) requires
+\(b\le a+(\alpha_p(G)-1)t\le a\alpha_p(G)\) since a single
+vertex supplies ratio one. Conversely for any nonzero packing
+in dimension \(a\) take \(b=\sum\dim U_i\) and enlarge each
+\(U_i\) to rank \(b\) in private clique coordinates. The same
+dimension count leaves room for \(w\). Take limits.
+\end{proof}

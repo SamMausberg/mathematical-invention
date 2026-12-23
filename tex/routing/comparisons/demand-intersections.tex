@@ -1,0 +1,764 @@
+\section{Small intersections of two demand spaces}\label{sec:shared}
+
+Use the square coordinate torus of side \(N\), \(T=\log N\).
+For two subspaces \(W_0,W_1\subset X\) admitting norm-one sections,
+write \(S=W_0\cap W_1\). Let \(F(W_0,W_1)\) be the minimum of
+\(\max_i\|V_i\|\) for sections agreeing on \(S\). Only the norms on
+the separate domains are used. Define
+\[
+ \Delta=\sup_{0\ne x\in W_0+W_1}
+ \min_{x=x_0+x_1,\ x_i\in W_i}
+          \frac{\|x_0\|+\|x_1\|}{\|x\|}.
+\]
+No linear choice of decomposition is required.
+
+\begin{theorem}\label{shared:dimensions}
+For every sufficiently large \(N\) there are such spaces with
+\[
+ \dim S=O(T^2(1+\log T)^3),\qquad
+ F(W_0,W_1)\asymp T,\qquad \Delta\asymp 1+\log T .
+\]
+For \(k\ge1\) the supremum \(F_{\max}(N,k)\) over pairs with
+\(\dim S\le k\) satisfies
+\[
+ c\min\left\{T,\frac{\sqrt k}{1+\log(k+1)}\right\}
+ \le F_{\max}(N,k)\le C\min\{T,\sqrt k\}.
+\]
+\end{theorem}
+
+\subsection*{A test on product spaces}
+
+\begin{lemma}\label{shared:testing}
+Let \(s_j,t_l\) be independent fair signs,
+\(1\le j\le a,\ 1\le l\le m\), and independently let \(x_j=(p_j,d_j)\)
+be independent uniform labels on finite products \(P_j\times V\),
+where \(V\) is a binary vector space. Fix characters \(\chi_l\)
+of \(V\). On real arrays with the probability \(L^1\) norm there
+is a rational linear map \(H\) into a weighted \(\ell^1\) with
+\[
+ \ker H=\left\{\sum_{j,l}s_j t_l\chi_l(d_j)c_{jl}(p_j)\right\},
+ \qquad \|H\|\le C,\qquad
+ \operatorname{dist}(u,\ker H)\le C\|Hu\|.
+\]
+One may prescribe zero coefficients at forbidden \(p_j\)'s or omit
+\(t,d\) entirely, retaining \(\sum_j s_j c_j(p_j)\).
+The output size is polynomial in the number of atoms.
+\end{lemma}
+\begin{proof}
+First consider a Hilbert-valued \(f\) on a sign cube. Sample four
+vectors \(X_i\) using independent uniform balanced sign quadruples
+in each coordinate. We claim \(\mathbb E|\sum_i f(X_i)|\) controls
+the mean distance to homogeneous linear functions. The pair noise
+parameter is \(-1/3\), giving
+\[
+ \Pr(X_i\in A,X_j\in B)\le(\Pr(A)\Pr(B))^{3/4}\quad (i\ne j).
+\]
+Indeed the operator multiplying Walsh degree \(k\) by \(3^{-k/2}\)
+contracts \(L^2\) into \(L^4\). On one sign expand the fourth power
+of \(a+sb/\sqrt3\), then induct using the \(L^2\) triangle inequality
+on the two squares. Apply duality twice with a sign reversal.
+
+If the claim fails, subtract best linear approximations and normalize so both
+the distance and \(\mathbb E|f|\) are one while the test error
+\(e=\mathbb E|\sum_i f(X_i)|\) tends to zero. For \(Y_i=|f(X_i)|\)
+either \(Y_1\le2|\sum_i f(X_i)|\) or some other \(Y_i\ge Y_1/6\).
+On \(u<Y_1\le2u\) the latter event contributes \(O(u^{-1/2})\)
+to the mean of \(Y_1\) by the event bound and Markov. Summing,
+\[
+ \mathbb E[Y_1\mathbf1_{Y_1>R}]\le2e+CR^{-1/2}.
+\]
+By the same alternatives \(P(u)=\limsup\Pr(Y_1>u)\) satisfies
+\[
+ P(u)\le3(P(u)P(u/6))^{3/4},\qquad
+ P(u)\le81P(u/6)^3=O(u^{-3}).
+\]
+After truncation to the ball of radius \(R\), the limsup expected
+squared error is at most \(64R^2 P(R)\), using \(4Re\) on unaltered
+quadruples. The squared test in expectation weights the squared Walsh
+coefficients in degree \(k\) by \(4+12(-1/3)^k\). This vanishes only
+in degree one and is uniformly positive elsewhere. Project the
+truncation to that degree and let \(R\to\infty\), a contradiction.
+
+Next for a vector \(z(x)=(z_j(x))\) in a Hilbert sum keep each
+label independently with probability \(p=1/2\), forming \(A\),
+and resample the rest to obtain \(x'\). With coordinate projection
+\(P_A\) we claim
+\[
+ \inf_{h_j}\mathbb E|z(x)-(h_j(x_j))_j|
+     \le C\mathbb E|P_A(z(x)-z(x'))|.
+\]
+Subtract a best approximation in \(L^{3/2}\). If the bound fails,
+normalize the residual to have mean length one with the right hand
+expectation tending to zero. Put \(a=|z(x)|,\ b=|z(x')|\) and
+\(G=z/\sqrt{|z|}\), using zero at zeros. The Euler equations give
+\(\mathbb E(G_j\mid x_j)=0\). Consequently
+\[
+ Q=\mathbb E\langle P_A G(x),G(x')\rangle\le p^2 .
+\]
+Indeed given \(j\in A\), noise on the other labels has norm at most
+\(p\) off constants by the product orthogonal expansion.
+Put \(u=P_Az(x),v=P_Az(x'),m_0=\min(|u|,|v|)\).
+Then \(\mathbb E m_0\ge p-o(1)\) by Jensen and
+\[
+ Q=\mathbb E[m_0^2/\sqrt{ab}]+o(1)
+   \ge(\mathbb E m_0)^2/\mathbb E\sqrt{ab}+o(1),
+\]
+since the numerator error is at most \(m_0|u-v|\).
+It follows that \(\mathbb E\sqrt{ab}\to1\), hence
+\(\mathbb E|a-b|\to0\). The fraction differs from \(|u|^2/a\)
+by at most \(|a-b|+2|u-v|\). Thus \(Q=p+o(1)\), impossible.
+
+Take the sum of expected absolute violations of the following
+linear identities. Test balanced quadruples separately in \(s,t\).
+Compare values at \(x,x'\) after averaging signs \(s_j\) outside
+\(A\). Require invariance under simultaneous translation
+\(d_j\mapsto d_j+d,\ t_l\mapsto t_l\chi_l(d)\) for uniform \(d\),
+and under reversal of all \(s_j\) at forbidden labels.
+These tests have bounded norms by their marginals, polynomially many
+outputs by counting the choices, and vanish on the proposed space.
+To repair, first approximate by a linear function in \(s\).
+For Hilbert vectors \(b_j\),
+\(\mathbb E|\sum s_j b_j|\asymp(\sum|b_j|^2)^{1/2}\)
+by interpolation, since the fourth moment is at most three times
+the squared second moment by expansion. Thus the \(t\) test controls
+the Hilbert-valued error on the \(s\) coefficients. Apply the first
+claim again to obtain bilinear signs. Applying the moment inequality
+twice, the label test now controls the second claim with \(l\) grouped
+inside \(j\). This leaves coefficients depending on \(x_j\) alone.
+Average the translation and then the reversal to obtain the required
+form. Each change costs at most a constant times the original error,
+by boundedness of every test. Omit absent tests in the shorter version.
+\end{proof}
+
+\subsection*{Subdivision and agreement}
+
+Take separated copies of a square grid with \(n\) steps on each side,
+doubled in both coordinates. Write \(L\) for the weighted sum of
+their coarse edge \(\ell^1\) spaces, with one weight per grid,
+\(\partial\) for coarse boundary and \(Z=\ker\partial\).
+Use the corresponding weighted sum of coarse demand norms.
+Realize weights by multiplying actual inputs and outputs in each
+block, dividing again on extraction. Each additional scalar
+coordinate uses a separate isolated unit edge. The simultaneous
+contractions in Lemma~\ref{selection:blocks} apply to this sum.
+
+Orient coarse edges from black to white. As in Section~\ref{sec:futures},
+let \(J_i\) move from endpoint of colour \(i\) to midpoint,
+\(J_z=(1-z)J_0+zJ_1,\ T_z=BJ_z\) for \(0\le z\le1\).
+For an auxiliary weighted \(\ell^1\) space \(G\), put
+\(D=L\oplus_1G\). Let \(H:D\to\ell^1\) have norm at most an absolute
+constant. In demand coordinates put
+\[
+ D_z(f,u)=(T_z f,u,(1-2z)H(f,u)),\quad W_z=D_zD,\qquad
+ K=\{(f,u): f\in Z,\ H(f,u)=0\}.
+\]
+Use \(D_*\) for the common restriction to \(K\).
+
+\begin{lemma}\label{shared:branches}
+Each \(D_z\) is injective, with
+\(\|D_z(f,u)\|=\|f\|+\|u\|+|1-2z|\|H(f,u)\|\).
+The spaces \(W_z\) intersect pairwise exactly in \(D_*K\).
+Each admits a unique norm-one section, given by \(J_z f\) and
+the indicated isolated moves. Write \(R\) for extraction of the
+grid flows followed by rounding onto the coarse grids. Then
+\(\|R\|\le1/2,\ RJ_z=(1/2-z)I\), and \(R\) sends cycles into \(Z\).
+If
+\[
+ \operatorname{dist}_D((f,u),K)
+ \le B_0(\|H(f,u)\|+\|\partial f\|),
+\]
+then \(\Delta(W_0,W_1)\le C(1+B_0)\).
+\end{lemma}
+\begin{proof}
+Negative midpoint values recover \(f\) contractively since each
+fine edge meets at most one midpoint. Add the isolated costs for
+the norm identity. Common demands have identical parameters, hence zero \(H\) and
+\(\partial f=0\). On a parameter basis vector the canonical load
+is half the vertex absolute sum. Every optimal flow must join
+positive to negative sites directly. Separation and the single
+active midpoint force all entries. Round odd fine coordinates to
+their two even neighbours with equal probabilities, independently
+in the two coordinates. Coupling along each edge moves half a
+coarse step, commutes with boundary, and gives the stated identities.
+
+For \(x=D_0d-D_1d'\), the midpoint and isolated values bound
+\(\|d-d'\|+\|H(d+d')\|\le C\|x\|\). Thus \(\|Hd\|\le C\|x\|\).
+Replace \(d'\) by \(d\) at cost \(O(\|x\|)\), then round the grid
+demand difference to bound \(\|\partial f\|\). Subtract the same
+nearest parameter in \(K\) from \(d,d'\).
+\end{proof}
+
+\begin{proposition}[Partial projections]\label{shared:partial}
+Take \(G=0,\ H=0\) and prescribe agreement only on
+\(T_0 Z'\) for a subspace \(Z'\subset Z\). Let \(F_\eta(Z')\)
+be the least maximum section norm on \(T_0 L,T_1 L\) allowing each
+restriction to differ from one common section by at most \(\eta\)
+in operator norm. Put
+\[
+ a_\eta=\min_{\partial A=\partial,\ \|A|_{Z'}\|\le\eta}\|A\|,
+ \qquad
+ \pi_\eta=\min_{\substack{P:L\to Z\\\|(I-P)|_{Z'}\|\le\eta}}\|P\|.
+\]
+Then
+\[
+ a_\eta\le F_\eta(Z')\le1+a_\eta,\qquad
+ 1+\tfrac12\pi_\eta\le F_\eta(Z')\le1+\pi_\eta .
+\]
+For \(Z'=Z\) and least full coarse section norm \(b\),
+\(a_0=b\) and \(a_\eta\ge b-(1+b)\eta\).
+\end{proposition}
+\begin{proof}
+For admissible \(V_i\) of norm at most \(p\), take
+\(A=R(V_0T_0-V_1T_1)\). Rounding gives \(\partial A=\partial\),
+\(\|A\|\le p,\ \|A|_{Z'}\|\le\eta\). Put \(P=I-A\).
+On a unit input the extracted load of each section outside the
+incident midpoint star is at most \(p-1\). The discrepancy on
+the star from the unit half move is at most the outside load by
+conservation at its pairwise nonadjacent neighbours. Thus
+\(\|R(J_i-V_iT_i)\|\le p-1\), giving \(\|P\|\le2(p-1)\).
+
+Conversely for either feasible map set the other by \(A+P=I\).
+Define
+\[
+ V_iT_i=J_{1/2}+(-1)^i(J_0-J_1)A/2
+       =J_i-(-1)^i(J_0-J_1)P/2 .
+\]
+These have the required boundaries and are within \(\eta\)
+of \(J_{1/2}\) on the prescribed parameters. Take norms in each
+formula. For \(Z'=Z\) apply Lemma~\ref{selection:kernel} and use
+a full section composed with \(\partial\) at zero tolerance.
+\end{proof}
+
+For a list \(d_\nu\in K\) and \(g_\nu\in L^*\) let
+\[
+ \mathcal L(Y)=\sum_\nu\langle g_\nu,Yd_\nu\rangle,\quad
+ A=\mathcal L(\operatorname{pr}_L)>0,\quad
+ A'=\sum_\nu\|d_\nu\|\|g_\nu\|_* .
+\]
+Write \(U_z\) for the canonical restriction to \(D_*K\).
+For any section \(U\) there put
+\(b(U)=1/2-\mathcal L(RUD_*)/A\).
+
+\begin{lemma}\label{shared:score}
+Suppose \(|\mathcal L(Y)|\le C\|Y\|\) for every \(Y:D\to Z\).
+Then \(b(U_z)=z\). If a section \(V_z\) on \(W_z\) satisfies
+\(\|(V_z-U)D_*d_\nu\|\le\eta\|d_\nu\|\) on the list, then
+\[
+ \|V_z\|-1\ge c\big(A|b(U)-z|-\eta A'/2\big)_+ .
+\]
+The same bound holds with the maximum relative load on the
+parameter basis in place of the operator norm.
+\end{lemma}
+\begin{proof}
+Apply the hypothesis to \(R(J_z\operatorname{pr}_L-V_zD_z)\).
+Its values are cycles after grid extraction. Let \(P\) be the
+largest relative column load. For a parameter basis demand \(x\),
+the extracted isolated components consume at least their canonical
+cost. For a grid input the edges incident to its midpoint consume
+at least the remaining canonical cost by the midpoint boundary.
+Thus the extracted grid load outside this star is at most
+\((P-1)\|x\|\), using the empty star for an auxiliary input.
+On the star itself the total discrepancy from the canonical flow is
+at most that outside load. Indeed at each neighbouring vertex the
+change must be cancelled, and no edge joins two neighbours. Thus
+after rounding the discrepancy is at most \((P-1)\|x\|\).
+Each \(\|x\|\) is at most \(1+\|H\|\) times its parameter weight,
+so the tested map has norm at most \(C(P-1)\). The change in the
+functional on revision is at most \(\eta A'/2\) by the rounding norm.
+\end{proof}
+
+\subsection*{Tests on circulations}
+
+For a large integer \(J\) put \(w=\lceil\log_2 J\rceil\),
+\(q=2^w,\ n=2^{3J},\ r_j=2^{j+4}\), \(1\le j\le J\).
+Tile the coarse square at scale \(j\) by squares of side \(r_j\)
+indexed by column and row \((a,d)\) starting at zero.
+Use positive coordinate orientations for formulas on tiles, changing
+both flows and tests by the orientation signs.
+
+\begin{lemma}\label{shared:tiles}
+Each tile \(Q\) of side \(r=r_j\) supports an interior circulation
+\(z_Q\) with rational entries of modulus at most one and a test
+\(g_Q\) of dual norm one with
+\[
+ \langle g_Q,z_Q\rangle=\|z_Q\|_1=\rho r^2,\qquad \rho=1/32 .
+\]
+On cycles the test is integration of a smooth horizontal form
+\(a_Q\,dx\) supported inside \(Q\), with
+\(|a_Q|\le C,\ |\nabla a_Q|\le C/r\).
+On a simple polygon \(\Gamma\) of length \(D_0\), the sum at one
+scale with coefficients of modulus at most one and centres separated
+by \(u r,\ u\ge1\), costs at most
+\[
+ C\min(r,D_0^2/r)+CD_0/u .
+\]
+For any subset of \(s\ge1\) scales let \(a_j\,dx\) satisfy the same
+size and derivative bounds and be supported in vertical strips of
+width \(r_j\) and period \(qr_j\), with arbitrary offsets. Then
+\[
+ \sum_j\left|\int_\Gamma a_j\,dx\right|\le C(1+\log s)D_0 .
+\]
+\end{lemma}
+\begin{proof}
+Use concentric perimeters oriented positively along the bottom,
+at integer offsets \(5r/16\) through \(3r/8\). There are at least
+\(r/16\) of length at least \(r\), so scale them together to the
+required load. Take edge integrals of \(g_x\,dx+g_y\,dy\) with
+smooth coefficients bounded by one supported inside the tile and
+equal to the signs on the respective segments. In unit coordinates
+use separate bumps for bottom and top. For \(g_y\) multiply the
+difference of right and left bumps in the first coordinate by a
+function of the second equal to one on \([5/16,11/16]\) with
+integral zero. This is possible since the plateau has length below
+one half. Subtract the differential of \(\int_{-\infty}^y g_y(x,t)\,dt\).
+The horizontal form left has the stated bounds by rescaling.
+Green's formula bounds a single integral by \(C\min(r,D_0^2/r)\).
+Covering the polygon by balls of radius \(ur\) shows that at most
+\(C(1+D_0/(ur))\) supports meet it, proving the spacing bound.
+
+Interpolate the polygon at equal arclength intervals of lengths
+\(\ell_i=D_0 2^{-i}\), stopping for each scale at the first
+\(\ell_i\le r_j/s^2\). Subtracting the initial coefficient on each
+arc bounds replacement by its chord by \(CD_0/s^2\) in total per
+scale. Projected crossing multiplicity on the horizontal axis
+increases under subdivision. An intermediate point projecting
+outside the old interval adds two copies of the segment to the
+nearer endpoint. The initial chord is zero. At level \(i\) at most
+\(2^i\) intervals are added with multiplicity, with total length over
+all levels at most \(D_0\). An interval of length \(v\) overlaps
+one strip family in length \(O(v/q+\min(v,r_j))\), and contributes
+only when \(r_j<2s^2\ell_i\). The \(v/q\) terms cost \(O(sD_0/q)\).
+For \(\ell_i>s^2 r_j\), summing \(2^i r_j\) costs \(O(D_0/s^2)\)
+per scale. Otherwise only \(O(1+\log s)\) dyadic scales remain
+per interval. Charge \(v\) to each.
+\end{proof}
+
+\begin{proposition}\label{shared:code}
+Inside a square of side \(2^{O(J)}\) including collars there is a
+construction of Lemma~\ref{shared:branches} with
+\[
+ \dim K=Jmq,\quad m\asymp w^3,\qquad
+ \Delta(W_0,W_1)\asymp w .
+\]
+There is a basis \(d_\nu=(f_\nu,u_\nu)\) of \(K\) and tests \(g_\nu\)
+satisfying Lemma~\ref{shared:score} with
+\[
+ \|f_\nu\|=\rho/q,\quad \|u_\nu\|=1/(wq),\quad
+ \|g_\nu\|_*=1/m,\qquad A=\rho J,\quad A'=J(\rho+1/w).
+\]
+The \(f_\nu\) are independent. All demands can be rational.
+\end{proposition}
+\begin{proof}
+Take a power of two \(J^5\le P<2J^5\) and \(V=\mathbb F_P^2\)
+as a binary space. Use \(J\) distinct lines \(V_j\) through zero
+over \(\mathbb F_P\). Map \(d\bmod P\) bijectively to \(v_j(d)\in V_j\).
+There are \(m=\lceil C w^3\rceil\) binary characters with
+\[
+ \frac1m\sum_l\left|\sum_y z_y\chi_l(y)\right|
+   \le |z|_2+\frac1{2w}|z|_1 .
+\]
+Indeed sample independent uniform characters. The expectation is
+bounded by \(|z|_2\) by orthogonality. On the \(\ell^1\) unit ball
+the expected supremum of the empirical deviation is at most
+\(4m^{-1}\mathbb E\max_y|\sum_l\pm\chi_l(y)|\)
+by the symmetrization and contraction in Lemma~\ref{selection:signs}.
+This is \(O(\sqrt{\log(2|V|)/m})\) by the exponential moment
+\((\cosh t)^m\le e^{mt^2/2}\).
+
+Partition the scales into \(w\) classes of sizes \(a_c\) differing
+by at most one. Each point of the following uniform product indexes
+one grid copy. Use independent signs \(s_j,t_l\), and for each
+position within a class a uniform pair in \(\mathbb Z_q\times V\),
+independent across positions but reused across classes. Write
+\(\alpha_j,\beta_j\) for the pair at the position of \(j\).
+In tile \((a,d)\) set
+\[
+ p_j=a+\alpha_j\pmod q,\qquad d_j=v_j(d)+\beta_j .
+\]
+The number of copies is \(M=2^{J+m}(qP^2)^{\max a_c}\).
+Use weight \(1/(Mn^2)\) on every coarse edge. For each class take
+an auxiliary array \(u_c\) on its uniform product of signs \(s_j,t_l\)
+and labels \(p_j,d_j\), of size \(U_c=2^{a_c+m}(qP^2)^{a_c}\).
+Use \(\|u\|_G=w^{-1}\sum_c\|u_c\|_1\) with probability norms.
+Lemma~\ref{shared:testing} supplies \(H_c\) with kernel
+\[
+ u_c=\sum_{j\in c,l}s_j t_l\chi_l(d_j) C_{jl}(p_j).
+\]
+
+Define \(E_c u_c\) on each coarse edge by evaluation at the labels
+of its tiles, assigning boundary edges arbitrarily. Before evaluation
+multiply each \(s_j\) by a random sign of mean the corresponding
+entry of \(z_Q\), independently, and average. Labels at fixed tiles
+are independent uniforms within a class. Sign marginals are unchanged,
+so \(\|E_c u_c\|\le4\|u_c\|_1\) by the edge count. On the kernel
+displayed above, this inserts \(z_Q\) with its signed coefficient
+at each tile, giving a circulation. Use
+\[
+ H(f,u)=w^{-1}\big(f-\sum_c E_c u_c,\ (H_c u_c)_c\big)
+\]
+with the sum of the individual output norms inside the factor.
+It has bounded norm. Repair each array and reset \(f\) to the
+sum, at cost \(O(w\|H(f,u)\|)\). Thus \(K=\ker H\) and
+\(\Delta\le Cw\). A unit circulation \(f\) in one layer makes
+\(D_0(f,0)-D_1(f,0)\) of norm \(2/w\). Its parameter \((f,0)\)
+has distance one from \(K\), since common physical flows reverse
+under negation of all \(s_j\), giving the lower bound already on
+the two opposite copies. Every splitting subtracts a common parameter
+from both sides, so costs at least two.
+
+Take unit coefficients \(C_{jl}(p)\), indexed by \(\nu=(j,l,p)\).
+Independence even on physical components follows by averaging
+against \(s_jt_l\) at fixed shifts and examining a nonzero tile of
+each horizontal label. The stated norms follow by uniformity.
+For \(g_\nu\) take \(s_jt_l\chi_l(d_j)g_Q/m\) on scale \(j\)
+tiles with \(p_j=p\), zero elsewhere, pairing with the physical
+weights. This gives the displayed values of \(A,A'\).
+
+To test \(Y:D\to Z\) expand in input atoms. At one physical
+atom the entries of \(d_\nu\) choose one \(p\) per scale, and are
+\(t_l^{\rm in}\chi_l(d_j^{\rm in})\) times a common factor
+of modulus at most one per scale. At an auxiliary atom this holds
+on its own class, with zero elsewhere. Thus in a fixed output copy
+the combined test on this column uses a single horizontal residue
+per scale. Its coefficients on the successive tile rows are, up to
+factors of modulus at most one per scale,
+\[
+ a(\gamma_j+v_j(d)),\qquad
+ a(y)=m^{-1}\sum_l\tau_l\chi_l(y),\quad
+ \tau_l=t_l^{\rm in}t_l^{\rm out},
+\]
+for fixed \(\gamma_j\). The signs \(\tau_l\) are common across scales.
+
+For \(\theta\ge1/w\), at most \(4/\theta^2\) points have
+\(|a|>\theta\), by the character estimate on their sign vector.
+In each coset \(\gamma_j+V_j\) separate one maximizer of \(|a|\).
+Its tiles have spacing at least \(qr_j\), so on a simple polygon
+of length \(D_0\) their total integral is \(O(D_0)\) by
+Lemma~\ref{shared:tiles}, geometric summation and \(J\le q\).
+Among other points a coefficient above \(\theta\) can occur at
+only \(O(\theta^{-4})\) scales. Each requires two distinct large
+points whose difference determines \(V_j\). For coefficients up
+to \(2/w\) apply the strip estimate after division by \(2/w\),
+at cost \(O(D_0)\). Each larger dyadic bin
+\((\theta,2\theta]\) costs \(O(\theta(1+\log(2/\theta))D_0)\)
+by the same estimate on the indicated subset. These bounds sum.
+The normalized forms have uniform derivative bounds since the bumps
+vanish near the tile boundaries. Any circulation decomposes without
+loss of absolute load into simple directed cycles by reversing negative
+edges and successively removing minimum weights around cycles.
+Hence the combined test is bounded on all circulations.
+Each column of \(Y\) costs at most its input weight times \(\|Y\|\).
+The weights sum to at most five, proving the required estimate.
+
+Finally \(M,U_c=2^{O(J)}\) since \(m=O(w^3)\) and
+\(a_c=O(J/w)\). The polynomial size in Lemma~\ref{shared:testing}
+allows all fine grids and isolated edges to fit with their collars
+by packing separate arrays of squares and single edges.
+\end{proof}
+
+\begin{corollary}\label{shared:elementary}
+One may retain just \(L\), the two domains \(T_i L\) spanned by
+individual adjacent moves, and the prescribed common subspace
+\(T_0\operatorname{span}\{f_\nu\}\). The physical functional
+\(Y\mapsto\sum_\nu\langle g_\nu,Y f_\nu\rangle\) has value
+\(\rho J=\sum_\nu\|g_\nu\|_*\|f_\nu\|\) at the identity and
+is bounded by \(C\|Y\|\) on maps \(L\to Z\). Agreement on this
+subspace forces maximum norm at least \(cJ\), including for sections
+in the local sum of fine grids. The intersection can be larger. See Theorem~\ref{tilecodes:physical}
+for a smaller list on one square.
+\end{corollary}
+\begin{proof}
+Precompose with \(\operatorname{pr}_L\) in Proposition~\ref{shared:code}.
+Apply Lemma~\ref{shared:score} with no auxiliary coordinates or
+equations and take the farther endpoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shared:dimensions}]
+Use Proposition~\ref{shared:code} and the two endpoint spaces.
+Lemma~\ref{shared:score} gives the lower bound since one endpoint
+is at distance at least \(1/2\) from the score of any common section.
+Take \(J=\lfloor cT\rfloor\) with small absolute \(c>0\).
+For the lower bound under a dimension budget use the single
+square of Corollary~\ref{tilecodes:intersection} below, without
+the condition on \(\Delta\). For the upper bound restrict a full section
+or correct one norm-one section to the other on \(S\) by composing
+their difference with a projection of norm at most \(\sqrt k\)
+as in Theorem~\ref{selection:budget}. This costs at most \(1+2\sqrt k\).
+\end{proof}
+
+\begin{proposition}\label{shared:counts}
+In Proposition~\ref{shared:code} write \(M\) for the number of grids.
+Group the scales into \(w\) classes of sizes \(a_c\) differing by at
+most one. With \(P\) the least power of two at least \(J^5\), use
+\[
+ M=2^{J+m}(qP^2)^{\max_c a_c},\qquad
+ U_c=2^{a_c+m}(qP^2)^{a_c}
+\]
+where \(U_c\) counts auxiliary coordinates of class \(c\).
+Each domain has dimension
+\(d=2Mn(n+1)+\sum_c U_c\). A basis demand \(D_*d_{jlp}\) in
+class \(c\) uses \(\Theta(Mn^2/q)\) midpoints and \(2U_c/q\)
+auxiliary vertices. The union uses \(\Theta(Mn^2+\sum_c U_c)\)
+vertices. The parameter basis gives \(d\) later demands with
+\(d-Jmq\) new dimensions. The \(Jmq\) independent comparisons
+use \(1+\Theta(Mn^2/q)+U_c/q\) answers each.
+\end{proposition}
+\begin{proof}
+The physical cycles cancel at coarse vertices and the identifying
+equations vanish. There are \(\Theta(r_j^2)\) active edges per
+selected tile and \(q\mid n/r_j\). Each label selects a fraction
+\(1/q\) of the auxiliary atoms. Expand in the parameter basis and
+include the old answer itself.
+\end{proof}
+
+\begin{theorem}\label{shared:list}
+Use the interval \(W_z\) of Proposition~\ref{shared:code}.
+In the cost \(F_r\) of Section~\ref{sec:foresight}, allow relative
+revision \(\eta\ge0\) separately on each recorded basis demand,
+writing \(F_r^{\rm list}\). For \(\delta_J=\rho/(\rho+1/w)\),
+\[
+ F_r^{\rm list}-1\asymp J(\delta_J/r-\eta)_+,\qquad
+ F_r^{\rm list}=1\ \Longleftrightarrow\ \eta\ge\delta_J/r .
+\]
+For \(r=1\) this holds already for the two endpoints. Under
+operator norm revision the endpoint cost is of order \(J\) for
+any fixed \(\eta<1\), and one for \(\eta\ge1\). Convex interpolation
+of the two canonical restrictions suffices at price one throughout.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{shared:score} the relative subtraction is exactly
+\(\eta/(2\delta_J)\). The tests can be read from the recorded
+demands and scales alone given the box placement and orientations.
+Negate midpoint entries and divide by the weight to recover either
+zero or a signed \(z_Q\) per tile, then use the same sign on \(g_Q\).
+The common factor \(1/m\) cancels from the score.
+No \(r\) scores cover the interval to radius below \(1/(2r)\).
+Thus the score gives both the lower estimate and strict inequality
+above one when \(\eta<\delta_J/r\).
+
+Prepare \(U_{z'}\) at the midpoints of \(r\) equal subintervals.
+Move from \(z\) toward the nearest \(z'\) by
+\((|z-z'|-\eta/(2\delta_J))_+\) to \(z''\).
+Add to the canonical answer the cycle
+\((z''-z)(J_1-J_0)P_Z f\), where \(P_Z\) subtracts an optimal
+routing of the boundary in each square. It fixes cycles and costs
+\(O(J)\) by Theorem~\ref{planar:box}. The resulting restriction
+is \(U_{z''}\). On each recorded demand the relative distance of
+two canonical answers is \(2\delta_J\) times their parameter distance.
+This proves the upper estimate.
+The operator assertion follows by the list lower bound and the
+midpoint restriction since \(\|U_1-U_0\|\le2\). The restrictions
+depend affinely on \(z\).
+\end{proof}
+
+\subsection*{Uniform splitting}
+
+\begin{theorem}\label{shared:stable}
+For each fixed \(0<\varepsilon\le1\) and all sufficiently large
+\(N\), there are two domains admitting norm-one sections with
+\[
+ \Delta\le C,\qquad F(W_0,W_1)\asymp_\varepsilon T,\qquad
+ \dim S=O_\varepsilon(T^{3+\varepsilon}) .
+\]
+The lower estimate holds for maximum relative parameter-column
+load, even after a sufficiently small absolute relative revision
+on the common demands specified below.
+\end{theorem}
+\begin{proof}
+Use the previous \(n,J,q\). Put
+\[
+ b=\lfloor(\varepsilon/4)\log_2 J\rfloor,\quad B_1=2^b,\quad
+ a=\lfloor J/b\rfloor,\quad P=8B_1q,\quad R_j=2^{jb}\ (0\le j<a).
+\]
+Use copies indexed by independent signs \(s_j\) and uniform shifts
+\(\alpha_j\in(\mathbb Z/P)^2\), with the same normalization
+\(1/(Mn^2)\) for \(M=(2P^2)^a\). In a period of \(P^2\) sites
+place \(q^2\) grids of \(B_1\) by \(B_1\) vertices, each centred in a
+block of side \(8B_1\). Use only internal edges. For each positive
+direction \(i\) use an auxiliary array on signs and independent
+uniform sites \(p_j\) of the period. Use the sum of the two probability
+norms. By Lemma~\ref{shared:testing} a bounded test \(H_0\) enforces
+\[
+ u_i(s,p)=\sum_j s_j c_j(p_j,i)
+\]
+with \(c_j\) zero on nonexistent edges, and controls distance to
+this form.
+
+At mesh \(R=R_j\) give the site \(k\) label \(k+\alpha_j\bmod P\).
+Repeat the pattern, keeping only whole blocks inside the mesh square
+of \(n/R\) cells on each side. Each particular grid occurs
+\((n/(PR)+O(1))^2\) times, uniformly in the shift.
+Replace a site \(k\) by the integer cell \(Rk+[0,R)^2\).
+An edge at \(k\) becomes the sum of straight paths, weighted by
+\(1/R\), from each site of its cell to its translate by \(Re_i\).
+This interpolation \(I_j\) sends a unit edge to load \(R^2\)
+and boundary the difference of cell indicators divided by \(R\).
+In particular interpolating cycles gives cycles.
+
+The map \(Eu=\sum_j s_j I_j c_j\) on the displayed arrays extends
+to all auxiliary arrays with bounded norm. Each edge entry of
+\(I_j\) is a convex combination of at most two consecutive mesh
+entries, counting missing terms as zero, by counting path starts.
+Choose the mesh entries independently over \(j\) with those
+probabilities, evaluate \(u_i\) on their labels, average signs
+at missing or discarded positions and take expectation. Before
+discarding, labels are independent uniforms and averaging any
+label-dependent subset of signs preserves their law. Summation over
+edges proves the bound. Use \(H(f,u)=(f-Eu,H_0u)\).
+The common parameters are exactly the displayed arrays with
+\(f=Eu\) and each \(c_j\) a cycle on each little grid. Indeed vary
+signs at fixed shifts and use the cell boundary formula. Thus
+\[
+ \dim K=a q^2(B_1-1)^2
+\]
+by counting grid faces.
+
+\smallskip
+\noindent\emph{The functional.}
+For each \(j\) and each grid take dyadic \(64\le r\le B_1/2\).
+Partition its sites into squares of side \(r\). In each square use
+one input \(c_j\) of nested perimeters at integer offsets \(r/8\)
+through \(r/4\), as in Lemma~\ref{shared:tiles}, zero elsewhere.
+Use the unscaled perimeters with positive bottoms.
+Test each retained occurrence by \(s_j\) times a smooth horizontal
+form supported in the corresponding physical square, bounded by one
+and equal to the appropriate signs on all interpolated horizontal
+segments. In unit coordinates the lower segments have heights in
+\([1/8,1/4+1/64]\), the upper ones are separated, and all horizontal
+coordinates belong to \([1/8,7/8+1/64]\). Fixed bumps therefore
+suffice. Each input costs \(O(r^2/P^2)\) by counting occurrences and
+paths, with identity pairing at least \(c r^2/P^2\).
+There are \(q^2(B_1/r)^2\) inputs at each of \(\asymp J\)
+distinct physical scales \(r R_j\), giving \(A\asymp A'\asymp J\).
+In expansion by input atoms, an auxiliary position selects at most
+one tile per scale and a physical edge at most two. Each repeats
+at spacing \(PR_j\ge q rR_j\). Lemma~\ref{shared:tiles} bounds their
+combined integral by \(O(D_0)\) on every polygon of length \(D_0\).
+The same column argument as in Proposition~\ref{shared:code}
+applies, since all input weights sum to at most six.
+Lemma~\ref{shared:score} proves the cost and revision bounds.
+One can append all elementary faces to span \(K\).
+
+\smallskip
+\noindent\emph{Distance to cycles.}
+For independent uniform \(p_j\) put
+\[
+ L(c)=\sum_i\mathbb E\left(\sum_j|c_j(p_j,i)|^2\right)^{1/2},
+ \qquad L_k(c)^k=\sum_{j,i}\mathbb E|c_j(p_j,i)|^k\quad(k=1,2).
+\]
+By the sign moment bounds \(L(c)\asymp\|u\|_G\). We prove
+\[
+ \inf_{\zeta_j\ {\rm cycles}}L(c-\zeta)
+ \le C\left\|\partial\sum_j s_j I_j c_j\right\| .
+ \tag{*}
+\]
+This suffices for Lemma~\ref{shared:branches}. Indeed first repair
+\(u\) using \(H_0\) and reset \(f\) to \(Eu\), at cost including
+boundary change \(O(\|H(f,u)\|)\). Then use \((*)\) and reset
+both components.
+
+One has \(L(c)\asymp\inf_{c=v+w'}(L_1(v)+L_2(w'))\).
+The upper bound is Jensen and the triangle inequality.
+For the reverse normalize \(L(c)=1\) and put entries above four
+in modulus into \(v\). Per orientation the chance any such entry
+occurs is at most \(1/4\). By independence the expected load on
+events with just one such entry is at least \(3/4\) of their summed
+first moments. For the sum \(Y\) of remaining squares at that
+orientation, \(\mathbb EY^2\le(\mathbb EY)^2+16\mathbb EY\).
+If \(\mathbb EY\ge16\) then \(Y\ge\mathbb EY/2\) with probability
+at least \(1/8\) by Cauchy--Schwarz. Since \(\mathbb E\sqrt Y\le1\),
+this bounds \(\mathbb EY\).
+
+Subtract minimizing cycles and normalize the left hand side of
+\((*)\) and \(L(c)\) to one, omitting the zero case. Duality for
+the infimal sum gives gradients \(g_j=\nabla\phi_j\) on the grids,
+using initial minus terminal values, with
+\[
+ \max |g_j|\le1,\qquad L_2(g)\le1,\qquad
+ \sum_{j,i}\mathbb E c_j(p_j,i) g_j(p_j,i)\ge c_0>0 .
+\]
+Indeed the dual constraints are those of both norms and the
+annihilator of cycles consists of gradients. The absolute pairing
+sum is \(O(1)\) by the decomposition of \(c\).
+
+\smallskip
+\noindent\emph{Cell potentials.}
+Subtract each grid mean. Extend by repeated coordinate reflection
+in the block and multiply by a cutoff equal to one on the grid,
+zero beyond distance \(2B_1\), with Lipschitz constant \(1/B_1\).
+The gradient supremum stays bounded and its sum of squares increases
+by at most a constant factor. Reflected edges have bounded multiplicity,
+the original oscillation is \(O(B_1)\), and
+\(\sum|\phi_j|^2\le C B_1^2\sum|\nabla\phi_j|^2\) on each grid
+by averaging horizontal then vertical paths and Cauchy--Schwarz.
+
+Construct \(\Phi_j\) with mean \(R_j\phi_j(k)\) on each retained
+cell, using its shifted label. First interpolate the scaled values
+bilinearly. The error in a cell average is at most \(CR_j\) times
+the maximum nearby mesh gradient. Correct it by a product of
+discrete tents of mean one in the cell, zero outside and with
+differences \(O(1/R_j)\), also for singletons. The collars permit
+zero extension to the plane. Thus on every lattice edge
+\[
+ |\nabla\Phi_j|\le C,\qquad
+ \mathbb E_{\alpha_j}|\nabla\Phi_j|^2
+   \le C\sum_i\mathbb E |g_j(p_j,i)|^2
+\]
+by uniform shifts and the local gradient estimate.
+Put \(\Phi=\sum_j s_j\Phi_j\).
+Its expected pairing with \(\partial\sum_j s_j I_j c_j\),
+normalized by \(n^2\), is at least \(c_0/2\). Indeed only equal
+indices survive. Cell averages give \(R_j^2\) times the template
+pairing per occurrence. The relative counting error on each term
+is \(O(P\max R_j/n)=o(1)\), so the absolute pairing bound suffices.
+
+\smallskip
+\noindent\emph{Truncation.}
+For a compactly supported lattice potential \(\Psi\) let \(M_\Psi\)
+be the centred square maximal average of the sum of absolute incident
+differences. Off \(M_\Psi>A_0\) the potential is \(C A_0\)-Lipschitz.
+Indeed averaging coordinate paths bounds the mean deviation on a
+square by its side times a constant times the average incident sum.
+Compare each point to means on doubling squares up to the separation
+of the two points, then to a common larger square. Extend the good
+values by the infimum formula to \(\Psi^{A_0}\).
+Furthermore
+\[
+ \#\{M_\Psi>A_0\}\le C A_0^{-4}\sum_e|\nabla\Psi(e)|^4 .
+\]
+Choose witnessing squares greedily in decreasing size, disjoint
+with triple enlargements covering the bad centres, and use Jensen.
+
+For \(\Phi\), also with any one summand deleted, the expected
+fourth gradient moment on each edge is \(O(1)\) by the fourth sign
+moment and independence of shifts. Indeed the sum of expected
+squares is bounded and each summand bounded. The expected number
+of edges touching bad sites divided by \(n^2\) is \(O(A_0^{-4})\).
+The expected normalized squared gradient change under truncation
+is \(O(A_0^{-2})\) by Cauchy--Schwarz and the extension bound.
+The flow from \(w'\) has expected normalized squared load \(O(1)\)
+by sign orthogonality, interpolation and \(L_2(w')=O(1)\).
+Thus its pairing changes by \(O(1/A_0)\).
+
+For \(v_j\) delete \(s_j\Phi_j\), leaving \(\Psi_j\).
+Since the deleted gradient is bounded, for large \(A_0\) every
+original bad site has \(M_{\Psi_j}>A_0/2\). The gradient change
+is bounded by
+\[
+ (C A_0+|\nabla\Psi_j|)\,
+ \mathbf1_{\{\text{edge meets a site with }M_{\Psi_j}>A_0/2\}} .
+\]
+This bound is independent of \(\alpha_j,s_j\), and its normalized
+expected sum is \(O(A_0^{-3})\) by Hölder. At every fixed edge,
+\(\mathbb E|I_jv_j|\le C\sum_i\mathbb E|v_j(p_j,i)|\) by uniform
+shifts. Multiply and sum using \(L_1(v)=O(1)\).
+Choose \(A_0\) an absolute constant large enough that at least
+\(c_0/4\) of the pairing remains. The Lipschitz estimate now gives
+\((*)\) by transportation duality.
+
+All arrays, test coordinates and sites including collars number
+\(2^{O_\varepsilon(J)}\), since \(a\log P=O_\varepsilon(J)\).
+Choose \(J=\lfloor c_\varepsilon T\rfloor\) with sufficiently small
+\(c_\varepsilon>0\). The dimension formula gives the stated bound,
+and restriction of a full section gives the price upper bound.
+\end{proof}

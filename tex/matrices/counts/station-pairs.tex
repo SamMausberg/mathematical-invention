@@ -1,0 +1,53 @@
+\section{Pair counts on a cycle}\label{sec:station-pairs}
+
+Let \(M=M_h(\mathbb F_2)\), \(h\ge1\). At each of \(m\ge4\)
+stations in cyclic order let \(X_i(s)\), \(s\in S_i\), span \(M\),
+with \(0\in S_i\) and \(X_i(0)=I\).
+For a second collection \(U_i(s)\in M\) define
+\[
+ c(s_1,\ldots,s_m)=\operatorname{tr}\bigl(U_1(s_1)\cdots U_m(s_m)\bigr).
+\]
+A change of bases replaces \(U_i(s)\) by
+\(P_{i-1}^{-1}U_i(s)P_i\), where the \(P_i\) are invertible and \(P_m=P_0\).
+
+\begin{theorem}\label{later:station-pairs}
+Let a connected graph on the stations contain the triangle \(1,2,3\).
+For each edge \(i<j\), suppose that whenever \(s_\ell=0\)
+for \(\ell\notin\{i,j\}\),
+\[
+ c(s_1,\ldots,s_m)=\operatorname{tr}\bigl(X_i(s_i)X_j(s_j)\bigr).
+\]
+Then, after a change of bases, \(U_i(s)=L(X_i(s))\) at every station
+for a single linear isometry \(L\) of the pairing
+\((X,Y)\mapsto\operatorname{tr}(XY)\) with \(L(I)=I\).
+Conversely every such isometry gives these counts.
+\end{theorem}
+
+\begin{proof}
+On each edge the matrix of counts has rank \(h^2\) by nondegeneracy.
+In the second collection its entries are
+\(\operatorname{tr}(U_i(s)P U_j(t)Q)\) for the two intervening
+products of blanks \(U_\ell(0)\). Both lists must span \(M\), and
+\(P,Q\) must be invertible since \(Y\mapsto PYQ\) has rank
+\(\operatorname{rank}(P)\operatorname{rank}(Q)\).
+Each station lies outside some triangle edge, so every blank is
+invertible. The row relations of the count matrix are precisely the
+dependencies of either list at \(i\), and likewise for columns at \(j\).
+
+Choose bases successively to make the first \(m-1\) blanks identities.
+Write \(W\) for the last blank. By the dependencies just proved, the
+transformed lists have the form \(L_i(X_i(s))\) for \(i<m\) and
+\(L_m(X_m(s))W\) for \(i=m\), with each \(L_i\) linear, bijective
+and fixing \(I\). Hence on every edge \(i<j\),
+\[
+ \operatorname{tr}(L_i(X)L_j(Y)W)=\operatorname{tr}(XY)
+ \qquad(X,Y\in M).
+\]
+Comparing edges \(12,13\) and then \(13,23\) gives
+\(L_2=L_3\) and \(L_1=L_2\) by nondegeneracy.
+Symmetry now yields \(\operatorname{tr}(A(BW-WB))=0\)
+for all \(A,B\). Thus \(W\) is central, hence \(I\).
+The common map is an isometry. On each edge either endpoint
+determines the other uniquely, so connectivity gives the same map
+throughout. The converse follows by substitution.
+\end{proof}

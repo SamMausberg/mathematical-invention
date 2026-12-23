@@ -1,0 +1,105 @@
+\section{The price of avoiding an answer}\label{sec:avoidance}
+
+Every constraint below prices the \emph{best} reader for the
+given record. Padding is used only for counting.
+
+\begin{proposition}[Reducing demand]\label{avoid:slope}
+For \(k<d\) let \(\Delta=M-\max_{P\not\ni a} w(P)\) over
+\(k\)-spaces. If \(\Delta\le w_a\) and the subspace rule
+holds before and after lowering \(w_a\) by \(\Delta\),
+requiring \(t_a\ge T\) costs exactly \(\Delta T\) extra
+for integers \(0\le T\le n\).
+\end{proposition}
+\begin{proof}
+The reduction leaves the optimum unchanged. Restore the weight.
+Use \(n-T\) winner slots and \(T\) best omitting slots,
+identifying their spaces with common labels on the intersection.
+Apply Lemma~\ref{totals:linear}. For zero gap one may use only
+an omitting winner.
+\end{proof}
+
+\begin{theorem}[Compulsory choice]\label{avoid:choice}
+In a binary dual basis \(a,b,u,c,v\) let \(P=\langle a,b,u\rangle\),
+\(Q=\langle a,c,v\rangle\), \(D=(P\cup Q)\setminus\langle a\rangle\).
+Give these twelve requests unit weight and save eight values.
+At minimum cost \(6n\), all six costs on \(P\) agree,
+all six on \(Q\) agree and the two prices sum to \(n\).
+Every split occurs. Thus \(t_a\le\min(t_b,t_c)\) yet
+for \(n\ge2\) even a single optimum can have no free
+nonzero total. Requiring either \(s_b=0\) or \(s_c=0\)
+individually costs nothing.
+\end{theorem}
+\begin{proof}
+Only \(P,Q\) win. Other three-spaces containing \(a\)
+get at most two per side. Without \(a\) the intersection
+dimensions sum to at most three giving at most \(3+1\).
+The same winners persist on \(D'=D\setminus\{b,c\}\)
+with scores five. At equality for either list, the padded
+readers on each side inspect the same set on each word,
+by Theorem~\ref{counts:price}. The two sets are complementary.
+Run the readers on one side with a common cache. Orders may
+vary, but the bill is the size of that set and the answers
+span the whole side. Use linear records with prescribed
+multiplicities of \(P,Q\), choosing different labels for
+\(a\) when both occur. Apply Lemma~\ref{totals:linear}.
+\end{proof}
+
+\begin{lemma}[Five skips]\label{avoid:five}
+Suppose each priced reader can attain its optimum with
+locations fixed given request and symbol. Use padded sets
+\(J_i\) on \(D\) or \(D'=D\setminus\{b,c\}\). If the total saving exceeds
+\(4n\), every class has density \(1/8\). In each class
+every \(J_i\) has rank at most three. Given that symbol,
+all forms of \(P\) can skip simultaneously the positions
+with at least five skips of type \(P\), and likewise for \(Q\).
+\end{lemma}
+\begin{proof}
+On a largest class each fixed set has rank at most three
+by the line bound. Some score above four forces rank three,
+so all classes have density \(1/8\). At any such high position
+every line meets the class in a whole coset. Two high positions
+of like type have at least four common skipped demands spanning
+that side. Changing just those two positions within the class
+preserves the answers of these common readers and hence the
+entire side. Use a reserved high position to connect words
+agreeing elsewhere as in Theorem~\ref{totals:common}.
+\end{proof}
+
+\begin{theorem}[Two location hypotheses]\label{avoid:fixed}
+Let \(C=\sum_{d\in D}t_d\). For integer caps \(B,E\in[0,n]\)
+write \(m=B+E\).
+If optimal locations on \(D\) depend on the request alone,
+\[
+            \min_{s_b\le B,\ s_c\le E} C=\max(6n,8n-2m).
+\]
+If they may also depend on the symbol then, for
+\(\epsilon\ge0\) and integer \(0\le T\le n\),
+\[
+            \min_{t_a\ge T}(C+\epsilon t_a)
+                    =\max(6n,4n+4T)+\epsilon T .
+\]
+Both formulas hold for linear records with adaptive reading.
+The second holds without restrictions through \(2T\le n\).
+Above half even unrestricted records pay at least
+\(6n+1+\epsilon T\).
+\end{theorem}
+\begin{proof}
+At saving above \(4n\), in the first problem the high sets
+are common to all symbols, so their sizes are at most \(B,E\).
+In the second use a class where \(a\) costs at least \(T\)
+since conditional readers can be combined. Each size is at most
+\(n-T\). Each high position adds at most two to four.
+For unrestricted readers apply Theorem~\ref{avoid:choice}
+and integrality.
+
+For the first bound take \(B,E,n-m\) copies of
+\((a,u,b),(a,c,v),(a,u,v)\) respectively for \(m\le n\),
+as ordered images of one basis. Otherwise split between the
+first two within the caps. For the second put \(h=\min(T,n-T)\)
+and use \(n-T,h,T-h\) copies of
+\((a,b,u),(c,a,v),(c,b,u)\). Shared unit demands have
+matching labels and the two labels of \(a\) differ.
+Lemma~\ref{totals:linear} gives \(s_a=n-T\) in this second
+construction and proves both bills. Here
+\(\Delta=2+\epsilon>w_a\) by the third space.
+\end{proof}

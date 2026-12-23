@@ -1,0 +1,90 @@
+\section{Substitution in a fixed mixture}\label{sec:mixture}
+
+Let \(\Delta\) be the rational probability simplex on \(n\ge2\)
+points and \(W=\{v\in\mathbb Q^n:\mathbf1^\top v=0\}\).
+Each \(D_e\) in a finite family of diagonal matrices takes two
+distinct positive rational values. Suppose the resulting two-class partitions
+separate the points. Put
+\(T_e(x)=D_ex/(\mathbf1^\top D_ex)\).
+
+\begin{lemma}[Common invariant subspaces]\label{mix:invariant}
+For arbitrary strictly positive \(p_e\in\Delta\), the only subspaces
+of \(W\) invariant under every
+\(v\mapsto D_ev-p_e(\mathbf1^\top D_ev)\) are \(0\) and \(W\).
+\end{lemma}
+\begin{proof}
+Let \(K\) be invariant. For either side \(A\) of a cut write
+\(P_A\) for restriction with zeros elsewhere and \(s_A\) for
+summation. Subtracting a scalar and rescaling gives
+\(P_A v-p_e s_A(v)\in K\) for \(v\in K\).
+If \(s_A(K)=0\), both restrictions preserve \(K\).
+If \(s_B(v)\ne0\) for another cut, one of these restrictions still
+has nonzero \(B\)-sum. Applying the operator for \(B\) gives
+nonzero sum on the other side of the first cut, by positivity.
+Thus all restrictions preserve \(K\), and products isolate
+individual coordinates, forcing \(K=0\).
+
+Otherwise project the unit masses modulo \(K\) in the affine
+hyperplane of mass one, extending scalars to the reals.
+Suppose the convex hull has positive dimension.
+For each cut the barycentre with weights \(p_e\) is interior and
+belongs to both affine spans, by applying the displayed inclusion
+to a vector with nonzero \(A\)-sum and dividing by that sum.
+Their directions are complementary since the induced operator
+acts as identity on differences within \(A\) and zero on those
+within its complement.
+
+Choose a smallest vertex set lying in no proper face.
+Choose representing indices and a cut separating two of them.
+Each part lies in a proper face. Take supporting affine functions
+bounded by one, equal to one on the respective parts and zero
+at the barycentre. Their restrictions combine on the direct sum
+to one affine function bounded by one on all vertices and equal to
+one on the chosen set. This contradicts its choice.
+\end{proof}
+
+\begin{theorem}[Local exchange]\label{mix:exchange}
+Fix strictly positive \(a,b\in\Delta\). Let \(\sim\) be an equivalence
+relation on \(\Delta\) with \(a\not\sim b\). Suppose that
+\[
+\begin{aligned}
+ x\sim y,\quad 0<t\le1,\quad t\in\mathbb Q,\quad tx\le a
+    &\ \Longrightarrow\ a\sim a+t(y-x),\\
+ a\sim x &\ \Longrightarrow\ T_e(a)\sim T_e(x)\quad\text{for all }e.
+\end{aligned}
+\]
+Then \(\sim\) is equality.
+\end{theorem}
+\begin{proof}
+Let \(K\) be the span of differences of equivalent points. For such a
+difference \(v\), exchange gives \(a\sim a+tv\) for small rational \(t>0\).
+Subtracting the two normalized outputs gives a nonzero scalar multiple
+of \(D_ev-T_e(a)\mathbf1^\top D_ev\). Hence \(K=0\) or \(W\)
+by Lemma~\ref{mix:invariant}.
+
+The vectors \(v\) for which \(a\sim a\pm tv\) for all sufficiently small
+positive rational \(t\) form a subspace containing \(K\). For addition,
+exchange a small share of \(a-su\) for the same share of \(a+sv\),
+and reverse the exchange. If \(K=W\), put \(d=b-a\) and take small
+\(u,v>0\) with \(a+ud\sim a\sim a-vd\). Let \(R>1\) be maximal with
+\(a+Rd\ge0\). Exchange the share \(R/(R+v)\) of \(a-vd\) for the same
+share of \(a+ud\). This replaces \(u\) by \(u'=R(u+v)/(R+v)\).
+Since \(R-u'=R(R-u)/(R+v)\), iteration reaches \(u'\ge1\).
+Exchanging the share \(1/u'\) of \(a\) now gives \(a\sim b\).
+\end{proof}
+
+\begin{counterexample}[Finite shares]\label{mix:finite}
+For any finite set of permitted rational shares and any distinct positive \(a,b\),
+the conclusion can fail even with unrestricted midpoint pooling.
+For every sufficiently large prime \(p\), take
+\[
+ x\sim y\quad\Longleftrightarrow\quad
+ x-y\in p\mathbb Z_{(p)}^n,\qquad
+ \mathbb Z_{(p)}=\{u/v:u,v\in\mathbb Z,\ p\nmid v\}.
+\]
+\end{counterexample}
+\begin{proof}
+The permitted shares are \(p\)-integral and the normalizers at \(a\)
+are units. Moving a sufficiently small mass \(p/2^s\) between two
+coordinates gives distinct equivalent points.
+\end{proof}

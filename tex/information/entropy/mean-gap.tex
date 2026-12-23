@@ -1,0 +1,133 @@
+\section{The arithmetic--geometric mean gap}\label{sec:means}
+
+For positive inputs \(X_i\) with weights \(w_i>0\), write \(W_A\)
+for the sum of the weights in \(A\), \(G_A\) for the weighted
+geometric mean there, and \(D_A=\sum_{i\in A}w_i X_i-W_A G_A\).
+Omit the subscript for the full set.
+
+\begin{proposition}[Disconnected positivity sets]\label{means:tree}
+On a rooted binary tree with the inputs as leaves, assign to each
+internal vertex a nonnegative function of its descendant inputs.
+Suppose their sum is \(D\). All the functions have disconnected
+strict positivity sets if and only if the function at every split
+\(A\mid B\) equals
+\[
+ W_A G_A+W_B G_B-(W_A+W_B)G_{A\cup B}.
+\]
+\end{proposition}
+\begin{proof}
+The subtotal at any cluster \(C\) is at most \(D_C\), by setting
+outside inputs equal to \(G_C\). Thus the root term is the displayed
+loss plus the two nonnegative deficits of its children. In logarithmic
+coordinates it is positive on both sides of the hyperplane
+\(G_A=G_B\). A single positive point there would join the two open
+half-spaces and make the whole positivity set path connected.
+Hence both deficits vanish on the hyperplane. Each child can take
+arbitrary inputs there. Recurse. Conversely each displayed loss is
+positive precisely off its hyperplane.
+\end{proof}
+
+\begin{theorem}[Four inputs]\label{means:four}
+Take four unit weights. Write \(D\) as a finite sum of nonnegative
+functions with second-order expansions at \((1,1,1,1)\) and quadratic
+parts of rank at most one. Charge each summand the number of inputs
+on which it depends. The least total charge is eight.
+At equality the nonzero summands have supports, up to permutation,
+\(12,34,1234\). If their positivity sets are disconnected, the
+three labelled values determine whether the four inputs form two equal pairs.
+\end{theorem}
+\begin{proof}
+Constant and linear terms vanish at the minimum. Each quadratic
+part is the square of a linear form. Every mixed coefficient of
+the sum is negative. Thus for each pair of inputs some form has
+opposite strict signs on them. For each input prescribe its nonzero
+coefficient signs in the cube of signs indexed by the forms.
+The four events are disjoint. If \(d_i\) counts nonzero coefficients
+of input \(i\), then \(\sum_i2^{-d_i}\le1\), so \(\sum_i d_i\ge8\).
+The balanced tree attains eight.
+
+Equality forces all \(d_i=2\) and uses every charged incidence.
+The four two-element sets of forms meet pairwise. Without a common
+member they are the edges of a triangle with one repeated edge.
+Both signs of that edge are forced by the other two, contradicting
+disjointness. With a common member there are at most two different
+second members, since different groups require opposite signs at the
+common member. There must be two by rank three. Each group has size
+at most two by disjointness. This proves the support assertion.
+
+By Proposition~\ref{means:tree}, putting \(G=G_{12}, K=G_{34}\),
+the terms are
+\[
+ s=X_1+X_2-2G,\quad t=X_3+X_4-2K,\quad
+ u=2(\sqrt G-\sqrt K)^2.
+\]
+Pairing holds exactly when \(s=t=0\) or \(s=t,\ u=0\),
+since the sum and product determine an unordered pair.
+\end{proof}
+
+\begin{counterexample}[Finite Taylor data]\label{means:perturb}
+For four unit weights and each integer \(l\ge1\) there are analytic
+nonnegative terms summing to \(D\) at charge eight, agreeing with
+the three split losses for \(12\mid34\)
+through order \(2^{l+1}-1\) at every equal input and differing
+pointwise by at most \(2^{-l}D\) each. Exactly one positivity set
+is connected. For each \(D>0\) some paired and unpaired inputs of
+that gap give identical triples.
+\end{counterexample}
+\begin{proof}
+Put \(E_0=s\), \(E_{j+1}=E_j^2/(2(E_j+2G))\).
+Use \(s-E_l,t,u+E_l\). Each iteration at least halves the error
+and doubles its order of vanishing. The first two positivity sets
+are unchanged. The last term is positive somewhere on \(G=K\).
+
+Start with two copies of a distinct pair, so \(s=t>0\), \(G=K\).
+The map \(s-E_l\) has positive partial derivatives in \(s,G\) there,
+since the recurrence has derivative in \((0,1)\) in its first
+argument and negative derivative in \(G\). Holding the first two
+terms fixed gives \(s=s(G)\) with \(s'<0\). Along the level curve
+\(s(G)+t+2(\sqrt G-\sqrt K)^2=D\) the implicit derivative
+\(dG/dK\) is initially zero. Thus nearby points have \(G\ne K\).
+All these positive pair sums and products are realizable.
+Homogeneity gives the assertion at every positive gap.
+\end{proof}
+
+\begin{theorem}[Resolution of pairing]\label{means:resolution}
+Take four inputs with common weight \(w>0\). Let \(\Delta\) be the
+minimum over matchings of the largest within-pair
+distance in the coordinates \(Y_i=\sqrt{X_i}\).
+Observe only the three labelled split losses for \(12\mid34\),
+each with absolute error at most \(\epsilon>0\). One can distinguish
+\(\Delta=0\) from
+\[
+ \Delta>\sqrt{(2+\sqrt5)\epsilon/w}.
+\]
+The strict inequality is necessary.
+\end{theorem}
+\begin{proof}
+Divide the losses by \(w\), then scale the inputs to make the error
+bound one. Distances in \(Y\) scale by \(\sqrt{w/\epsilon}\).
+Accept if some paired input fits the data.
+Its exact triple is either \((0,0,v)\) or \((v,v,0)\).
+The true triple differs by at most two in each coordinate.
+In the first case \(\Delta\le\sqrt2\). In the second, write
+\(a=\sqrt s\ge b=\sqrt t\), interchanging the pairs if needed,
+and \(c=\sqrt G,\ d=\sqrt K\), as in Theorem~\ref{means:four}.
+Then \(a^2-b^2\le4\) and \(|c-d|\le1\).
+The first pair in decreasing order is
+\(\sqrt{a^2/4+c^2}\pm a/2\), and similarly for the second.
+Matching either within the pairs or by rank across them gives
+\[
+ \Delta\le\min\left\{a,\frac{a-b}{2}+
+                     \sqrt{1+\frac{(a-b)^2}{4}}\right\}
+\]
+by the reverse triangle inequality. For \(a>2\) the second bound
+is greatest at \(b=\sqrt{a^2-4}\) and then decreases with \(a\).
+It meets the first at \(ab=1\), or \(a^2=2+\sqrt5\).
+
+At this intersection take \(c=a/(a-b)\), \(d=b/(a-b)\).
+The larger entries differ by \(a\), so the smaller entry of the first
+pair equals the larger of the second. The largest entry has no
+neighbour closer than \(a\), giving \(\Delta=a\).
+The triple \((a^2,b^2,2)\) and the paired triple
+\((\sqrt5,\sqrt5,0)\) admit the same midpoint observation.
+\end{proof}

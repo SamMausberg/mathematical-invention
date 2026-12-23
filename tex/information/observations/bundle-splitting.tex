@@ -1,0 +1,337 @@
+\subsection*{Splitting an eighth observation}
+
+Let \(h_8\) denote the entropy vector of Counterexample~\ref{rank:four}.
+Consider a finite realization of \(m h_8\), \(m>0\), with last
+observation \(R\). Use the distinct input triples as worlds.
+A substitution respects an observation if it preserves equality
+of its values. Call a substitution admissible if it respects the
+first seven observations. A retraction fixes its image.
+A split replaces \(R\) by two observations jointly equivalent to it
+and giving the law of Theorem~\ref{recovery:law} up to relabelling.
+
+\begin{lemma}[Fibre description]\label{retract:rows}
+One has \(m\in\mathbb N\). Write \(n=2^m\).
+The first seven observations are the first seven entries of \(\Phi_G\)
+on independent uniform \(a,b,c\in G\), with
+\(|G|=n^2,\ |K|=n,\ K=G[2]\).
+Each \(R\)-value fixes a block \((a+K,c+K)\).
+Within a block each value describes a bijection
+\[
+ b+K\longmapsto E=a+c\ \in a+c+K .
+\]
+All triples satisfying this prescription occur in the fibre.
+The labels thus form a Latin square in \(E,b+K\) in each block.
+Conversely all such squares, with disjoint labels between blocks,
+give the required entropies.
+\end{lemma}
+\begin{proof}
+Use the first seven observations in the proof of
+Theorem~\ref{recovery:rectangle} and Lemma~\ref{middle:latin}
+(cf.\ \href{https://arxiv.org/pdf/2205.11461v3}{Li, Propositions 5--6}).
+Here \(H(A)=2m\), and the fibres of \(DEF\) are simultaneous
+translations by \(K\). Thus \(H(DEF)=5m\) gives \(|K|=2^m\).
+Direct conditioning in the reference law gives
+\[
+ \begin{gathered}
+H(R\mid DEF)=I(B;R)=I(A;B\mid R)=H(E\mid B,R)=0,\\
+ \quad H(A\mid R)=H(C\mid R)=H(E\mid R)=m.
+\end{gathered}
+\]
+The first equality makes each fibre invariant under those translations.
+The conditional laws of \(A,C\) mix uniform cosets and hence each
+uses just one coset. Every \(b\) occurs. The value of \(E\) depends
+only on \(b+K\) and fills its coset by the entropy equality.
+The two sets have size \(n\). Conditional independence of \(A,B\)
+gives every allowed triple.
+
+Conversely each label has \(n^3\) triples. Given the label,
+\(A,C,E\) are pairwise independent uniform on their cosets and
+any two determine the third. Each of \(B,D,F,L\) determines \(b+K\)
+given the label. Conditional also on \(b+K\), the seven entries
+vary by
+\((x,y,x,x+y,0,x+y,y)\) for independent uniform \(x,y\in K\).
+This computes every conditional subset entropy independently of
+the squares. The subset entropies of the first seven entries
+are likewise fixed. Indeed any independent pair of coefficient
+rows has a unit minor, and three independent rows have determinant
+\(\pm1\) except for \(D,E,F\), of determinant of modulus two.
+In rank two all further rows are integral combinations by the
+unit minor. In rank three any further row added to \(D,E,F\)
+gives a unit minor of order three.
+\end{proof}
+
+Every admissible substitution has a common endomorphism \(g\)
+on all three inputs followed by separate translations.
+Indeed preservation of each input gives three functions. Subtract
+their values at zero. Preservation of \(a+b\) identifies the first
+two normalized functions and gives additivity by comparison with
+\((a+b,0)\). Use \(a+c\) for the third. For a retraction,
+\(g^2=g\) and the shifts belong to \(\ker g\).
+Measure size by \(|gG|\), the number of image values of each
+of the seven observations.
+
+For \(G=(\mathbb Z/4)^m\) write
+\(p=2a,\ q=2c,\ t=2b,\ u=E+t\).
+Then \((p,q)\) names the block.
+
+\begin{theorem}[Smallest retractions]\label{retract:criterion}
+A split exists if and only if every nonconstant admissible
+retraction of minimum size respects \(R\). If
+\(G\not\simeq(\mathbb Z/4)^m\), each such retraction fails.
+\end{theorem}
+\begin{proof}
+The cyclic summands have average length two. If their lengths
+differ, the shortest have order two. Then \(gK=gG\) has order
+two. Within a fibre the projected \(b+K\) is fixed but the
+projected \(E\) varies, contradicting Lemma~\ref{retract:rows}.
+A split would require \((\mathbb Z/4)^m\) by
+Theorem~\ref{recovery:law}, since \(A,B,D\) determine the group
+up to isomorphism as in Counterexample~\ref{recovery:bundle}.
+
+Otherwise \(K=2G\).
+Splitting is equivalent to agreement of the partition with
+\((p,u)\), since \(U=u,\ V=p-u,\ q=2u-p\).
+These coordinates follow from Theorem~\ref{recovery:rectangle},
+with a change of group coordinates and translations leaving the
+partition unchanged. Every admissible substitution respects this pair.
+The smallest nonzero summands are cyclic of order four. For two
+points of a fibre and a passing projection, the images
+\(g(\Delta E),g(\Delta t)\) lie in the same group of order two
+and vanish together by Lemma~\ref{retract:rows} at the output.
+Thus \(g(\Delta u)=0\). Lemma~\ref{retract:layers} at \(i=2\)
+gives \(\Delta u=0\). Conversely \(p,u\) determine the block and
+the value of \(E\) at \(t=0\) in the row, hence its label.
+\end{proof}
+
+\begin{proposition}[\leanref{Information/Observations/BundleSplitting}{89}{Coordinate tests}]\label{retract:coordinates}
+On \(G=(\mathbb Z/4)^m\) under the fibre conditions of
+Lemma~\ref{retract:rows}, splitting is equivalent to preservation
+under the \(m\) simultaneous single-coordinate projections.
+\end{proposition}
+\begin{proof}
+Their restrictions separate \(K\), so the preceding proof applies.
+\end{proof}
+
+\begin{theorem}[Number of verdicts]\label{retract:budget}
+Let \(G=(\mathbb Z/4)^m,\ m\ge2\). Given the first seven partitions
+and access to \(R\) only through individual preservation verdicts
+on the whole partition, the minimum deterministic worst-case
+number of queries deciding splitting is \(m\) for the smallest
+retractions and two for arbitrary admissible substitutions.
+\end{theorem}
+\begin{proof}
+For the upper bounds use Proposition~\ref{retract:coordinates}.
+A cyclic coordinate permutation and the first projection generate
+all coordinate projections by composition.
+
+Follow the accepting branch for the split partition. Fewer than \(m\)
+smallest projections kill a common \(0\ne w\in K\). Each image
+meets four blocks and \(4(m-1)<n^2\). In a missed block label
+the square by \(u\). On the four cells given by one \(u\)-pair
+and one \(t\)-pair modulo \(\langle w\rangle\), replace \(u\) by
+\(u+w\). This exchanges two labels in a Latin subsquare since
+\(E=u-t\) also runs over a pair. Other columns remain, so splitting
+fails. All changed discrepancies vanish under the tests, and no
+target block changed.
+
+For a single arbitrary substitution put \(H=g|_K\). If a nonidentity
+binary automorphism \(S\) commutes with \(H\), the nonsplit partition
+\((p,q,E+St)\) passes, including with translations.
+On the stable image of \(H\) take \(H\) itself if nonidentity,
+and on the nilpotent part take \(1+H\) if \(H\ne0\) there.
+Otherwise \(H\) is a projection and a basis swap works on either
+part of dimension at least two. The remaining case has \(m=2\)
+and \(H\) of rank one. The image meets only four of sixteen
+blocks, so the same switch with \(w\in\ker H\) applies.
+\end{proof}
+
+\begin{theorem}[Passing fraction]\label{retract:fraction}
+In the setting of Theorem~\ref{retract:budget} let \(J\le K\)
+be spanned by all changes of \(u\) within labels, with dimension \(d\).
+For \(0\ne v\in K\) choose a uniform cyclic subgroup \(I\) of order
+four with \(2I=\langle v\rangle\) and three independent uniform
+cosets of \(I\). Write \(\omega_v\) for the probability that on
+their product the label is constant at fixed \(p,q,u\).
+The fraction of smallest retractions respecting \(R\) is
+\[
+ \frac{2^{-d}}{n-1}\sum_{v\notin J}\omega_v .
+\]
+Among nonsplit partitions its maximum is
+\(\frac{n-2}{2(n-1)}(1-64/n^4)\).
+\end{theorem}
+\begin{proof}
+Write \(g|_K=v\ell\), with \(\ell(v)=1\).
+Passing requires \(\ell(J)=0\). Under this condition each fibre
+projects to fixed \(p,q,u\), visiting both possible \(t\)'s since
+every \(b\) occurs. Every image point is fixed. Thus passing
+is equivalent to the additional constancy in the definition of
+\(\omega_v\), since \(p,q,u,t\) determine the label.
+
+Each \(v\) has \(n/2\) choices of \(I\). Fix a generator \(h\).
+The projections are \(h\phi\) for \(\phi:G\to\mathbb Z/4\)
+with \(\phi(h)=1\). Each reduction \(\ell\) with \(\ell(v)=1\)
+has \(2^{m-1}\) lifts, since adding twice a binary form can flip
+the high bit. Each coset corresponds to one shift in \(\ker g\).
+Thus \(\ell(J)=0\) has conditional probability \(2^{-d}\) for
+\(v\notin J\) and zero otherwise.
+
+For \(d\ge2\) the fraction is at most \((n-4)/(4(n-1))\).
+For \(d=1\) write \(J=\langle w\rangle\). In each block name
+the rows by their \(u\) at \(t=0\). Their labels have the form
+\(u+\sigma(\bar u,\bar t)w\) with bars denoting classes modulo \(J\).
+Indeed fixed \(t\) permutes each \(u\)-pair, and at fixed \(E\)
+the Latin condition requires equal switch bits at \(t,t+w\).
+
+In some block and row pair the bit varies on the \(n/2\) column
+classes. At least \(n/2-1\) unordered pairs of classes disagree.
+Each supplies two lifts \(v\notin J\) of the class difference.
+For each lift, two \(t\)-pairs at difference \(v\) join the classes.
+The two choices of \(u\) give distinct \(E\)-pairs at difference
+\(v\). These four squares force failure at fixed \(p,q,u\).
+For fixed \(v\) there is no double counting since the \(t\)-pair
+identifies the classes. A product meets this block with probability
+\(4/n^2\). Conditional on meeting it the \(E,t\)-pairs are independent
+and uniform among \(n/2\) choices each, by shifting the first coset by \(K\) and
+the second independently by \(G\). Hence
+\[
+ \sum_{v\notin J}(1-\omega_v)\ge
+ 2\cdot4(n/2-1)\,16/n^4=64(n-2)/n^4.
+\]
+The single switch in Theorem~\ref{retract:budget} gives equality,
+since the only disagreements are with its exceptional column class.
+\end{proof}
+
+\begin{counterexample}\label{retract:count}
+For \(m=2\) the same \(J\) can give passing fractions zero and \(1/4\).
+\end{counterexample}
+\begin{proof}
+Take \(J=\langle w\rangle\) and a binary form with kernel \(J\).
+Add its value on \(t\) times \(w\) to \(u\) in every block, or
+in just one block. For \(v\notin J\) the first choice fails the
+image condition everywhere. The second fails it precisely when
+the exceptional block is met, with probability \(1/4\).
+\end{proof}
+
+\begin{proposition}[Errors in the eighth observation]\label{retract:stability}
+Keep the uniform seven observations of Lemma~\ref{retract:rows},
+including its group sizes. For a random finite label \(R\) suppose
+\[
+\begin{gathered}
+ H(R\mid DEF),\ H(E\mid B,R)\le\epsilon,\qquad
+ H(A\mid R),\ H(C\mid R),\ H(B\mid E,R)\le m+\epsilon,\\
+ H(E\mid R)\ge m-\epsilon,\qquad H(R)\le3m+\epsilon .
+\end{gathered}
+\]
+Given \(R\), draw two independent triples from its conditional
+law. Apply the same independent uniform smallest nonconstant
+admissible retraction to both. Read fresh conditionally independent
+labels at the two images. Let \(\rho\) be their disagreement probability.
+
+If \(G\not\simeq(\mathbb Z/4)^m\), then
+\(\rho\ge1/2-9\epsilon\). Otherwise let \(\delta\) be the minimum
+mismatch probability of \(R\) and \(R_0=(2A,2C,E+2B)\) under
+a partial bijection of labels, counting unmatched labels as errors.
+Then
+\[
+ \rho/4\le\delta\le12\rho+191\epsilon .
+\]
+Under the exact entropy hypothesis of Lemma~\ref{retract:rows},
+\(\delta\le 2(n-1)\rho/n\) on this latter group.
+\end{proposition}
+\begin{proof}
+Put \(P=A+K,\ Q=C+K,\ T=B+K\). Given \(DEF\), each input is
+uniform on its coset. Hence \(H(A\mid P,R)\ge m-\epsilon\),
+and likewise for \(C\) and for \(B\) given \(T,E,R\).
+It follows that
+\[
+ H(P\mid R),\ H(Q\mid R),\ H(T\mid E,R),\ H(E\mid T,R)\le2\epsilon,
+\]
+using \(I(E;B\mid T,R)\le\epsilon\) for the last bound.
+Each conditional mode has error at most \(2\epsilon\) since
+\(-\log_2 x\ge1-x\). Each image triple is uniform after averaging
+the shifts, which range independently over \(\ker g\).
+
+For an order-two projection \(g\),
+\(H(gE\mid R)\ge H(E\mid P,Q,R)-(m-1)\ge1-5\epsilon\).
+The projected \(E\)'s therefore disagree with probability at least
+\(1/2-5\epsilon\), by \(1-h_2(x)\ge2(x-1/2)^2\) for binary entropy.
+Their \(T\)'s agree. Agreement of their new labels costs a mode
+error on one of the images, losing at most \(4\epsilon\).
+
+On the free module let \(d\) be the chance the original two
+\(R_0\)'s differ. Their \(P,Q\) agree except with probability at
+most \(8\epsilon\). If these agree but \(E+2B\) differs,
+Lemma~\ref{retract:layers} detects the change with probability
+\(n/(2(n-1))\). Then exactly one of \(E,T\) differs at the images.
+Using both mode rules at both images gives
+\[
+ \frac{n}{2(n-1)}(d-8\epsilon)\le\rho+8\epsilon .
+\]
+In the exact case each fixed \(T\) gives a bijection between labels
+by the Latin squares. A uniform choice has average mismatch \(d\),
+which proves the sharper bound.
+
+Write \(N=n^3\). Conditioning on \(R,P\) leaves \(N\) candidate
+pairs \(A,B\), and \(H(A,B\mid R,P)\ge3m-4\epsilon\) by the chain
+rule using \(C=E-A\). The conditional mass of the sampled pair
+exceeds \(1.5/N\) with probability at most \(40\epsilon\). Indeed
+the relative entropy to uniform averages at most \(4\epsilon\),
+and \(x\log_2 x-(x-1)/\ln 2\ge x/10\) for \(x\ge1.5\).
+Also \(\Pr(R\mid A,B,C)\) at the sampled label is at least \(0.9\)
+except on mass at most \(7\epsilon\). Thus labels lighter than
+\(0.6/N\) cost at most \(47\epsilon\), since otherwise the sampled
+pair has conditional mass greater than
+\((0.9/N^2)/(0.6/N)\).
+
+Keep the remaining labels whose modal prediction of \(R_0\)
+succeeds with probability greater than \(5/6\). Each claims more
+than half of one uniform atom, so the predictions are injective.
+The modal error is at most the conditional disagreement of two
+draws. Charging six times this error for discarded predictions gives
+\(\delta\le47\epsilon+6d\). Conversely, successful matching on both
+original and both image triples forces agreement of the fresh labels,
+since every admissible substitution respects \(R_0\).
+Thus \(\rho\le4\delta\).
+\end{proof}
+
+\begin{theorem}[One further coordinate]\label{retract:prefix}
+Order the coordinates of \(G_m=(\mathbb Z/4)^m\), \(m\ge2\).
+Allow only reversible admissible substitutions preserving every
+initial segment, in the sense that an output prefix depends only
+on the corresponding input prefix. A nonsplit partition satisfying
+Lemma~\ref{retract:rows} can pass all these tests.
+
+Suppose a partition of the same kind at length \(m+1\) refines
+the pullback of the given one by truncation. Five tests on the
+longer partition suffice to force splitting at length \(m\).
+Use translations by \(e_1\) in each input separately, and apply
+\(1+L,\ 1+e_2e_1^t\) to all inputs simultaneously, where \(L\)
+is the shift \(e_i\mapsto e_{i+1}\) killing the last vector.
+\end{theorem}
+\begin{proof}
+At length \(r\ge2\), passing is closed under composition and
+inversion of permutations by finiteness. Conjugating each translation
+by powers of \(1+L\) gives translations by a basis, since
+\((1+L)^je_1\) ends in \(1\) at position \(j+1\), \(0\le j<r\).
+The fibres are therefore cosets of the zero fibre. On this subgroup
+the pairs \((t,E)\) form the graph of a binary linear automorphism
+\(S\) of \(K\). Thus the partition is \((p,q,E+St)\).
+
+Commutation with \(L\) gives \(Se_i=L^{i-1}Se_1\) over the
+binary field. The first coordinate of \(Se_1\) is one.
+Commutation with \(e_2e_1^t\) gives \(Se_2=e_2\), leaving exactly
+\(S=1+\alpha e_r e_1^t\), \(\alpha\in\mathbb F_2\).
+Every permissible linear part is lower triangular and invertible.
+Its binary reduction fixes the last vector and the first coordinate
+functional. Thus both partitions pass every permissible test.
+For \(\alpha=1\), \(u\) varies in the zero fibre, so the partition
+does not split. It even has a compatible extension by adjoining
+an identity block to \(S\).
+
+At \(r=m+1\) the extra term disappears on truncation.
+The longer zero fibre projects onto the canonical shorter one.
+Indeed set the last entries of \(a,b\) to zero and choose that of
+\(c\) to give the required \(E\). The same holds for cosets.
+The shorter partition is coarser than the canonical one and both
+have fibre size \(n^3\). Hence they agree.
+\end{proof}

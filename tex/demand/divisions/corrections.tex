@@ -1,0 +1,167 @@
+\section{Recovering the selected information}\label{sec:selected-info}
+
+\begin{theorem}[Canonical corrections]\label{path:recover}
+Suppose ordinary trees of depths \(p,q\) compute
+\(h\oplus F,h\oplus G\) for bits. If every joint path
+misses at most \(a\) slots, take \(\rho=p+q-n+a\),
+\(l=\rho+a\). On each selector cylinder of
+Theorem~\ref{path:select} fix any one decomposition
+\(F\oplus G=f\oplus g\) with respective cross costs
+\(u=11l,v=u+\rho\), given the indicated side in full.
+Then \(h_*=F\oplus f\) satisfies
+\[
+ D(h\oplus h_*)\le R+E(2u,2v)=O(l^5)
+\]
+for \(l\ge1\), zero otherwise. The rule fixing a feasible
+pair needs only the tables, cylinder, cut and budgets.
+For a later question let \(T\) be the largest optimal
+depth given \(h_*\) on a selector leaf with its fixings
+known. Then
+\[
+ T-E(2u,2v)\le t_Q(h)\le R+T+E(2u,2v).
+\]
+\end{theorem}
+\begin{proof}
+The true corrections give feasibility. Their differences
+from the chosen corrections coincide, so apply
+Lemma~\ref{path:sections} on each leaf. Restriction gives
+the lower bound and simulation gives the upper. Indeed
+for arbitrary records the maximum of \(t_Q(h)-t_Q(h')\)
+is \(t_{h'}(h)\), by composition and taking \(Q=h'\).
+Every feasible description gives paid depths at most
+\(R+p+u,R+n-p+v\). Do keep the cylinders. With two groups
+of \(j\) slots and a separate address, take \(F\) the full
+\(z\)-parity and \(F\oplus G\) the full \(x\)-parity.
+Save \(F\) plus the selected group's \(x\)-parity. It is
+free from the matching choice on each cylinder. Either
+unconditional fixed choice costs at least \(2j\) to convert
+on the other cylinder by line balance in \(z\).
+\end{proof}
+
+For line-balanced paid bits one has \(t_F(h)=D(h\oplus F)\)
+by the zero-supplied reader and the success count, with
+full depth automatic. If the difference is nonconstant on
+every line use \(a=0\). For additive differences take the
+two side sums. In particular there is a polynomial replacement
+for the exponential error of Theorem~\ref{paritylist:bound}
+on separate bits. If coverage is required only on \(X\)
+with at most \(a_0\) misses there, set
+\(\rho=p+q-|X|+a_0,\ a=a_0+\rho\) in
+Theorem~\ref{path:select}. The overlap plus the union outside
+\(X\) is at most \(\rho\). For parity on \(X\) take just
+the two sums on \(X\), obtaining at most \(L^\rho\) supports
+of sizes from \(p-\rho\) to \(p\). With \(a_0=0\) the error
+is \(O(\rho^5)\), zero at equality.
+
+\begin{proposition}[When one correction suffices]\label{path:one}
+If every cylinder with more than \(a\) free slots realizes
+all four paid pairs and the first correction is available,
+then either the second correction is available too or
+\(D(h\oplus F)\le 2\rho+a\).
+\end{proposition}
+\begin{proof}
+The first correction \(\alpha\) and either second prediction
+\(\beta\) supplied \(b\) exclude
+\((\alpha\oplus b,1-\beta)\) on their common leaf.
+Each overlap is at most \(\rho\). If \(p>2\rho+a\)
+the two second paths together leave more than \(a\)
+first slots free. They cannot agree, since agreement fixes
+the second answer. This gives the correction. In the other
+case use \(F\) itself as representative. A sufficient test
+for the first correction is that all covering pairs of
+depth \(p\) predictions are everywhere opposite. This holds
+under any full-support measure fair for the answer on
+every leaf, or when fixing \(2p\) slots cannot fix it.
+\end{proof}
+
+\begin{example}[Drift along compatible leaves]\label{path:gray}
+Even with balanced answers and difference, a chain of first
+leaves sharing successive actual opposite leaves can move
+distance \(2^s-1\) at excess \(s\ge2\).
+\end{example}
+\begin{proof}
+Use \(s\) address slots, a mode slot and \(M=2^s-1\) pairs.
+Use independent control bits and three parity bits per slot.
+Let \(F\) be full \(z\)-parity. Specify two corrections and
+hence \(h,G\). The first reads the address, encoding \(j\)
+as reflected Gray code \(j\mathbin{\rm xor}\lfloor j/2\rfloor\),
+then right members through pair \(j\) and left members later.
+Return \(x\)-parity on all probes. The second returns
+\(y\)-parity on its probes. Read the mode, then the address
+and complementary choices, or group consecutive indices
+in pairs starting at zero or one and use the union of
+their complements. Unpaired endpoints use the full address.
+For even starts skip the low Gray bit. For odd starts
+skip the bit just above the lowest one, found from below,
+unless no one occurs before the top bit. Indeed incrementing
+an odd index changes only the position of the lowest one
+of the incremented binary number, immediately above that
+Gray one. Skipping saves exactly the extra data probe.
+All paths cover and have overlap \(s\). Every used parity
+bit forces its slot for its correction. Choose successive
+first leaves with zero payloads and the stated addresses.
+The mode grouping them ignores the changed address bit,
+so one opposite leaf serves both. The endpoints differ on
+every pair.
+\end{proof}
+
+\begin{proposition}[A superlinear obstruction]\label{path:hard}
+For two parities with fixed slot alphabet there are records
+of unbounded excess \(s\) for which any raw selector of
+depth \(r\), conversion to a competing bit at cost \(b\)
+and cross budgets \(u,v\) for the competitor on the leaves
+satisfy
+\[
+ 2r+2b+u+v=\Omega(s^2/\log^4(s+2)).
+\]
+No cut sizes or fixed convention are required.
+\end{proposition}
+\begin{proof}
+For \(m\) a power of two make \(c=2\log m+1\) binary
+\(m\times m\) matrices, each testing for an all-one row.
+A cell at each possible answer vector has a flag and for
+each matrix \(m\) indices specifying either one row or a
+zero per row. Require flag one and valid certificates of
+that vector. There is at most one valid cell. Its contents
+and tested entries give a disjoint cylinder label with
+\(k=1+cm\log m+cm\) fixed bits. Existence costs at least
+\(m^2\). Give zero cell bits and give ones until the last
+query in each matrix row, then zero. Below that budget each
+matrix still has an unfinished row and some cell is untouched.
+Complete to that vector with or without valid contents.
+
+Let \(w(a,b')\) test equality of defined cylinder labels on
+two strings. Sections cost \(k\), the diagonal at least
+\(m^2\). Use one control bit per slot in two equal regions
+carrying these strings, first region \(A\), and two further
+payloads of size \(m^2\). Use full \(z\)-parity for \(F\),
+full \(x\)-parity for the difference. Save \(F\) plus
+\(x\)-parity on \(A\) and on the payload chosen by \(w\).
+The complementary correction uses the other two regions,
+so \(s\le2k\). On the chosen payload flipping \(x,z\)
+together preserves the save and changes \(F\). On the other
+flipping \(x\) preserves it and changes \(G\). Hence at most
+\(r+b+u\) chosen positions lie outside the selected first
+side and at most \(r+b+v\) other payload positions lie
+inside. If the sum were below \(m^2\), larger intersection
+would identify the switch on the diagonal at cost \(r\).
+This also forces unbounded \(s\) by Theorem~\ref{path:recover}.
+\end{proof}
+
+Even on the fixed control split alone the records
+\(F\oplus P_x(A)\) and its shift by \(w\) have cross costs
+at most \(k\) but conversion at least \(m^2\) by balance.
+With arbitrary selection of plain parity supports, fixing
+\(x=z=0\) still forces this reverse price for recovering the
+shifted bit. For the other direction a deliberately costly
+convention can append \(w\) on fresh free control bits of
+each side. Take halves of size \(N\), true correction
+\(P_x(A)\oplus P_y(D)\) on the first half and \(k\) fixed
+slots of the second respectively. Budgets \(N+k,N\) are
+exact. For any selector depth bound depending only on \(k\)
+choose \(N\) so large every side of every size-\((N+k)\)
+split retains enough free controls. On each leaf use the
+first available controls per side. Freeze everything else.
+The true bit is fixed and the representative requires
+\(m^2\) probes. Conversely allowing arbitrary shallow raw
+corrections in the description makes conversion free.

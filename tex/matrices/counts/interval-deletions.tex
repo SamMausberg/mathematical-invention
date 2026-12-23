@@ -1,0 +1,103 @@
+\section{Interval deletions}\label{sec:deletions}
+
+Let \(A_1,\ldots,A_m\) be maps from a set to itself. Products act from
+right to left. At each cut \(0\le i\le m\) put
+\[
+ P_i=A_1\cdots A_i,\qquad S_i=A_{i+1}\cdots A_m,
+ \qquad P_0=S_m=I.
+\]
+
+\begin{theorem}[Matrix units]\label{del:units}
+Let the \(A_i\) be linear on a finite-dimensional \(\mathbb F_2\)-space
+\(V\). Suppose \(D\) has rank one and
+\[
+ \operatorname{tr}(DP_jS_i)=
+ \begin{cases}1& j=i,\\0& j<i.\end{cases}
+\]
+Write \(T_{ij}=S_iDP_j\) and \(F=\sum_{i=0}^m T_{ii}\).
+For any power of two \(q\ge m+1\), the assignment
+\[
+ e_{ij}\longmapsto T_{ij}F^{q-1}
+\]
+embeds \(M_{m+1}(\mathbb F_2)\) as a subalgebra of
+\(\operatorname{End}(V)\). Its identity is a projection of rank \(m+1\).
+\end{theorem}
+
+\begin{proof}
+Factor \(D=uf\) with \(u\in V\) and \(f\in V^*\).
+Form \(C\) with columns \(S_i u\) and \(R\) with rows \(fP_j\).
+Then \(G=RC\) is unit lower triangular by the trace conditions.
+Thus \(G^q=I+(G-I)^q=I\). Since \(T_{ij}=C e_{ij}R\) and \(F=CR\),
+the map is \(B\mapsto C B G^{-1}R\). The identity \(G^{-1}RC=I\)
+gives multiplicativity and a left inverse \(Y\mapsto G^{-1}RYC\).
+The image of the unit projects onto the column space of \(C\).
+\end{proof}
+
+\begin{lemma}[\leanref{Matrices/Counts/TriangularTables}{18}{Triangular tables}]\label{del:tables}
+For a binary unit lower triangular matrix \(G\), the tables
+\((G_{ai}G_{jb})_{a,b}\) distinguish all ordered pairs \((i,j)\).
+\end{lemma}
+\begin{proof}
+The entry at \((i,j)\) equals one. A second table indexed by \((k,l)\)
+can agree there only if \(k\le i\) and \(j\le l\). Interchange the pairs.
+\end{proof}
+
+\begin{theorem}[\leanref{Matrices/Counts/Cuts}{167}{Separation by cuts}]\label{del:cuts}
+Suppose the maps \(A_i:X\to X\) fix \(0\in X\). Take \(u\in X\)
+and \(f:X\to\{0,1\}\) with \(f(0)=0\).
+Assume \(f(P_jS_i u)=1\) for \(j=i\) and \(0\) for \(j<i\).
+Set \(D(x)=u\) if \(f(x)=1\) and \(D(x)=0\) otherwise.
+Then \(T_{ij}=S_iDP_j\) satisfy
+\[
+ T_{ij}T_{jl}=T_{il},\qquad T_{ij}T_{kl}=0\quad(j<k).
+\]
+If \((i,j)\ne(k,l)\), then \(f(P_aT_{ij}S_bu)\ne f(P_aT_{kl}S_bu)\)
+for some \((a,b)\in\{(i,j),(k,l)\}\).
+\end{theorem}
+\begin{proof}
+Put \(G_{ai}=f(P_aS_i u)\). The map \(T_{ij}\) returns \(S_i u\)
+when \(f(P_jx)=1\) and zero otherwise. This gives both products and
+the table \(G_{ai}G_{jb}\) of Lemma~\ref{del:tables}.
+\end{proof}
+
+\begin{counterexample}[Single deletions]\label{del:single}
+Take \(D=e_{11}\) on \(\mathbb F_2^2\) and let \(A_1=A_2\) interchange
+the basis vectors. Deleting either factor changes the trace from one
+to zero. Deleting both restores it. The ambient algebra has dimension
+four, whereas \(M_3(\mathbb F_2)\) has dimension nine.
+\end{counterexample}
+
+\begin{counterexample}[Rank]\label{del:rank}
+Let \(X=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\)
+over \(\mathbb F_2\). For \(D=e_{12}\) and \(D=I_2\) the sequence
+\(\operatorname{tr}(DX^k)\), \(k\ge0\), repeats \(0,1,1\), since
+\(X^2=X+I\). Only the first pair generates the full matrix algebra
+by Theorem~\ref{del:units} with \(A_1=X\). The second generates a
+commutative algebra. The two values of \(\operatorname{tr}(D^2X)\)
+are zero and one, respectively.
+\end{counterexample}
+
+\begin{theorem}[\leanref{Matrices/Counts/TriangularTables}{62}{Fixed entries}]\label{del:contexts}
+For \(n\ge3\), a fixed set of entries distinguishes all \(n^2\)
+tables in Lemma~\ref{del:tables} for every unit lower triangular
+\(G\) of size \(n\) if and only if it contains every position except
+possibly \((n,1)\).
+\end{theorem}
+\begin{proof}
+The bottom left position cannot certify \(i<k\) or \(l<j\) in
+the comparison at \((i,j)\). Conversely suppose \((a,b)\) is missing.
+If \(k>a\) with \(k\ne b\), take \(G=I+e_{ka}\). Tables \((a,b)\)
+and \((k,b)\) differ only there. If \(l<b\) with \(l\ne a\),
+take \(G=I+e_{bl}\) and compare \((a,b)\) with \((a,l)\).
+Unless \((a,b)=(n,1)\), at least one choice exists.
+\end{proof}
+
+\begin{proof}[Verification of Counterexamples~\ref{del:single} and~\ref{del:rank}]
+The swap squares to identity and has zero first diagonal entry.
+For the second example \(X^3=I\), and the two trace sequences
+agree at powers zero and one by direct multiplication, hence
+everywhere by the same recurrence. Moreover \(e_{12}^2=0\)
+whereas \(\operatorname{tr}X=1\). In the first pair the four
+matrix units of Theorem~\ref{del:units} span by dimension.
+In the other every product is a polynomial in \(X\).
+\end{proof}

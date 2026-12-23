@@ -1,0 +1,159 @@
+\section{Errors and sharpness for color circuits}\label{sec:color-errors}
+
+Use the circuit model of Section~\ref{sec:color-circuits}.
+
+\begin{theorem}[Rare errors]\label{colors:errors}
+Suppose \(n\ge2s+3\) and the error under the uniform law on
+ordered legal lists is less than \(q^{-6}\). Then \(q=2^d\)
+and all marked gates implement one binary vector addition up
+to bijections consistent on shared wires. Here original inputs
+and the final output may be recoded. If \(s=0\), the answer
+on every list is a sum for one elementary abelian law on the
+original colors, with identity \(0\).
+\end{theorem}
+\begin{proof}
+For any given \(m=1,3,5\) positions there exists a fixing of
+the complement in equal pairs leaving an exact solver there.
+Indeed take independent uniform colors. Write \(p\) for the
+probability of zero multiplicity parity on the complement.
+This is its largest atom, since splitting the complement into
+equal halves gives parity probabilities
+\(\sum_u\mu(u)\mu(u+v)\le\sum_u\mu(u)^2\) by Cauchy--Schwarz.
+The full list is legal with probability at most \(qp\).
+A failure on every paired fixing would cost at least \(p/q^m\)
+before conditioning. In particular all inputs are essential.
+
+Call a table additive if some three bijections make it addition
+on a binary vector space. In any labeling giving it a two-sided
+unit it is already a group law. Indeed from
+\(c(g(x,y))=a(x)+b(y)\) the unit equations give
+\(c(g(x,y))=c(x)+c(0)+c(y)\).
+Once one mark in a tree is additive, propagate along the pruned
+tree by fresh exact three-position restrictions spanning two
+adjacent joins. In the new calibration both are unital and
+\(h(g(x,y),x)=y\), so both give the same law.
+
+Use \(A,P,Q\) as in Theorem~\ref{colors:operation}.
+If five positions remain from \(A\) onwards, take three there
+and fill to five there or later. An exact restriction and
+Lemma~\ref{colors:five} give an additive mark in \(A\).
+For a short final \(A\) take the last earlier pair and three
+positions in \(A\) as in that theorem, or use the singleton
+lemma when \(n=5\). For any later tree with a mark, use three
+positions in \(A\) and two spanning the mark. The full restricted
+answer is addition by Lemma~\ref{colors:five}.
+
+Proceed backwards through earlier pair trees. Take the pair
+in \(P\), the two witnesses in \(Q\) and one spare position
+set to zero on an exact five-position restriction.
+The join in \(Q\) is known to be additive. In this fresh
+calibration it is unital, hence addition. The four-position
+argument of Theorem~\ref{colors:operation} forces the pair
+in \(P\) to agree.
+
+Each pair of marks sharing a wire has compatible labels by
+the three-position argument. Two triples of labels making
+a single gate additive differ by one common linear automorphism
+and translations summing to zero, by the last calculation in
+Theorem~\ref{colors:extension}. Hence to attach an adjacent
+gate, take compatible labels for the pair and apply the change
+on the already labeled gate to the new labels as well, choosing
+the remaining translations to sum correctly. The components
+are trees. The direct recipient of a fork value is unmarked.
+
+When \(s=0\) the entire circuit now satisfies
+\(\beta(F(x))=\sum_j\alpha_j(x_j)\). On a good three-position
+restriction equal inputs at any two positions give a constant
+sum of their two labels. Thus \(\alpha_j=\alpha+c_j\) with
+one common bijection. Paired entries cancel in these coordinates,
+so the surviving color \(y\) gives
+\(\beta(y)=\alpha(y)+\sum_jc_j\). The coordinates
+\(\alpha(x)+\alpha(0)\) give the assertion.
+\end{proof}
+
+\begin{corollary}\label{colors:random}
+For a random circuit of the same size with error at most
+\(\delta\) at each legal input, the probability of failing
+the structural conclusion is at most \(q^6\delta\).
+\end{corollary}
+\begin{proof}
+Average over legal lists and apply Markov's inequality.
+The law may depend on the draw.
+\end{proof}
+
+\begin{example}[Exceptional tables]\label{colors:sharp}
+For \(q=2^d\ge4\) and \(n\ge2s+3\) the bound \(2s\) on
+exceptions is sharp, even among circuits computing the total
+sum everywhere. At size \(2n-1\) one can avoid all full-alphabet
+group tables.
+\end{example}
+\begin{proof}
+Take complementary nonzero projections \(P,Q\). Starting with
+one input, accumulate each of \(s\) others by two gates
+\(a\mapsto a+Px\), \(b\mapsto b+Qx\) and add the rest normally.
+Each of these \(2s\) tables fails injectivity in one argument.
+Alternatively form the two projected sums separately in
+\(n-1\) gates apiece, projecting the inputs inside the tables,
+then join the smaller alphabets.
+\end{proof}
+
+\begin{counterexample}[Hidden sums]\label{colors:hidden}
+For \(q=2^d\ge4\) one extra gate suffices to compute the total
+sum with no proper gate output decoding a nonempty subset sum
+even on legal inputs, under any bijective group labeling of
+the inputs. At minimum size every proper gate carries a sum
+up to relabeling, but no prescribed proper subset of at least
+two positions is compulsory.
+\end{counterexample}
+\begin{proof}
+Start at \(Px_1+x_2\), add \(x_3,\ldots,x_n\), then add \(Qx_1\).
+On \((x,0,\ldots,0)\) every proper gate gives \(Px\),
+neither injective nor constant. Varying one member of any
+nonempty subset requires a surjective decoder, hence a bijection.
+The proposed sum would be injective or constant on the first
+family. At minimum size use Theorem~\ref{colors:operation}.
+To avoid any particular subtree join one member with a nonmember
+first.
+\end{proof}
+
+\begin{counterexample}[Four positions]\label{colors:four}
+There are minimum-size trees passing all tests of order four
+with no group table even up to independent port bijections.
+\end{counterexample}
+\begin{proof}
+On \(\mathbb F_2^3\times\mathbb F_2\) put
+\[
+ (x,a)*(y,b)=(x+y,a+b+e(x,y)),
+\]
+where \(e=1\) just for distinct nonzero points of the plane
+spanned by the first two basis vectors. Then \(e(x,y)=e(x,x+y)\),
+so the commutative unital operation satisfies \(v*(v*w)=w\)
+and \(v*v=0\). Any two elements generate a group of at most
+four elements. Legal tests of order four have at most two distinct
+nonzero colors. Yet on the first three basis vectors \(v,w,t\)
+with last bit zero, associativity fails, and the left fold of
+\(v,w,t,v,w\) has last bit one. A unital table isotopic to a
+group would be associative, since in group coordinates it
+would read \(c(x)c(0)^{-1}c(y)\).
+\end{proof}
+
+\begin{counterexample}[An exceptional prefix]\label{colors:flag}
+For \(n=2s-1\), \(s\ge3\), \(q=2^d>s\), there is a correct
+circuit of size \(n-1+s\) whose full function is no elementary
+abelian sum.
+\end{counterexample}
+\begin{proof}
+Compute the ordinary sum and in parallel recognize a fixed prefix
+of \(s\) distinct nonzero colors in \(s-1\) gates. A last gate
+adds a fixed nonzero vector precisely when the prefix occurs and
+the sum lies outside those colors. On a legal match all but one
+of the prescribed colors must be canceled by the suffix.
+An unrestricted suffix can give any sum. The two-variable
+restrictions never trigger the change and already determine
+the law with zero as origin.
+\end{proof}
+
+\begin{question}\label{colors:boundary}
+At \(n=2s+1\), does correctness on every legal list force
+the entire answer function to be an elementary abelian sum?
+\end{question}

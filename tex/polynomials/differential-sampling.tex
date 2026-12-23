@@ -1,0 +1,366 @@
+\section{Sampling a differential}\label{sec:differential}
+
+Write \(P_j(E)\) for the real polynomials of degree at most \(j\)
+on a Euclidean space \(E\). Fix a \(k\)-dimensional subspace
+\(U\subseteq\mathbb R^m\), \(k\ge1\), and \(D\ge3\). Suppose the
+values of \(f\in P_D(\mathbb R^m)\) on a finite set \(S\) in the
+closed unit ball determine \(df(0)|_U\). Put
+\[
+ b_k=\begin{cases}
+  2D & k=1,\\
+  (k+1)D-1 & k\ge2.
+ \end{cases}
+\]
+
+\begin{theorem}[Basis lines]\label{restrict:lines}
+The minimum size of \(S\) is \(kD\). If \(|S|<(k+1)D\), the nodes
+alone determine \(U\). If \(|S|<b_k\), there is a basis of unit
+vectors \(v_i\) of \(U\) with at least \(D\) nonzero nodes on each
+line \(\mathbb R v_i\). Every linear formula on \(S\) for a directional derivative
+in \(U\) at zero has zero weights off these lines.
+
+Choose any \(D\) such nodes \(x_{ia}v_i\) on each line and put
+\(Q_i(t)=\prod_a(1-t/x_{ia})\). The samples determine
+\[
+ H_i(t)=f(tv_i)-Q_i(t)f(0) \qquad(1\le i\le k).
+\]
+The scalar \(f(0)\) is undetermined exactly when \(0\notin S\)
+and each basis line has just \(D\) nodes. In this case
+\(Q_i'(0)=0\) for every \(i\).
+\end{theorem}
+\begin{proof}
+Every determined linear functional vanishes on the kernel of
+evaluation, so it is a linear combination of the samples. First
+restrict to polynomials with zero constant term. Take a minimal
+subset of nonzero nodes still determining the differential there.
+On these nodes let \(W_j\) be the evaluation space of degrees
+\(1,\ldots,j\), and \(N_j\) that of degrees \(2,\ldots,j\).
+For a linear form \(\ell\) nonzero at all these nodes,
+\[
+ \ell W_{j-1}\subseteq N_j,\qquad
+ \dim W_j\ge k+\dim N_j\ge k+\dim W_{j-1}
+ \quad(1\le j\le D).
+\]
+Indeed the differential kills \(N_j\) and has rank \(k\) on \(W_1\).
+Applying the bound to the space of all recoverable directions
+gives both the lower bound and uniqueness of \(U\) below \((k+1)D\).
+For attainment choose \(D\) distinct nonzero parameters in
+\((-1,1)\) with reciprocal sum zero on each basis line. Take
+\(D-1\) distinct large positive reciprocals and the negative of
+their sum. The node polynomial has derivative zero at zero, so
+the derivative is determined through degree \(D\).
+
+Suppose some increment at \(j\ge2\) equals \(k\). Then
+\(N_j=\ell W_{j-1}\), so multiplication by \(h/\ell\) preserves
+\(W_{j-1}\) for every linear form \(h\). Choose \(h\) separating
+the finitely many directions by these ratios. Interpolation in
+the ratio gives the projections onto individual lines. Thus
+\(W_{j-1}, N_j\) and \(W_j=W_{j-1}+N_j\) split by lines.
+A line with \(a\le j-1\) nodes has its whole coordinate space in
+\(N_j\), by the powers \(t^2,\ldots,t^j\), contradicting minimality.
+Every other line contributes one to the increment, by the powers
+\(t,\ldots,t^j\). Hence there are \(k\) lines. Their span contains
+\(U\) by testing linear forms. The powers \(2,\ldots,D\) of each
+dual coordinate now force at least \(D\) nodes on its line.
+
+Without such an increment the subset has size at least
+\(k+(D-1)(k+1)\). For \(k=1\) two or more directions increase this
+bound by one since \(\dim W_1\ge2\). This proves the basis assertion.
+In the full set there are at most \(D-1\) nonzero nodes off the
+lines. Each can be isolated by a homogeneous quadratic vanishing on
+the lines, times affine factors killing the other off-line nodes.
+Use a product of distinct basis coordinates or a squared transverse
+coordinate. The isolator has degree at most \(D\) and zero first
+jet, proving the weight assertion.
+
+Interpolation at the chosen nodes and zero gives \(H_i\).
+An extra node on any line determines the constant. Otherwise,
+if zero is absent, extend the dual coordinates \(\ell_i\) linearly
+and subtract suitable isolators from
+\(\sum_i Q_i(\ell_i)-(k-1)\) to obtain a polynomial vanishing on
+\(S\) with constant one. Its differential on \(U\) vanishes,
+so \(Q_i'(0)=0\).
+\end{proof}
+
+\begin{theorem}[The exceptional cubic]\label{restrict:cubic}
+Let \(k\ge2\), \(|S|=(k+1)D-1\), and suppose no basis has
+\(D\) nonzero nodes on each of its lines. Then \(S\subset U\).
+There is a decomposition of \(U\) into a plane \(H\) and \(k-2\)
+lines, with \(3D-1\) nodes in \(H\) and \(D\) on each line.
+For a polynomial \(G=G_2+G_3\) on \(H\), unique up to scale with
+\(G_i\) nonzero homogeneous of degree \(i\), one has
+\[
+ \{p\in P_j(H):p|_{(S\cap H)\cup\{0\}}=0\}
+       =G P_{j-3}(H)\qquad(3\le j\le D).
+\]
+Given \(f(0)\) as well as the samples, the full restrictions to
+a basis of lines in \(U\) are determined exactly when \(G\)
+has two distinct linear factors through zero.
+\end{theorem}
+\begin{proof}
+In the preceding proof equality is forced throughout the count
+without a tight increment. All nodes remain, \(\dim W_j=(k+1)j-1\),
+and their span is \(U\). Take \(k\) sampled directions as axes.
+The quadratic columns have rank \(k+1\), since they intersect
+\(W_1\) trivially. Squares give independent columns on the axes,
+so the mixed columns have rank one. All further directions \(v\)
+therefore give proportional nonzero tuples \((v_i v_l)_{i<l}\).
+If one has at least three nonzero coordinates, ratios recover the
+direction and there is only one further line. But with just
+\(k+1\) lines the quadratics isolate each by rank. Multiplying
+by \(1,\ell,\ldots,\ell^{D-2}\) forces \(D\) nodes per line,
+a contradiction. Hence all further directions use the same two
+coordinates, defining \(H\).
+
+The other axes each require at least \(D\) nodes. Positive-degree
+evaluation splits over the axes and \(H\), leaving rank \(3j-1\)
+on the plane. At \(j=D\) this accounts for all nodes. At \(j=3\)
+there is one relation with zero constant, necessarily with zero
+linear part. Neither a pure quadratic nor a pure cubic can vanish
+on the four or more sampled directions. Its multiples exhaust the
+kernel in degree \(j\) since
+\(\binom{j+2}{2}-3j=\dim P_{j-3}(H)\).
+A product of coordinates from different summands excludes any
+line mixing them. Within \(H\) exactly the lines on which \(G\)
+vanishes qualify.
+\end{proof}
+
+\begin{example}\label{restrict:loss}
+At \(b_k\) nodes the full restrictions to a basis can fail even
+given \(f(0)\), for \(k\ge2\) or \(m>k=1\). The derivative weights
+can have absolute sum \(O_k(D)\) in every unit direction of \(U\).
+\end{example}
+\begin{proof}
+Use orthonormal coordinates. In a plane of \(U\) take
+\[
+ x=c(t^2-1),\qquad y=tx,\qquad G=y^2-x^2-x^3/c .
+\]
+Put \(n=3D\), and map \(t=\pm1\) affinely to two interior extrema
+\(u_\pm\) of equal value of \(T_n(z)=\cos(n\arccos z)\).
+Take even indices nearest \(n/3,2n/3\) in \(\cos(j\pi/n)\).
+Their distances from each other and the endpoints are bounded
+below. Use the parameters of all roots of \(T_n\) except the largest
+\(w\), taking \(c>0\) uniformly small to fit the disk. The nodes
+are distinct since \(x\ne0\) and \(t=y/x\).
+
+The restriction \(F(z)\) has degree at most \(n\) and equal values
+at \(u_\pm\). If zero at these nodes, it equals
+\(T_n(z)(az+b)/(z-w)\). Equality at the extrema makes the rational
+factor constant. Both tangent derivatives vanish and the tangents
+are independent. Yet \(G\) vanishes on the nodes and at zero,
+and on no line through zero in the plane. Extend by \(D\) nodes
+per remaining axis. The same polynomial excludes every line
+projecting nontrivially to the plane.
+
+For the weights put \(B_v=T_n(z)/((z-v)T_n'(v))\) at each root
+and \(\Delta F=F(u_+)-F(u_-)\). The functional
+\(F'(u)-B_w'(u)\Delta F/\Delta B_w\), for \(u=u_\pm\),
+kills \(T_n\) and \(B_w\). The ratio is bounded by separation.
+At either extremum,
+\[
+ |B_v(u)|\le (n|u-v|)^{-1},\qquad
+ |B_v'(u)|\le (n|u-v|^2)^{-1}.
+\]
+The \(j\)-th nearest root is at distance \(\gg j/n\) by angular
+spacing. Thus the sum of absolute weights is \(O(n)\).
+On any remaining axis take the roots of \(T_D\) affinely scaled
+to put an interior extremum near the middle at zero. The same
+derivative estimate applies. For \(k=1<m\) use that construction
+along \(y=\pm x\) with target the \(x\)-axis. The polynomial
+\(x^2-y^2\) is invisible.
+\end{proof}
+
+\begin{theorem}[Stability on disks]\label{restrict:disk}
+Suppose \(|S|<b_k\). Let \(W\) bound the sum of absolute weights
+needed for each unit directional derivative in \(U\). The nodes
+in Theorem~\ref{restrict:lines} can be chosen so that sample
+errors of modulus at most \(\epsilon\) give
+\[
+ \max_{i,\,|t|\le r}|\Delta H_i(t)|
+        \le C Wr e^{CWr}\epsilon,\qquad
+ \max_{i,\,|t|\le r}|Q_i(t)|\le C e^{CWr}
+ \qquad(r\ge0).
+\]
+Here \(t\) may be complex and \(C\) is absolute. One more sample
+at zero with the same accuracy recovers all line restrictions
+with error at most \(C'e^{C'Wr}\epsilon\).
+\end{theorem}
+\begin{proof}
+On line \(i\), minimize \(\sum_a|w_a|=W_i\) subject to
+\(\sum_a w_ax_a^j=\mathbf1_{j=1}\) for \(1\le j\le D\), using its
+nonzero parameters. Testing powers of the dual coordinates in
+any derivative formula and using the vanishing off the lines gives
+\[
+ \sum_i |\ell_i(v)|W_i\le W\qquad(v\in U,\ \|v\|=1).
+\]
+A minimizer can be taken on \(D\) nodes. With more, move along a
+dependence of the moment columns in a direction of nonincreasing
+norm until a weight vanishes. Fewer are impossible by powers
+\(2,\ldots,D\).
+
+Suppress the index \(i\). The interpolation cardinal at \(x_a\)
+for the selected nodes and zero is
+\(tw_a\prod_{b\ne a}(1-t/x_b)\), by differentiation at zero.
+Summing the cardinals and dividing by \(Q\) gives
+\[
+ \frac1{Q(1/u)}=1+R(u),\qquad
+ R(u)=\sum_a\frac{w_a}{u-1/x_a}.
+\]
+Rescale \(t\) by \(1/W_i\), dividing the reciprocals and weights
+by \(W_i\). Now \(\sum_a|w_a|=1\).
+
+On the real axis \(|\{u:|R(u)|>s\}|\le4/s\) for \(s>0\).
+Indeed for positive residues the intervals where \(R>s\) start
+at the poles and end at the succeeding roots of \(R=s\), by
+monotonicity. Comparing the top two coefficients after clearing
+denominators gives total length \(\sum_a w_a/s\). Reflect for
+\(R<-s\), then split general residues by sign at level \(s/2\).
+Consequently
+\[
+ \int_{\mathbb R}\frac{\log^-|Q(t)|}{1+t^2}\,dt
+ \le \int_0^\infty\min\{\pi,4/(e^s-1)\}\,ds<\infty
+\]
+by inversion and integration of the level sets of
+\(\log(1+|R|)\). For \(y>0\),
+\[
+ \log|Q(x+iy)|=\frac1\pi\int_{\mathbb R}
+            \frac{y\log|Q(t)|}{(t-x)^2+y^2}\,dt .
+\]
+For each real linear factor substitute \(t=x+y\tan\theta\).
+The integrals of the logarithms of two absolute cosines differing
+by a translation cancel over a period. Since \(|Q(i/2)|\le2\)
+by evaluating \(R(-2i)\), the same weighted integral of
+\(\log^+|Q|\) is bounded absolutely.
+
+For \(|x|\le r\), \(y=\max(1,r)\), the kernel is at most
+\(Cy/(1+t^2)\). Hence \(|Q(x+iy)|\le e^{Cy}\).
+Every factor there has modulus at least \(1/\sqrt2\), by minimizing
+over real reciprocals. Thus the bound holds up to a constant with
+any one factor omitted, and throughout the disk by monotonicity
+in the absolute imaginary part. Summing the cardinals and undoing
+the scaling proves the estimates with \(W_i\) on line \(i\).
+\end{proof}
+
+Identify \(f_j=d^jf(0)|_U/j!\) with a symmetric tensor under
+the Euclidean tensor norm, so
+\(\langle f_j,v^{\otimes j}\rangle=[t^j]f(tv)\).
+
+\begin{theorem}[Higher coefficients]\label{restrict:projection}
+Under the hypotheses of Theorem~\ref{restrict:disk}, put
+\[
+ J=\bigoplus_{j=2}^D\left(\frac{j}{AW}\right)^j f_j
+\]
+for a sufficiently large absolute constant \(A\).
+The samples determine the orthogonal projection of \(J\) onto
+a subspace of dimension \(k(D-1)-1\) chosen from the nodes alone,
+with Euclidean error at most \(C\epsilon\).
+At any single order \(2\le j\le D\), a projection of
+\(f_j\) of dimension \(k-1\) has error at most
+\(C(CW/j)^j\epsilon\). Both dimensions are sharp.
+
+The exact joint dimension guarantee holds for \(|S|<(k+1)D\).
+At \((k+1)D\) nodes, if \(m>k\), the plane can be ambiguous and
+the samples need not determine any nonzero linear functional of
+the higher tensors on \(U\).
+\end{theorem}
+\begin{proof}
+Averaging \(\|\sum_i\pm W_i\ell_i\|^2\le W^2\) over independent
+signs gives \(\sum_i W_i^2\|\ell_i\|^2\le W^2\) on \(U\).
+For \(M_j=\sum_i c_{ji}v_i^{\otimes j}\) this yields
+\[
+ \sum_i |c_{ji}|W_i^j
+ \le\|M_j\|\sum_i (W_i\|\ell_i\|)^j\le\|M_j\|W^j
+\]
+by pairing with \(\ell_i^{\otimes j}\). Cauchy's estimate on
+a circle of radius \(j/W_i\) in Theorem~\ref{restrict:disk}
+bounds the error in \([t^j]H_i\) by \(C(CW_i/j)^j\epsilon\).
+For the direct sum of these \(k\)-dimensional test spaces impose
+one equation
+\[
+ \sum_{j,i}(j/(AW))^j c_{ji}[t^j]Q_i=0 .
+\]
+Writing \(M=(M_j)_j\), the corresponding linear combination gives
+\(\langle M,J\rangle\), since the constant cancels. The error
+is at most \(C\epsilon\|M\|\) by geometric summation.
+Taking the supremum over all unit tests in the resulting space
+gives the Euclidean bound. Restricting to a single order gives
+the other estimate.
+
+For sharpness use \(kD\) nodes on orthogonal axes with identical
+node polynomial \(Q\), normalized by \(Q(0)=1,\ Q'(0)=0\).
+Mixed monomials and \(\sum_i Q(\ell_i)-(k-1)\) vanish on the
+nodes. For any specified \(j\) perturb the coefficient of degree
+\(j\) in \(Q\) to be nonzero, preserving its simple nonzero
+interior roots. This loses one more independent pure direction.
+
+For \(|S|<(k+1)D\), the nodes in \(U\) have evaluation rank at
+least \(kD\), by the basis lines or Theorem~\ref{restrict:cubic}.
+Eliminating constant and linear terms leaves at least
+\(kD-k-1\) independent higher readings. Finally take \(D\)
+derivative nodes on each of \(k+1\) independent lines spanning
+a space containing \(U\), with none of the lines in \(U\).
+Choose a form \(\lambda\) zero on \(U\) and nonzero on all
+the lines. Every homogeneous polynomial of degree \(j\ge2\)
+on \(U\) extends to one vanishing on the lines. From any extension
+subtract \(\lambda h\), prescribing \(h\) of degree \(j-1\)
+at the independent generators by powers of dual coordinates.
+Thus the higher tensors are arbitrary even at the zero record.
+\end{proof}
+
+\begin{example}\label{restrict:noise}
+The exponential order of Theorem~\ref{restrict:disk} is necessary
+on complex disks for \(0<r\le1\) and \(Wr\) large. The order
+\(W^2\epsilon\) for one unit Hessian test in two dimensions is
+also necessary.
+\end{example}
+\begin{proof}
+For even \(D\) take the roots of \(T_D\) on one line. The extremum
+at zero gives \(W=O(D)\) by Example~\ref{restrict:loss}, and testing
+\(T_{D-1}\) gives \(W\ge D-1\) for the least bound. The inputs
+\(\pm\epsilon(T_D(t)-T_D(0))\) permit identical zero readings even
+given the true constant. At \(ir\) their half-separation is
+\(\epsilon(\cosh(D\operatorname{arsinh}r)-1)\).
+With these nodes on two orthogonal axes the same order of
+\(W\) holds. Any unit Hessian test with finite error at the zero
+record must be diagonal since the mixed term is invisible. Use
+the two signs in a coordinate with diagonal entry of magnitude
+at least \(1/\sqrt2\), and \(|T_D''(0)|=D^2\).
+\end{proof}
+
+\begin{corollary}\label{restrict:completion}
+For \(|S|<(k+1)D\), the worst number of additional point values
+needed to recover \(f|_U\) exactly, even with adaptive sampling,
+is \(\binom{k+D}{D}-kD\).
+\end{corollary}
+\begin{proof}
+There are at least \(kD\) independent evaluations in \(U\), by
+the basis lines or the rank calculation in Theorem~\ref{restrict:cubic}.
+Extend them to a basis of the dual by evaluations in the unit ball
+of \(U\), which span since its interior is nonempty. Starting with
+a minimum set, fewer values on the all-zero path leave a nonzero
+polynomial on \(U\) invisible, extending it to the ambient space
+by orthogonal projection.
+\end{proof}
+
+\begin{proposition}\label{restrict:common}
+Any function determined separately by every minimum set of samples
+factors through \(df(0)|_U\). On the smaller domain
+\(P_{D-1}(\mathbb R^m)\), the same minimum sets have as their common
+information \((f(0),df(0)|_U)\) for \(k\ge2\), and \(f|_U\)
+for \(k=1\).
+\end{proposition}
+\begin{proof}
+Such a function is invariant under translations by the sum of the
+evaluation kernels. For \(k\ge2\), use minimum sets on arbitrary
+bases. Polynomials vanishing on \(U\) and mixed monomials in any
+basis coordinates are lost. Pure powers of degree \(a\ge2\) belong
+to the sum by
+\(x^a=x^{a-2}x(x+y)-x^{a-1}y\), using \(x,x+y\) as coordinates
+for the first term. At degree \(D\) the vanishing polynomial of
+constant one in Theorem~\ref{restrict:lines} accounts for the
+remaining constant. For \(k=1\) the univariate degree-\(D\)
+polynomials with zero linear term and \(D\) distinct nonzero interior
+roots form a nonempty relatively open set in the space with zero
+linear term, hence span it. At degree at most \(D-1\) interpolation
+on the basis lines proves the positive assertions.
+\end{proof}

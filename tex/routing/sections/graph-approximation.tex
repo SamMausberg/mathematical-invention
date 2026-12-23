@@ -1,0 +1,164 @@
+\section{Approximating sections on a graph}\label{sec:separators}
+
+Use the notation of Section~\ref{sec:alternatives}. For an integer
+\(b\ge0\) put
+\[
+ F_b(S)=\inf_{U_1,\ldots,U_{2^b}}\sup_{W\in\mathcal W}
+                  \min_i c_W^0(U_i).
+\]
+The \(U_i\) are correct histories. Only one may be selected.
+
+\begin{lemma}[\leanref{Routing/Sections/Multiscale}{27}{Successive approximations}]\label{separators:chain}
+Let \(D_0\subseteq\cdots\subseteq D_n\) be subspaces, \(p,q\)
+norms and \(q|_{D_i}\le M_i p\) with \(M_i\ge0\).
+If \(v_i\in D_i\), \(v_n=x\) and \(p(x-v_i)\le a_i\), then
+\[
+ q(x)\le q(v_0)+\sum_{i=1}^n M_i(a_i+a_{i-1}).
+\]
+\end{lemma}
+\begin{proof}
+Each increment \(v_i-v_{i-1}\) belongs to \(D_i\) and has
+\(p\)-norm at most \(a_i+a_{i-1}\). Sum the increments.
+\end{proof}
+
+For the boundary of a finite connected simple unit graph put
+\[
+ D=\{x:BJ_xj=0\},\qquad p(x)=\|J_x\|,\qquad Q(x)=q(J_xj).
+\]
+The coordinates of \(x\) run over usable edges only. Both are
+norms since each \(j_a\) is nonzero. Let \(G_0\subseteq\cdots
+\subseteq G_l=G\) be spanning subgraphs, \(G_0\) edgeless.
+Write \(D_i\) for the vectors of \(D\) supported in \(G_i\),
+\(d_i=\dim D-\dim D_i\). Let \(M_i\) be an upper bound on the
+norm of a projection of the edge space of \(G_i\) onto its cycles,
+using \(M_0=0\).
+
+\begin{theorem}\label{separators:bound}
+One has \(d_i\le |E(G)\setminus E(G_i)|\) and \(Q|_{D_i}\le M_i p\).
+For \(0\le k\le l\) and \(1\ge e_k\ge\cdots\ge e_l=0\)
+with \(e_i>0\) for \(i<l\),
+\[
+ b\ge\sum_{i=k}^{l-1}d_i\log_2(1+4/e_i)
+ \quad\Longrightarrow\quad
+ F_b(S)-1\le4M_k+2\sum_{i=k+1}^l M_i(e_i+e_{i-1}).
+\]
+All stored histories can be norm one. If this upper bound is \(A\),
+one can reduce it to \(\epsilon>0\) with at most
+\(\lceil\dim D\log_2(1+2A/\epsilon)\rceil\) additional bits.
+\end{theorem}
+\begin{proof}
+Deleting coordinates gives the dimension bound. For \(x\in D_i\)
+project each column of \(J_x\) onto the cycles of \(G_i\).
+The result \(Y\) has \(Yj=J_xj\) because these latter flows are
+already cycles.
+
+Write \(J_u j\) for any optimum and fix one \(J_{u_*}j\).
+Then \(u-u_*\in D\) has \(p\)-norm at most two.
+At each indicated level record an \(e_i\)-net point of its
+class in \(D/D_i\) for the quotient of \(p\). A maximal separated
+subset of the radius-two ball has size at most \((1+4/e_i)^{d_i}\)
+by comparing volumes of disjoint balls of radius \(e_i/2\)
+with the ball of radius \(2+e_i/2\). Keep one optimum per record.
+For two in the same record their difference \(x=u-u'\)
+has \(p(x)\le2\) and admits \(v_i\in D_i\) with
+\(p(x-v_i)\le2e_i\), taking \(v_l=x\).
+Use Lemma~\ref{separators:chain} from \(k\) onwards, with
+\(p(v_k)\le4\). Apply Lemma~\ref{alternatives:repair} to the
+restriction of an informed norm-one section. No face condition
+is required. Finally each cell has \(Q\)-diameter at most \(A\).
+Repeat the packing argument in \(D\) for \(Q\) using centres
+in the cell.
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Sections/Multiscale}{72}{Dyadic sum}]\label{separators:sum}
+Put \(a_0=0,\ a_{n+1}=2a_n+n+1\). Then
+\[
+ a_n+n+2=2^{n+1},\qquad
+ \sum_{j=0}^{n-1}(j+1)2^{-j}=2^{1-n}a_n\le4 .
+\]
+\end{lemma}
+\begin{proof}
+Both identities follow by induction.
+\end{proof}
+
+\begin{proposition}\label{separators:torus}
+On the square coordinate torus of side \(N\ge4\), set
+\[
+ D_N=\begin{cases}
+ N^2+1 & (N\text{ even}),\\
+ (N-1)^2 & (N\text{ odd}).
+ \end{cases}
+ \qquad L_b=\log_2\left(1+\frac{N^2}{1+b}\right).
+\]
+For every past \(S\) as above, \(\dim D\le D_N\) and
+\[
+ F_b(S)-1\le C\begin{cases}
+ \min\{\sqrt{\dim S},L_b\} & (b\le N^2),\\
+ 2^{-b/D_N}& (b>N^2).
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Choose \(s\) off the kernels of all \(j_a\).
+Evaluation \(x\mapsto J_xjs\) embeds \(D\) into the cycles
+on the usable edges. All those edges are tight for a single
+Lipschitz potential norming \(s\), by taking a strictly positive
+optimum as in Lemma~\ref{alternatives:groups}. Drops of modulus
+one exclude odd cycles. Join components by ambient edges, including
+isolated vertices, without adding cycles. The resulting spanning
+bipartite graph has cycle dimension \(|E'|-N^2+1\).
+For odd \(N\) at least one edge per row and per column must be absent.
+
+Set \(l=\lceil\log_2 N\rceil\). For \(i<l\) use the edges internal
+to dyadic blocks of side \(2^i\), clipping the last blocks and
+omitting all wrap edges. Then \(d_i\le2N\lceil N/2^i\rceil\).
+One can take \(M_i\le C(1+i)\) at every level. Indeed subtract
+a section applied to the boundary, separately on each component.
+In a rectangle of side at most \(2^i\) intersect nested dyadic
+squares with the rectangle after a common uniform integer shift
+modulo \(2^i\). Send each cell total from its representative to
+its parent's representative by a shortest path, adding a root.
+For an edge input, distinct cells of side \(s\) occur with
+probability at most \(1/s\), and the two transfers then cost
+\(O(s)\). Average these linear maps. At level \(l\) on the torus,
+translate the nested clipped partitions by a common uniform
+torus element. The separation probability is at most
+\(\lceil N/s\rceil/N\) for every edge. The same estimate follows.
+
+Take \(e_i=4^{k-i}\) for \(k\le i<l\).
+By Lemma~\ref{separators:sum} the bit bound of
+Theorem~\ref{separators:bound} is at most \(C_0N^2 2^{-k}\),
+and the excess at most \(C(1+k)\). Take the first affordable
+\(k\), using \(k=l\) with no bits if necessary. For \(b\le N^2\)
+this gives \(O(L_b)\). Alternatively use one optimal history
+and correct any informed section by extending the difference
+of restrictions along a projection onto \(S\) of norm at most
+\(\sqrt{\dim S}\), as in Theorem~\ref{selection:budget}.
+At \(b=N^2\) the first construction has bounded \(Q\)-diameters.
+Refine with the remaining bits as in Theorem~\ref{separators:bound},
+using \(N^2/D_N=O(1)\). For fewer than \(D_N\) additional bits
+the bounded estimate itself suffices.
+\end{proof}
+
+\begin{corollary}\label{separators:vary}
+If only \(m\) edges vary among the norm-one histories on the
+square torus, then
+\[
+                  F_b(S)-1\le C\log_2(1+m/(1+b)).
+\]
+\end{corollary}
+\begin{proof}
+Use the span of the actual parameter differences in place of
+\(D\) in Theorem~\ref{separators:bound}. Each \(d_i\) is bounded
+by the number of varying edges crossing the partition.
+Translate the nested partitions by one uniform torus element.
+For \(e_i=4^{k-i}\), \(k\le i<l\), the expected total bit bound
+is at most \(C_1m2^{-k}\) by the separation probabilities in
+Proposition~\ref{separators:torus}. Some translate attains at most
+this bound. Use the least \(k\) giving at most \((1+b)/2\),
+or \(k=l\). For \(b=0\) a count of at most \(2^{1/2}\) means one
+record. This suffices for \(b\le m\). For \(b>m>0\), refine the
+bounded-diameter cells at \(b=m\) using at most \(m\) dimensions.
+This gives excess \(O(2^{-b/m})\). For \(m=0\) all informed
+restrictions coincide.
+\end{proof}

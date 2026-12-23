@@ -1,0 +1,80 @@
+\section{Every sequence of restart exponents}\label{sec:hierarchy}
+
+\begin{theorem}[Classification at fixed degrees]\label{phase:hierarchy}
+For \(\chi=r^{c+o(1)}\), the possible sequences
+\(b_{\lceil N/k\rceil}=r^{a_k+o(1)}\) for each fixed \(k\)
+are exactly the nonincreasing sequences with
+\[
+              \max(1/2,c)\le a_k\le(1+c)/2 .
+\]
+For fixed \(c\) one may keep every degree, the maximum
+independent sets, the unique minimum coloring up to names
+and all joint fiber counts unchanged across examples.
+On these graphs three observations have exponent \(a_1\)
+after dividing by \(q_0\), and fixed \(t\ge3\) requires
+at least \(a_{2t-5}\).
+\end{theorem}
+\begin{proof}
+Necessity follows by truncation, properness, two-layer
+identification and the part construction of
+Theorem~\ref{mask:upper}. For the endpoints use empty
+and complete graphs. Otherwise take powers of two \(r\),
+\(h=2^{\lfloor c\log_2 r\rfloor}\) parts of size \(g=r/h\)
+and start with all cross edges. Mirror one half in the other.
+
+On any pool of \(m\le r\) labels the equal-norm lines of
+Theorem~\ref{mask:moving} need at most \(P_r\sqrt m\)
+colors at any time and each meets at most that many others
+through time \(N\), with common \(P_r=r^{o(1)}\).
+Indeed replace \(r\) by \(m\) in the radius, keep the
+dimension chosen for \(r\) and bound colors by \((2NR)^d\)
+and meetings by \(NR^d\). In each half pool at most
+\(U=\lfloor g/(64P_r^2)\rfloor\) parts together, filling
+pools successively. Mirror the lines. Delete within pools
+each cross edge meeting at times \(1,\ldots,N\).
+Each vertex misses at most \(g/8\) cross neighbors.
+Disjoint palettes cost at most
+\(P_r\sqrt{r(h/U+2)}\le r^{\max(1/2,c)+o(1)}\).
+
+For \(J=\lfloor\log_2 r\rfloor\) take disjoint groups in
+the first half of
+\[
+ h_j=\lfloor h r^{a_j-(1+c)/2}/(4J)\rfloor
+ \quad(1\le j\le J),\qquad s_j=\lceil N/(j+1)\rceil .
+\]
+For each deleted \(xy\) inside group \(j\) meeting after
+\(s_j\), restore it and its mirror \(x'y'\) and delete
+\(xy',x'y\). These switches are edge-disjoint and preserve
+degrees. Independent sets meeting two parts have size
+at most \(g/4\) by testing a vertex from each. Thus exactly
+the original parts maximize and the minimum coloring is
+unique. Use the fiber counts of \S\ref{sec:mask-graph}.
+
+At length \(\lceil N/k\rceil\) retain original lines except
+on groups \(j\ge k\) and their copies. Restored edges remaining
+meet too late. Color the exceptions separately by part at
+cost \(2P_r\sqrt g\sum_{j\ge k}h_j\le r^{a_k+o(1)}\).
+Conversely at any length \(s_k+1<m\le N\) restrict to
+first-half group \(k\). Each class lies in a pool.
+Use the concurrence argument of Theorem~\ref{mask:moving}.
+Split by part if at most two occur, otherwise tag by the
+common event. Each tag covers at most \(g\) labels and
+each label must repeat a tag. Thus
+\(h_k g\le2mb_m\sqrt g\).
+Since \(h_k=r^{a_k-(1-c)/2+o(1)}\) with positive exponent,
+this suffices. Apply Theorem~\ref{phase:budget} at its
+first length and Proposition~\ref{phase:upper}.
+\end{proof}
+
+\begin{corollary}[An unattained infimum]\label{phase:inf}
+A bound on \(\limsup\log_r(W/q_0)\) is attainable with
+bounded reading exactly when some fixed \(k\) attains that
+bound on \(\limsup\log_r b_{\lceil N/k\rceil}\).
+Their common infimum need not be attained.
+\end{corollary}
+\begin{proof}
+Use the second length of Theorem~\ref{phase:budget}, increasing
+the budget to at least three, and Proposition~\ref{phase:upper}.
+Take \(c=1/2,\ a_k=1/2+1/(4k)\).
+This settles the fixed restart question of \S201.
+\end{proof}

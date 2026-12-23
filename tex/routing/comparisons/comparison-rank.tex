@@ -1,0 +1,68 @@
+\subsection*{Factorization at a single character}
+
+Work over a field, with \(m\ge2\), \(0\ne b\in\mathbb F^{1\times m}\)
+and \(bW=0\).
+
+\begin{lemma}[\leanref{Routing/Comparisons/ComparisonRank}{96}{Common factor}]\label{routing:factor}
+Every solution of \(bU=b,\ UW=0\) has the form \(U=kb\)
+if and only if the left kernel of \(W\) is spanned by \(b\).
+\end{lemma}
+\begin{proof}
+Sufficiency follows row by row. Choose \(bp=1,\ bt=0,\ t_i=1\)
+for some \(i\), using two distinct channels. For any row \(r\)
+annihilating \(W\), take \(U=pb+tr\). Its \(i\)th row gives
+\(r=(k_i-p_i)b\).
+\end{proof}
+
+\begin{proposition}[\leanref{Routing/Comparisons/ComparisonRank}{139}{Active channels}]\label{routing:active}
+For square comparisons indexed by the edges of a simple graph,
+the left kernel is spanned by \(b\) exactly when the vertices
+with \(b_j\ne0\) induce a connected graph and every other vertex
+has a neighbour in it.
+For coordinate moves, factorization at every nontrivial complex character
+of one torus of side \(N\ge2\) requires and suffices that the graph
+be complete.
+\end{proposition}
+\begin{proof}
+The ratios \(r_j/b_j\) agree on each active component.
+Every inactive vertex adjacent to an active one has \(r_j=0\).
+The remaining entries and the component ratios are free.
+For the last claim take characters supported at just one coordinate.
+\end{proof}
+
+\begin{corollary}\label{routing:exceptional}
+For the generators in \S\ref{sec:routing}, the following are equivalent for complex characters.
+\begin{enumerate}
+\item The generic rank of \(W\) is \(m-1\).
+\item On arbitrarily large tori at least one nontrivial character
+forces factorization for every convolution solution.
+\item On every torus all but \(O_W(N^{d-1})\) characters force it.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Clear the negative powers in a nonzero maximal minor.
+A nonzero polynomial of degree \(D\) has at most \(DN^{d-1}\)
+zeros on a product of \(N\)-point sets, by induction on the
+variables using its leading coefficient. This gives the third
+condition, hence the second. A deficient generic rank bounds
+the rank at every character. Apply Lemma~\ref{routing:factor}.
+A nonfactoring solution at one frequency extends to real kernels
+by conjugation at the opposite frequency, using real solutions at
+self-conjugate characters and a section elsewhere.
+\end{proof}
+
+\begin{example}[Equal prices at different ranks]\label{routing:copies}
+Take \(s\ge2\) copies of the \(d\) coordinate moves and
+\(w_{ij}=1/(sd)\). Require all squares within each copy and
+no comparisons across copies. The generic rank is \(s(d-1)\).
+Identifying corresponding moves across copies raises it to \(sd-1\)
+without changing the minimum at any \(N\).
+\end{example}
+\begin{proof}
+For each input copy sum the corresponding outputs over all copies.
+This gives an ordinary coordinate solution, at most its share
+of the total absolute load. Conversely put the same optimal answer
+for each input copy in the first output copy. The rank statements
+follow by counting the free row multipliers. Thus even the leading
+coefficient of Theorem~\ref{routing:rank} does not characterize rank.
+\end{proof}

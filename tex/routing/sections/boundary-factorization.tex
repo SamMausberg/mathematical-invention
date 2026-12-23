@@ -1,0 +1,27 @@
+\section{Approximate factorization through a boundary}\label{sec:factor}
+
+Let \(B:L\to X\) be a quotient of finite-dimensional real normed
+spaces, \(Z=\ker B\), and \(J:X\to L\) a linear section of least
+norm \(b\). All maps below are linear.
+
+\begin{lemma}[\leanref{Routing/Sections/BoundaryFactorization}{37}{Restriction to cycles}]\label{selection:kernel}
+If \(A:L\to L\), \(BA=B\), \(\|A\|\le D\) and
+\(\|A|_Z\|\le u\), then \(b\le D+(1+b)u\).
+\end{lemma}
+\begin{proof}
+The section \(AJ\) satisfies \(AJB=A+A(JB-I)\).
+The second term factors through \(Z\) and has norm at most
+\(u\|JB-I\|\le u(1+b)\).
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Sections/BoundaryFactorization}{82}{Factorization}]\label{selection:factor}
+Suppose \(BA=B,\ \|A\|\le D\), and \(W:L\to L\) vanishes on \(Z\)
+with \(\|A-W\|\le u\). Then
+\[
+ b\le D+(1+b)u,\qquad BW=B\ \Longrightarrow\ b\le D+u .
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{selection:kernel} on \(A\), then on \(W\)
+in the second case.
+\end{proof}

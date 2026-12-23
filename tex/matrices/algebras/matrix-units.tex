@@ -1,0 +1,72 @@
+\section{Matrix units from products}\label{sec:corners}
+
+All spaces in this section are finite-dimensional over \(\mathbb F_2\).
+The factors act on one space and may be reused in sums and products.
+Write \(M_r=M_r(\mathbb F_2)\). A rank-\(r\) idempotent \(e\) determines
+the corner \(e\operatorname{End}(V)e\simeq M_r\).
+
+\begin{theorem}[Cyclic products]\label{corner:cyclic}
+A cyclic word of length \(n\ge1\) has trace one. Suppose some factor
+has rank one and deleting any nonempty interval of the remaining
+linear word, cut at this factor, gives trace zero. At each seam \(i\)
+let \(p_i\) be the whole rotation starting there. Let \(A_{ij}\)
+be the segment from \(i\) to \(j\) in written order, with \(A_{ii}=I\).
+For every power of two \(q\ge n\), the maps
+\[
+ A_{ij}p_j\left(\sum_k p_k\right)^{q-1}
+\]
+are matrix units of a rank-\(n\) corner, regardless of which factor
+satisfies the hypothesis.
+\end{theorem}
+\begin{proof}
+Each rotation has rank one and trace one. Write \(p_i=u_i f_i\)
+with \(f_i u_i=1\). For \(i\ne j\) put \(A=A_{ij}\), \(B=A_{ji}\).
+Then \(A p_j B=p_i^2=p_i\), so \(A u_j=u_i\) over the binary field.
+Hence \(A_{ij}p_j=u_i f_j\).
+Writing the word as \(D A_1\cdots A_{n-1}\) with \(D=uf\) the specified
+factor, the rotations are \(S_iDP_i\) in the notation of
+Theorem~\ref{del:units}. Thus \(u_i=S_i u\) and \(f_i=fP_i\).
+Apply that theorem, then restore the original order of the seams.
+\end{proof}
+
+\begin{theorem}[Variable minor]\label{corner:minor}
+Fix a rank-one map \(D=uf\), finite lists of maps \(P_j,S_i\),
+and \(r\ge1\). Put \(G_{ji}=\operatorname{tr}(DP_j S_i)\).
+The span of the \(S_iDP_j\) contains a copy of \(M_r\) if and only if
+\(\operatorname{rank}G\ge r\). For fixed list lengths and \(r\),
+one set of noncommutative polynomials in the given maps supplies
+matrix units in that span on every input satisfying the inequality.
+\end{theorem}
+\begin{proof}
+Enumerate the square submatrices \(G_t\) of order \(r\), and set
+\(h_t=\det G_t\prod_{s<t}(1-\det G_s)\).
+Write \(C_t,R_t\) for the corresponding columns \(S_i u\) and
+rows \(fP_j\). Use
+\[
+ E_{ab}=\sum_t h_t C_t e_{ab}\operatorname{adj}(G_t)R_t .
+\]
+Only the first invertible minor contributes, and its determinant is one.
+Every scalar polynomial in the entries of \(G\) times \(D\) can be
+formed using \(DP_jS_iD=G_{ji}D\). Expanding each summand therefore
+uses only the specified maps.
+
+Conversely let \(L\) span the columns and let \(K\) be the common
+kernel of the rows. The induced action on \(L/(L\cap K)\) has
+kernel of cube zero in the stated algebra. Indeed every element
+maps into \(L\), each kernel element sends \(L\) into \(K\), and
+all elements kill \(K\). A copy of \(M_r\) thus acts faithfully by
+simplicity. Its diagonal units have independent nonzero images on
+this quotient of dimension \(\operatorname{rank}G\).
+\end{proof}
+
+\begin{example}\label{corner:selector}
+Take \(D=e_{12}\), \(X_i=t_i e_{21}\), \(i=1,2\),
+where \((t_1,t_2)\ne(0,0)\). No fixed linear combination \(Y\)
+of the \(X_i\) gives \(\operatorname{tr}(DY)=1\) throughout.
+The expression \(Y=X_1+X_2+X_1DX_2\) does.
+\end{example}
+\begin{proof}
+The three possible inputs require Boolean OR, which fails
+additivity. The product term contributes exactly \(t_1t_2e_{21}\),
+completing its binary polynomial.
+\end{proof}

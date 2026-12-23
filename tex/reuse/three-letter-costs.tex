@@ -1,0 +1,110 @@
+\section{Four prices for three letters}\label{sec:intermediate}
+
+Each letter is blank, A or B. Count nonblanks up to two.
+Later ask whether at least two B's occurred. For permitted
+depth \(d\ge\lceil\log_2 n\rceil\) put
+\[
+                D=\min(n,1+d-\lceil\log_2 n\rceil).
+\]
+
+\begin{theorem}[\leanref{Reuse/Alternates}{45}{Intermediate width}]\label{read:four}
+For \(n\ge2\) the minimum worst reading cost on trees is
+\[
+\begin{array}{c|c}
+ W&t\\\hline
+ 3&n\\
+ 4&\Theta(\sqrt n+n\log(1+D)/D)\\
+ 5&\Theta(\log n)\\
+ \ge6&2 .
+\end{array}
+\]
+Thus width four costs order \(\sqrt n\) with unrestricted
+depth and order \(n\) at minimum depth.
+\end{theorem}
+\begin{proof}
+The joint classes refine the three counts by the B count
+up to two, giving \(1+2+3=6\) classes by addition tests.
+Here \(L=4,\ U=5\). One probe fails since each letter
+matters and the root loses the distinction. At three
+every internal value is just the count up to renaming
+by blank continuation. Keep all letters active and answer
+A until the penultimate distinct raw inspection, answering
+B then. Until then two unseen B's are possible, and the
+last letter must also be read. At five keep a presence
+flag for B in balance. Descend to one B if present,
+checking siblings for another. Use Theorem~\ref{read:stable}
+for the lower bound and at six.
+
+At four partition into stretches of at most \(D\) slots.
+Within each use a chain with blocks of at most
+\(\lceil\sqrt n\rceil\) successive slots, filling stretches
+and blocks greedily. Above use a balanced tree of counts.
+This fits since \(D-1+\lceil\log_2\lceil n/D\rceil\rceil
+\le d\). At count two keep a flag for B in the current
+block excluding the first active letter of the entire
+stretch. Reset at each block start. This flag is false
+until count two and is updated using the old count.
+Simulate any final update from the root operands.
+Locate the first active letter of each stretch by binary
+search on prefix counts and read it. Read all block-end
+flags. Two positive reports, counting first B's separately,
+suffice. With just one flagged block scan it, excluding
+the first active of its stretch. This gives the upper bound.
+
+For the converse take a proper subtree with
+\(n/3\le m\le 2n/3\) leaves, assuming \(n\) large.
+Each gate there determines its count. Each of the \(C\)
+vertices with two leaf children merges some no-B choice
+with a positive-B choice at equal count, since separation
+would require five states. Put the no-B choices there,
+blanks elsewhere and one B outside. Each such vertex
+admits an invisible switch, so \(C\le t\).
+
+The \(m-2C\) steps with one leaf child form
+\(l\le2C-1\) chains since \(C-1\) vertices have two
+internal children. Start with all A in the subtree.
+A consecutive pair of steps going upwards is bad if AA
+can change to AB, BA or BB preserving the second output.
+At least half the bad pairs can be chosen disjoint.
+With one outside B this gives at most \(2t\) bad pairs.
+At a good pair, BA forces a second count-two state at
+the first step and AB at the second. There are only two.
+Both BA and BB reach the alternate second state.
+Hence in a run of good pairs put one B at the first step
+and use no outside B. At each following step flipping its
+leaf from A to B changes only this leaf by propagation
+of the alternate state. Every such leaf must be read.
+Each run has length at most \(t\), whence
+\[
+            m\le2C+(t+1)(l+2t)\le4t^2+6t .
+\]
+
+It remains to charge for locating leaves. There are at
+least \(m-6t\) starts of good pairs. At every such step
+the singleton symbol is unique since count two takes two
+states. Discard steps at root distances below
+\(\lfloor\log_2 n\rfloor-6\). Unless \(t\ge n/100\),
+there remain \(\Omega(n)\) starts at \(O(D)\) different
+distances, using actual depth at most \(n-1\).
+Write \(a_i\) for the remaining count on chain \(i\).
+
+Fix a distance. Chains represented there are incomparable
+as whole chains, since only leaves depart along a chain
+until its bottom. In each represented chain choose one
+of its \(a_i\) starts and put A on the attached leaf.
+Leave the rest of the subtree blank. Put one B outside.
+The reader must inspect each chosen leaf since changing
+it to B preserves even its first gate by singleton
+uniqueness. Different choices therefore have distinct
+transcripts. Thus \(\prod_i a_i\le4^t\) over the represented
+chains. Sum logarithms over distances to get
+\[
+                  \sum_{a_i>0}a_i\log a_i=O(Dt).
+\]
+There are at most \(2t\) chains. At least half the starts
+lie on chains with \(a_i\ge c n/t\) for an absolute \(c>0\).
+Also \(a_i=O(D)\), giving the linear bound for bounded
+\(D\). For growing \(D\) either \(t\ge n/\sqrt D\)
+or \(\log(cn/t)\ge(\log D)/3\) eventually. This gives
+the remaining term.
+\end{proof}

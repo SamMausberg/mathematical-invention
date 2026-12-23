@@ -1,0 +1,146 @@
+\section{Why a bounded bank fails}\label{sec:reverse-bank}
+
+Use \(m\) slots \((u_i,f_i)\) on the left and \(m\) slots
+\((v_j,g_j)\) on the right, modulo \(K\ge3\). Write
+\(I,X,Y,Z\) for the four sums. Activity means some \(f_i\ne0\).
+Put
+\[
+ h_0=I+Y+[\text{inactive}]Z,\qquad F=h_0+X,\quad G=h_0+Z.
+\]
+Each line is bijective by recovering the varied flag
+coordinate from \(F-G\). Zero-cross records just rename
+\(h_0\). On each level columns with equal \(Y\) join by
+active rows, those with equal \(Y+Z\) by inactive rows.
+All pairs of column totals occur, connecting that level.
+
+\begin{theorem}[Adaptive access to all records]\label{slack:reverse}
+Suppose a label of any size gives each one-cross record
+at cost \(t\). Obtaining it by \(a\) raw probes and \(b\)
+adaptive readings of records with slack \(R<m\) requires
+\[
+ a+2bR+t\ge m,\qquad bR\ge(1-1/K-o(1))m
+ \quad\text{if }a+t=o(m)\text{ at fixed }K.
+\]
+A \(K^2\)-state label works forward at cost \(O_K(r^6)\)
+for slack \(r\), and is obtained for \(R\ge1\) from
+\(1+(K-1)\lceil m/R\rceil\) records alone.
+\end{theorem}
+\begin{proof}
+Use targets equal to \(\pi(I)+Y\) when \(f_i\ne0\),
+otherwise \(h_0\), for arbitrary permutations. The right
+reader checks flag \(i\), then both invert.
+
+At zero mark the \(a_A,a_B\) raw probes and at most
+\(c=bR\) right positions of actual first readers of the
+records obtained. At any unmarked right \(j\) install
+\((\lambda,-\lambda)\). This preserves \(F\) and all
+first predictions on their true names, hence all record
+values and the adaptive transcript by unique success.
+Write \(J\) for these positions, \(I_0\) for left positions
+outside raw probes. For each installation mark at most
+\(c\) more positions in \(I_0\) by actual second paths.
+Turning on any remaining flag \(i\) and setting an unmarked
+\(u_k=-\lambda\) preserves \(G\), hence the transcript.
+
+Assume \(a+c+t<m\). For fixed \(i\) at most one \(\lambda\)
+can leave more than \(t\) admissible \(j\)'s. Otherwise
+transpose one of the two negatives while fixing the other.
+Trace the target decoder on the original label with just
+flag \(i\) on, completing impossible paths. For each shift
+choose \(j,k\) outside those probes and the relevant marks.
+The transcript is identical but \(\pi(-\lambda)+\lambda\)
+differs. Thus
+\[
+ K|J|(|I_0|-c)\le |I_0|(|J|+(K-1)t).
+\]
+This proves the asymptotic bound (if \(c/m\) approaches one
+it is automatic). For the finite bound use just shifts
+zero and one. Omitting left marks at zero leaves at least
+\(m-a_A-c\) flags. Some such flag has at least
+\((m-a_B-c)(1-c/(m-a_A-c))\ge m-a-2c\)
+partners for shift one when the latter is positive.
+Zero allows all partners, proving the bound.
+
+Supply \(h_0\) and \(I\) when active, using any fixed
+second entry otherwise. For a proposed pair \(t',i'\)
+let \(C,D\) be symbols predicting \(X+t',Z+t'\).
+For \(m\ge4Kr+1\) these are permutations inverted by
+\(d=Kr\) cross probes. On \(4d+1\) possible left slots
+separately force activity and \(I=i'\). On as many right
+slots separately force \(Y=t'-i'\). At joint modifications
+\(C=D\). The list of \(C\)'s on left modifications alone
+and of \(D\)'s on right modifications alone disagree on
+at most \(2d(4d+1)\) pairs by path avoidance. Hence they
+have the same strict majority, since agreement probability
+above half forces both distributions to concentrate above
+half at the same point. Compute this value by
+Lemma~\ref{path:sections} with section costs \((4d+1)d\).
+For the actual active label most right modifications preserve
+the original \(C\) and give the correct \(D\). When inactive
+also force \(Z=i'-I\) in those right modifications. This
+again makes \(h_0=t'\), and leaves the first list unchanged,
+so the proof still applies. Read both sides if short.
+
+Use blocks of \(R\) flags, switching on any activity in
+each block, and all transpositions of zero with a nonzero
+value. Compare to \(h_0\). Inactive blocks give no changes,
+active ones change every entry for \(I=0\) and just entry
+\(I\) otherwise. This recovers the label.
+\end{proof}
+
+\begin{corollary}[No least universal information]\label{slack:least}
+For large \(m\) at bounded forward cost the labels \(L_0,L_1\)
+with inactive second entries zero and one are minimum-size
+for slack one. Any common consequence obtained at costs
+\(a_0,a_1\) that still gives the targets at cost \(t\)
+requires \(a_0+a_1+t\ge m\).
+\end{corollary}
+\begin{proof}
+On a fixed active flag the transposition records separate
+all pairs. Freeze decoder paths as in Corollary~\ref{slack:universal}.
+The local size is likewise \(K^2\) by fixing that projection
+path. At inactivity it is \(K\). Indeed the majority calculation
+for hypothetical \(t'\) gives \(C\) independently of \(i'\).
+Freeze these bounded computations for a distinguishing tuple
+and use persistence. All \(K\) values occur by varying \(h_0\)
+outside a projection path.
+
+Run both consequence decoders at zero. Turn on a flag outside
+both paths, preserving \(L_0\). Trace its target with
+\(\pi(I)=-I\). Additionally change \(u,v\) to \(1,-1\)
+respectively outside this path and the original \(L_1\)
+path. This preserves the original \(L_1\). The consequence
+therefore stays the same, while the target changes by two.
+\end{proof}
+
+\begin{proposition}[Unequal slack for a fixed bank]\label{slack:trit}
+Use independent trit totals \(S,R,X\) on \(N\) left slots
+with flags, \(T,W,Y\) on \(N\) right slots. Ask for \(X+h,Y+h\)
+where \(h=S+T+[\text{no flag}]RW\).
+To supply every switch to \(S-T\) on a specified flag
+and \(h\) otherwise, \(b\) fixed records with cross budgets
+\(r,t\) and \(q\) raw probes require
+\[
+ 4\max(r,t)\ge N\quad\text{or}\quad b(r+t)+q\ge N
+ \quad\text{or}\quad bt\ge2N/3.
+\]
+\end{proposition}
+\begin{proof}
+Suppose the first two inequalities fail. At zero flags
+take the symbols predicting \(X+c,Y+c\). They agree on
+each product of fibers \(S+T+RW=c\) of the two pairs
+of totals. As in Theorem~\ref{slack:laws} their indicators
+extend to bidegree \((t,r)\), agreeing with each prediction
+on its entire side fiber. Adjacent edges have identical
+extensions by degree injectivity. The graph is connected
+since rows with distinct \(R\) share a neighbor. Thus the
+two symbols coincide everywhere. Use these values at
+\(c=S+T\) to approximate the bank on a uniform singleton
+flag. A second prediction missing that flag stays correct,
+so failure probability is at most \(bt/N\). For fixed
+flag index and proposed \(c\), decoding on the approximations
+has degree at most \(b(r+t)+q\) by summing over bank values.
+Conditioning on \(S+T=c,S-T=d\) preserves every term's
+mean by a free slot on each side. Thus success is exactly
+one third on uniform data.
+\end{proof}

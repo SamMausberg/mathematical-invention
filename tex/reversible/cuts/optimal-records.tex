@@ -1,0 +1,116 @@
+\section{Two reversible answers and one symbol}\label{sec:reversible}
+
+A slot contains two independent letters \(x_i,y_i\), each with
+\(K\ge2\) values. Every word is possible. The two requested
+answers \(f(x),g(y)\) are bijective in each argument separately.
+Save one arbitrary \(K\)-valued function \(h\) of the word.
+Write \(t_Q(h)\) for the least worst number of deterministic
+adaptive whole-slot probes computing \(Q\) given \(h\).
+Charge \(p+q=t_f(h)+t_g(h)\). Identify records differing
+by a fixed permutation of the output. All logarithms in this
+discussion are binary unless specified.
+
+The question is whether many optimal divisions of the probes
+force a common law on the original positions. They do, with a
+sharp exception count in Theorem~\ref{core:sharp}. The cost
+of converting one optimum into another detects whether the
+two laws agree up to isomorphism
+(Theorem~\ref{transfer:balanced}).
+
+\begin{theorem}[Optimal divisions]\label{cuts:exact}
+The minimum price is \(n\). At equality there is a fixed cut
+\(B\subseteq[n]\). The first reader sees \(B^c\), the second
+\(B\). Call \(S\) a block of a table if equality of two
+settings on \(S\) under a common completion is independent
+of that completion. The feasible cuts are precisely
+\[
+ \mathcal C=\{B:B\text{ a block of }f,\ B^c\text{ a block of }g\}.
+\]
+At an interior cut the records are exactly the Latin squares
+on the two hidden class labels \(J_B(x_B),I_{B^c}(y_{B^c})\).
+At either endpoint the record names the answer read for free.
+\end{theorem}
+\begin{proof}
+Below depth \(n\), complete impossible paths arbitrarily and
+pad without repetitions. For each prescribed symbol the reader
+is correct on fraction \(1/K\) by a free slot at every leaf.
+Successes cover the product and hence coincide with the respective
+symbol classes. Compatible paths of the two readers, even for
+different prescribed symbols, cover every slot. Otherwise vary
+a missed pair to make both guesses correct for unequal symbols,
+or just one correct for equal symbols. This proves the bound.
+Saving an answer attains it.
+
+At equality all compatible probe sets are complementary.
+A root of any nonempty tree is avoided by every opposite path,
+since each meets some leaf of that tree. Fix its slot and
+induct on the remaining slots using this tree without its root
+and all opposite trees. The latter are unchanged by the fixing,
+so they give the same sets on every branch. Compatibility
+forces the complements for all the other trees as well.
+This induction uses only coverage and the sum of the depths.
+At depth \(n\) on one side the other answer is free.
+
+With a side fixed the corresponding decoder permutes the
+symbols since the answer ranges freely. Thus \(h\) ignores
+\(y_B\) by the first decoder and \(x_{B^c}\) by the second.
+Equality on \(x_B\) at fixed \(y_{B^c}\) therefore gives the
+same partition for every exterior \(x_{B^c}\), and conversely
+it equals the partition of \(f\) there. Similarly for \(g\).
+Each nonempty hidden label is bijective in every slot and has
+\(K\) classes. Each must be recoverable given the other.
+This is precisely the Latin condition, also sufficient by
+inversion. Constant labels suffice for empty blocks.
+\end{proof}
+
+\begin{lemma}[\leanref{Reversible/Cuts/OverlapLaw}{13}{Overlapping blocks}]\label{cuts:overlap}
+Blocks meeting without containment have block intersection,
+differences and union. In the order difference, intersection,
+difference the three labels combine by a group product.
+\end{lemma}
+\begin{proof}
+Fix a base word with output \(1\), using isolated section
+values as labels. Write the parts as \(u,v,w\) with labels
+\(a,b,c\) and exterior \(z\). At base exterior the two
+factorizations use the \(uv\) section with \(w\), and \(u\)
+with the \(vw\) section. In the former section the middle
+input matters only through \(b\), by the latter factorization.
+Replace it by base and put label \(b\) at \(w\) instead.
+The dependence on \(u\) is now only through \(a\). Exchange
+ends for the other section. The full product therefore depends
+only on \(a,b,c\). The three pair sections are loops with
+identity \(1\), by reversibility. Replacing either pair by
+its label at one end gives
+\[
+ (a*b)\diamond c=a\diamond(b\circ c).
+\]
+Set \(a=1,c=1\) in turn to identify all three laws.
+Associativity and bijective translations give a group.
+At any exterior the value depends both on \((ab,c)\) and
+on \((a,bc)\) by the original blocks. Replace the triple
+by \((1,ab,c)\), then \((1,1,abc)\). The exterior acts by
+a permutation. Cancellation now gives the four block assertions.
+\end{proof}
+
+\begin{corollary}[Coherent names]\label{cuts:coherent}
+If every pair in \(T\), \(|T|\ge3\), is a block of \(f\), then
+\[
+ f=\rho_{x_{T^c}}\left(\sum_{i\in T}\lambda_i(x_i)\right)
+\]
+in an abelian group, with fixed bijections \(\lambda_i\)
+and exterior permutations \(\rho\). Normalized pair sections
+recover the group up to isomorphism. On at least three positions
+a table is such a sum on the entire product if every triple
+section at every background is an abelian sum in some names.
+\end{corollary}
+\begin{proof}
+Name inputs by their isolated section values. In the product
+\(abc\) on a triple, the third pair identifies \((a,c)\)
+with \((ac,1)\) at \(b=1\), hence \(abc=acb\) for all \(b\).
+Every normalized pair reads the same law by chains of triples
+sharing pairs. Replace pairs by their sum and zero successively
+in every context. Changing base subtracts its total after
+undoing its exterior permutation, giving an isomorphism.
+Finally the triple assumption makes each pair partition
+invariant under changing any one exterior letter.
+\end{proof}

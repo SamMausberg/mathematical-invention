@@ -1,0 +1,392 @@
+\section{Fourier approximation on gradients}\label{sec:gradients}
+
+For a real test \(H\) on \(G\) write
+\[
+ \mathcal D(H)=\max_j\sup_{Bv=0,\ \|v\|_1\le1}
+       \left|\sum_z H(z)v_j(z)\right|.
+\]
+Then \(\|H\|_\partial\le\mathcal D(H)\) for \(d\ge2\).
+Indeed \(\Delta_i h\) occurs in channel \(j\ne i\) of a flow
+with \(-\Delta_j h\) in channel \(i\) and all other entries zero.
+
+\begin{lemma}\label{gradients:nets}
+Let \(T,A\ge1\). Suppose the parameters of a continuous random vector
+\(Z=(Z_s)_{s=1}^{O(T)}\) have successive finite approximations
+at levels \(l\ge0\), converging to each parameter, with at most
+\(\exp(CT(A+l))\) choices at level \(l\). For each initial approximation
+(\(l=0\)) or successive pair (\(l>0\)), suppose the coordinates \(Y_s\)
+of the initial value or increment divided by \(2^{-l}\) are independent and
+\[
+ \Pr\{|Y_s|>\sigma\sqrt u+\tau u\}\le C e^{-u}\qquad(u\ge0).
+\]
+Then, for any fixed \(c>0\), except with probability \(e^{-cTA}\),
+\[
+ \sup\|Z\|_2\le C_c(\sigma\sqrt{TA}+\tau TA).
+\]
+\end{lemma}
+\begin{proof}
+Invert the threshold at \(|Y_s|\) to get \(u_s\) with
+\(\mathbb E e^{u_s/2}\le 1+C\), omitting the trivial zero case.
+Exponential Markov and a union bound over pairs and levels give
+\(\sum_s u_s\le C_c T(A+l)\) simultaneously. Use
+\(\|(u_s)\|_2\le\sum_s u_s\) and sum the increments.
+We will count integer vectors in \(O(T)\) coordinates with squared
+length at most \(TD\), \(D\ge1\), by \(\exp(CT(1+\log D))\).
+Indeed pad with zeros to dimension \(\lceil C_0T\rceil\) and compare
+disjoint unit cubes with the ball of radius \(C\sqrt{TD}\).
+\end{proof}
+
+\begin{theorem}[Closed curves]\label{gradients:curves}
+Take \(e^{\sqrt T}\le R_s\le2Ne^{-\sqrt T}\), at most a bounded
+number per dyadic interval with multiplicities. For each \(s\) make
+\(m\) independent draws of a frequency \(\xi\) with probabilities
+\(p_{s,\xi}\), independently across \(s\). Put \(\omega=R_s\xi/N\).
+Suppose
+\[
+ |a_{s,\xi}|\le A(R_s/N)^d(1+|\omega|)^{-d-4},\qquad
+ |a_{s,\xi}|(1+|\omega|)^2\le A p_{s,\xi}.
+\]
+Let \(P_s\) be the average of
+\(\operatorname{Re}(a_{s,\xi}M e_\xi/p_{s,\xi})\), where the marks
+\(|M|\le1\) may depend on the frequency, with independent draws of
+the pairs. For fixed \(c>0\), except with probability \(e^{-cT}\),
+\[
+ \mathcal D\left(\sum_s(P_s-\mathbb E P_s)\right)
+ \le C_c A\left(\frac{T^{3/4}}{\sqrt m}+\frac{T^{3/2}}m+
+ T e^{-\sqrt T}\right).
+\]
+Here and below constants may depend on \(d\) and the multiplicity bound.
+The sum of absolute Fourier coefficients of each \(P_s\) is at most \(A\).
+For \(M=1\), the expectation is the real part of the prescribed series.
+The second coefficient bound holds up to a constant under the first
+if \(p_{s,\xi}\) is proportional to \((1+|\omega|)^{-d-2}\).
+\end{theorem}
+\begin{proof}
+The last assertion follows by comparison of the normalizing sum
+with \(C(N/R_s)^d\). Set \(A=1\) and extend
+\(h_s=P_s-\mathbb E P_s\) to the real torus by the same waves.
+Its derivatives of orders \(q=0,1,2\) are \(O(R_s^{-q})\).
+Reverse negative edges of a real circulation. Following positive edges
+to the first repeat and subtracting the minimum weight around the cycle
+decomposes the flow into directed cycles of length \(L\le dn\), preserving
+the sum of weighted lengths. On each edge replace \(h_s\) at the
+base vertex by its segment average, at cost \(O(1/R_s)\).
+It remains to bound \(L^{-1}|\int_\Gamma\sum_s h_s\,dx_j|\)
+for all cycles lifted to \(\mathbb R^d\).
+
+Parametrize by arclength. At \(t\) in a dyadic interval of level \(k\)
+and length \(\ell=L2^{-k}\), let \(v_k\) be the chord divided by
+\(\ell\), \(v_k\pm\beta_k\) the left and right child velocities,
+\(\tau_k\) the fractional position in the interval and
+\(\eta_k=(\Gamma_k(t)-\Gamma(t))/\ell\) for the linear interpolant
+on this mesh. Stop at the first \(J\) with \(\ell\le1\). Then
+\[
+ E(t)=\sum_{k=0}^J(|\beta_k|^2+|\eta_k|^2),\qquad
+ L^{-1}\int_0^L E(t)\,dt\le C .
+\]
+Indeed \(\int|\beta_k|^2=\int(|v_{k+1}|^2-|v_k|^2)\) and
+\(|v_k|\le1\). The same subdivision to infinite depth gives
+\(2|\eta_k|\le\sum_{p\ge k}2^{k-p}|\beta_p|\) by successive
+interpolation, so the square bound follows.
+
+Write \(x=\Gamma(t)\), \(R=R_s\), omit level subscripts and set
+\(y(a,b)=x+\ell[\eta+(a-\tau)v+b\beta]\),
+\(D=\{0\le a\le1,\ 0\le b\le\min(a,1-a)\}\).
+Use the quantities
+\[
+ Z_s^0=v_j\int_0^1 h_s(y(a,0))\,da,\qquad
+ Z_s^i=|v|\int_D R\partial_i h_s(y(a,b))\,da\,db\quad(1\le i\le d).
+\]
+The first is the chord integral divided by \(\ell\).
+Replacing the chord by its children changes it by at most
+\(C(\ell/R)|\beta|\sum_i|Z_s^i|\), by Stokes' formula with area
+coefficients \(\ell^2(v_i\beta_j-v_j\beta_i)\).
+
+Let \(K\) be the largest dyadic number at most \(\sqrt T\).
+For a dyadic \(H\le K\), associate to \(s\) the unique level, if any,
+with \(H/2<\ell/R_s\le H\). Only \(O(1)\) bands use any one
+level. For each type of \(Z\) on these bands, writing \(H_+=\max(1,H)\),
+we claim simultaneously
+\[
+ \|(Z_s)_s\|_2\le
+ C_c (1+\log(1+E(t)))\left(\sqrt{\frac{T}{mH_+}}+\frac{T}{m}\right)
+ + C\sqrt T e^{-\sqrt T}.
+\]
+Rounding \(x\) to a lattice point costs the last term.
+There are \(\exp(O(T))\) choices of this point modulo periods,
+\(L,H\) and the indices, since \(J=O(T)\) and \(\ell\ge1/2\).
+
+One sample before centering has size \(O(1)\) and second moment
+\(O(1/H_+)\). These estimates also hold for differences multiplied by
+\(2^l\) when the parameters \(v,\beta,\eta,\tau\) differ by
+\(O(2^{-l}/\sqrt T)\). In fact integrating the wave in \(a\)
+at fixed \(b\), even against bounded affine weights of bounded slope,
+gives \(O(\min(1,(H|\omega\cdot v|)^{-1}))\).
+The prefactor \(v_j\) or \(|v|\) permits replacing \(v\) in this
+bound by \(v/|v|\) for \(v\ne0\). Interpolate the parameters along a
+segment. A phase derivative after rescaling contributes at most
+\(CH|\omega|/\sqrt T\) with affine weight, and a prefactor
+derivative costs \(O(T^{-1/2})\) without oscillatory gain.
+Including the spatial derivative, the resulting squared weights
+before oscillation are bounded by
+\[
+ |a_{s,\xi}|^2(1+|\omega|)^4/p_{s,\xi}
+ \le (R/N)^d(1+|\omega|)^{-d-2}.
+\]
+A slab \(|\omega\cdot e|\le u\) for unit \(e\) has weight
+\(O(u+R/N)\) by integration over enlarged frequency cells.
+Summing on dyadic slabs starting at \(1/H\) gives \(O(1/H_+)\)
+for the squared oscillatory bound since \(R/N\le2e^{-\sqrt T}\).
+Cauchy--Schwarz along the parameter segment proves the increment estimate.
+
+For dyadic \(D_0\ge1\) restrict to \(E(t)\le D_0\).
+Round the parameters at every level to mesh \(2^{-l}/\sqrt T\).
+Encode the velocities by their first value and successive increments.
+Together with the rounded \(\beta,\eta\), these integers have squared
+length \(O(T4^l D_0)\) since \(v_{k+1}-v_k=\pm\beta_k\).
+For the fractions record just the final interval and the rounded
+final fraction, which determine earlier fractions to the same accuracy.
+Thus the count in Lemma~\ref{gradients:nets} holds with
+\(A=1+\log D_0\). Bernstein's inequality for the averages gives
+\(\sigma=C/\sqrt{mH_+},\ \tau=C/m\) there.
+Sum the failure bounds over dyadic \(D_0\) and the other choices,
+enlarging \(c\), and take the least admissible \(D_0\).
+This proves the claim.
+
+For each \(s\) start at the first level with \(\ell\le KR_s\).
+At level zero this chord vanishes since \(KR_s<N\) precludes winding.
+All other initial chords have \(H=K\).
+Their total normalized cost is bounded by \(\sqrt{O(T)}\)
+times the claimed bound averaged in \(dt/L\), by Cauchy--Schwarz.
+For the changes in a group \(H\), use
+\(\sum_s|\beta_{k(s)}|^2\le C E(t)\).
+Thus the corresponding bound has factor \(CH\sqrt{E(t)}\) inside
+the average in place of \(O(\sqrt T)\). Both averages are bounded
+with the logarithm and \(\sqrt{E(t)}\) absorbed into constants since
+\(\int E(t)\,dt/L\le C\). Sum using
+\(\sum_{H\le K}H/\sqrt{H_+}=O(\sqrt K)\) and \(\sum H\le2K\).
+At the last level the arc and chord have the same endpoints,
+so subtracting the test value at one endpoint costs \(O(1/R_s)\)
+per unit length. This gives the stated estimate.
+\end{proof}
+
+\begin{theorem}[Angular sampling]\label{gradients:polar}
+Fix \(\delta>0\). Consider a fixed number of real tests, each a constant
+plus a Fourier sum on the dyadic shells
+\[
+ \Lambda_L=\{\xi:L\le|\xi|<2L\},\qquad
+ \tfrac12 e^{\sqrt T}\le L\le Ne^{-\sqrt T},\qquad
+ |a_\xi|\le A L^{-d},
+\]
+up to uniform error \(o(1)\), with \(A\) fixed. A common list of
+frequencies in these shells gives approximations with
+\(\|\cdot\|_\partial\) error at most \(\delta\), coefficient mass
+\(O_d(AT)\) excluding constants, and \(O_{d,A,\delta}(D_d^*(T))\)
+real dimensions, where
+\[
+ D_2^*(T)=T^{5/2},\qquad D_3^*(T)=T^2(1+\log T)^2,\qquad
+ D_d^*(T)=T^2\quad(d\ge4).
+\]
+In each shell use \(m=\lceil C D_d^*(T)/T\rceil\) with sufficiently
+large \(C\). In the plane take \(m\) uniform draws with weight
+\(|\Lambda_L|/m\). For \(d\ge3\), partition by direction into the
+Voronoi cells of a maximal \(\rho=m^{-1/(d-1)}\)-separated spherical net.
+Take one uniform draw per cell with weight its frequency count.
+All draws are independent. Sum the weighted terms \(a_\xi e_\xi\)
+and take real parts. Each draw has atom probabilities \(O_d(m/L^d)\).
+The conclusion holds except with probability \(e^{-cT}\) for
+any prescribed constant \(c>0\), allowing \(C\) to depend on \(c\)
+and the list size.
+\end{theorem}
+\begin{proof}
+The planar case follows from Theorem~\ref{gradients:curves}
+with \(R=N/L\), since \(1\le|R\xi/N|<2\).
+In higher dimensions every cell has \(\asymp L^d/m\) frequencies.
+Indeed the cell lies in a cap of radius \(\rho\) and contains the
+concentric cap of half that radius up to ties. Compare unit cubes with
+the corresponding sectors enlarged or shrunk by \(\sqrt d\), using
+\(L\rho\to\infty\). Opposite caps of radius \(O(a)\), \(a\ge\rho\),
+meet \(O(ma^{d-1})\) cells by packing. This proves the size and
+coefficient bounds. Work with one test, scaling to \(A=1\).
+
+Extend a lattice \(h\) by constants on centered unit cubes of the
+continuous torus of side \(N\). Its distributional gradient \(\mu\)
+has mass \(M=\sum_j\|\Delta_jh\|_1\) in Euclidean length.
+Integration of \(e_\xi\) against \(\mu_j\) multiplies the lattice
+pairing with \(\Delta_jh\) by
+\[
+ c_j(\xi)=e^{-\pi\mathrm i\xi_j/N}
+      \prod_{i\ne j}\operatorname{sinc}(\pi\xi_i/N),
+ \qquad \operatorname{sinc}(t)=\sin(t)/t .
+\]
+Put \(u_R=H_{R^2}*\mu\) for the periodized heat kernel with
+generator the Laplacian, \(R=N/L\), \(\omega=\xi/L\), \(v=e_j\).
+Denote by \(\mathcal A_R[P]\) the sampled sum minus its expectation
+for coefficients
+\[
+   \frac{a_\xi P(\omega)}{c_j(\xi)\exp(-4\pi^2|\omega|^2)} .
+\]
+The weighted scalar factor is \(O(1/m)\) per draw.
+The desired error before taking real parts is
+\(\sum_R\int u_R\cdot v\,\mathcal A_R[1]\).
+Each \(u_R\) is a smooth gradient and \(|u_R|\le w_R=H_{R^2}*|\mu|\).
+
+\smallskip
+\noindent\emph{Concentration.}
+Let \(Y_R(x,\lambda)\) be such a centered sum, with parameter
+\(\lambda\in S^{d-1}\), continuous in \(\lambda\), with tails
+\(\Pr\{|Y_R|>s q\}\le C e^{-c_1 s^2}\) at fixed \(x,\lambda\).
+Assume differences have the same tails with \(q\) replaced by
+\(Cq|\lambda-\lambda'|/a\), \(0<a\le1\). Write \(Y_R^*=\sup_\lambda|Y_R|\)
+and \(b_a=1+\log(1/a)\). With arbitrarily large exponential rate
+in \(T\), simultaneously for all lattice \(h\),
+\[
+ \begin{split}
+ \sum_R\int w_R(Y_R^*)^2 &\le C M T b_a q^2,\\
+ \sum_R\int w_R\big((Y_R^*)^2-C_0 b_a q^2\big)_+
+      &\le C M T q^2 .
+ \end{split}
+\]
+In fact use nets of mesh \(a2^{-l}\), \(l\ge0\), with at most
+\((C2^l/a)^d\) points. The initial values and increments between
+nearby successive approximations are bounded by
+\(C q 2^{-l}\sqrt{b_a+l+u}\) except with total probability \(O(e^{-u})\).
+Hence \(\mathbb E\exp(c_2(Y_R^*)^2/q^2)\le e^{C b_a}\).
+For the positive part the same moment is at most two with \(C_0\)
+large. Replace \(|\mu|\) by area measure on any unit face. Then
+\(w_R\,dx\) is a probability, so Jensen's inequality gives the same
+moment bounds for the integrals. Use independence over \(R\),
+exponential Markov and a union bound over \(dn\) faces.
+Now sum with the absolute jumps as weights. This proof permits
+a polynomial number of families of multipliers.
+
+\smallskip
+\noindent\emph{Cancellation.}
+Put \(\vartheta=\omega/|\omega|\), \(p=\lambda-(\lambda\cdot\vartheta)\vartheta\),
+\(s=|p|\). For a smooth cutoff \(\psi(s)\) vanishing near zero let
+\[
+ P=\psi(s)(v\cdot\lambda)\frac{p}{s^2},\qquad
+ D=\frac{P\otimes\vartheta-\vartheta\otimes P}{2\pi\mathrm i|\omega|},
+ \qquad Z_R(x,\lambda)=\mathcal A_R[P](x),
+\]
+setting \(P=0\) at \(s=0\). Put
+\[
+ W_R(x)=\sup_\lambda\big(
+    |\mathcal A_R[\psi]|+|\mathcal A_R[\nabla_\lambda\psi]|
+                 +a|\mathcal A_R[\nabla_\lambda D]|\big)(x),
+\]
+using spherical derivatives. At a fixed direction
+\(P=2\pi\mathrm i D\omega,\ \lambda\cdot P=\psi(s)(v\cdot\lambda)\),
+so \(Z_R=R\operatorname{div}_x\mathcal A_R[D]\) with row divergence.
+Let \(\lambda(x)\) be the direction of \(u_R(x)\),
+\(\lambda'(y)\) that of \(H_{2\ell^2}*u_R(y)\), where \(\ell=R/a\).
+Choose any fixed unit vector at zeros. The part of the error with
+multiplier \(\psi\) at \(\lambda(x)\) is bounded by
+\[
+ C\sqrt{M b_a}\left(\sum_R\iint H_{2\ell^2}(x-y)|u_R(x)|
+       (W_R(x)^2+|Z_R(x,\lambda'(y))|^2)\,dx\,dy\right)^{1/2}.
+\]
+Indeed insert the average \(H_{\ell^2}(x-y)\,dy\).
+Replacing the scalar pairing by \(u_R(x)\cdot Z_R(x,\lambda'(y))\)
+costs pointwise at most
+\(C|u_R(x)||\lambda(x)-\lambda'(y)|(W_R(x)+|Z_R(x,\lambda'(y))|)\)
+by the identity at \(\lambda'\) and the mean value estimate.
+In this new pairing integrate by parts in \(x\), keeping \(\lambda'\)
+fixed. The derivative of \(u_R\) contracts to zero against the skew
+matrix. Against \(\nabla H_{\ell^2}\) subtract
+\(\mathcal A_R[D](x,\lambda(x))\), which integrates to zero in \(y\).
+Use \(H_{\ell^2}+R|\nabla H_{\ell^2}|\le C H_{2\ell^2}\)
+with the stronger factor \(Ca\) for the derivative term, directly
+from the Gaussian. Finally
+\[
+ \iint H_{2\ell^2}(x-y)|u_R(x)||\lambda(x)-\lambda'(y)|^2\,dx\,dy
+ =2(\|u_R\|_1-\|H_{2\ell^2}*u_R\|_1).
+\]
+The heat norms decrease from at most \(M\). The intervals
+\([R^2,R^2+2\ell^2]\) have overlap \(O(b_a)\) over dyadic \(R\),
+so Cauchy--Schwarz proves the bound.
+
+\smallskip
+\noindent\emph{Angular bands.}
+Let \(\zeta\) be smooth, one on \([0,1]\) and zero on \([2,\infty)\).
+For \(d\ge4\) take \(a_0\) the least dyadic number at least \(\rho\).
+The part \(\zeta(s/a_0)\) costs \(O(MT/m)\) by the cap count.
+Use the preceding cancellation for
+\(\psi=\zeta(s/a)-\zeta(2s/a)\), \(a=2a_0,4a_0,\ldots,1\).
+All multipliers in \(W_R,Z_R\) are \(O(1/a)\) on \(s\asymp a\)
+with derivatives \(O(1/a^2)\). Hoeffding's inequality and the cap
+count give the concentration hypotheses for each component with
+\(q^2=C a^{d-3}/m\), also for increments by using enlarged caps at
+distances \(O(a)\). Thus the error is
+\(O(M\sqrt{T/m}\,a^{(d-3)/2} b_a)\) per band, summable as required.
+
+For \(d=3\) put \(a=T^{-1/2}\ge\rho\), \(b=1+\log T\),
+\(\sigma^2=b/m\). The inner cap \(\zeta(s/a)\) has \(q^2=C a^2/m\),
+so costs \(O(MT a\sqrt{b/m})\) by concentration and Cauchy--Schwarz.
+Use a single outer cutoff \(\psi=1-\zeta(s/a)\).
+For \(W_R\) before taking the supremum we have \(q^2=C/m\), and
+for \(Z_R\) we have \(q^2=C\sigma^2\).
+Indeed on \(s\asymp u\ge a\), derivatives of order \(k\le2\)
+of \(P,D\) are \(O(u^{-1-k})\).
+Each dyadic band meets \(O(mu^2)\) cells. For \(P\) these squared
+summand bounds sum to \(O(1/m)\) per band, for \(a\nabla_\lambda D\)
+to \(O((a/u)^2/m)\). Derivatives of \(\psi\) are supported at
+\(s\asymp a\). Taking cell suprema and enlarging the bands gives
+the same estimates for direction increments with the stated gain.
+Shifts of \(x\) by \(Rz\) gain \(O(|z|)\) in the scale for \(Z_R\).
+This proves the assertions by Hoeffding. In particular the \(W_R^2\)
+term in the cancellation bound costs \(O(MT\sigma^2)\) inside the
+square root.
+
+\smallskip
+\noindent\emph{Directions at successive times.}
+Assume \(M>0\). Start an independent Brownian motion \(X_t\) with
+transition kernel \(H_t\) at \(Y\) of law \(|\mu|/M\). Write
+\(\mathbf E\) for its expectation and put
+\[
+ m_t=\frac{(H_t*\mu)(X_t)}{(H_t*|\mu|)(X_t)},\qquad
+ \theta_t=|m_t|,\qquad \lambda_t=m_t/\theta_t
+\]
+with the same zero convention. The vectors \(m_t\) are conditional
+means of the polar vector at \(Y\) given the path from \(t\) onwards.
+Hence \(\mathbf E|m_t-m_{t'}|^2=\mathbf E(|m_t|^2-|m_{t'}|^2)\)
+for \(t<t'\). With \(t=R^2,\ t'=R^2+2\ell^2\), the remaining
+term inside the square root divided by \(M\) is
+\[
+ \sum_R\mathbf E\big[\theta_t |Z_R(X_t,\lambda_{t'})|^2\big].
+\]
+Replacing \(\theta_t\) by \(\theta_{t'}\) costs \(O(T\sigma^2)\).
+For the squared envelope up to \(C_0 b\sigma^2\) the expense is
+\(O(b\sigma^2\sqrt{Tb})\) by the conditional mean identity and
+overlap. For the excess use the second concentration bound.
+
+Write \(X_t=Y+Rz_R\) using lifted increments, \(q_R=m_{t'}\), and set
+\[
+ E_0=1+T^{-1}\sum_R|z_R|^2+
+     \sum_{R,R'\ {\rm successive}}|q_R-q_{R'}|^2 .
+\]
+Then \(\mathbf E E_0=O(1)\) by Gaussian second moments and telescoping.
+For \(\beta=2^{-j}\), \(j\ge1\), let \(\lambda_0\) be Lipschitz,
+zero below \(1/2\) and one above \(1\). Simultaneously for all \(j,Y\)
+and all sequences with \(|q_R|\le1\) one has
+\[
+ \sum_R \left|\lambda_0(|q_R|/\beta)
+    Z_R(Y+R z_R,q_R/|q_R|)\right|^2
+ \le C T\sigma^2(1+j+\log E_0).
+\]
+Indeed move \(Y\) to its nearest lattice point, absorbing the shift in
+\(z_R\) at bounded cost in \(E_0\). For \(E_0\le D_0\) dyadic, round
+\(z_R,q_R\) at meshes \(2^{-l},\beta a 2^{-l}\), respectively.
+Encode the rounded \(q_R\) by the initial value and successive increments.
+The integer coordinates have total squared length \(O(TD_0 4^l/\beta^2)\)
+since \(a^{-2}=T\). Thus Lemma~\ref{gradients:nets} applies with
+\(A=1+j+\log D_0\), scale \(C\sigma\) and \(\tau=0\).
+The cutoff and the increment estimates give the required tails even
+when a point enters the zero region. Sum the failure probabilities
+over \(j,D_0\), taking the least admissible \(D_0\) for each sequence.
+
+On \(\beta\le|q_R|\le2\beta\) the cutoff is one. Multiply by
+\(2\beta\), sum in \(j\) and take \(\mathbf E\).
+This gives \(O(T\sigma^2)\) as required. The total outer error is
+\(O(Mb\sqrt{T/m})\), proving the three-dimensional assertion.
+\end{proof}

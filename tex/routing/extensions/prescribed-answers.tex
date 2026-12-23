@@ -1,0 +1,107 @@
+\section{Extending prescribed answers}\label{sec:preservation}
+
+\begin{lemma}[\leanref{Routing/Extensions/PrescribedAnswers}{28}{Correction of a section}]\label{preservation:correction}
+Let \(B:Y\to X,\ \iota:S\to X,\ P:X\to S,\ R:X\to Y,\ U:S\to Y\)
+be additive maps of abelian groups with
+\(P\iota=I,\ BR=I,\ BU=\iota\). Then
+\[
+ R'=R+(U-R\iota)P
+\]
+is additive, \(BR'=I\) and \(R'\iota=U\).
+\end{lemma}
+\begin{proof}
+Apply \(B\) on the left and \(\iota\) on the right.
+\end{proof}
+
+\begin{lemma}[\leanref{Routing/Extensions/PrescribedAnswers}{106}{Mean correction}]\label{preservation:mean}
+For a real symmetric idempotent \(D\)-square matrix \(P\) and
+scalars \(c_i\) with \(c_i^2\le DA^2\sum_j P_{ji}^2\),
+\[
+ \Big(\sum_i c_i\Big)^2\le D^2 A^2\operatorname{tr}P .
+\]
+\end{lemma}
+\begin{proof}
+Each column has squared length \(P_{ii}\). Sum and use
+Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}\label{preservation:overwrite}
+On the coordinate torus take any \(k\)-dimensional \(S_N\subset X\)
+and linear \(U_N:S_N\to\ell^1(E)\) with \(BU_N=\iota\).
+Suppose \((1+\|U_N\|)\sqrt k=o(T)\).
+For every feasible \(f\) there exist full linear sections \(R_N\)
+with \(R_N\iota=U_N\), \(Q_N\rightharpoonup Jf\) as in
+Theorem~\ref{norms:recovery} and, for all fixed matrix norms,
+\[
+ \mathcal E_\nu(R_N)/T\longrightarrow\int\nu(Jf).
+\]
+For Fourier subspaces the same sections can satisfy
+\[
+ \|R_N\|/T\longrightarrow
+   \max_j\sum_i |(Jf)_{ij}|(S^{d-1}).
+\]
+This last conclusion also holds if the orthogonal projection in
+edge \(\ell^2\) onto the minimum Euclidean lifts of \(S_N\)
+has all diagonal entries \(O(k/n)\).
+\end{theorem}
+\begin{proof}
+For smooth \(f\) take the convolution section \(R_*\) from
+Theorem~\ref{routing:transfer}, with a smooth periodic correction.
+On intermediate annuli the sampled differences agree with
+\(DF\) up to \(O_f(r^{-d-1})\) for \(F=r^{1-d}f(\theta)\),
+by the bounded averaging range. The same error replaces unit-cell
+sums by integrals, also against fixed smooth angular tests times
+\(\chi\). Outer cutoff, correction, inner cells and path repair
+cost \(O_f(1)\). Thus the two unnormalized costs equal \(T\)
+times the stated limits up to bounded errors, and the measurements
+converge since \(\int\chi(r)\,dr/r=T+o(T)\).
+
+Moreover \(\|R_*B\|_{2\to2}\le C_f\). Before differencing split
+the kernel by smooth dyadic cutoffs. At radius \(r\) each piece has
+absolute sum \(O_f(r)\) and second differences of absolute sum
+\(O_f(1/r)\) by homogeneity. Include the smooth correction at
+radius \(N\) and bounded central terms at radius one. At a frequency
+with \(\beta=\max_j |b_j(\xi)|>0\), taking two differences in a
+largest coordinate bounds the symbol after one difference by
+\(C_f\min(r\beta,1/(r\beta))\). Sum geometrically and use Parseval.
+
+Give \(X\) also the quotient Hilbert norm \(|x|_2\) from edge
+\(\ell^2\), and project orthogonally onto \(S_N\) for \(P\) in
+Lemma~\ref{preservation:correction}. The correction is linear.
+Let \(\mathcal P\) be the edge projection in the statement,
+\(D=dn\). Then \(|P b_e|_2^2=\mathcal P_{ee}\) because the minimum
+Euclidean lift is the inverse of \(B\) on \((\ker B)^\perp\).
+The correction on \(b_e\) has norm
+\[
+ c_e\le(\|U_N\|+C_f)\sqrt{D\mathcal P_{ee}}
+\]
+by the Hilbert bound and \(\|x\|_X\le\sqrt D |x|_2\).
+Lemma~\ref{preservation:mean} bounds its mean by
+\((\|U_N\|+C_f)\sqrt k=o(T)\). This suffices for all the
+mean costs and the measured limits by translation averaging.
+The diagonal bound gives the same order for the largest column.
+For Fourier spaces each diagonal is constant within an edge type
+and hence at most \(k/n\).
+
+Finally average rotated fields \(Of(O^{-1}\theta)\) against smooth
+probabilities on rotations tending to the identity. This preserves
+feasibility, gives \(L^1\) convergence, and \(Jf\) converges weakly
+as a measure. All variations converge by lower semicontinuity and
+the matching upper bound from conjugations tending to the identity.
+For individual columns use lower semicontinuity and convergence of
+their sum. Take the smoothing stage to infinity sufficiently slowly
+for countable dense families of tests and norms. Uniform boundedness
+of normalized total variation then gives the assertions for each
+fixed test and norm.
+\end{proof}
+
+\begin{corollary}\label{preservation:slack}
+Bounded local answers on \(o(T^2)\) Fourier dimensions extend
+unchanged at optimal leading operator price. With any fixed positive
+slack in the coefficient, they extend to distinct limiting fields.
+\end{corollary}
+\begin{proof}
+A signed permutation average of a minimizer for \(\nu_1\)
+has equal column costs. Add a small smooth radial perturbation of
+zero flux and apply Theorem~\ref{preservation:overwrite} twice.
+\end{proof}

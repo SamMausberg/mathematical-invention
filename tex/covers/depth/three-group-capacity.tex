@@ -1,0 +1,85 @@
+\section{Exact capacities of the three-group task}\label{sec:exact-depths}
+
+\begin{theorem}[\leanref{Covers/Depth/Branches}{59}{Two levels of branching}]\label{cap:three}
+For the question of \S\ref{sec:three-depths} on trees
+the exact maximum leaf counts for \(d\ge3\) are
+\[
+\begin{array}{c|rrrr}
+ W&76,77&78&79&\ge80\\\hline
+ N_W(d)&2d&3d-2&3d^2-13d+20&2^d .
+\end{array}
+\]
+For \(W\ge76,\ d\le2\) all \(2^d\) leaves fit.
+\end{theorem}
+\begin{proof}
+Call a subtree large from four leaves on. At widths below
+79 no incomparable large subtrees exist by
+Theorem~\ref{cover:three}. Thus above depth two one adds
+at most three leaves per step, giving \(P_d=3d-2\) for
+\(d\ge2\). This also bounds any subtree without a branch
+(two large children).
+
+At width at most 77 a large wire \(X\) cannot coexist
+with an incomparable three-leaf wire \(Y\).
+Blank padding at \(Y\) requires 70 answers, lacking just
+the six with four roles. At \(X\) at least two groups have
+a collision of active complete bits since there is at most
+one spare symbol. For each such group the four inactive
+singleton roles outside it must separate their two bits
+at \(Y\). Together these cover all six roles. Conversely
+all three active complete bits must split at \(Y\), since
+\(X\) cannot split four inactive singleton roles.
+This costs \(70+6+3=79\). Therefore either both root
+children have at most three leaves, or the smaller has
+at most two. Starting at four leaves in depth two gives
+\(2d\).
+
+For the constructions a two-leaf block uses 55 states by
+keeping the answer, the true bit on every singleton and
+the true bit on each complete group. This block supplies
+a bit whenever nonempty and restricted to one group, so
+can be added to an answer record. Start with two such
+blocks and add one per step. At 78 use a long record adding
+to the answer just the true complete bits in groups one
+and two. Use a three-leaf block adding to its 70 answers
+all complete bits and the inactive singleton bits in groups
+one and two, costing 77. Form it from a two-leaf block
+and a raw letter. It provides the true bit except on an
+inactive singleton of group three. A different single
+group on the long side then supplies its bit. Same-group
+completions needing a bit obtain it from the block.
+This attains \(P_d\). In all constructions a two-group
+answer already supplies both bits.
+
+At 79 let \(B_d\) bound trees in which the branches are
+linearly ordered. Then
+\[
+             B_2=4,\quad B_d=B_{d-1}+P_{d-1}\quad(d\ge3).
+\]
+Indeed at least one child is branch-free. In any tree the
+branches have antichain size at most two by the default
+obstruction of Theorem~\ref{cover:three}. If both children
+have branches, each child has them linearly ordered.
+Otherwise one child has at most \(P_{d-1}\) leaves.
+Induction gives \(2B_{d-1}\) as an upper bound, starting
+at \(d=3\) and using \(P_{d-1}\le2P_{d-2}\) thereafter.
+Summation gives the displayed polynomial.
+
+To attain this, a branch-free tree of \(P_d\) leaves
+keeps the first record of Theorem~\ref{cover:three},
+using three-leaf blocks with all singleton and complete
+bits, costing 79. For \(B_d\) use the second record
+with a single fixed default bit \(\delta\) for all groups.
+An inactive complete pair may report its true bit or
+\(\delta\). Absorb a first record of size \(P_{d-1}\).
+Keep true bits when known and use \(\delta\) when two
+inactive singletons meet with unknown bit. Start at depth
+two with a first record. At the last gate combine two
+such \(B_{d-1}\) records with opposite defaults.
+For different groups, a singleton identifies the active
+side. On two complete pairs unequal reported bits determine
+the answer regardless of which side is active. With equal
+bits only the side using that default can be inactive.
+All other legal cases are immediate from the roles.
+Finally use the any-shape construction at 80.
+\end{proof}

@@ -1,0 +1,189 @@
+\section{Five colors}\label{sec:five-colors}
+
+Represent a sum by the subset of colors of odd multiplicity,
+adding by symmetric difference. At each fixed length this is
+equivalent to the four-bit sum, since the reference bit is
+determined. With at least three spare positions, sums differing
+by a pair \(\{i,j\}\) must have distinct messages. Of the two
+completions to \(i,j\) at least one is available, since at three
+positions only the five-set is missing. Thus one symbol represents
+at most two sums. The difference of a pair in one symbol is a
+four-set, called its direction.
+
+\begin{theorem}[Short lists]\label{five:minimum}
+The minimum tree width is six at \(n=3\) and eight at every odd
+\(n\ge5\). Even with copies, \(n>4(s+1)\) forces width at least
+eight. At width eight in a tree with \(n\ge9\) every nonfinal gate
+adds in quotient labels and admits simultaneous replacement.
+\end{theorem}
+\begin{proof}
+On three positions the first pair requires a symbol for equality
+and at least five for the edges of \(K_5\), since each class is
+a matching. Sums of endpoints modulo five give five such classes.
+The last color selects its partner in the indicated matching.
+
+For \(n\ge7\) a lowest subtree with at least three positions has
+three or four, hence at least fifteen sums and at least three
+positions outside. A triple at \(n=5\) also needs eight symbols.
+Indeed two triples differing by a pair can be distinguished by
+their common pair, a singleton and a containing triple by the
+singleton and one other member, and two singletons by equal colors.
+
+Otherwise two bottom pairs join before the last color. At width
+at most seven each side has two-edge classes. If they all omit
+the same vertex, its four incident edges require individual symbols
+and the other six at least three more besides equality.
+Yet classes on opposite sides must omit the same vertex. For
+distinct omissions \(i,j\), consider their edges among the three
+common vertices. If equal, choosing both common or both remaining
+edges gives \(\varnothing,\{i,j\}\), distinguished by \(i\).
+Otherwise write the common-vertex edges \(ab,ac\) and their mates
+\(cj,bi\). Crossed choices give \(\{a,i\},\{a,j\}\), distinguished
+by \(a\). This proves the five-position bound. With copies take
+five own positions in one cut tree and zero elsewhere. Suppress
+unary maps and absorb the outside decoder at the root.
+
+For \(n\ge9\) a lowest four-position or larger subtree has at most
+six positions. A bottom pair has eleven sums, hence a collision.
+Two further positions translate its pair to all eight cosets at
+the chosen vertex, exhausting its alphabet. Apply the propagation
+proof of Theorem~\ref{width:minimum}. Three outside positions suffice
+to complete any fixed assignment legally, by removing a member
+of a nonempty even set or taking any singleton for the empty set.
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Addition/DisjointPairs}{52}{Disjoint pairs}]\label{five:disjoint}
+Two disjoint subtrees exhibiting pairs of different directions
+cannot leave even one further position free.
+\end{lemma}
+\begin{proof}
+For directions \(h_i,h_j\) omitting \(i,j\), the combined sums
+contain a coset of their span. Choose a member \(u\) with at most
+one bit outside \(i,j\) by toggling \(h_i\). Toggling
+\(h_i+h_j=\{i,j\}\) if necessary makes \(u+\{i\}\) have size
+at most two. It has the parity of the free length, hence is available
+even at length one. It forces both \(i\) and \(j\).
+\end{proof}
+
+\begin{theorem}[The length threshold]\label{five:threshold}
+In a tree on \(n\ge17\) positions one reading covers all but at
+most four gates for \(9\le W\le12\), or five for \(13\le W\le15\),
+counting the final gate. For \(n\ge21\) these gates admit simultaneous
+replacement, and Corollary~\ref{width:terminal} holds for \(W\le15\).
+The length 21 for terminal reduction is sharp.
+\end{theorem}
+\begin{proof}
+Descend by larger children to the first \(V\) leaving three or
+more positions outside. It has size at least eight and at most
+three strict ancestors. A lowest subtree inside of size at least
+four has size at most six. Its sixteen sums force a collision.
+Two further positions give a complete family at \(V\) for the
+resulting direction \(H\). All disjoint wires read modulo \(H\).
+A different direction requires one, five or eight extra symbols
+at \(V\) according as zero, one or at least two positions intervene.
+Thus only \(V\) and possibly a child covering all but one position
+can fail to read inside \(V\). Omit the failures and the strict
+ancestors of \(V\). Every retained table has its full product on
+legal lists as in Theorem~\ref{five:minimum}.
+
+For replacement it suffices to find a retained subtree of size
+at least eight. Its maximal retained extension has a complete
+family by the same collision argument. Suppose there is none.
+Then \(V\) itself has a different direction as well. Its sibling
+has size at most six, since a lowest subtree of size four to six
+in a larger sibling would exhibit an \(H\)-pair with a position
+to spare, contradicting Lemma~\ref{five:disjoint}. If any positions
+lie above the parent, the sibling has size at most three, and
+at most two more positions lie above. Thus at most six lie outside
+\(V\). If both children read, \(V\) has size at most fourteen.
+If a child fails it covers all but one, so the sibling of \(V\)
+has size at most three by the spare position in \(V\). Now
+\(|V|\le15\) and at most five positions lie outside. Either way
+\(n\le20\).
+
+The full family compensates changes of representatives as in
+Theorem~\ref{width:uniform}. For invariance use the fixed lowest
+subtree of size four to six inside \(V\). It always reads \(H\)
+since two further positions remain in \(V\). The swap argument
+requires only this reading and realization of all sums there.
+For terminality use the full retained subtree just proved to exist
+and propagate as in Corollary~\ref{width:terminal}. Sharpness follows
+from Counterexample~\ref{five:nineteen}.
+\end{proof}
+
+\begin{counterexample}[Nineteen positions]\label{five:nineteen}
+A terminal tree of width fifteen can admit simultaneous replacement
+on all but two gates although no single quotient is read
+at every nonfinal gate.
+\end{counterexample}
+\begin{proof}
+Write bit vectors as integers with addition by exclusive or.
+Project \(X=(0,1,2,4,8)\) to \((0,1,2,3,4)\), with kernel
+\(H=\{0,7\}\). The root joins \(V,S\), of sizes thirteen and six.
+Join \(A,B\) of sizes seven and six at \(V\), and a six \(A_6\)
+and one color at \(A\). Each six joins two triples. Pairs and
+triples store exact parity, using eleven and fifteen symbols.
+Store the projection elsewhere, retaining exact parity at the
+following labels.
+\[
+\begin{array}{c|cccc}
+       & A_6&A&B&S\\ \hline
+ \text{exact labels}&0,1,2,3,4&0&0,7&3,4
+\end{array}
+\]
+This suffices at \(A\), since its exact case requires a named
+label at \(A_6\). At \(V\) use ordinary \(H\)-cosets except when
+both children give exact sums. In that case send the pair
+\(\{0,11\}\) or \(\{7,12\}\) containing their sum.
+Every ordinary coset is full by taking label one at \(A\).
+Both exceptional pairs are full. At the root take the unique
+possible legal answer when present. Ambiguity in an exceptional
+row would require two colors differing by \(7+11=12\), hence
+\(4,8\). This requires \(S\) at label three or four, where it is
+exact.
+
+The ten states at \(V\) are pairwise distinguishable with six
+positions outside. A change elsewhere to a different projected
+label can be exposed in an ordinary row before and after, by
+keeping the independent child at \(V\) nonexceptional. Choose two
+colors with the prescribed projected difference and set the outside
+sum for the first. Fullness of the ordinary row forces the second
+answer after the change.
+
+For a change within a label the exact sums differ by seven.
+Inside \(A\) or \(B\) complete to exact label zero, allowing
+also seven for a change at \(B\) itself. A changed exact label
+of \(A_6\) can be cancelled by the seventh input. Smaller subtrees
+leave at least three free positions in their six. Give the opposite
+child exact sum zero and set \(S\) to obtain answer \(4\) or \(8\).
+The new exceptional pair allows the further change by eleven, so
+the decoder must give the opposite answer. For a change in \(S\)
+complete to exact label three or four and choose an exceptional
+sum at \(V\) giving \(4\) or \(8\). The same two changes interchange
+the answers.
+
+For simultaneous replacement below \(V\) and throughout \(S\), use
+sum zero at exact label zero of \(A\), sums \(0,12\) at labels
+\(0,7\) of \(B\), and sums \(4,8\) at labels \(3,4\) of \(S\).
+The exceptional rows then decode the required colors at both exact
+columns. At other columns the full \(H\)-coset supplies the needed
+completion. The two directions at \(V\) exclude a common quotient.
+The enumeration in \texttt{checks/terminal\_tree.py} checks the
+joint replacement and all \(2418\) directed merges.
+\end{proof}
+
+\begin{proposition}[Two directions]\label{five:two}
+At width sixteen, consider a vertex with at least three outside
+positions. At most two directions occur below it with two positions
+to spare on the way up. If two occur, its symbols are precisely
+the two complete families. At successive ancestors still leaving
+three positions outside, the direction persists and the sibling
+must communicate its exact parity.
+\end{proposition}
+\begin{proof}
+Each direction requires eight distinct full pairs, and pairs in
+different directions cannot share a symbol. A fixed sibling
+assignment translates each pair to a full pair of the same
+direction. Thus the sibling symbol reads modulo both lines, whose
+intersection is zero.
+\end{proof}

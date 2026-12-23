@@ -1,0 +1,243 @@
+\section{Transverse work}\label{sec:transverse}
+
+Use the planar experiment and the cuts of \S\ref{sec:planar-profiles}.
+For each \(s\) let \(\nu_s\) denote normalized work on \(Q_s\).
+
+\begin{theorem}[Lines occupied by a fixed plan]\label{planar:occupied}
+Before sampling, retain any sets of \(\nu_s\)-measure \(1-o(1)\)
+uniformly in \(s\). The exceptional work in
+Theorem~\ref{planar:monotone} may be enlarged by \(o(1)\)
+so that in any profile with nonconstant \(Z\) of direction
+\(v_b\), for
+\(c\ne b\) and \(t_0\in\operatorname{supp}(p_c\,dt)\), the full
+level line through \(\gamma(t_0)\) is approximated by the retained
+positions of \(Q_{s^c}\). In the profile coordinates the distance
+to these positions tends uniformly to zero on every compact
+segment of the line.
+
+There are second comparisons through approximating \(c\)
+occurrences whose paths converge, after passage to a subsequence,
+to that line at unit speed, dividing space by the first scale
+\(R\) and time by a scale \(R'\ge R\). Every color in this time
+coordinate has limiting density \(1/m\).
+\end{theorem}
+\begin{proof}
+Use the joint experiment in Lemma~\ref{planar:lines} with shared
+color \(c\) and \(S=L\). Require also that the second occurrence
+passes Theorem~\ref{planar:monotone} in its own comparison, and
+that the maximal fraction of deleted \(c\) time there is \(o(1)\).
+Both fail with probability \(o(1)\) under the joint law by its
+second marginal. Fix the diagonal stages in the line proof so
+that \(\sigma\to0\), \(Da\to\infty\), and both affine errors
+and the variation bound on the window of radius \(Dr\) are
+\(o(r)\). This is possible by choosing the interpolation tolerance
+after \(D\) and then taking \(K\) sufficiently large at each
+stage. On \(L'\ge L\) the joint probability of any failure tends
+to zero. As in that lemma the tail bound therefore gives a
+successful witness for every covered radius outside \(o(1)\)
+first work. Add first failures to the density before taking
+maximal averages to select centers.
+
+Approximate \(t_0\) by successful \(c\) occurrences. Some other
+time has test difference outside \(\mathbb R v_c\), so a fixed
+multiple \(r\) of \(R\) is visible with fixed positive threshold.
+In the notation of the line proof set
+\(R'=R/|V|\). Since \(r<\sigma L'/(200D)\) and
+\(|V|\ge a/2\), we have \(L'/R'\to\infty\). In units \(R,R'\)
+the second path converges along a subsequence to the line of
+direction \(\lim V/|V|\), with affine slope
+\(\lim(d/|V|)v_c\) for the first field.
+On the first strip all values belong to the same translate of
+\(\mathbb R v_b\). A crossing line of this slope would have
+to be constant, impossible across the nonconstant strip.
+Thus it is a level line and \(d/|V|\to0\).
+
+Now divide both space and time by \(R'\) in the second comparison.
+The scalar \(\psi_c\) is common, and its limiting slope is zero
+because \(d\to0\). By the scalar identity in the proof of
+Theorem~\ref{planar:monotone}, \(p'_c=1/m\), forcing every
+other density to equal \(1/m\). This conclusion concerns time
+and survives changing the spatial normalization back to \(R\).
+Every open time interval therefore contains retained \(c\) time
+asymptotically. A finite net gives uniform approximation on compact
+segments. The conclusion holds along the profile sequence by
+applying this reasoning to every subsequence, since the level
+direction of a nonconstant strip is unique up to reversal.
+\end{proof}
+
+\begin{theorem}[Bounded receiving densities]\label{planar:density}
+Fix \(b\ne c\), \(0<\epsilon<1/2\), \(M\ge1\), \(0<h_0<1\).
+With probability \(1-o(1)\) there is a measure of mass at least
+\(1-\epsilon\) on \((x,y,y_+,y_-)\), with first marginal bounded
+by \(\nu_{s^b}\) and each other marginal by
+\(C_{m,\epsilon,M,h_0}\nu_{s^c}\).
+The points \(x,y\) occur in a common interval of length \(R\)
+with \(b\) fraction \(0.9\), from a family disjoint on each walk.
+For some unit direction \(u\) the points \(y_\pm\) occur on a
+second walk through \(y\) and
+\[
+ |y_\pm-y\mp M R u|\le h_0 R .
+\]
+In every subsequential profile of the first interval centered
+at \(y\), any corresponding limiting \(u\) is a level direction.
+The same holds for any fixed finite list of offsets with constants
+depending on the list.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{planar:cover} on the loops of
+Corollary~\ref{planar:scales}. Except on intervals of total work
+\(o(1)\) the \(c\) fraction is \(0.1/(m-1)+o(1)\).
+Indeed an interval containing a retained center may be rescaled
+at that center by its own length. Theorem~\ref{planar:monotone}
+gives the proportions by passing to converging relative endpoints.
+The intervals with no such center cost \(o(1)\) by disjointness.
+Retain fraction at least \(1/(20(m-1))\) of color \(c\).
+Send normalized \(b\) work in each interval uniformly to its \(c\)
+occurrences, including the walk mass just once. The resulting
+density against normalized \(c\) occurrence work is at most
+\(A=40(m-1)\). Restrict to retained first centers \(y\) at cost
+\(o(1)\). The test displacement in units of \(R\) tends to
+\((0.9m-1)v_b/(m-1)\), so \(R\) is visible at \(y\) for
+a fixed threshold.
+
+We justify a uniform cost for selecting the second comparison.
+Use the joint success conditions in the preceding proof, including
+\(L'\ge L\). Require spatial error at most \(h_0R/2\)
+in units of the original space on the windows of second time
+centered at \(\pm M R'\) about \(y\), of radius \(h_0 R'/2\),
+and \(c\) time at least \(h_0 R'/(2m)\) in each.
+These requirements follow for all sufficiently late successful
+pairs by the same subsequence argument. Fix these finite tests
+and the preceding diagonal choices before sampling.
+
+Suppose the desired construction with the constants below fails
+on sets of first matrices of probability at least \(\xi>0\)
+along a subsequence. Draw both matrices from this restricted law,
+independently given the common \(c\) column. Write \(q_s\) for
+the failure set probability conditional on that column.
+For \(\kappa=\epsilon/(16A)\), columns with \(q_s<\xi\kappa\)
+cost at most \(\kappa\) under restriction. On the others the
+joint law is dominated by the unrestricted law by a factor
+at most \(1/(\xi^2\kappa)\). Hence joint errors with \(L'\ge L\)
+still cost \(o(1)\). The conditional upper tail of \(L\) in
+the restricted law is below \(\kappa\) on at most \(\kappa\)
+of first occurrences. Discard these, the rare columns, and first
+occurrences where the conditional probability of joint error with
+\(L'\ge L\) exceeds \(\kappa/2\). By Markov and the bound \(A\),
+the expected source loss is at most \(2A\kappa+o(1)\).
+Some first matrix in the failure set therefore retains at least
+\(1-\epsilon/2\) of source. Fix it and condition on successful
+second samples at density cost at most \(2/\kappa\).
+
+Choose destinations independently and uniformly among \(c\)
+times in the two windows. For any set \(D_0\) of original \(c\)
+work of normalized measure \(p\), each conditional probability
+of hitting it is at most
+\[
+ (4m(M+1)/h_0)\,\mathcal M 1_{D_0}(y'),
+\]
+where the maximal average is in time through the second occurrence
+\(y'\), marking just \(c\) times in \(D_0\). Use the centered
+interval of radius \((M+1)R'\), shorter than a period.
+Before the success restriction the second starting law is bounded
+by \(A\) times its conditional matrix law followed by normalized
+\(c\) work, by projecting to the original trip and sampling the
+second occurrence. For every second matrix the maximal function
+integrates against that work to at most \(C\sqrt p\) by splitting
+at \(\sqrt p\) and applying the maximal estimate.
+Thus each destination marginal \(\mu\) satisfies
+\(\mu(D_0)\le C_*\sqrt p\), with \(C_*\) independent of \(\xi\).
+It is absolutely continuous and puts mass at most \(C_*^2/B\)
+where its density exceeds \(B\). Trim either violation at
+\(B=4C_*^2/\epsilon\), contradicting failure with density bound
+\(\max(A,B)\). The same proof sums the trimming losses over a
+finite list.
+\end{proof}
+
+\begin{example}[One relation]\label{planar:circuit}
+Four plans with a single relation and common tests can satisfy
+the monotone profile conclusion while violating the level-line
+support conclusion. They may be taken on one simple polygonal
+circuit, giving copies of \(\ell_\infty^3\) with distortion
+\(1+o(1)\).
+\end{example}
+\begin{proof}
+Use the four columns \(v_c\) for \(m=4\).
+Write \(A=4/5,\ B=3/5,\ d=n^{-4},\ P=8n^8,\ N=n^6\),
+\(s_j=P^{-j},\ l_j=d s_j\).
+Starting on \([0,1]\), divide each remaining gap at stage
+\(1\le j\le N\) into slots of size \(s_j\).
+Insert in each slot its central interval of length \(l_j\).
+Give successive groups of four insertions the four colors in
+order and alternating vertical signs. The groups fit since
+\(P\) and \((1-d)P/2\) are multiples of four.
+Fill each final gap with four equal pieces in the same order.
+This last filling has length \((1-d)^N=o(1)\).
+
+Draw the graph \((At,Y(At))\) at velocity \((A,\pm B)\)
+using these signs. Each stage has vertical partial sums bounded
+by \(B l_j\) and total zero. The last filling contributes at
+most \(s_N\) to the partial sums. Reflect the graph to
+\((A-At,\sqrt{l_1}+Y(At))\) in the same time order and close
+by vertical segments, colored arbitrarily. The graphs are disjoint
+since \(\|Y\|_\infty\le2l_1\). Give every piece mass two.
+The four color boundaries sum to zero and have no further
+relation since a circulation on this circuit is constant.
+Thus they define \(Tv_c\).
+
+For an insertion \(J\) at stage \(j\), with start \(z_J\)
+and unit velocity \(u_J\), let \(h_J(z)\) be
+\(u_J\cdot(z-z_J)\) clipped to \([0,l_j]\).
+On the graph this is elapsed time clipped to \(J\) since projection
+in direction \(u_J\) increases at rate at least \(A^2-B^2=7/25\).
+Extend \(Y\) by zero and use the field
+\[
+ U(z)=\sum_j\chi\big(|y-Y(x)|/(nl_j)\big)
+             \sum_{J\text{ at }j} v_{c(J)} h_J(z),\qquad z=(x,y),
+\]
+plus its reflected copy. Here \(\chi\) equals one up to one,
+decreases linearly to zero at two and vanishes thereafter.
+
+Each coordinate is \((1+C/n)\)-Lipschitz. Indeed in the active
+strip of stage \(j\) a changing ramp requires horizontal time
+\(x/A\) within \(Cnl_j\) of its interval by the projection bound.
+This is \(o(s_j)\), so at most one ramp changes there, and all
+earlier ramps of that stage are complete, all later ones zero.
+The inner sum has maximum norm at most \(4l_j\) by grouping.
+If that ramp changes, the horizontal time is at least \(s_j/3\)
+from all earlier stages' intervals, precluding any coarser
+changing ramp at the same vertical distance. At most one cutoff
+varies, contributing \(O(1/n)\) to the gradient since
+\(\operatorname{Lip}Y\le B/A\). The two graphs' strips are
+disjoint. Integrate the almost everywhere gradient bounds along
+generic segments and pass to limits. On either graph the field
+has derivative \(v_c\) on insertions and zero on the filling.
+It vanishes on both closing sides by the slot margins.
+Thus the negative coordinates divided by \(1+C/n\) give the
+coordinate pairing matrix \((1-(1-d)^N)I/(1+C/n)\).
+Rescale the demands and plans by the reciprocal factor.
+The sign plans and their reversals have cost \(1+o(1)\).
+
+Exclude centers within time \(\sqrt{l_1}\) of side ends or with
+nonvanishing maximal density of final filling or closing segments,
+losing \(o(1)\) work. At scales \(R/l_1\to\infty\) the field
+limit is constant by its amplitude. Otherwise only one graph
+meets bounded rescaled windows. For any fixed \(\delta>0\)
+at most one insertion of length at least \(\delta R\) can meet
+such a window, since its separation from another is at least
+a third of the smaller slot size. The stages of smaller intervals
+have combined field amplitude and vertical oscillation
+\(O(\delta R)\) by geometric summation. On bounded spatial
+windows the larger stages have cutoff one and their ramps are
+constant unless their intervals meet a bounded enlargement
+of the time window, by the projection bound. Passing to limits
+and then letting \(\delta\downarrow0\), any nonconstant limiting
+field is one clipped affine ramp in direction \(v_c\).
+The limiting graph moves at unit velocity \(u_J\) on its interval
+and horizontally at speed \(A\) elsewhere, in side coordinates.
+Integration gives pure color \(c\) on the interval and equal
+shares elsewhere. In particular at scale \(l_j\) through a retained
+center in an insertion with \(j<N\) there is a mixed horizontal part with
+minority time, yet locally the carrier is just this graph.
+It contains no transverse line perpendicular to \(u_J\).
+\end{proof}

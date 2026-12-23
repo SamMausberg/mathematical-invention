@@ -1,0 +1,120 @@
+\section{Separating the two tests}\label{sec:ring-separation}
+
+\begin{theorem}[Two meanings of separation]\label{ring:separate}
+For one ring \(n-1\) extra gates and \(O(n\log n)\)
+bits suffice to exclude even a local two-by-two product
+at every wire. For \(An\le s=o(N)\) with sufficiently
+large constant \(A\), the minimum bits excluding private
+two-by-two products are \(\Theta(r^2)\). With
+\(O(r^2\log r)\) bits one can exclude local products
+with both log sizes \(\Omega(r\log r)\) as well.
+\end{theorem}
+\begin{proof}
+Collect each outgoing row as a raw string. Copy each to
+two trees, computing charge and partition respectively,
+testing balance and at most one active block. Take AND.
+This costs \(N-n+2(n-1)+1=N-1+n\) gates. In a raw star
+either index determines all selected edges. Above the fork
+each branch depends on one index alone even after joining
+or adding a fixed background. The answer bit cannot encode
+four values.
+
+For \(n-1\) extra gates use the outgoing rows \(i<n\)
+with \(n\to i\) added to row \(i\). At any raw wire the
+ordinary leaves are fixed throughout a product, since
+their bits are determined by either index alone. At the
+remaining leaf absence requires zero charge and attachment
+allows \(-1,0,1\). The two partition choices share only
+one charge, ruling out a rectangle.
+
+For the width tradeoff use the hierarchy of
+Proposition~\ref{copy:upper} with \(k\) the least power
+of two at least \(B r^2\). Take \(B\) large then \(A\)
+large enough that \(k<n\). In each bottom pair collect
+outgoing row pieces separately as raw strings, at most
+\(2k\) rows of length at most \(k\). Copy each nonempty row
+to the two branches and keep those branches separate until
+the final AND. Alternatively assign each unordered pair
+to its smaller name and use separate incoming and outgoing
+stars there, taking aligned OR before the connectivity
+branch. This makes its support invariant under reversal
+and the OR depends only on the star partition.
+
+Above the bottom use smaller words with \(u\) records for
+\(u\) the largest power of two at most \(k^{1/4}\).
+For \(p\le k^2,\ L=kp\), fields use \(O(\log u)\) bits.
+Use the same packed sorting and lookup but ordinary binary
+digits and reversals, whose count vector fits by
+\(\log^2(2+L)=O(u\log(2+u))\). Thus
+\(O((L/u)\log^5(2+L))\) gates suffice including projections.
+Use the Boolean bound above \(k^2\). Averaged per bottom
+pair the cost is
+\[
+ O\left(\sum_{p\le k^2}\frac{k\log^5(2+kp)}{up}
+  +\sum_{p>k^2}\frac{k\log^5(2+kp)}p\right)=o(k)
+\]
+by geometric summation on powers of two. All these signals
+use \(o(r\log r)\) bits.
+
+At width \(O(k\log k)\) the entire bottom summaries fit,
+so combine rows by addition or join in separate trees with
+\(O(k)\) gates. Each such signal depends only on the
+corresponding summary in its cone. This proves the local
+claim.
+
+At width \(O(k)\) use the following bottom computation
+instead. In a rectangular array of at most \(k\) rows and
+columns, sum rows individually. Combine column counts on
+dyadic ranges of \(t\) rows in aligned chunks with capacity
+a power of two of order \(k/\log(2+t)\) counts. Each
+parent chunk uses one word per child. Cost sums to
+\(O(\sum_t(k/t)\log(2+t))=O(k)\) on dyadic \(t\).
+Pack row totals by concatenation and combine signed lists.
+
+For connectivity use separate row and column names at
+first. For \(t\le\sqrt k\) keep the row partition in one
+word and for each column zero or the row representative
+of its component. In corresponding chunks from both
+children form matrices of links between row representatives
+sharing a column. Each fits since \(t^2\le k\).
+Union these matrices and join with both row partitions.
+All transitions between the children use shared columns,
+so this gives exactly the row partition. In each chunk
+select a nonzero representative when possible and relabel
+by the new partition. This costs \(O(\log(2+t))\) gates
+per node, again \(O(k)\) total. For larger \(t\) only
+\(O(\sqrt k)\) nodes remain. Convert each child to stars
+using \(O(k)\) records by linking columns to rows and rows
+to representatives. Packed sparse merging with word
+capacity of order \(k/\log(2+k)\) records costs
+\(O(\log^6(2+k))\) gates per node, hence \(o(k)\) total.
+Include a bounded number of merges to identify coinciding
+names by fixed links and combine arrays. Use original
+incidences for activity, computed by row and column OR.
+Split the resulting lists for the upper computation.
+All chunk capacities can be rounded down to powers of two,
+so each conversion between adjacent formats has bounded
+overlap. Two output words always cost two gates.
+
+The raw trees cost at most \(N\), the rest
+\(O((n/k)^2 k)\), fitting the excess. Before each fork
+there is only a pure star, and afterwards there are two
+paths to the final AND through separate branches. Thus no
+intermediate branch signal is private even for one such
+card. The lower bound is Theorem~\ref{ring:products}.
+This path argument says nothing about local products inside
+the narrower bottom computation.
+\end{proof}
+
+The optimal excess constant for complete separation, the
+local width gap and the linear correction inside the remaining
+budget window of Theorem~\ref{ring:width} are left open.
+
+Throughout \S\S\ref{sec:copies}--\ref{sec:ring-separation},
+privacy concerns paths from original positions. The product
+tests recover labels and permit redundant raw symbols.
+Separation in Theorem~\ref{ring:separate} concerns the
+absence of these tests. The different question in
+\S\ref{sec:interaction} asks when a raw table splits into
+separate reports on a transcript. The large gate forced in
+\S\ref{sec:balanced-ports} uses the exact tree budget.

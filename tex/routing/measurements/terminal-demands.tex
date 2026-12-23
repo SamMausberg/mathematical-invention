@@ -1,0 +1,390 @@
+\section{Local terminal demands}\label{sec:locality}
+
+Use the torus and diagonal graph of Section~\ref{sec:robustness}.
+For \(R\ge1\) let \(\mathcal T_R\) consist of the spaces \(W=TD\)
+with
+\[
+ MT=I,\qquad Tj=\iota_S,\qquad \|T:D\to X\|\le b=1+\delta,
+ \qquad \operatorname{supp}Te_t\subseteq B(t,R).
+\]
+The balls use fine graph distance. There is no support constraint
+on the answers. Write
+\[
+ L=\log N,\qquad \rho=\min(R,N),\qquad \ell=\log(2+\rho),
+ \qquad \psi(x)=\min(x,\delta x^2).
+\]
+Constants are absolute for \(0\le\delta\le1\) and large \(N\).
+
+\begin{lemma}\label{locality:columns}
+The minimum possible radius is one. On \(\mathcal T_R\),
+\(T=(M|_W)^{-1}\) depends continuously on \(W\) and
+\(\|u\|\le\|Tu\|\le b\|u\|\).
+There is a continuous choice of \(A:D\to F\) with \(BA=T\),
+\(\|A\|\le b\), each column supported within \(3R\) of its terminal.
+Thus \(AM|_W\) is a section of norm at most \(b\).
+\end{lemma}
+\begin{proof}
+The uniform splitting \(J_*\) gives radius one, and a single
+vertex supports no nonzero demand. Use contractivity and local
+matrix inversion on the Grassmannian. A minimum flow between
+masses in a ball can use shortest paths of length at most \(2R\),
+by path decomposition. Triangulate the polytope of allowed maps
+\(T\), choose such lifts at its vertices and interpolate affinely
+on each simplex. The norm and support bounds persist.
+\end{proof}
+
+\subsection*{A common mass}
+
+For \(Y:Z\to Z\) let \(e_Z(Y)\) be the minimum norm of an
+extension \(E_G\to Z\). Propagation \(a\) means that each edge
+column is supported within base maximum distance \(a\) of its edge.
+Use signed displacement in each coordinate, summing flow amounts in
+the positive orientation, including steps across a periodic seam.
+
+\begin{lemma}\label{locality:mass}
+Suppose \(F_0:E_G\to E_G\) preserves \(Z\) and has propagation
+\(a\) with \(r=a+2<N/100\). There are unique vertex vectors
+\(\mu_v\) supported within \(r\) of \(v\) satisfying
+\[
+ \partial F_0(vw)=\mu_v-\mu_w .
+\]
+They have a common total \(m=m(F_0)\), with \(|m|\lesssim\|F_0\|\).
+For \(Y=F_0-mI\),
+\[
+ e_Z(Y|_Z)\lesssim\log(2r)\|Y\|.
+\]
+For a straight positive coordinate path \(P\), the displacement of
+\(YP\) along that coordinate is \(O(r\|Y\|)\), zero on a whole circle.
+Thus \(m\) equals the mean displacement on any such circle and
+\(m(F_0T_s)=m(F_0)\) for \(s\le N/2\) whenever the product has small enough
+propagation.
+\end{lemma}
+\begin{proof}
+Integrate the boundary columns along paths. They vanish in sum on
+cycles, so the vectors exist up to a common summand. In a coordinate
+at site \(x\) they are constant off the radius-\(r\) ball about \(x\),
+since this complement is connected. Subtract each exterior value.
+Total mass is constant by the difference equations.
+
+Compare \(v\) with \(w\) displaced by \(4r\) in one coordinate,
+rounding up. The base transportation norm of \(\mu_v-\mu_w\) is
+\(O(r\|F_0\|)\). A potential equal to \(r\) on the first cluster
+and zero on the second proves the mass bound. For \(Y\) the localized
+vectors are \(\nu_v=\mu_v-m\delta_v\) of total zero. Test the same
+comparison against any \(1\)-Lipschitz potential on the first cluster
+vanishing at \(v\), extended by zero on the second. The joint Lipschitz
+constant is bounded by absolute constants by separation. Extend to
+the graph by the infimum formula. By duality,
+\[
+ \|\nu_v\|_{\rm tr}\lesssim r\|Y\|,\qquad
+ \|\nu_v-\nu_w\|_{\rm tr}\le\|Y\|\quad(v\sim w).
+\]
+The second estimate follows directly from the columns. Pairing with
+the negative coordinate on a local lift gives displacement. On each
+shared cluster successive lifts differ by a constant, so the pairings
+telescope. The endpoint estimates give the asserted bound, with
+exact cancellation on a circle. A mesh circle is fixed by \(T_s\)
+for \(s\le N/2\).
+
+Use \(D_s,B'_s\) from the proof of Lemma~\ref{robustness:mesh}
+at \(r\le s<3r\). Put \(g_v=D_s\nu_v\). The bound
+\(\|D_s\partial\|\le2/s\) gives
+\(\|g_v\|_1\lesssim\|Y\|\) and
+\(\|g_v-g_w\|_1\lesssim\|Y\|/s\) on neighbours.
+Let \(J_x\) send masses to \(x\) by fixed shortest paths. Set
+\[
+ p_v=B'_s\nu_v+\sum_x(D_s\delta_v)(x)J_xg_v .
+\]
+Then \(\partial p_v=\nu_v\). In comparing neighbours, all paths
+in the sum have length \(O(s)\) for either active corner law and
+either input. The changes of weights and inputs therefore cost
+\(O(\|Y\|)\) together. The first term costs \(O(\log(2s)\|Y\|)\)
+by the mesh estimate. Now \(Y(vw)-(p_v-p_w)\) extends \(Y|_Z\)
+into cycles with the stated norm.
+\end{proof}
+
+For \(U_T=Aj\) from Lemma~\ref{locality:columns} put
+\[
+ F_i=C(A-J_*)\widehat I_i=\operatorname{diag}(\alpha_i)+E_i .
+\]
+Here \(\alpha_i(e)\) is the black diagonal entry of the lifted
+column at its own positive row-\(i\) terminal, minus \(1/4\).
+For \(\rho<c_*N\) set \(m_i(T)=m(F_i)\), taking \(c_*>0\)
+sufficiently small. Otherwise take the horizontal mean of
+\(\alpha_i\). Write \(m(T)=(m_i(T))_{i=1}^4\),
+\(U_*=J_*j\) and
+\[
+ \Sigma(x)=\sum_i x_i H K_i j .
+\]
+
+\begin{proposition}\label{locality:comparison}
+The readings \(m_i(T)\) are continuous and bounded. For small
+radii \(\rho<c_*N\) they are linear in \(T-BJ_*\), independently
+of the lifts. One has
+\[
+ \|E_i\|\le\delta/2,\qquad
+ \|\alpha_i-m_i(T)\|_\infty\lesssim\min(1,\delta\ell),\qquad
+ |\overline{\alpha_i}^{\,\rm hor}-m_i(T)|\lesssim\delta .
+\]
+Moreover
+\[
+ \ell+q(U_T-U_{T'})\asymp
+ \ell+L\|m(T)-m(T')\|_\infty .
+\]
+\end{proposition}
+\begin{proof}
+Each lifted column sums to one at its terminal. At all other
+terminals its total load is at most \(\delta\). Collapse gives
+the asserted decomposition, and \(F_i\) preserves cycles.
+Its boundary is the site sum of the hub columns of
+\((T-BJ_*)\widehat I_i\). Integrating before site summation
+gives the same common mass, by the exterior subtraction of
+Lemma~\ref{locality:mass} applied in each hub coordinate.
+This gives linearity. The horizontal mean estimate follows
+from displacement on whole circles.
+
+Lemma~\ref{robustness:oscillation} gives global oscillation
+\(O(\delta L)\) and mean oscillation \(O(\delta)\) on straight
+segments. For small radii take a triadic length \(k\) between
+\(C_1\rho\) and \(3C_1\rho\), choosing \(C_1\) large before
+decreasing \(c_*\). A segment mean differs from \(m_i(T)\) by at most
+\[
+ \delta/2+O(\rho/k)\,\|F_i-m_i(T)I\|
+\]
+by Lemma~\ref{locality:mass}. Trisection down to each edge costs
+\(O(\delta\log k)\). Absorb the last norm term and use boundedness.
+For larger radii use the global estimate.
+
+For any two lifts write \(\Delta A=A-A'\), \(\Delta F_i=C\Delta A
+\widehat I_i\). Then
+\[
+ q(\Delta A j)\lesssim\|\Delta A\|+
+             \max_i e_Z(\Delta F_i|_Z).
+\]
+Indeed \(\Delta A\widehat I_i-H\Delta F_i\) has hub boundary of
+total zero at each site. Subtract its routing to site representatives
+along fixed paths of length at most four. This costs \(O(\|\Delta A\|)\)
+and vanishes on cycles. Add back \(H\) applied to the coarse
+extensions and use Lemma~\ref{robustness:coordinates}.
+The same proof with the scalar parts removed gives
+\[
+ q(\Delta A j-\Sigma(\Delta m))
+       \lesssim\ell\|\Delta A\|
+       \quad(\rho<c_*N)
+\]
+by Lemma~\ref{locality:mass}. For \(Q\) of side \(\lfloor N/20\rfloor\),
+the linear parts of \(\beta_{Q,i}\) take \(\Sigma(x)\) to \(x_i\).
+Thus \(q(\Sigma(x))\asymp L\|x\|_\infty\) by
+Lemmas~\ref{robustness:mesh} and~\ref{robustness:plateau}.
+This proves the comparison. For larger radii \(\ell\asymp L\)
+and the full projection suffices.
+\end{proof}
+
+
+\begin{theorem}\label{locality:excess}
+With full knowledge of \(W\), let
+\(P_{\rm opt}=\sup_{W\in\mathcal T_R}\min_{U\in\mathcal H_1}c_W(U)\).
+Then
+\[
+ P_{\rm opt}-1\asymp
+ \sup_{W\in\mathcal T_R} d_q(U_T,\mathcal H_1)
+ \asymp\delta L+\psi(\ell).
+\]
+\end{theorem}
+\begin{proof}
+Each column at its own terminal has negative mass at most
+\(\delta/2\). Its entries agree with those read on \(U_T\) in
+Lemma~\ref{robustness:readings} to \(O(\delta)\), since the other
+columns of a probe each spend at most \(\delta\) there. The local
+row arrays have line sums \(1+O(\delta)\), entries at least
+\(-\delta/2\), and diagonal within \(O(\min(1,\delta\ell))\)
+of \(x_i=1/4+m_i(T)\). In their black-site average the diagonal
+is within \(O(\delta)\) of \(x\) by Proposition~\ref{locality:comparison},
+since horizontal edges count each black site twice.
+Correct the average line sums along a fixed spanning tree of the
+row-column graph. Adding \(O(\delta)\) uniformly and renormalizing
+gives a doubly stochastic matrix of diagonal \(y=x+O(\delta)\).
+
+At every site the distance to the doubly stochastic matrices with
+diagonal \(y\) is \(O(\min(1,\delta\ell))\) by
+\href{https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf}
+{Hoffman's bound}. Indeed for a fixed constraint matrix and any
+feasible right side, the displacement from the nearest feasible
+point to the given point lies in the cone of active outward normals,
+by separation. Use a nonnegative combination of independent normals,
+eliminating dependencies. The coefficient sum is at most a constant
+times the displacement length by finiteness of the possible bases.
+Pairing with the displacement bounds its squared length by this sum
+times the largest positive violation.
+
+The resulting field \(P\) has
+\(\|A-J_P\|\lesssim\min(1,\delta\ell)\), including the mixed
+columns by Lemma~\ref{robustness:readings}.
+Its four masses relative to \(J_*\) are \(y_i-1/4\).
+The scaled estimate in the proof of
+Proposition~\ref{locality:comparison}, or \(P_S\) for large radii,
+gives \(q(U_T-U_P)\lesssim\delta L+\psi(\ell)\).
+Apply Proposition~\ref{robustness:repair}.
+
+For the converse use the signed constant matrix
+\(P=I+\frac\delta2(I-P^{12})\), with \(P^{12}\) interchanging
+indices one and two. Its line sums are one, absolute loads at most
+\(b\), and \(T=BJ_P\) has radius one. For a competing section \(V\)
+of norm \(K\), each column of \(VT-J_P\) has off-terminal load at
+most \(bK-1\). By conservation and independence of the neighbours
+the on-terminal discrepancy is at most the same.
+Since \(\beta_{Q,1}(J_Pj)=1+\delta/2\), any \(V|_S\in\mathcal H_1\)
+forces \((\delta/2)\lambda_Q\le b(K-1)+\delta\)
+on a square of side \(\lfloor N/20\rfloor\).
+Thus \(K-1\gtrsim\delta L\).
+
+For large \(\rho\) take a patch of radius
+\(r=\lfloor c\rho\rfloor\) with small absolute \(c\) in
+Lemma~\ref{robustness:plateau}. The central and an untouched
+square of side \(\lfloor\sqrt r\rfloor\) prescribe readings
+differing by order \(\min(1,\delta\log r)\) at parameter one.
+Equal readings force \(K-1\gtrsim\psi(\ell)\). Bounded radii are
+covered by the signed test. Since \(c_W(U)\le b+q(U-U_T)\)
+and \(\delta=o(\delta L)\) for positive excess, the same lower order
+holds for the distance.
+\end{proof}
+
+\subsection*{Information about the terminal space}
+
+For \(j\ge0\) put
+\[
+ u_j=\min\{\ell,\log(1+N^2/(1+j))\},\quad
+ v_j=\min\{\ell,\log(1+N^2\rho^2/(1+j))\},
+ \quad \Phi_j=1+\psi(u_j)+\delta v_j .
+\]
+
+\begin{theorem}\label{locality:width}
+Use \(F_h,E_h,K_p\) of Theorem~\ref{robustness:width}
+on \(\mathcal T_R\), with the encoder given \(W\) and old norm bound \(b\). Then
+\[
+ F_h\asymp E_h\asymp \Phi_h+L2^{-h/4},
+ \qquad K_p\asymp\Phi_p+L\mathbf1_{\{p<4\}} .
+\]
+At fixed \(R\), bounded cost requires and permits four continuous
+readings, or \(4\log_2 L+O_R(1)\) bits. For fixed positive
+\(\delta\) and \(\rho\to\infty\), both counts have order
+\(N^2\rho^2\). Necessity holds at each fixed cost bound, sufficiency
+at some uniform bound.
+\end{theorem}
+\begin{proof}
+Use three continuous parameter balls. For a ball of dimension \(d\)
+in any norm, \(p<d\) gives a common code on two antipodes by
+Borsuk's theorem. Lemma~\ref{robustness:entropy} forces mean
+parameter error at least \(c2^{-h/d}\) under a finite law with
+\(h\) bits of information, also for the finite library. Apply
+data processing through \(W\), the code and the chosen history.
+A constant lower bound for price always holds.
+
+The constant fields contain a cube of diagonals of fixed size
+about the uniform one by the matrices \(D_i\) in the proof of
+Lemma~\ref{robustness:plateau}. These radius-one tests use a
+square of side \(\lfloor N/20\rfloor\). A continuation of cost
+\(K\) recovers all four entries to \(O((K-1)/L)\).
+Next for \(j=p,h\) take \(j+1\) disjoint patches with gaps of two
+steps and radius
+\[
+ r=\left\lfloor c\min(\rho,N/\sqrt{1+j})\right\rfloor .
+\]
+For large \(u_j\) these fit with \(\log r\asymp u_j\) and meet
+the support restriction. Their independent parameters are read
+to \(O((K-1)/\psi(u_j))\) when \(\delta>0\) by the central squares.
+
+Finally for \(1\ll s\le c_0\rho\), place \(n\asymp N^2/\rho^2\)
+disjoint blocks of side \(\lfloor\rho/100\rfloor\).
+Each contains \(m\asymp(\rho/s)^2\) input and as many output
+squares of side \(s\), spaced by \(8s\) with collars and a gap
+to the boundary. Apply Theorem~\ref{robustness:transfer} to a
+block diagonal matrix of \(n\) independent \(m\times m\) blocks.
+Every affected terminal lies next to its input collar or inside it.
+All extra hub demands lie in the same block, within fine distance
+\(R\), since each base step costs two between representatives and
+each site has hub diameter at most four. In maximum absolute column
+sum norm we obtain dimension \(nm^2\gtrsim N^2\rho^2/s^4\) and
+\[
+ |\mathcal R(U)-\delta P|\le
+       (b(K-1)+2\delta)/\lambda_Q .
+\]
+Take \(s=\lfloor c\min(\rho,(N^2\rho^2/(1+j))^{1/4})\rfloor\).
+When \(v_j\) is large the dimension exceeds \(j\) and
+\(\log s\asymp v_j\). This gives the term \(\delta v_j\).
+
+For the upper bounds use one actual \(U_T\) on each occupied
+record or fibre and apply Proposition~\ref{robustness:repair}.
+Write \(F_i,\alpha_i,m_i\) now for differences on that record.
+By Proposition~\ref{locality:comparison} it suffices to pay
+\(O(1+\max_i e_Z(F_i|_Z))\). On every mesh \(s\le\rho\),
+\[
+ e_Z(F_iT_s|_Z)\lesssim\ell\|F_iT_s\|+L|m_i|.
+\]
+Indeed the propagation is \(O(\rho)\), the mass is unchanged and
+the scalar part uses \(P_N\). For large radii simply use \(P_N\)
+on the entire operator. The last level \(T_N=0\) is immediate.
+
+For \(p<4\) use \(P_S\). For \(j\le N^2/\rho\) send the four
+masses exactly or use \(2^{\lfloor h/4\rfloor}\) equal intervals
+per coordinate. The estimate at \(s=1\) and the coefficient
+bound give cost \(O(1+\psi(\ell)+L\max_i|m_i|)\), sufficient since
+\(u_j\asymp\ell\). This also treats bounded \(\rho\) at all budgets.
+
+For \(N^2/\rho<j\le N^2\rho\) one has \(v_j\asymp\ell\).
+Send the masses to precision \(1/L\) and the coefficient means on
+all mesh paths of spacing \(s\) to precision \(1/\ell\), using exact
+values for continuous observations. The first cost is
+\(O(\log(2+L))\), the second at most \(C_0N^2\log(2+\ell)/s^2\).
+Choose the least mesh spacing fitting this bound in the remaining
+budget. For large \(\rho\) one exists with \(s\le\min(\rho,N/2)\),
+and
+\[
+ \log(2s)\lesssim 1+u_j+\log(2+\log(2+\ell)).
+\]
+By Lemma~\ref{robustness:oscillation},
+\[
+ \|F_i\|\lesssim\min(1,\delta\log(2s))+1/\ell,\qquad
+ \|F_i T_s\|\lesssim\delta+1/\ell .
+\]
+For the first bound compare every aligned parallel segment within
+distance \(s\) to a mesh segment and descend by trisection.
+For the second use the mean absolute coefficient on each mesh path.
+Use \(F_iP_s\) plus an extension of \(F_iT_s|_Z\).
+The total cost is \(O(1+\psi(\log(2s))+\delta\ell)\),
+as required since the last logarithm in the spacing bound has
+square \(O(\ell)\).
+
+For \(j>N^2\rho\) retain the mass record and send all individual
+coefficients at the preceding precisions. This uses less than half
+the budget for large \(\rho\) and leaves diameter \(O(d)\) in
+operator norm, \(d=\delta+1/\ell\). On successive meshes
+\(s=s_0,\ldots,s_k\) ending at the largest spacing at most
+\(\min(\rho,N/2)\), send the four operators on whole normalized
+paths, to accuracy \(d2^{-a}\) at \(s_a\) in maximum column norm.
+Each path image lies in a tube of \(O(\rho^2+\rho s_a)\) edges,
+so the dimension is \(O(N^2\rho^2/s_a^2)\).
+Use a maximal separated set in each first record. Disjoint balls
+of half the precision give a bit count
+\[
+ O\left(\sum_{a=0}^k (1+a)N^2\rho^2/s_a^2\right)
+ \le C_1N^2\rho^2/s^2 .
+\]
+Exact path coordinates use the same bound in real readings,
+independently of the first record. All exact encoders are continuous
+by Lemma~\ref{locality:columns}. The smallest spacing fitting this
+bound exists for large \(\rho\) and satisfies
+\(\log(2s)\lesssim1+v_j\).
+
+Each \(T_{s_a}\) uses convex combinations of signed normalized
+paths, so \(\|F_iT_{s_a}\|\lesssim d2^{-a}\).
+Take
+\[
+ F_iP_s+\sum_{a<k}F_i T_{s_a}P_{s_{a+1}}
+\]
+plus an extension of \(F_iT_{s_k}|_Z\). Nesting gives \(F_i\)
+on cycles. The cost is \(O(1+d\log(2s)+\ell d2^{-k})\),
+which is \(O(1+\delta v_j)\) since
+\(\ell\lesssim\log(2s)+k\). A finite index also gives the
+information upper bound.
+\end{proof}

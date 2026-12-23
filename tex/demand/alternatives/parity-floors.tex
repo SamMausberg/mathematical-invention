@@ -1,0 +1,105 @@
+\section{Small excess and parity floors}\label{sec:parity-floors}
+
+Use separate bits. Write \(t_S=t(F_{P_S})\), \(g=h\oplus C\)
+and use Hamming distance on subsets.
+
+\begin{lemma}[Zero and one]\label{parityfloor:rigid}
+Excess zero means \(g\) is affine on \(X\) alone.
+Excess one means a variable address selects between distinct
+equal-size parity supports on the other variables, allowing a
+constant on each branch. Both descriptions are exact.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{switching:correction}. Sensitivity at a common
+bit costs both trees a probe beyond joint coverage. Thus at
+either excess the functions ignore common bits.
+At zero the root variable of a nonconstant tree never occurs
+in the other. The first function toggles with it if the root
+belongs to the first tree, and ignores it otherwise. Restrict
+and induct, starting with a constant.
+
+A selector of distinct supports costs one plus their maximum
+size. In sign coordinates the branch monomials multiplied by
+\((1\pm x)/2\) give this degree by orthogonality, and leaf
+expansion bounds degree by depth. For equal sizes every certificate
+costs at least this depth, since omitting the address requires
+the union of the supports. Twisting by full parity preserves the
+selector form with complemented supports.
+
+At excess one take the first root. On either branch the remaining
+depths are at most \(p-1,q\), hence the excess is zero or one.
+In the latter case both bounds are attained. By induction
+(the case of at most one bit is vacuous) the second restricted
+function needs certificates of size \(q\) everywhere. No second
+path on that branch can query the root. These paths work also
+on the other branch, so the first function just adds the root
+to both supports. Otherwise both branches are affine with
+distinct supports, since equal supports give excess zero.
+For sizes \(u,v\), the depths \(1+\max(u,v),m-\min(u,v)\)
+give excess one exactly at equality.
+\end{proof}
+
+\begin{theorem}[Two floors]\label{parityfloor:two}
+Let \(m\ge2,\ t_{S_i}\ge T_i\) for \(i=1,2\),
+\(1\le T_i\le m\). Put \(C_i=X\setminus S_i,\ a_i=m-T_i\),
+\(\Delta=||C_1|-|C_2||\). The minimum excess is
+\begin{enumerate}
+\item zero if the balls about \(C_i\) of radii \(a_i\) meet,
+\item otherwise one if, after deleting some coordinate from the
+cube and centers, two distinct sets of equal size together meet
+both balls at the unchanged radii,
+\item otherwise \(\max(2,\Delta-a_1-a_2)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first two tests follow by complementing the target supports
+in the preceding lemma. The first is equivalent to distance
+at most \(a_1+a_2\) by a shortest path.
+Correction from the two extremes gives \(p\ge|C_i|-a_i\),
+\(q\ge m-|C_i|-a_i\). For the remaining bound choose supports
+within radii \(a_i+1\), using a common address bit.
+The size intervals clipped to \([0,m]\) have gap
+\((\Delta-a_1-a_2-2)_+\). If they meet, some common size is
+interior since both radii are positive. At that size each center
+has multiple nearest sets unless it has that size itself, and
+the centers differ. Take distinct supports at minimum size gap.
+The selector costs the gap plus two in excess, and its address
+adds one to each larger distance from a target.
+\end{proof}
+
+Complementary targets at threshold \(m\) for even \(m\ge6\)
+thus cost two extra for halves and \(m-2\) for sizes \(1,m-1\).
+Distances and harmless subfamilies coincide. Distinct equal-size
+noncomplementary targets cost one, deleting a coordinate of
+agreement.
+
+\begin{corollary}[Short blocks]\label{parityfloor:short}
+For all singleton floors of \S\ref{sec:meeting-sets} with
+\(N=2,3,4\) and arbitrary positive \(R\), excess is zero
+at \(R\le2b\) and \(b\) otherwise.
+\end{corollary}
+\begin{proof}
+The support \(V\cup W\) has distance \(M-R+2b\) from each
+target. Above the breakpoint the centers have distance \(2R\)
+and radii \(2b\), still disjoint after any one deletion.
+Excess one can serve at most two. The original upper construction
+does not require spacing.
+\end{proof}
+
+\begin{theorem}[All parities]\label{parityfloor:all}
+For even \(m\ge4\) and \(1\le T\le m\), requiring all
+\(t_S\ge T\) costs \(\max(m+1,2T)\) in total. For \(m=2\)
+the cost is four for either threshold.
+\end{theorem}
+\begin{proof}
+The extremes and zero-excess rigidity give the bounds. Write
+\(m=2r\). For \(T\le r\) and \(r\ge2\), select by one variable
+between disjoint supports of size \(r-1\) off the address.
+Every target after deletion is at distance at least \(r-1\)
+from one, and the extremes cost \(r,r+1\).
+For \(T>r\) select between complementary halves with one
+common bit and add \(T-r-1\) other common bits. The two distances
+sum to \(m\), so the selector degree gives every floor with
+equality at the extremes. For \(m=2\) no excess-one selector
+exists and this last construction at \(T=2\) suffices.
+\end{proof}

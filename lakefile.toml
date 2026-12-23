@@ -1,0 +1,8 @@
+name = "mathematical-invention"
+defaultTargets = ["MathematicalInvention"]
+
+[[lean_lib]]
+name = "MathematicalInvention"
+
+[leanOptions]
+warningAsError = true

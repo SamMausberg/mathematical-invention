@@ -1,0 +1,199 @@
+\section{Recovering a law from one edit}\label{sec:edit-law}
+
+The oracle is fixed before a private random draw. On uniform
+distinct triples and independent uniform shuffles its error
+against a named abelian law \(T(a,b,c)=a+b-c\) is \(\nu=o(1)\).
+After seeing the experiment an adversary may alter \(t=o(q)\)
+replies. In this section there is no circuit assumption.
+A fit assigns the colors bijectively to an abelian group of order
+\(q\). Its fresh error \(\Delta\) compares the induced operation
+to \(T\) on uniform distinct triples.
+
+\begin{lemma}[Affine alignment]\label{edit:align}
+For sufficiently small \(\Delta\) and large \(q\), a fit agrees
+with an affine isomorphism on all but \(s\le q\Delta+1\) names.
+For any such alignment,
+\[
+       4s/q-12s^2/(q(q-2))\le\Delta\le4s/q.
+\]
+The same bounds hold for injections \(f\) into arbitrary abelian
+groups, testing \(f(a)+f(b)-f(c)=f(T(a,b,c))\) and using an
+affine injection.
+\end{lemma}
+\begin{proof}
+Allow independent letters at error cost at most \(1/q\), since
+only \(a=b\) can add failures. Write \(\alpha=\Delta+1/q\).
+For \(D_u(x)=f(x+u)-f(x)\) the test compares \(D_u(x),D_u(y)\)
+at independent \(u,x,y\). A mode \(\phi(u)\) has average error
+at most \(\alpha\) by collision probability. For each fixed \(u\),
+\[
+ D_u(x)=D_{u-v}(x+v)+D_v(x)=\phi(u-v)+\phi(v)
+\]
+except with probability \(2\alpha\) or less over independent \(x,v\).
+The extremes are independent, so each mode has mass at least
+\(1-2\alpha\). Telescoping as in Proposition~\ref{dup:order}
+gives additivity for \(6\alpha<1\). Comparing \(f-\phi\)
+at independent points and taking a mode gives the claimed alignment.
+A kernel of size at least two would leave too few distinct images.
+
+All four roles including the answer are uniform, by translation.
+Any two hit a specified \(s\)-set together with probability at most
+\(s^2/(q(q-2))\), since fixing one more input forces the remaining
+letter. Exactly one exceptional role forces disagreement.
+Subtract twice the expected pair count from the expected hit count
+for the lower bound. This counts roles even when the answer equals
+\(c\).
+\end{proof}
+
+\begin{lemma}[Short integral relations]\label{edit:rows}
+Rows of norm at most \(L\ge1\) in \(\mathbb Z^r\) can strictly
+enlarge their integral span at most \(r(1+\log_2 L)\) times.
+For \(m\) independent identically distributed rows, if this bound
+is at most \(pm/2\), the span misses at most mass \(p\) except
+with probability \(\exp(-pm/8)\) or less.
+\end{lemma}
+\begin{proof}
+Covolume in the current span starts at one and stays at least one
+by the integral Gram determinant. Each rank increase multiplies it
+by the perpendicular distance of the new row, at most \(L\).
+Each other strict enlargement divides it by an index at least two.
+While the missing mass exceeds \(p\), increases dominate independent
+Bernoulli trials of parameter \(p\) by using a fresh uniform number
+at each step. Missing mass never increases. Apply the binomial
+lower tail.
+\end{proof}
+
+\begin{theorem}[Questions with anchors]\label{edit:anchors}
+For any fixed \(\eta>0\), choose \(\lceil\sqrt q\rceil\) uniform
+anchors. For each other \(x\) ask \(T(x,b,c)\) once with a fresh
+uniform ordered pair of different anchors. Add
+\(\lceil\eta q\rceil\) independent uniform checks. Shuffle every
+question independently. With high probability every fit making
+\(o(q)\) discrepancies, including every best fit, has \(\Delta=o(1)\),
+uniformly over the alterations. This determines the group and
+all but \(o(q)\) names up to affine isomorphism. With given vanishing
+upper rates on \(\nu,t/q\), \(q+o(q)\) questions suffice.
+\end{theorem}
+\begin{proof}
+Analyze true arrows \(x\to y=x+b-c\). Conditional on the anchors
+their targets are independent with atoms at most \(1/(|A|-1)\),
+where \(A\) is the anchor set. Following a path, the chance to
+close a cycle at step \(l\) with all vertices distinct until then
+is at most this atom bound. Each cycle is counted \(l\) times,
+so the expected cycle count \(J\) is at most
+\(q\sum_{l\le q}1/l\,/(|A|-1)\).
+Remove one arrow per cycle and any prescribed erroneous arrows.
+Cut also at the least populated residue of positive depths modulo
+\(D\) in the resulting rooted forest. The remaining paths have
+length at most \(D\). Substitution \(f(x)=f(y)-f(b)+f(c)\)
+writes each name in root generators with coefficient norm
+\(\ell_1\le1+2D\).
+
+Condition only on the first design. With \(m\le q\) checks and
+at most \(u\le m/2\) disagreements against truth overall, put
+\(s_0=|A|+J+u+1\le q/2,\ D=\lceil q/s_0\rceil\).
+Each true checking relation
+\(e_a+e_b-e_c-e_y\) now has norm at most \(4(1+2D)\) on at most
+\(s_0+q/D\) generators. Apply Lemma~\ref{edit:rows} to the checks
+remaining after any fixed deletions. Every map killing the sample
+kills its integral span, including into an infinite target.
+The increase bound and log number of deletion patterns in both
+batches are \(O(s_0\log(eq/s_0))\). Thus except with probability
+\(e^{-w}\), \(w\ge1\), simultaneously
+\[
+             \Delta=O((s_0\log(eq/s_0)+w)/m).
+\]
+Here and below choose a fixed discrepancy allowance before the
+union bound. One may discard excess checks for \(\eta>1\).
+
+The average question is uniform by symmetry, so original errors
+are \(o(q)\) in probability by Markov. A best fit disagrees with
+truth at most twice the number of received errors. For fixed slack
+use any deterministic \(o(q)\) allowance holding with high probability.
+For known rates take \(u=\lceil4q\sqrt\nu\rceil+2t\) using the
+upper bounds, \(J\le\sqrt q\log^2 q\) with high probability and
+\(w=\log q\). Take \(m\) the rounded geometric mean of \(q\)
+and the resulting numerator. Apply Lemma~\ref{edit:align}.
+\end{proof}
+
+\begin{theorem}[Balancing one role]\label{edit:balanced}
+Ask \(d\) times at each first color, choosing the other two
+uniform distinct from the remaining colors, independently across
+trials. For an absolute constant \(d\) sufficiently large, with
+high probability every fit has fresh error at most a constant
+times its sampled disagreement fraction against truth. This also
+holds for injections as in Lemma~\ref{edit:align}.
+\end{theorem}
+\begin{proof}
+Take \(p=1/2000\). For a candidate with at most \(\gamma dq\)
+errors, delete their indices and choose at most \(3q\) remaining
+rows generating the retained subgroup by Lemma~\ref{edit:rows}.
+For fixed index sets expose only the generators. If their span
+misses mass at least \(p\), the sum of missing probabilities over
+all trials is at least \(pdq\) by balance. Thus all remaining
+unexposed retained rows belong to it with probability at most
+\(\exp(-pdq+\gamma dq+3q)\). The log number of choices is at
+most \(dq(h(\gamma)+h(3/d))\), with \(h\) binary entropy in nats.
+Choose \(\gamma\) small then \(d\) large. This rules out fresh
+error at least \(p\) at such sample accuracy.
+
+After alignment \(s\le q/1000\). For a fixed exceptional set,
+each of the \(ds\) trials starting there hits it elsewhere with
+probability at most \(3s/(q-2)\). The chance some nonempty such
+set has fewer than \(ds/2\) isolated hits is bounded by
+\[
+ \sum_{s\le q/1000,\ s>0}
+     [e\,2^d4^{d/2}(s/q)^{d/2-1}]^s=o(1),
+\]
+by choosing the set and half the trials, then geometric domination.
+Isolated hits force errors, so the factor eight suffices locally
+and \(1/\gamma\) elsewhere. The same isolation argument with eight
+trials and threshold \(s\) works for \(s\le4\cdot10^{-6}q\),
+since the bracket becomes \(e\,2^8 4^7(s/q)^6\).
+\end{proof}
+
+\begin{proposition}[\leanref{Identification/Recovery/FrequentDifferences}{49}{Recovering the group in a quotient}]\label{edit:decoder}
+Both designs admit a polynomial time decoder on clean samples
+and an \(\exp(o(q))\) time decoder with high probability under
+the stated errors, without knowing their number. In the balanced
+design \(E\) received errors cost \(O(E)\) exceptional names.
+With clean data in the anchor design the decoder certifies
+all but the possible exceptional names with high probability.
+\end{proposition}
+\begin{proof}
+Use rows with the received answers. Try deletions in increasing
+number until all \(z_x=[e_x]\) are distinct in the quotient \(K\)
+of \(\mathbb Z^q\) by retained rows. Removing all errors would
+permit projection to the true group, so at most \(E\) are deleted.
+The injection \(z\) therefore satisfies all but \(2E\) true sample
+equations. The preceding bounds give \(z_x=v+\phi(x)\) off
+\(s=o(q)\) exceptions, with \(\phi\) injective and additive.
+For balance, isolated hits give \(s=O(E)\). Here \(E=o(q)\)
+with high probability. For balance the original count is
+\(O(dq\nu+\log q)\) with high probability by independence.
+
+Retain differences \(z_x-z_y\) with multiplicity greater than
+\(q/2\). Each member of \(\phi(G)\) occurs at least \(q-2s\)
+times by translating a good pair. Every other difference requires
+an exception and occurs at most \(2s\) times by injectivity.
+Thus the retained set is the whole subgroup. Check order and
+closure, returning a default law on failure. Use a largest coset
+class of names, subtract one representative and fill unused names
+arbitrarily. In the clean case the projection \(\pi:K\to G\)
+exists and \(\pi(v+\phi(x))=x\) on a majority, hence everywhere
+by the kernel bound. Thus every name in this class is correct.
+
+For equality in \(K\), test rational span and project injectively
+to rank-many coordinates. The determinant \(D\) in absolute value
+of independent projected generators is at most \(4^q\). The
+adjugate reduces membership to computation modulo \(D\), with
+rank zero immediate. For first coordinates \(a_i\) of generators
+\(v_i\), form a combination \(w\) with first entry
+\(c=\gcd(D,a_1,\ldots)\) by Euclidean division. Test divisibility
+by \(c\), remove the corresponding multiple of \(w\), and recurse
+on the remaining coordinates with generators
+\(v_i-(a_i/c)w,(D/c)w\). They generate the kernel on this coordinate
+by substitution. Reduce throughout. Minor bounds give polynomial
+bit lengths in elimination. Each deletion costs polynomial time
+and the number tried is at most \(\sum_{j\le E}\binom{O(q)}j\).
+\end{proof}

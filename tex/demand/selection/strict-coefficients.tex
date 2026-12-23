@@ -1,0 +1,96 @@
+\section{Choosing the coefficients}\label{sec:choosing}
+
+\begin{proposition}[A minimizing subspace]\label{counts:field}
+Normalize \(M=1\) at demand rank above \(k\). For \(k\ge2\)
+minimize \(\delta=(1-w(L))/(1-q^{l-k})\) over dimensions
+\(1\le l<k\) in the demand span. Put \(A=q^{k-l}\),
+\(\alpha=A/(qA-1)\). Strict coefficients exist if every
+\(T\) of dimension \(s<k\) with \(\dim(L+T)>k+1\) satisfies
+\[
+                 (1+\alpha(1-q^{s-k}))w(T)<1 .
+\]
+In particular \(l\le2\) suffices. For \(k=1\) use \(h=w\).
+\end{proposition}
+\begin{proof}
+Write \(m=w(L),\ g=1-m,\ B=g(qA-1)/(A-1)\).
+Positive demand enlarges any lower dimensional space of
+maximal weight, so \(0<m<1\). Every proper subspace of \(L\)
+weighs strictly less by minimality. For \(I\subset U\)
+of dimensions \(i<k\le u\), count intermediate \(k\)-spaces
+in the quotient to get
+\[
+           w(U\setminus I)\le(1-w(I))(q^{u-i}-1)/(q^{k-i}-1).
+\]
+Indeed each nonzero quotient vector belongs with probability
+the reciprocal of the ratio.
+
+Start with \(h=0\) on \(L\), \(\alpha w\) elsewhere.
+Above rank \(k+1\) the outside residual vanishes. At \(k+1\)
+its multiplier is \((A-1)/(qA-1)\). If \(U\) contains \(L\)
+the outside mass is at most \(B\). Otherwise use \(I=U\cap L\).
+The multiplier times the ratio is at most
+\((A-1)(q^2A-1)/(qA-1)^2<1\), the difference in the two
+integers being \(A(q-1)^2\).
+Below \(k\), if \(\dim(L+T)\le k+1\), enlarge to that
+dimension. Then \(h(T)\le\alpha B=\delta\), within the allowed
+sum. The other low spaces pass by hypothesis.
+
+Change the multipliers to \(c\epsilon,\alpha-\epsilon\).
+A tight high space contains \(L\) and has outside mass \(B\).
+Its residual changes by \((q-1)\epsilon(B-cm)\).
+A tight low space also has outside mass \(B\), so misses
+part of \(L\) since \(g<B\). Its coefficient sum changes by
+\(\epsilon(cw(T\cap L)-B)\). Choose \(c\) just above \(B/m\)
+and then \(\epsilon>0\) sufficiently small. Both changes are
+strictly negative on the respective finite lists.
+\end{proof}
+
+\begin{proposition}[\leanref{Demand/Selection/HeavySubspaces}{10}{Two heavy three-spaces}]\label{counts:six}
+For sixteen values and binary demand of rank six, strict
+coefficients always exist.
+\end{proposition}
+\begin{proof}
+Work in the six-dimensional span. Only complementary
+three-spaces \(L,L'\) can obstruct Proposition~\ref{counts:field},
+with \(m\ge m'=w(L')\ge3/4\), since \(\alpha=2/3\).
+Put \(g'=1-m'\). The minimum allowance is \(2g\).
+Each nonzero coset of \(L\) weighs at most \(g\), by adjoining
+a vector. Thus
+\[
+ 3/28\le g\le g'\le1/4,\qquad w(D)\le1+6g,\qquad
+ w(D\setminus(L\cup L'))\le7g-m'.
+\]
+A five-space containing either heavy space weighs at most
+\(1+2g\) or \(1+2g'\) respectively. One containing neither
+weighs at most \(1+7g-m'\) since the two plane intersections
+fit in a four-space.
+
+For \(g>1/7\) use \(h=(2g/m)w\). Low spaces pass weakly
+since each weighs at most \(m\). Rank six has zero residual.
+At five the residual multiplier \((1-3g)/(1-g)<2/3\)
+suffices in the containment cases. Otherwise use
+\((1-3g)(1+7g-3/4)<1-g\), since
+\(84g^2-29g+3>0\).
+
+For \(g\le1/7\) use multipliers
+\(3g/(2m),3g'/(2m'),21/100\) on the two spaces and
+the remainder respectively, all in \([9/50,1/2]\).
+At five with containment the residual is at most
+\(m-3g/2+(41/50)3g<1\), or the primed version.
+Otherwise for \(g<1/8\) the mass is at most \(9/8\).
+For \(g\ge1/8\) all multipliers are at least \(21/100\)
+and mass at most \(5/4\). Both tests are strict. At six
+use \((1-27/50)(1+6/7)<1\).
+
+The two heavy spaces pass their own low tests directly.
+For another low space meeting \(L\) in a plane, at most one
+further coset occurs, giving \(h(T)\le3g/2+g/2\).
+For intersection in a line its point weighs at most \(g'\)
+by adjoining it to \(L'\), and three further cosets give
+\(h(T)\le3gg'/(2m)+3g/2\le2g\).
+For zero intersection, at most three points of \(L'\)
+occur, each of weight at most \(g\). Thus
+\(w(T)\le10g-m'\le19/28\), and
+\((1+7/16)19/28<1\). In both regimes scale the coefficients
+down slightly to make all low tests strict.
+\end{proof}

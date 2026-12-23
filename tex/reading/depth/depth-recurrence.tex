@@ -1,0 +1,141 @@
+\section{A recurrence at prescribed depth}\label{sec:price-recurrence}
+
+Order the leaves by visiting both children before a
+join, left first. Treat the fresh letters of a chain
+as one item following its entering subtree. Each
+structural leaf is another item. A node means one such
+leaf, one binary join or one entire chain. Start at
+any \(m_0\in M\), adding item sums in order. At a
+chain with endpoints \(i,j\) and current element \(m\)
+charge \(d(f_m,i,j)\) before advancing. Leaves cost
+zero here. Let \(L\) maximize this sum over assignments
+and offsets.
+
+\begin{lemma}[One compatible assignment]\label{price:compatible}
+With templates, \(O(T)\) nodes, \(L=O(T)\) and
+each full charge \(O(T)\), the joint sum costs \(O(T)\).
+Conversely on any decomposition readable in full
+for \(T\) probes, using actual conditional costs in
+place of charges gives \(L=O(T)\), independently
+of the number of chains.
+\end{lemma}
+\begin{proof}
+Expose all node outputs and structural leaves. Start
+at zero. A live test gives the next element. On failure
+with added sum \(v\), choose any attainable \((i,u)\)
+and \(z\) with \(m=u+z\). Such a pair exists since
+the entering subtree has been processed. Read \(u+v\)
+by the full reader from that pair, then add \(z\).
+Any history producing \(i\) allows those same fresh
+letters. At most \(|M|\) strict ideal decreases occur.
+
+Conversely fix any assignment and offset. Between
+strict decreases all tests are equivalent by
+Lemma~\ref{price:stable}. Freeze the prefix before
+such a stretch and blank the suffix. Within it fix
+all chain endpoints and structural leaves to the given
+values. The chain interiors vary independently in
+visit order since fixed exits determine every joining
+symbol. If the stretch starts at \(a\), the entire sum
+plus offset determines the product of the tests in
+the group at \(a\), with failure detected by ideal
+decrease. Each local test has a live realization.
+Apply Lemma~\ref{price:add}. At each single decrease
+freeze its prefix and blank its suffix to bound its
+conditional cost directly by \(T\). Sum over boundedly
+many stretches and decreases.
+\end{proof}
+
+\begin{theorem}[\leanref{Reading/Depth/DepthOffsets}{54}{Price at every depth}]\label{price:array}
+For fixed data there is a recurrence computing
+\(N(T,d)\) in time polynomial in \(T\) after capping
+depth at the maximum generated length. It satisfies
+\[
+          t(n,d)\asymp\min\{T\ge1:N(T,d)\ge n\}
+\]
+uniformly over feasible depths. Depth may be omitted
+for the unrestricted price.
+\end{theorem}
+\begin{proof}
+Generate templates of full charge at most \(T\).
+Each multiplicity is at most \(T\) by the nontrivial
+full list. Index each table by support, node count,
+height, and the array of maximum charges \(L(q,x,m)\)
+at output \(q\), true sum \(x\), entering offset \(m\),
+using \(-\infty\) for impossibility. Use zero on
+attainable leaf entries. At joins and chains use
+respectively
+\[
+\begin{split}
+ L(q,x,m)&=\max_{g(i,j)=q,\ u+v=x}
+           (L_1(i,u,m)+L_2(j,v,m+u)),\\
+ L(j,x,m)&=\max_{v\in E(i,j),\ u+v=x}
+           (L_1(i,u,m)+d(f_{m+u},i,j)).
+\end{split}
+\]
+Enforce matching supports and primary decoding.
+Add one node to the total child count. Add one to
+the maximum height at joins and the actual fresh
+length to height at chains. Start with height zero.
+Keep maximum length at each index, adding child lengths
+or appending fresh length. Discard counts or charges
+above \(T\) and heights above \(d\). Take the largest
+surviving length. These rules are exact by independence
+and consecutive visit order. The array dimension is
+fixed. All lengths and heights are polynomially bounded
+in \(T\) by bounded nesting, so one can cap \(d\) there.
+
+Every survivor works by Lemma~\ref{price:compatible},
+emitting only the primary answer at the last update
+and pruning blanks as necessary. For the converse take
+an optimum and its middle subtree. Keep sizes at least
+\(h\). There are \(O(t)\) terminals and forks by
+Theorem~\ref{price:depth}. Keep terminal subtrees
+literally, of size below \(2h\), and joins at forks.
+On each intervening chain keep one letter per side
+subtree, the rest blank. Recompute supports. At most
+a constant factor of length is lost and height cannot
+increase. We have length at least \(\gamma n\),
+at most \(Kt\) nodes for constants \(\gamma,K>0\)
+and joint simulation cost \(O(t)\).
+
+Cut this tree at level \(a=\lceil\log(Ct)\rceil\)
+from its root, for a large fixed \(C\). Retain all
+subtrees there except lone fresh letters. This loses
+at most \(2^{a+1}\) slots counting also leaves above
+that level. At most \(Kt\) trees remain since each
+chain contributes at most one internal cut. Unless
+\(n=O(Ct/\gamma)\), keep at least \(\gamma n/2\)
+slots this way. In the small case use a balanced
+tree and read all letters. The retained forest joined
+by primary addition still admits full reading for
+\(O(t)\). Blank everything removed, read the forest
+exits and simulate the old upper part from them.
+Hence the actual total conditional charge including
+arbitrary offsets is \(O(t)\) by Lemma~\ref{price:compatible}.
+
+Now extract templates on these chains, including those
+shortened by the cut. All lengths retain at least a
+fixed fraction \(\tau>0\) by Lemma~\ref{price:extract},
+and heights stay at most \(d-a\) by
+Corollary~\ref{price:shorten}. The assignments of
+boundary states and item sums are identical as a set
+by equality of types. Thus all full charges and the
+maximum compatible total are \(O(t)\).
+Repeat the ordered forest \(\lceil2/(\tau\gamma)\rceil\)
+times and join in balance preserving order.
+Each copy admits every initial offset so the total
+remains \(O(t)\). Choose \(C\) larger than \(K\)
+times this repetition count. Then the join depth
+is at most \(a\), giving length at least \(n\)
+within depth \(d\). Every subtable respects the bound
+by extending with blanks at the same offset.
+This proves the converse.
+\end{proof}
+
+The programs decide an exponent and the recurrence
+gives costs up to constants. Integrality of \(\rho\),
+the complete list of asymptotic forms and an analogous
+classification for partial questions remain open.
+A unique joint answer after every addition was used
+in extracting a full reader.

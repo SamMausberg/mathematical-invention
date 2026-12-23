@@ -1,0 +1,245 @@
+\section{Polynomial sampling}\label{sec:sampling}
+
+Let \(P_D\) be the real bivariate polynomials of total degree at most
+\(D\), with the uniform norm on the closed unit disk \(B\).
+A finite set \(S\subset B\) supports \(L\) on \(P_D\) at cost \(W\)
+if \(L=\sum_{s\in S} w_s\operatorname{ev}_s\) on \(P_D\)
+with \(\sum_s |w_s|\le W\).
+
+\begin{theorem}[Axial derivatives]\label{sample:axis}
+Let \(D\ge3\). Suppose \(S\) supports \(p\mapsto\partial_xp(0,0)\)
+on \(P_D\) at cost \(W\) and \(|S|<2D\).
+At least \(D\) nodes lie on the \(x\)-axis. Every off-axis weight
+vanishes. On \(P_{D-1}\) the same nodes support \([x^k]p(x,0)\)
+for \(0\le k<D\) at cost at most
+\[
+ \max(1,W)\,[4(D+1)(1+W)]^k.
+\]
+\end{theorem}
+\begin{proof}
+Suppose the axis has fewer than \(D\) nodes. If another line through
+zero contains \(D\) or more, multiply its equation by an affine
+factor for each remaining node, vanishing there but nonzero at zero.
+Otherwise group the nonzero nodes by direction. Reserve one off-axis
+node if there are \(2D-1\) nonzero nodes. List the rest in consecutive
+groups padded at the end to length \(2D-2\). Pair positions \(D-1\)
+apart. Each pair or singleton lies on an affine line avoiding zero.
+Multiply these equations by \(x\), or by the equation of the line
+through zero and the reserved node if present. In both cases a
+polynomial in \(P_D\) vanishes on \(S\) with nonzero derivative.
+This is impossible. Among the at most \(D-1\) off-axis nodes isolate
+each by affine factors and multiply by \(y\). Its weight must vanish.
+
+Take \(f(t)=\sum_{k<D}a_kt^k\) bounded by one at the axial nodes.
+Testing \(tf\) gives \(|a_0|\le W\). Put
+\(\delta^{-1}=4(D+1)(1+W)\) and \(M=\max_k\delta^k|a_k|\).
+At each such node the tail
+\(q_j=\sum_{k\ge j}a_kt^{k-j}\) satisfies
+\(\delta^j|q_j|\le1+DM\), by summation for \(|t|\le\delta\)
+and by subtraction from \(f\) otherwise. Thus
+\(\delta^{j+1}|a_{j+1}|\le\delta W(1+DM)\) for \(j<D-1\).
+Hence \(M\le\max(1,W)\). Extend each coefficient functional from
+the attainable sample vectors without increasing its norm.
+\end{proof}
+
+\begin{example}\label{sample:sharp}
+For every \(D\ge3\) there are \(D\) nodes supporting the first
+derivative of Theorem~\ref{sample:axis} on \(P_D\) but failing to
+determine \(p(0,0)\) there. There are \(2D\) nodes supporting that
+derivative on \(P_D\) but failing to determine \(\partial_x^2p(0,0)\)
+even on \(P_2\). Both costs are \(O(D)\).
+\end{example}
+\begin{proof}
+Use the axial roots of \(Q=T_D\) for even \(D\), and for odd \(D\)
+of \(Q=T_{D-3}(t)(1-2Dt)(1-3Dt)(1+5Dt)\), with \(T_n\) Chebyshev.
+Since \(Q'(0)=0\) and \(|Q(0)|=1\), interpolation gives weights
+\(-Q(0)/(z^2Q'(z))\) even through degree \(D\), but misses \(Q(0)\).
+For the even Chebyshev degree \(n>0\), positive roots satisfy
+\(z_j\ge(2j-1)/n\) in increasing order and \(|T_n'(z_j)|\ge n\).
+Any added factors have modulus at least one there and at \(-z_j\).
+Thus the original weights sum absolutely to \(O(D)\).
+At the three new roots \(|z|\le1/(2D)\), the Chebyshev factor
+has modulus at least \(\cos(\pi/4)\) and the cubic derivative
+has magnitude \(\gg D\). This gives the same bound.
+Average the two directional formulas on the lines \(y=\pm x\)
+with the normalization for the \(x\)-derivative. Their union misses
+\(x^2-y^2\).
+\end{proof}
+
+\begin{theorem}[Separation of jets]\label{sample:jets}
+Let \(L\) be a linear combination of Taylor coefficients at zero
+through order \(r\ge1\), nonzero on some homogeneous polynomial
+of degree \(r\). Suppose \(L\) annihilates the ideal of a union of
+\(s\) distinct lines through zero. Put
+\[
+ m=\sum_{k=0}^r\min(s,k+1)-1.
+\]
+For every sufficiently large \(D\) there are \(m\) sets \(S_i\),
+each consisting of \(D\) nonzero nodes on each line, supporting
+\(L\) on \(P_D\) at cost \(CD^r\). Simultaneously for every jet \(M\)
+through order \(r\),
+\[
+ \max_i\inf_{v\in\mathbb R^{S_i}}
+ \left\|M-\sum_{z\in S_i}v_z\operatorname{ev}_z\right\|_{P_D^*}
+ \ge c\,\inf_{\lambda\in\mathbb R}\|M-\lambda L\|_{P_D^*}.
+\]
+Here \(c,C>0\) are independent of \(D,M\). Among sets with this
+distribution of nodes, \(m\) is least even for exact separation.
+\end{theorem}
+\begin{proof}
+Write \(Jf\) for Taylor truncation at \(r\). Give \(P_r\) the Euclidean
+norm of the coefficients after substituting \((x/D,y/D)\). In this
+norm \(J\) is uniformly bounded on the unit ball of \(P_D\).
+Indeed for any unit direction \(\omega\), \(f(\omega\sin z)\) is a
+trigonometric polynomial of degree at most \(D\), bounded by
+\(\exp(D|\operatorname{Im}z|)\) by the maximum principle applied on
+the unit circle after clearing negative powers. Cauchy's estimate at
+radius \(1/D\) and substitution of \(\arcsin t\) bound each directional
+coefficient by \(O_r(D^k)\) in degree \(k\). A fixed set of \(r+1\)
+directions, distinct modulo sign, suffices by interpolation.
+
+Let \(W\subset P_r\) consist of the polynomials vanishing on the lines. The homogeneous ideal is
+generated by the product of their equations, so \(E=\ker L\ominus W\)
+in \(P_r\) has dimension \(m\). For any set of the prescribed form
+a polynomial vanishing there restricts on each line to a multiple
+of the monic polynomial of its nodes. Its value at zero fixes every
+multiple. Thus the image under \(J\) of this vanishing space modulo
+\(W\) has dimension at most one. Fewer than \(m\) successful sets
+leave a jet independent of \(L\) annihilating all these images and
+\(W\), hence representable on each by linear algebra.
+
+We construct \(m\) such images with bounded polynomial representatives.
+Take \(n\in\{D,D-1\}\) of parity opposite to \(r\).
+Choose unit linear forms \(a,\ell\) with \(a\) nonzero on each line
+and \(L(\ell^r)\ne0\), using that powers span the homogeneous forms.
+Orient unit directions \(\omega_j\) so \(\beta_j=a(\omega_j)>0\),
+and put \(\beta=\min_j\beta_j\). With \(\rho^2=x^2+y^2\) take
+\[
+ U=\begin{cases}
+ T_n(\rho)& n\text{ even},\\
+ a\,T_n(\rho)/\rho+\beta/16& n\text{ odd},
+ \end{cases}
+\]
+where \(T_n(\cos\theta)=\cos(n\theta)\).
+For \(D=n\) put \(g=1\). Otherwise put \(g=1-a/\lambda\) with
+\(\lambda\in[\beta/4,\beta/2]\). Choose \(\lambda\) at distance
+at least \(\gamma/n\) from every \(\beta_j z\) for roots \(z\) of
+\(U(t\omega_j)\). This excludes length at most \(2s\gamma\),
+so a fixed small \(\gamma>0\) suffices.
+
+For every \(h\in P_r\) of scaled norm at most one there is a uniformly
+bounded polynomial \(A_h\in P_n\) with \(J(gA_h)=h\).
+For an odd integer \(b\asymp_r n\) with \(4r(b-1)+r\le n\), set
+\[
+ K=\prod_{t=x,y}\left(\frac{T_b(t)}{bt}\right)^{2r},
+ \qquad A_h=KJ\bigl(h/(gK)\bigr).
+\]
+Here \(K(0)=1\) and \(|K|\le C_r(1+D\rho)^{-2r}\) by the sine
+formula near zero and \(|T_b|\le1\). The coefficients of \(J(1/(gK))\)
+are bounded in scaled norm by triangular inversion, since \(gK\)
+is bounded and has constant one. This proves the assertion. When
+\(h\in W\), \(A_h\) vanishes on all the lines by homogeneity of the ideal.
+
+Put
+\[
+ p=U-\frac{L(gU)}{L(gT_{n-1}(\ell))}T_{n-1}(\ell).
+\]
+The ratio is \(O(1/n)\). Indeed the degree \(r\) part of \(U\)
+vanishes for large \(n\), and the coefficient of degree \(r\) in
+\(T_{n-1}\) has magnitude \((n-1)^r/r!+O_r(n^{r-2})\) by the cosine
+formula. Take an orthonormal basis \(h_i\) of \(E\) with the projection
+of \(J(gp)\) equal to \(t h_1\), \(t\ge0\).
+For a small fixed \(\epsilon>0\) set
+\[
+ p_i=p+\epsilon A_{h_i},\qquad q_i=gp_i .
+\]
+Each \(q_i\) is bounded, has \(L(q_i)=0\), and has absolute value
+at zero bounded below. Its projected jet is \(t h_1+\epsilon h_i\).
+
+On each line the perturbation of \(U\) in \(p_i\) has norm
+\(O(\epsilon+1/n)\) and angular derivative \(O(n\epsilon+1)\)
+by the same trigonometric estimate. There is one root per interval
+between consecutive extrema of \(T_n\), by alternating signs.
+In angular coordinates these roots are separated by \(\gg1/n\)
+and move from the roots of \(U\) by \(O((\epsilon+1/n)/n)\), since
+\(|\sin(n\theta)|\) stays bounded below near them.
+Thus for \(P(z)=p_i(z\omega_j)\) we have \(|P'(z)|\gg n\) at its
+roots. In order of increasing modulus they satisfy
+\(|z_k|\gg k/n\), using also the bound at zero. Any extra root of
+\(g\) is at distance \(\gg1/n\) from them. Take \(S_i\) to consist
+of the roots of \(q_i\) on all the lines.
+
+Write \(L\) as a sum of univariate jets \(L_j\) on the restrictions,
+by extending from the image of \(P_r\). Put \(G(t)=g(t\omega_j)\).
+Replace \(L_j\) by
+\(\Phi_j=L_j-L_j(GP)\operatorname{ev}_0/P(0)\).
+The corrections sum to zero and \(\Phi_j(GP)=0\).
+Interpolation at the roots of \(P\) represents \(\Phi_j(G\,\cdot)\)
+through degree \(n\). Its weight at \(z\) is
+\[
+ L_j\left(\frac{GP}{P'(z)}
+              \left(\frac1{t-z}+\frac1z\right)\right).
+\]
+The constant term cancels. In degree \(k\ge1\) the coefficient is
+\(O(n^{-1}\sum_{a=1}^k n^{k-a}|z|^{-1-a})\).
+Summing gives \(O(n^k)\), with individual weights \(O(n^{r-2})\)
+away from zero. For nonconstant \(G\), divide the weights by
+\(G(z)\) and add the weight at its root required for constants,
+by division with remainder. This costs \(O(n^r)\) since
+\(|G(z)|^{-1}=O(n)\) away from zero and is bounded near zero.
+
+Finally let \(\delta\) be the left side of the assertion.
+Every bounded polynomial vanishing on one \(S_i\) has response
+\(O(\delta)\) under \(M\). Applying this to \(gA_h\) for unit
+\(h\in W\), then to \(q_i\), bounds \(M\) on the unit ball of \(W\)
+and on all \(t h_1+\epsilon h_i\) by \(O(\delta)\).
+The first vector bounds \(tM(h_1)\) and \(M(h_1)\) separately, hence
+all \(M(h_i)\) are \(O(\delta)\). The bound on \(J\) now controls
+\(M\) on the unit ball of \(\ker L\) in \(P_D\). By duality this is
+the distance to \(\mathbb R L\).
+\end{proof}
+
+\begin{example}\label{sample:curves}
+Fix \(m\ge5\) and let \(L_k(p)=[x^m]p+[y^k]p\), \(k=3,4\).
+Then \(\{q:L_k(qp)=0\ \forall p\}=(xy,x^m-y^k)\), of colength
+\(m+k\). For \(D\ge m+2\) the only quadratic curve supporting
+either functional on \(P_D\) is \(xy=0\). Both minimum node counts
+are \(2D+O_m(1)\). For odd \(D>m\), the \(D\) zeros of the Chebyshev
+polynomial \(T_D\) on the vertical axis together with any \(D+1\)
+distinct horizontal nodes in \(B\) support \(L_4\) and fail for \(L_3\).
+\end{example}
+\begin{proof}
+The two generators annihilate all products. The spanning list
+\(1,x,\ldots,x^m,y,\ldots,y^{k-1}\) of the quotient has nonsingular
+pairing \(L_k(fg)\) by complementary exponents. Every polynomial
+of degree at most \(D-m\) vanishing on a support belongs to the
+ideal, since one can test all multipliers through degree \(m\).
+This gives the quadratic assertion. With \(N=D-m-1\), at most
+\(2N\) nodes would give a vanishing polynomial of degree at most
+\(N+1\) with nonzero linear part, by the pairing argument of
+Theorem~\ref{sample:axis} with threshold \(N+1\). This is impossible.
+Interpolation on both axes gives the upper bound. In the last
+example a vanishing polynomial restricts to zero horizontally and
+to a multiple of \(T_D\) vertically. The latter has quartic
+coefficient zero but nonzero cubic coefficient. Use \(T_D(y)\).
+\end{proof}
+
+\begin{corollary}[Worst-case cost]\label{sample:worst}
+Every jet of exact order \(r\ge1\) admits the construction of
+Theorem~\ref{sample:jets} on \(r\) lines. Every exact formula has
+weight \(\Omega_L(D^r)\). For \(L=[x^{r-1}y]\) any exact support
+has at least \(r(D-r+1)\) nodes for \(D\ge r\).
+\end{corollary}
+\begin{proof}
+A nonzero real linear combination of the real and imaginary parts
+of \((x+iy)^r\) killed by \(L\) splits into \(r\) distinct real lines.
+All multiples are killed. Testing \(T_j(\ell)\) with \(j=D\) or
+\(D-1\) of parity \(r\) gives the weight bound as above.
+For the last assertion substitute \(y^D f(x/y,1/y)\), \(\deg f\le D-1\).
+This polynomial vanishes on \(y=0\), and the requested coefficient is
+\([u^{r-1}v^{D-r}]f\). On the transformed off-axis nodes the monomials
+\(u^i v^j\), \(0\le i<r,\ 0\le j\le D-r\), must be independent.
+Otherwise multiply a vanishing combination by the complementary
+monomial of a term of highest total degree. The product still has
+degree at most \(D-1\) and has nonzero requested coefficient.
+\end{proof}

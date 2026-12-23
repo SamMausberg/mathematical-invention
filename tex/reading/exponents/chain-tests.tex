@@ -1,0 +1,121 @@
+\section{Calculating on a chain}\label{sec:chain-tests}
+
+A support lists attainable pairs of raw symbol and
+joint sum. Keep only supports determining the primary
+class from the symbol. Generate them from the raw
+letter by binary tables of width \(W\) on disjoint
+inputs, computing attainable pairs by addition.
+This finite closure gives witnesses. Tag original
+ports separately. A chain step combines the preceding
+symbol with one fresh letter. Its interval type records
+both end supports and
+\[
+ E(i,j)=\{\text{possible added sums taking }i\text{ to }j\}.
+\]
+Compose by matrix multiplication with union and setwise
+addition, using zero for incompatible supports.
+Realizable nonempty types are computable by finite
+closure. Use shortest witnesses, allowing also identities
+for empty connectors.
+
+On an interval with free raw boundaries \(i,j\), a
+conditional test returns \(f(x)\) on the added sum
+\(x\), \(f=f_m\). Its actual optimal cost is \(D(f,i,j)\),
+zero exactly for image size at most one, including
+empty images. A full reading, given any attainable
+entering \((i,m)\), returns \(m+x\). In a middle
+subtree this costs \(O(t+1)\) on every interval by
+fixing a realizing prefix and blanking the rest.
+A path becomes a chain by keeping one letter in each
+side subtree and fixing others blank. Read that letter
+to simulate any probe within it.
+
+\begin{lemma}[Passing and repeating tests]\label{price:pass}
+Across fixed connector types a conditional test
+bounds each inner cost joined to its boundaries by
+live connector paths. For bounded length connectors
+a constant plus the largest such cost suffices.
+
+Suppose \(K\) consecutive factors have common
+idempotent type \(E\). Draw \(i\to j\) for a live
+value of \(f(E(i,j))\). For the outer test \((f,a,b)\)
+pass the tests \((f,i,j)\) with
+\[
+                   a\to i\to j\to b .
+\]
+Repeat those also having \(j\to i\). For full reading
+list all \((f_m,i,j)\) with attainable \((i,m)\)
+and edges both ways in that graph.
+
+For a repeated test its costs on separated interior
+factors sum to at most the outer conditional cost.
+For a full-list test they sum to at most the surrounding
+joint reading cost. Whenever a nontrivial test passes,
+the conditional cost is \(\Omega(\log(2+K))\) for
+\(K\ge3\).
+\end{lemma}
+\begin{proof}
+Use fixed live witnesses and cancel known values.
+Conversely inspect short connectors and boundaries,
+returning failure on a dead connector. Any positive
+number of factors still has type \(E\). Insert live
+returns in gaps between selected factors and fixed live
+paths to the prescribed ends. Apply Lemma~\ref{price:add}.
+For the full list fix a history giving \((i,m)\)
+immediately before the first selection and blank all
+letters after the last. Test the resulting sum for
+membership in the ideal class of \(m\).
+Finally every interior factor must be visited somewhere
+in the conditional decision tree. Otherwise live paths
+on either side and a fixed-boundary change inside
+contradict correctness. Bounded branching gives the log.
+\end{proof}
+
+\begin{proposition}[Repetition charges]\label{price:repeat}
+Use \(k\ge1\) identical inner factors of idempotent
+type between two fixed witnesses of that type.
+Write \(d_s\) for inner conditional charges, zero on
+trivial tests and at least one otherwise. Use charge
+\(c\ge1\) for full reading. Up to constants, valid
+new charges are
+\[
+\begin{split}
+ d'&=\max(1,\max_{\rm passed}d_s,\ k\max_{\rm repeated}d_s,
+                      \lambda),\\
+ c'&=\max(c,k\max_{\rm full\ list}d_s),\\
+ \lambda&=\lceil\log(2+k)\rceil
+                1_{\{\text{some nontrivial test passes}\}} .
+\end{split}
+\]
+Set \(d'=0\) on trivial outer tests and use zero
+for empty maxima. The full formula assumes a nontrivial
+full-list test. Constants may accumulate over nested
+applications.
+\end{proposition}
+\begin{proof}
+Inspect both end witnesses. Without nontrivial passed
+tests the interior has determined image if live paths
+are possible. Otherwise when some repeated test is
+nontrivial inspect all boundaries. Reject when live
+connections are impossible. Only boundedly many moves
+can leave a strongly connected component. Pay the
+passed price there and the repeated price elsewhere.
+If repeated tests are trivial, bisect unresolved
+intervals instead. Check compatibility with live stretches
+at every round. A positive stretch with endpoints in
+one live component has determined value, since it has
+type \(E\) and a return, with live outside edges.
+Only boundedly many intercomponent stretches remain
+per round, with the passed price needed at single
+factors crossing components.
+
+For full reading inspect all boundaries and advance
+the known true element. Use the full-list test whenever
+applicable. A live value gives the next element.
+Call the inner full reader on failure or when the test
+is unavailable. A dead step strictly decreases the
+principal ideal. On an ideal plateau the live graph
+is fixed by Lemma~\ref{price:stable}, so a live step
+without return occurs only boundedly often. Hence
+only boundedly many full calls occur.
+\end{proof}

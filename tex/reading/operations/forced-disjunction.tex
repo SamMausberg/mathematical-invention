@@ -1,0 +1,89 @@
+\section{An operation forced on fresh letters}\label{sec:forced-or}
+
+Use the four-state problem of Theorem~\ref{read:four}.
+A run consists of consecutive steps on one path each
+adding one fresh letter. Require a fixed entering
+history with count two and no B. At each nonempty
+prefix the output must take exactly two values according
+to B presence among the fresh letters, including all
+words with blanks.
+
+\begin{theorem}[\leanref{Reading/Operations/PresenceTable}{36}{Forced disjunction}]\label{price:or}
+All but \(O(t+1)\) gates lie on \(O(t+1)\) disjoint
+such runs, each of length at most \(t+1\).
+From step two the actual table on both saturated
+symbols and all three letters is OR with the new
+B bit after consistent renaming. At \(t=O(\sqrt n)\)
+runs of length \(\Omega_\epsilon(\sqrt n)\) cover
+at least \((1-\epsilon)n\) gates eventually.
+Forbidding all such runs longer than \(L\ge1\)
+gives exact order
+\[
+                       \sqrt n+Q+n/L .
+\]
+\end{theorem}
+\begin{proof}
+Every proper internal wire distinguishes the three
+counts, leaving at most two saturated symbols.
+Work in each root child separately with one B outside.
+At every cherry a B-free setting and one with B
+collide since five symbols would be needed otherwise.
+Use all B-free witnesses simultaneously. Each change
+requires a visit, hence at most \(2t\) cherries overall.
+Removing them, forks and root leaves \(O(t+1)\) chains.
+
+Start afresh at AA on cherries. Process upwards,
+combining completed branches at forks. Along each
+chain start with its actual saturated entry and take
+a shortest prefix admitting a collision of a B-free
+fresh word with one containing B. Commit that B-free
+word, set aside just its last gate and restart.
+When no collision remains use blanks. As in
+Lemma~\ref{mask:interval} all collisions in one root
+child require disjoint visits on this one background.
+At most \(2t\) further gates are lost. In every retained
+prefix the two images are nonempty and disjoint, hence
+singletons. Both symbols occur independently of the
+next input, giving the table identity.
+
+Enter as specified, use B first and blanks elsewhere
+after entry and outside. Changing any later fresh
+letter to B leaves every gate fixed. Each must be
+read, proving the length bound. Discarding runs
+shorter than \(\delta\sqrt n\) loses \(O(\delta n)\)
+additional gates at the given price. The covering,
+Theorem~\ref{read:four} and the prohibition give
+all three lower bounds.
+
+Shorten the blocks
+in Theorem~\ref{read:four} to at most
+\(\min(L,\lceil\sqrt n\rceil)\), adding \(O(n/L)\)
+block ends. A run cannot include a primary-only
+merge or cross a reset. Changing an earlier fresh
+A to B leaves the output at the reset unchanged.
+This works for every entering history as specified.
+\end{proof}
+
+\begin{example}[Symmetric information]\label{price:symmetric}
+At unrestricted depth an optimal-order solution need
+give no symmetric information on an entire internal
+subtree beyond the primary count.
+\end{example}
+\begin{proof}
+Use one stretch in that construction, ignoring the
+first active letter and resetting flags by block.
+At every intermediate prefix blanks followed by AB
+or BA have the same multiplicities and opposite flags,
+even across a reset. A symmetric function of the prefix
+decoded there must identify the saturated symbols.
+The other counts have unique symbols. The final output
+already gives only the primary answer.
+\end{proof}
+
+Theorems~\ref{sel:zero} and \ref{price:or} give two
+different necessity statements. The first recovers
+an answer from each optimal record on its full domain.
+Here the shorter question is forced only after choosing
+an entering history. A general test selecting all laws
+forced on long runs, or separately the quotients forced
+on whole subtrees, remains open.

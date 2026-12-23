@@ -1,0 +1,100 @@
+\section{Three depths for the same question}\label{sec:three-depths}
+
+Use three groups of two roles each. A letter is blank
+or gives a role, a flag (active or inactive) and a bit.
+Allow no repeated role and at most two groups. Within
+one group flags and bits agree. Across groups both are
+opposite. Report the roles, adding the flag and any active
+bit for a singleton, or the lower numbered group's bit
+for two groups. Other words are free.
+
+\begin{lemma}[\leanref{Covers/Depth/Defaults}{26}{Opposite defaults}]\label{cover:defaults}
+Three triples of bits cannot have distinct values at
+every pair of different indices in different triples.
+\end{lemma}
+\begin{proof}
+Even the three entries on the main diagonal would be
+pairwise distinct. In fact for two triples any two entries
+in one are opposite the remaining index in the other,
+so the triples are opposite constants.
+\end{proof}
+
+\begin{theorem}[Three regimes with copying]\label{cover:three}
+For \(s=o(n)\) extra gates the minimum depth, with or
+without charging ports, is eventually
+\[
+\begin{array}{c|c}
+ w<76&\text{impossible}\\
+ 76\le w\le78&\Theta(n)\\
+ w=79&\Theta\bigl(\log n+\min\{\sqrt n,n/(s+1)\}\bigr)\\
+ w\ge80&\Theta(\log n).
+\end{array}
+\]
+Thus on exact trees the greatest tower heights in the
+three feasible ranges are one, two and infinity.
+\end{theorem}
+\begin{proof}
+There are 25 letters and \(1+6\cdot3+3+3\cdot9\cdot2=76\)
+answers. A chain keeps the answer. A new letter supplies
+both bits when a second group appears.
+
+For 79 split each complete single group by its bit. A first
+chain can do so because the completing letter supplies it.
+In a second record allow either bit for an inactive complete
+group. This record absorbs first records. Pass through
+blanks. Two same-group singletons supply the active bit
+or allow either value. A record meeting two groups already
+gives both bits. For different single groups the first record
+knows its bit unless an inactive singleton, in which case
+the second is active and knows its bit. Including permanently
+illegal histories in every set gives two tower levels, so
+Corollary~\ref{cover:prices} applies.
+
+At 80 use defaults zero and one for inactive pairs in
+groups one and two, respectively, and an explicit inactive
+state for a pair in group three. Singletons and group three
+pairs reveal the flag, hence which side has the active bit.
+For two pairs from groups one and two a nondefault identifies
+the active side. If both show defaults the values are
+opposite and either choice agrees. This gives a self-merging
+cover on any shape.
+
+Call a join large with at least four own leaves below it.
+By blank padding it separates all 76 answers. At two
+incomparable large joins and width at most 79 each must
+separate the two active complete bits of every group.
+Otherwise at the other join one of the four inactive
+singleton roles outside this group allows both bits in
+a single symbol, since splitting all four costs four extra
+symbols. Pair that role with the group using opposite bits.
+Lemma~\ref{cover:independent} contradicts the two required
+answers. Thus both joins need all 79 symbols. Inactive
+singletons have unique symbols and each complete group
+has just the two active-bit symbols.
+
+In each cut tree prune to own leaves and suppress unary
+steps. A branch is a large join with two large children
+in this pruning. At width 79 three incomparable branches
+are impossible. At each such branch and both its actual
+operand wires the preceding saturation holds by comparison
+with another branch. Indeed each operand carries four own
+leaves with unique routes and lies below this branch on
+a single-use path. Put the two inactive singletons of group
+\(i\) across the operands. Varying their common bit does
+not change the symbols, so the output has some active
+label \(d_i\). At different branches for different groups
+these defaults must differ. Otherwise exchange which
+group is active, giving the inactive one the opposite bit.
+The symbols agree and the required bits differ. Apply
+Lemma~\ref{cover:defaults}.
+
+Write \(u\le s+1\) for the number of nonempty pruned trees,
+\(J\) for the large joins. Contracting maximal small subtrees
+gives \(n\le3(J+u)\). Thus below 76 lengths are bounded
+by \(3(u+1)\) since only the answer gate can be large.
+Below 79 at most one large join ends at each circuit depth,
+so \(J\le d\). At 79 there are at most \(2d\) branches
+by original circuit depth. The forest of large joins has
+at most \(u+2d\) terminals, so \(J\le d(u+2d)\).
+The claimed orders follow with \(d\ge\log_2 n\) by fan-in.
+\end{proof}

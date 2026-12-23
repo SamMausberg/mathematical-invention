@@ -1,0 +1,99 @@
+\section{One reading in the interior}\label{sec:interior-prices}
+
+\begin{theorem}[Tied gaps allowed]\label{switch:interior}
+For two interior positions \(i<j\), if \(t_i=1\) then
+\(t_j\ge d_{ij}\). The same holds on reversal.
+\end{theorem}
+\begin{proof}
+A zero at \(j\) is impossible. Suppose the pair bound
+is tight. Fix any symbol and let the one-probe prediction
+be \(U(p)\), with \(p\) one slot, padding a constant
+prediction. Its whole class is \(LMbR=U(p)\).
+On every admissible word in this class the other path
+misses \(p\) and one whole longest stretch, reading every
+other position. Its value \(V=LaMR\) remains fixed
+if we vary \(p\) and solve in that stretch to preserve
+\(V\). The class equation must still hold, even on
+inadmissible changes. For free stretch \(L,M,R\)
+respectively this forces the identity in the variable \(p\)
+\[
+ U(p)=
+ \begin{cases}
+ V R^{-1}M^{-1}a^{-1}M bR,\\
+ L a^{-1}L^{-1}V R^{-1}bR,\\
+ L M b M^{-1}a^{-1}L^{-1}V .
+ \end{cases}
+\]
+
+First let \(p=a\) or \(b\). Set \(M=e\), fix distinct
+nonidentity cosets of \(a,b\) and representatives, vary
+\(L\) freely and solve \(R\), possible since both outer
+stretches are nonempty. For \(p=a\) the three identities
+force respectively
+\[
+ U(e)^{-1}U(p)=R^{-1}b^{-1}p^{-1}bR,\quad
+ U(p)U(e)^{-1}=Lp^{-1}L^{-1},\quad
+ U(p)U(e)^{-1}=Lbp^{-1}b^{-1}L^{-1}.
+\]
+For \(p=b\) they force \(U(e)^{-1}U(p)=R^{-1}pR\)
+in the first two cases or \(U(p)U(e)^{-1}=LpL^{-1}\)
+in the last. Each identity fixes at most one central
+coset of \(L\) or of \(R\), since the conjugation is
+known on the whole group. Either product varies bijectively,
+so the three possibilities cannot cover \(|Q|\ge4\)
+cosets.
+
+Otherwise the free stretch cannot contain \(p\).
+Set \(p=e\), other letters of its stretch identity
+and \(M=e\). For \(p\) in \(L\) or \(M\) take \(L=e\)
+and solve \(R=b^{-1}U(e)\). For \(p\) in \(R\) take
+\(R=e\) and solve \(L=U(e)b^{-1}\). The displayed
+identities now give the following possible ratios
+as functions of the new setting \(p\).
+\[
+\begin{array}{c|c|c|c}
+ p\text{ in}&L\text{ free}&M\text{ free}&R\text{ free}\\ \hline
+ L&-&pa^{-1}p^{-1}a&pba^{-1}p^{-1}ab^{-1}\\
+ M&ap^{-1}a^{-1}p&-&pbp^{-1}b^{-1}\\
+ R&b^{-1}ap^{-1}a^{-1}bp&b^{-1}p^{-1}bp&-
+\end{array}
+\]
+Use \(U(p)U(e)^{-1}\) in the first two rows and
+\(U(e)^{-1}U(p)\) in the last. Each entry determines
+the coset of its conjugating element. In the first row
+choose \(\bar a\) avoiding the middle entry and then
+\(\bar b\) avoiding the right. In the second choose
+\(\bar a,\bar b\) avoiding the left and right.
+In the third choose \(\bar b\) first then \(\bar a\).
+Distinct nonidentity choices exist since the second
+choice avoids at most one further coset. This gives
+an admissible word contradicting every possible free
+stretch.
+\end{proof}
+
+\begin{corollary}[Four switches]\label{switch:four}
+For any demand, a record making some interior request
+cost one is weakly beaten by one of the intact or
+single-omission records. On four switches this menu
+always suffices.
+\end{corollary}
+\begin{proof}
+Let the interior request be \(i\le(n+1)/2\) by reversal.
+If an endpoint price is zero use its own record. Otherwise
+mix \(H,F_i\) with proportions \(1/b_i,1-1/b_i\).
+This matches at \(i\) and weakly improves at every other
+interior position by the theorem and \(d_{ij}\ge b_j\).
+At an endpoint \(e\) the mixture costs
+\(d_{ie}-(d_{ie}-1)/b_i\). This is at most the pair
+lower bound \(d_{ie}-1\) if \(d_{ie}\ge b_i+1\).
+Otherwise \(d_{ie}=b_i\), so only equality in the
+pair bound can obstruct comparison. Here the endpoint
+and \(i\) have a unique longest exterior stretch.
+Apply Theorem~\ref{switch:tight}.
+
+On four switches, absent zero prices and one-probe
+interior prices, \(H\) dominates. In particular
+\((2,1,2,2)\) satisfies the pair and triple inequalities
+and minimax, yet is impossible by the theorem. At weights
+\((1,5,4,3)\) its bill would be 21 against the true 22.
+\end{proof}

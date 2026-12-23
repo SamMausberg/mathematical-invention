@@ -1,0 +1,92 @@
+\section{Questions with feedback}\label{sec:law-feedback}
+
+\begin{lemma}[Short lists]\label{law:lists}
+Fix \(0<\tau,\epsilon<1\) and \(K>0\). For sufficiently large
+\(A=A(\tau,\epsilon,K)\) and \(m\ge Aq\), some batch of \(m\)
+deletion questions has both properties below.
+\begin{enumerate}
+\item For every transcript at most \(\exp(O_\tau(q))\) laws
+agree on at least \(\tau m\) answers.
+\item In any one family of at most \(\exp(Kq)\) laws specified
+before the batch the relative distance is at least \(1/2-\epsilon\).
+\end{enumerate}
+Ordinary questions give the same conclusions with
+\(1-B_p-\epsilon\) in the second.
+\end{lemma}
+\begin{proof}
+The second property holds with high probability by
+Theorem~\ref{law:closest} and bounded tails.
+Take \(D\) large with \(2\le D^{\tau/4}\) and
+\(l=\lceil(4/\tau)\log_D q\rceil\).
+For an ordered sequence of at most \(l\) namings, let \(b_i\)
+count characters on group \(i\) whose evaluation on its naming,
+multiplied by suitable earlier character evaluations, has
+mean modulus at least \(1-\eta\), \(\eta=\log^4(q)/q\).
+Given the earlier namings there are at most
+\(e^{o(q)}(q/b_i)^q\) next laws with that count. Use one witness
+per character in Lemma~\ref{law:score}. Only orthogonality
+in the new output is used for counting, and each witness costs
+\(O(l\log q)\) bits.
+
+For any subset \(S\) of indices the probability of specified
+answers on one question is at most \(2\prod_{i\in S}(b_i/q)\).
+Indeed in Fourier inversion on the product, column means
+of modulus below \(1-\eta/4\) contribute at most
+\(e^{-q\eta/16}<q^{-l}\) in total. Count the remaining tuples
+backwards. Two choices at \(i\) with the same later coordinates
+and some earlier extensions give by division a product on
+indices through \(i\) within \(\sqrt{2\eta}\) in quadratic
+mean of a phase. Hence at most \(b_i\) choices occur.
+
+For a fixed transcript and tuple mark \(\lceil\tau m\rceil\)
+matches per law. Summing over marks costs at most
+\(2^{(l+1)m}\prod_i(b_i/q)^{\tau m}\) in probability.
+If all \(q/b_i\ge D\), absorb the power of two by halving
+the exponent \(\tau m\). Summing over counts, tuples and
+transcripts gives
+\[
+            q^{m+l}e^{o(lq)}(D^l)^{q-\tau m/2}=o(1)
+\]
+for \(A>4/\tau\) with fixed slack. On a passing draw append
+laws from the list while \(q/b_i\ge D\). This stops before
+\(l\). The remaining laws number at most \(qe^{o(q)}D^q\)
+by the count at this prefix.
+\end{proof}
+
+\begin{theorem}[\leanref{Identification/Design/BatchCosts}{62}{Geometric batches}]\label{law:batches}
+Fix \(B\ge2,\ H=2^{B-1}-1\). Deterministic identification
+in \(B\) batches of deletion questions uses \(\Theta_{B,\rho}(q)\)
+questions for every
+\[
+                         \rho<\frac H{4H+1}.
+\]
+The law is fixed throughout. Later questions use previous
+reported answers. Corruption may be allocated arbitrarily
+subject to the total budget. Two batches suffice below \(1/5\),
+three below \(3/13\), and a bounded number below any fixed
+fraction less than \(1/4\). If each draw must remain
+ordinary given all past questions and replies, the experiment
+of Theorem~\ref{law:private} is unchanged.
+\end{theorem}
+\begin{proof}
+In units of \(m=\lceil Aq\rceil\) take lengths
+\(1,2,\ldots,2^{B-2}\) in successive powers of two, then
+\(3H+1\). Apply Lemma~\ref{law:lists} each time to the union
+of earlier lists. The exponent for that union is independent
+of \(A\), so finite search suffices. Choose \(\gamma>0\)
+with \((1-\gamma)H>\rho(4H+1)\) and take
+\(\tau=\gamma,\ \epsilon=\gamma/2\).
+Any plausible law must enter a list before the last batch.
+On a common transcript let \(i\) be the first batch by whose
+end both candidates have entered. Before \(i\) at least one
+misses each list. After \(i\) their combined errors dominate
+the distance. Thus their combined cost in units of \(m\) is
+at least
+\[
+       (1-\gamma)\left[2^{i-1}-1+
+                        \tfrac12(4H+1-(2^i-1))\right]
+                  =2(1-\gamma)H.
+\]
+This exceeds twice the budget. The lower bound follows by
+counting error-free leaves of a \(q\)-ary decision tree.
+\end{proof}

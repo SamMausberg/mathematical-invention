@@ -1,0 +1,225 @@
+\section{Sparse comparisons of elementary answers}\label{sec:sparse}
+
+Let \(V:\mathbb R^E\to\mathbb R^E\) consist of arbitrary elementary
+answers with \(BV=B\). Use \(\mathcal E_\nu(V)\), \(U\) and
+\(g=\operatorname{tr}U\) as in Sections~\ref{sec:prices}
+and~\ref{sec:norms}, with these columns. A comparison prescribes
+\(Vu=0\) for one \(u\in\ker B\). For \(j\ne k\) write
+\(u^{jk}(a)\) for the sum of square boundaries with weights \(a\),
+having \(\Delta_k a\) in channel \(j\), \(-\Delta_j a\) in channel \(k\)
+and zero elsewhere.
+
+\begin{theorem}\label{sparse:comparisons}
+For every \(\varepsilon>0\), \(O_{d,\varepsilon}(T^{5/2})\)
+comparisons of this form force
+\(\mathcal E_{\nu_1}(V)\ge(\gamma_d-\varepsilon)T\).
+The weights may be multiples of \(N^{-2}\) in \([-1,1]\), or
+ternary with an additional factor \(O(T)\) in the count.
+More generally one can force
+\(\mathcal E_\nu(V)\ge(\gamma(\nu)-\varepsilon)T\)
+uniformly on a fixed family \(c|M|_F\le\nu(M)\le C|M|_F\),
+allowing dependence on \(c,C\).
+
+With any diverging multiplier on \(T^{5/2}\), comparisons can be
+chosen so that for \(\mathcal E_{\nu_1}(V)=O(T)\) every weak limit
+of \(Q_N\) from Theorem~\ref{norms:recovery} is \(Jf\) for a feasible
+\(f\). Along the subsequence,
+\(\int\nu(Jf)\le\liminf \mathcal E_\nu(V)/T\)
+for every matrix norm. Full sections give the matching upper limits
+for the infima.
+
+If comparisons of rank \(r\) involving \(s\) distinct elementary inputs
+force \(\mathcal E_{\nu_1}(V)\ge\alpha C_{N,d}\), then
+\[
+ \alpha C_{N,d}\le
+ \min\{1+\sqrt r,\ 1+(s/(dn))(C_{N,d}-1)\}.
+\]
+\end{theorem}
+\begin{proof}
+Use an optimal full section on the \(s\) inputs and the elementary
+edges elsewhere for the second bound. For the first project onto
+the span of the comparisons with norm at most \(\sqrt r\) in
+\(\ell^1(E)\) and subtract the projection from the identity.
+Indeed embed \(\ell^1(E)\) isometrically into \(\ell^\infty\)
+by all sign functionals and restrict the projection constructed
+in Proposition~\ref{routing:price}.
+
+Assume \(\mathcal E_{\nu_1}(V)\le C_1T\). Translation averaging gives
+\(b\widehat U=b\), \(\sum_z\nu(U(z))\le\mathcal E_\nu(V)\).
+For each selected frequency \(\xi\) use all pairs \(j<k\)
+with square weights the real and imaginary parts of \(e_{-\xi}\)
+rounded to the stated mesh. Set \(d_j=b_j(-\xi)\),
+\(\beta=\max_j|d_j|\). At \(-\xi\ne0\),
+\[
+ |d_k\widehat U_{ij}-d_j\widehat U_{ik}|
+ \le C_d C_1 T N^{-2},\qquad
+ |\widehat g-1|\le C_d C_1 T/N .
+\]
+Indeed retaining the coefficient of \(e_{-\xi}\) in the response
+to that character gives precisely the displacement symbol.
+The input error is \(O(N^{-2})\) and
+\(\sum_{x,z,i,l}|V_{il}(z,x)|\le dn C_1T\).
+Sum with \(j=i\) over \(i\), taking \(|d_k|=\beta\gtrsim N^{-1}\),
+for the trace bound. For ternary square weights split each signed
+integer numerator into signed binary digits and impose the
+comparisons separately.
+
+Use \(\Phi,\chi h\) and the vector tests
+\[
+ (\partial_k^+ H_h)_k,\qquad H_h(z)=|z|\chi(|z|)h(\theta),\qquad
+ \partial_k^+ H(z)=H(z+e_k)-H(z)
+\]
+for a finite smooth list. Their normalized coefficients on
+\(\Lambda_L\) are \(O_h(L^{-d})\), with total absolute mass \(o(1)\)
+outside the shells of Theorem~\ref{gradients:polar}, including the mean.
+Indeed at scale \(R=e^s\) the smooth dilates have bounds
+\(C_{h,p}(R/N)^d(1+R|\xi|/N)^{-p}\) by \(p\) differences
+in a largest frequency coordinate. For \(H_h\) the additional \(R\)
+is canceled by the difference factor \(O(|\xi|/N)\) at the expense
+of one power of decay. Integrate in \(dR/R\) from \(e^{2\sqrt T}\)
+to \(N e^{-2\sqrt T}\). Outside the shells, summing first costs
+\(O_h(e^{-c_d\sqrt T})\) per scale for \(p>d+2\).
+
+Use \(m=\lceil C_\delta T^{3/2}\rceil\) common independent uniform
+draws per shell in every dimension, with weight \(|\Lambda_L|/m\).
+Theorem~\ref{gradients:curves} gives simultaneous error at most
+\(\delta\) in \(\mathcal D\) for all components, taking \(C_\delta\)
+large for the list. Each error at zero is \(o(T)\), by Hoeffding's
+inequality with threshold \(T^{-1/8}\) per shell. Thus replacing a test
+by its polynomial in a pairing with \(U_{ij}\) costs at most
+\(\delta(dC_1T+1)+o(T)\), since every column of \(U-\delta_0 I\)
+is a circulation. The coefficients of a vector test at \(\xi\)
+are \((-d_k a_\xi(H_h))_k\), with a common weight in the polynomial.
+The trace error and the curl error divided by \(\beta\) are
+\(O_d(C_1 T/N)\). Since \(\beta|a_\xi(H_h)|\) is the largest
+component modulus and each polynomial has coefficient mass \(O_h(T)\),
+the total residual is \(o(T)\).
+Take a countable smooth list dense in \(C^1\), increasing the finite
+list and decreasing \(\delta\) sufficiently slowly to meet the given
+dimension allowance. Since \(\Phi(0)/T\to1\), we obtain
+\[
+ \frac{\langle\Phi,g\rangle}{T}\to1,\qquad
+ \frac{\langle\chi h,g\rangle}{T}\to0,\qquad
+ \frac{\langle\partial_k^+H_h,U_{ij}\rangle-
+       \langle\partial_j^+H_h,U_{ik}\rangle}{T}\to0 .
+\]
+
+Pass to a weak limit \(Q\) of \(Q_N\), of trace zero.
+The forward derivative is
+\(\chi(\theta_k h+\partial_k^S h)+o(1)\) uniformly since
+\(\sup |r\chi'(r)|=o(1)\) and the inner radius diverges.
+Thus the matrix measure \(\mathcal U=(dr/r)Q(d\theta)\)
+has closed rows on punctured space. Indeed for product tests
+\(A(r)h(\theta)\) use
+\(\int A'(r)\,dr/r=\int A(r)\,dr/r^2\) and then density.
+Each entry is homogeneous of degree \(-d\) as a distribution, so
+\[
+ \partial_k\sum_j x_j\mathcal U_{ij}
+ =\mathcal U_{ik}+\sum_j x_j\partial_j\mathcal U_{ik}
+ =(1-d)\mathcal U_{ik}.
+\]
+Consequently \(F=-\mathcal U x/(d-1)\) has derivative \(\mathcal U\).
+In polar coordinates this says \(Q=Jf\) for
+\(f=-Q\theta/(d-1)\). This measure and its tangential derivatives
+are finite, hence it has a \(BV\) density by local mollification and
+compactness. Pair \(BU_{\cdot j}=\Delta_j\delta_0\) with \(z_j\Phi\)
+and sum. Taylor expansion, with second derivatives \(o(1)\), gives
+\[
+ d\Phi(0)=\langle\Phi,g\rangle-T\int\theta\cdot dQ_N\,\theta+o(T).
+\]
+It follows that \(\int f\cdot\theta=1\). The zero trace gives the
+other feasibility condition. Lower semicontinuity gives all norm
+inequalities. The finite accuracy assertion follows by the compactness
+argument of Theorem~\ref{norms:recovery}, since counterexamples with
+increasing lists and vanishing tolerances would have uniformly bounded
+normalized cost. Full sections satisfy every comparison.
+\end{proof}
+
+\begin{theorem}[Three edge coefficients]\label{sparse:ternary}
+The price and recovery assertions of Theorem~\ref{sparse:comparisons}
+hold at the original counts when every comparison vector \(u\)
+has entries in \(\{-1,0,1\}\), allowing larger square weights.
+\end{theorem}
+\begin{proof}
+At each draw use the real and imaginary parts of
+\(e_{-\xi}/(2\beta)\). For each part \(a\) choose an independent
+uniform \(t\in[0,1)\) shared by all vertices, and use
+\(\lfloor a+t\rfloor\) for every pair. Edge differences of \(a\)
+are at most \(1/2\), so the rounded differences are ternary.
+The complex comparison error \(D^{jk}\), exact minus rounded,
+is conditionally centered given \(\xi\), bounded by four per entry.
+Use antisymmetry and \(D^{jj}=0\). For all admissible answers,
+\[
+ d_k\widehat U_{ij}(-\xi)-d_j\widehat U_{ik}(-\xi)
+  =\frac{2\beta}{n}\sum_{x,z,l}e_\xi(z)V_{il}(z,x)D_l^{jk}(x).
+\]
+In the trace residual sum with \(j=i\) and divide by \(d_k\)
+of modulus \(\beta\). In the curl residual multiply by
+\(-a_\xi(H_h)\). Thus after weighting and taking real parts each
+residual is a bounded number of terms
+\[
+ \frac1n\sum_{x,z,l} V_{il}(z,x)P_{x,l}(z),\qquad
+ P_{x,l}=\sum_L\frac{|\Lambda_L|}m
+   \sum_{\text{draws in }\Lambda_L}
+     \operatorname{Re}(\lambda_\xi D_l^{jk}(x)e_\xi).
+\]
+Here the indices may depend on the frequency and
+\(|\lambda_\xi|\le C_h L^{-d}\), since
+\(\beta|a_\xi(H_h)|=\max_k|a_\xi(\partial_k^+H_h)|\).
+Theorem~\ref{gradients:curves} with marks \(D_l^{jk}(x)/4\)
+and \(c>d+2\) gives \(\mathcal D(P_{x,l})\le\delta\)
+simultaneously for all \(x,l\) and tests, increasing \(C_\delta\).
+Also \(\sup_{x,l}|P_{x,l}(x)|=o(T)\) by Hoeffding at threshold
+\(T^{-1/8}\) per shell, with exponent \(\gtrsim T^{5/4}\).
+Each column \(V_{\cdot l}(\cdot,x)-e_l\delta_x\) is a circulation.
+Hence the residual is \(O_d(\delta(\mathcal E_{\nu_1}(V)+1))+o(T)\),
+uniformly even for answers chosen after the offsets. The preceding
+limits follow.
+
+Dyadic approximations to \(a\) within \(N^{-2}\), with offsets
+uniform on the matching dyadic mesh, still give ternary differences.
+The conditional bias is \(O(N^{-2})\) per entry, costing
+\(O_h(N^{-2}T\mathcal E_{\nu_1}(V))\) by the coefficient bound.
+The centered part obeys the same estimates, and \(O_d(\log N)\)
+bits per value suffice since \(\beta\gtrsim N^{-1}\).
+\end{proof}
+
+\begin{corollary}[Planar comparisons]\label{sparse:plane}
+In dimension two the fixed accuracy conclusions of
+Theorem~\ref{sparse:comparisons} hold with
+\(O(T^2(1+\log T)^3)\) comparisons. With any diverging multiplier,
+one obtains the recovery and simultaneous norm inequalities of
+Theorem~\ref{design:recovery} by linear measurements of the actual
+answers. For ternary edge coefficients an additional factor
+\(O(1+\log T)\) suffices in both counts.
+\end{corollary}
+\begin{proof}
+On the frequencies of Theorem~\ref{design:recovery} impose the
+rounded comparisons of Theorem~\ref{sparse:comparisons}. Use
+\[
+ W=\operatorname{adj}(\delta_0 I_2-U)=U+(\delta_0-g)I_2 .
+\]
+The columns of \(\delta_0 I_2-U\) have zero divergence, so
+\(\Delta_2 W_{i1}=\Delta_1 W_{i2}\).
+For \(\mathcal E_{\nu_1}(V)=O(T)\) the trace of
+\(\widehat W\) is \(1+O(T/N)\) at the selected frequencies.
+Apply Theorem~\ref{design:recovery} to \(W\) and
+\(\nu'(M)=\nu(\operatorname{adj}M)\), a norm since adjugation
+is a linear involution here. Then
+\[
+ \sum_z\nu'(W(z))\le\mathcal E_\nu(V)+\nu(I_2),\qquad
+ \nu'(Jf)=\nu(Jf)
+\]
+as \(\operatorname{tr}Jf=0\). For linear measurements substitute
+\(\widehat U\) for \(\widehat W\), at uniform cost \(o(1)\) in
+the symbols. The finite stage assertion follows again by compactness.
+
+For the ternary version set \(L=\lceil2\log_2 T\rceil\).
+For each part \(a\) of \(e_{-\xi}/(2\beta)\) impose comparisons
+with weights \(\lfloor a\rfloor\) and each of the \(L\) binary
+digits of \(\lfloor2^La\rfloor-2^L\lfloor a\rfloor\).
+All edge differences are ternary. Linear combination gives the
+weight \(2^{-L}\lfloor2^La\rfloor\). Restoring \(2\beta\), the
+weight error is \(O(\beta 2^{-L})\), giving symbol errors
+\(O(T2^{-L})=o(1)\) after division by \(\beta\).
+\end{proof}

@@ -1,0 +1,127 @@
+\section{Incompatible additions}\label{sec:incompatible}
+
+\begin{lemma}[\leanref{Circuits/Prediction/SwitchingLaws}{15}{Two outcomes of a word}]\label{width:word}
+Write \(sx\) for a transition, \(s0=s\). Suppose
+\(B(sx)=A(s)l(x)\) in a left-cancellative semigroup with
+\(l(b)=l(0)k\). If \((sa)b=sc\) and \((ta)b=td\), then
+\(l(c)=l(d)\).
+\end{lemma}
+\begin{proof}
+\(A(s)l(c)=A(sa)l(0)k=B(sa)k=A(s)l(a)k\).
+Cancel and repeat at \(t\).
+\end{proof}
+
+\begin{theorem}[Twice the minimum alphabet]\label{width:switch}
+For \(q\ge5,\ n\ge3p+2\), a tree of width \(2m\) has
+\(n-2p-2\) consecutive gates each admitting no reading in any
+group, even separately, with injective color names and arbitrary
+input and output state maps. This persists under every sequence
+of merges.
+\end{theorem}
+\begin{proof}
+Take two linear projections \(\pi_i\) to the binary space of
+order \(m\). Map \(e_1,e_2\) to \(a,b\) in both, \(e_3,e_4\)
+to \(a+b,c\) in the first and \(c,a+b\) in the second, with
+\(a,b,c\) independent. Complete injectively on the colors.
+Both images span and both kernels \(H_i\) are separated of order
+\(D\). Split the first color into classes containing \(0,e_1\)
+and \(e_2,e_4\), respectively. Store the class and its projected
+sum from the first pair on. At each step use
+\[
+                    (i,v)x=(i,v+\pi_i x)
+\]
+and decode at the last gate. The word \(e_1e_2\) acts as \(e_3\)
+in one class and \(e_4\) in the other. Apply
+Lemma~\ref{width:word}, or use the opposite group.
+
+The first gate permanently identifies \((0,e_2),(e_1,e_3)\)
+and also \((e_2,0),(e_4,e_1)\). Each difference belongs to just
+its indicated kernel. Put \(j=p+2\). Before a first merge on
+wires \(j+1,\ldots,n-p\), indexed by prefix length, the next \(p\)
+steps from \(j\) are intact. At \(j\) each attained \((i,v)\)
+determines its actual parity modulo \(H_i\). Indeed appending
+arbitrary kernel sums gives a full coset at the same state \(p\)
+steps later, where separation still holds.
+
+Append the same \(p\) colors to both members of either permanent
+collision. The difference forces the indicated class at \(j\).
+Within each class this realizes every sum as the extension varies.
+Only \(m\) symbols are available per class, so all occur and each
+carries a full coset. These families persist along the interval
+by appending zeros and using separation. Any two distinct states
+therefore admit a common suffix requiring different answers, since
+the union of their cosets is not separated. This excludes the first
+merge. All transition entries occur legally by the spare positions.
+\end{proof}
+
+\begin{counterexample}[A ninth symbol]\label{width:ninth}
+For five colors and \(n\ge9\), a width-nine tree can have a
+nonfinal gate without any group reading, every entry used legally.
+One merge restores addition.
+\end{counterexample}
+\begin{proof}
+Name the colors \(0,a,b,a+b,c\) in three bits. Sum in a chain,
+distinguishing the all-zero prefix through \(n-2\) by an extra
+symbol. At the next gate treat this as zero except on color \(a\),
+where the output is \(b+c\). Decode ordinary named sums at the
+last gate. In row \(b+c\) only \(b,c\) give ordinary named sums.
+On final colors \(0,a\) return \(a,0\), respectively, the only
+legal requirements from the exceptional entry. Every ordinary
+prefix row still realizes a full coset by padding, and a color
+on the special row can be repeated.
+
+In any group reading the output labels on ordinary sums are
+distinct. Indeed equality for \(u,v\) propagates by every color
+translation by comparing with column zero. Since \(u+v\) is a
+difference of color names this would identify distinct colors
+if \(u\ne v\). The special and zero rows agree at zero so must
+agree at \(a\), a contradiction. Redirect the extra symbol to zero.
+\end{proof}
+
+\begin{proposition}[Three and four colors]\label{width:small}
+At arbitrary width in a tree for \(q=3,4\), every gate leaving
+at least \(p\) positions outside reads the same quotient sum.
+For \(n\ge2p+1\) this omits at most \(p\) gates. At three colors
+they admit simultaneous replacement. At width eight and odd
+\(n\ge5\) there are four-color trees and three-color circuits
+with one extra gate in which no nonempty selection admits both
+a reading and simultaneous replacement.
+\end{proposition}
+\begin{proof}
+Separation leaves no nonzero difference at three colors, and only
+\(h=111\) at four. The omitted subtrees form a chain. At three
+colors the true sum is preserved by every choice of representatives.
+
+At four colors accumulate the exact sum in a chain. At the final
+gate decode the total on \(X\) by its projection modulo \(h\)
+and on \(X+h\) by that projection followed by a fixed four-cycle.
+No row is a nonidentity translation. Rows \(0,h\) give the identity
+and the cycle. Every other row agrees with its ordinary translation
+at exactly two positions. A reading of the last gate would force
+translations by comparison with row zero, since any naming fixing
+zero on four colors preserves addition.
+
+At the first earlier selected gate compare preceding sums zero
+and \(e_2\) with incoming colors \(0,e_1,e_2,e_3\). Column zero
+identifies the two state maps up to the zero color, and the zero
+row gives the color labels up to a shift. Hence \(e_1\) and
+\(e_2+e_3\) have the same outgoing label. This also holds at the
+first pair. Put zeros up to the last color. For each last color
+exactly one history is legal, requiring its translate by the label
+of \(e_1\). Replacement would require this whole row.
+
+At three colors store the class of the first color under a
+\(2+1\) partition and the exact running sum. Copy the first color
+to an extra terminal gate. On class agreement decode the sum with
+a fixed default on the unnamed value. On disagreement use a default
+depending only on the copied color, different on the two members
+of the larger class. The check has too few outputs for a reading.
+If the last selected gate processes position \(j\ge3\), put zeros
+afterwards. Only four representatives remain. Each first color
+permits every legal answer. The two members of the larger class
+together require three representatives in that class to give all
+nondefault answers. The singleton needs two more. If only the
+first pair is selected, all equal pairs give one representative.
+Take an equal pair in the other class. The mismatch forces one
+answer regardless of the remaining positions.
+\end{proof}

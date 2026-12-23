@@ -1,0 +1,98 @@
+\section{A moment of the hull counts}\label{sec:two-triangles}
+
+Use \S\ref{sec:replacement}, side \(n,\ T=n^{2/3}\).
+Write \(F_c\) for the number of red hulls over closure
+\(c\), so \(J=\sum F_c\).
+
+\begin{theorem}[Two contact triangles]\label{grid:moment}
+For some absolute \(\eta,a>0\), uniformly for
+\(0\le\theta\le1/2+\eta\),
+\[
+             q\le\sum_c F_c^\theta\le q+e^{(\lambda-a)T}.
+\]
+Thus the square-root sum is asymptotic to \(q\).
+\end{theorem}
+\begin{proof}
+At a feasible mixed selection, vary the normal over
+the open arc strictly separating red above blue.
+At its ends take the limiting minimizing red and
+maximizing blue vertices, two contacts on each
+common line. For a semicircle all cross differences
+lie on one ray, so all possible points are collinear
+by the span of their lifts. Polynomial counts suffice.
+
+Otherwise the lines meet at \(o\), between the contacts
+on either by the other weak inequality. Write them
+\(r_i=o+a_i e_i,\ b_i=o-b'_i e_i\) with unit vectors
+along the red wedge and lengths nonnegative.
+Put \(z=|\det(e_1,e_2)|/n^2,\ u^2=a_1a_2z,\ v^2=b'_1b'_2z\).
+Doubled area in the square is at most \(n^2\) by
+maximizing at corners. Using the blue contacts with
+each red one gives \(v^2+a_i b'_{3-i}z\le1\).
+Take geometric means of the extra terms and exchange
+colors to obtain
+\[
+                     v(u+v),\ u(u+v)\le1 .
+\]
+
+In the wedge basis minimizing successive positive
+combinations of the two coordinates makes one coordinate
+decrease and the other increase, by comparing their
+minimizing inequalities. Thus extremizers follow
+monotone convex chains between the contacts, and
+similarly on reflecting blue. Zero legs determine
+the corresponding chain. These lists generate and
+are determined by the signed closure. Indeed expose
+an extreme ray of the pointed cone by a functional
+zero there and strictly positive on the other rays.
+Its grid linear part is nonzero in the mixed case
+and gives an interior normal. Conversely each unique
+extremizer on an open subarc is exposed in this way.
+A full red hull with the contacts determines its chain.
+
+For legs \(A,B\) in units of \(n\) the log number of
+chains is at most
+\[
+       (\lambda(|\det(A,B)|/16)^{1/3}+o(1))T
+\]
+uniformly. For independent limiting legs use the linear
+cost \(\phi\) taking value one on \(-A,B\).
+Multiplicity by primitive direction determines the path.
+With \(s=c n^{-1/3}\) its log count is bounded by
+\(2ns+\sum -\log(1-e^{-s\phi(d)})\) on primitive
+directions of their cone. By Lemma~\ref{grid:primitive}
+the sum times \(s^2\) tends to the limiting determinant
+in absolute value times \(\zeta(3)/\zeta(2)\), integrating
+in the two generator coordinates. Moving edges cost
+arbitrarily thin strips on fixed annuli, and
+\(\phi(d)\ge |d|/\sqrt2\) gives integrable radial
+tails at zero and infinity. Minimize in \(c\).
+For dependent limits use length plus \(L\) times
+absolute projection normal to both limits. Monotonicity
+gives total cost at most \((2\sqrt2+o(1))n\) for
+fixed \(L\). Use all directions. The corresponding
+integral tends to zero by dominated convergence as
+\(L\to\infty\), then take \(c\) small. Compactness
+gives uniformity.
+
+At fixed contacts count closures by the two chains
+and pairs by \(H\) times the blue chain count. Thus
+by Cauchy's inequality the square-root sum there has
+log at most
+\[
+ \frac{\lambda T}2\left(1+
+           \frac{u^{2/3}+2v^{2/3}}{16^{1/3}}+o(1)\right).
+\]
+Up to \(v=1/\sqrt2\) substitute \(u\le\sqrt2-v\),
+above use \(u\le1/v-v\). The first numerator increases,
+the second decreases since \(u\le v\) in that range.
+The fraction is at most \(3/32^{1/3}<1\).
+There are polynomially many contacts. Failure adds
+at most \(\sqrt H\) and pure fibers are singletons.
+The exponential margin absorbs \(H^\eta\) for small
+fixed \(\eta\) by Theorem~\ref{grid:mixed}.
+\end{proof}
+
+On sides one through four the square-root ratios
+rounded to five decimals are \(1,\allowbreak 1.06291,\allowbreak 1.31111,\allowbreak 1.72028\)
+by finite enumeration. They give no crossover estimate.

@@ -1,0 +1,198 @@
+\section{Answers outside the erasure promise}\label{sec:completions}
+
+Use the rules of \S\ref{sec:erasures} at minimum width \(m\). Assume
+\(n\ge C(s+1)\) is admissible, increasing the constant as necessary.
+For a minimizing \(H\) put \(X=\{x_i\}\), \(a_0=S(r)\), and
+\[
+ D_H(w)=
+ \begin{cases}
+ \{i\},&z_H(w)=x_i,\\
+ \mathcal C,&z_H(w)\notin X ,
+ \end{cases}
+\]
+where \(\mathcal C\) is the palette and sums on words use their counts.
+
+\begin{lemma}[\leanref{Circuits/Erasures/BlockExchange}{42}{Prescribing block sums}]\label{rules:exchange}
+Let \(X\) contain zero and generate a finite abelian group of order
+\(m\). There is a list of \(R\le m-1\) members of \(X\) whose subset
+sums cover the group. In \(t\) blocks of lengths at least \(2R\)
+prescribe the sum in each block and the total multiplicity of each
+letter, consistently in total size and sum. If every multiplicity
+is at least \(2R(t-1)\), the prescriptions can be realized.
+\end{lemma}
+\begin{proof}
+Starting with \(\{0\}\), adjoin a letter whenever its translate
+enlarges the set of subset sums by union. Failure to enlarge means
+invariance under the generators, hence exhaustion of the group.
+
+Order the blocks. For each adjacent pair reserve disjoint positions
+holding the list on the left and \(R\) zeros on the right. The
+multiplicities suffice. Fill the rest arbitrarily to the prescribed
+counts. From left to right exchange a subset of each list with
+its paired zeros to correct the sum on the left. This leaves later
+reserves intact. The final sum follows by subtraction.
+\end{proof}
+
+\begin{theorem}[All attainable functions]\label{rules:answers}
+Every solver has one minimizing \(H\) with
+\(f(w)\in D_H(w)\) for all \(w\). More precisely, for some constant
+\(A\) the attainable functions are exactly the following.
+Partition the positions into \(t\le A(s+1)\) nonempty blocks. Feed
+their \(H\)-sums to a width-\(m\) circuit of at most \(t-1+s\) gates.
+On the product of the block ranges require output \(i\) whenever
+the total minus \(a_0\) equals \(x_i\). A unary decoder is free.
+\end{theorem}
+\begin{proof}
+From Theorem~\ref{rules:arithmetic} take the retained components
+with bijective exits, omitting the final decoder. There are
+\(O(s+1)\) components. Positions used more than once or feeding
+omitted gates directly number \(O(s+1)\), by the excess outdegree
+and the two incoming slots per gate. Use them as singleton blocks.
+Group the other positions by the component they enter.
+
+Each component sums its entering labels and inverts its exit
+bijection. Reassociate to sum its \(k>0\) direct single-use inputs
+first. This saves \(k-1\) gates once the subtotal is supplied.
+Fold boundary maps into adjacent tables, copying a subtotal if
+necessary. The savings sum to \(n-t\). Conversely each block
+subtotal can be computed with exactly that block's size minus one
+gates. For one block a unary decoder can be folded into the last
+addition. This proves the size assertions.
+
+It remains to force every named total. Fix an arbitrary word of
+that total, \(z_H(w)=x_i\). The counts \(r+e_i\) from
+Proposition~\ref{rules:quotient} have the same sum and each
+coordinate is at least \(c n\) for a rule-dependent \(c>0\).
+Freeze blocks shorter than \(2R\) as in Lemma~\ref{rules:exchange}.
+This costs at most \(2Rt\) positions. For large \(C\) at least one
+block remains and each residual multiplicity exceeds \(2Rt\).
+The lemma realizes the remaining counts with every block sum
+unchanged. The resulting promised list has answer \(i\), which the
+subtotal circuit must therefore give on the original word as well.
+The converse follows from Proposition~\ref{rules:quotient}.
+\end{proof}
+
+\begin{corollary}[One and two words]\label{rules:pairs}
+The attainable answers on one word \(w\) form \(\bigcup_H D_H(w)\).
+On two distinct ordered words \(w,v\) the answer pairs form
+\[
+                    \bigcup_H D_H(w)\times D_H(v).
+\]
+On \(k\le\min(m,s+1)\) distinct words the same product formula
+holds with \(k\) factors. If \(m=q\), the full functions are exactly the decoded quotient
+sums. In particular they are invariant under position permutations.
+\end{corollary}
+\begin{proof}
+Use a tree with one last position on which the words differ. At the
+root the two cells differ, so their unnamed entries may be prescribed
+independently. For \(k\ge3\) distinguish the words by at most
+\(k-1\) positions, adding a position splitting some remaining class
+each time. Compute the successive class identifiers in at most
+\(k-2\) gates with at most \(m\) states, extending unused cells
+arbitrarily. One more gate uses the identifier and the full sum,
+respecting all named totals and prescribing the other requests.
+Use Theorem~\ref{rules:answers} for necessity.
+\end{proof}
+
+\begin{proposition}[\leanref{Circuits/Erasures/QuotientQueries}{40}{Distinguishing kernels}]\label{rules:distinguish}
+Each pair of different minimizing kernels forces different answers
+on some common word, indeed on a positive fraction of independent
+uniform words. If there are \(h\) minimizers, at most \(h-1\)
+adaptive queries determine the kernel of the entire answer function.
+\end{proposition}
+\begin{proof}
+For distinct minimizers \(H,K\), their sum strictly contains \(H\)
+and still contains \(L_0\). By minimality it identifies two colors.
+Writing \(e_i-e_j=u+v\), \(u\in H,\ v\in K\), the vector
+\(e_i-e_o-u=e_j-e_o+v\) names \(i,j\) in the two quotients.
+In \(\Lambda/(H\cap K)\) the joint names generate and include zero.
+Consequently the last \(m^2-1\) positions can realize any remaining
+sum, including the common offset correction, whatever the earlier
+positions. The desired fraction is at least \(q^{1-m^2}\).
+Querying such a word eliminates at least one of the two candidates.
+\end{proof}
+
+\begin{corollary}[Persistence]\label{rules:persistent}
+A correctness-preserving redirection of an attained gate symbol
+to another attained symbol cannot change the minimizing kernel.
+For \(s=o(n)\) it is also unique among descriptions by consistent
+additive labels of order \(m\) on \(n-o(n)\) gates whose original
+color differences generate.
+\end{corollary}
+\begin{proof}
+Intersect two such descriptions and cut at forks and at the changed
+gate, if any. There are \(O(s+1)\) components for the two extractions
+of Theorem~\ref{rules:arithmetic}, or \(o(n)\) for asymptotic
+descriptions. A component has at least \(m\) direct single-use
+original inputs by the same slot count as above. If the changed
+gate is upstream, fix outside data to make it emit the target symbol
+before redirection. The varied inputs cannot affect it before the
+component exit. Otherwise it has no effect on that exit.
+The common raw exit thus determines both sums up to fixed shifts.
+Different kernels would give a joint group of order greater than
+\(m\), and varying \(m\) positions gives at least \(m+1\) values by
+successive growth. This exceeds the width.
+\end{proof}
+
+\begin{theorem}[Dense names in a tree]\label{rules:dense}
+Let \(s=0\) and \(2q>m\). For each minimizing \(H\) the attainable
+functions have the following exact description, with a choice of
+root split.
+\begin{itemize}
+\item If both sides have size at least two, apply any table to
+the two subtotal residues, subject to the named totals.
+\item If one side is a single letter \(x\), split the other into
+its two children. For their subtotal residues \(u,v\), assign to
+each pair \((u,v)\) one of at most \(m\) rows on \(X\). The row
+must return \(i\) at \(x\) whenever \(u+v+x-a_0=x_i\).
+\end{itemize}
+If \(3q>2m\), every root split permits precisely tables on the two
+subtotal residues subject to the named totals.
+\end{theorem}
+\begin{proof}
+Both \(X+X\) and \(X-X\) are the whole group. Two different
+subtotals at a subtree leaving at least two positions outside can
+therefore be completed by a common exterior to distinct named totals.
+They cannot share a symbol by Theorem~\ref{rules:answers}. At a
+nonleaf all \(m\) subtotals occur, exhausting the range. Only the
+gate with one exterior position may remain. Its symbols select the
+stated rows. All these tables are implemented directly by trees.
+
+If \(3q>2m\), for residues \(a,b\) the three sets
+\(X,a_0-a+X,a_0-b+X\) intersect. One exterior position thus
+suffices for distinction.
+\end{proof}
+
+\begin{counterexample}[Three words]\label{rules:triple}
+For pair erasures on three colors \(A,B,C\), take words with a
+single \(B\) in the first three positions and \(A\) in the other
+two, followed by \(AC\) and sufficiently many copies of \(AA\).
+For the resulting three words every prescription on any two is
+possible in a tree. Three distinct answers together are impossible.
+\end{counterexample}
+\begin{proof}
+The unique minimum quotient is the binary plane with \(A=0\).
+The common total \(B+C\) is unnamed. In any root split the subtotal
+pair depends only on which side contains \(B\). Apply
+Corollary~\ref{rules:pairs} and Theorem~\ref{rules:dense}.
+\end{proof}
+
+\begin{theorem}[\leanref{Circuits/Erasures/FourNames}{62}{One query}]\label{rules:abcd}
+For the sole erasure \(ABCD\), \(n=4k+1\ge C(s+1)\),
+\(k\ge2\), there are
+exactly four answer functions at minimum width. On counts
+\[
+                        (k-2,k+1,k+1,k+1)
+\]
+each answer is possible, and the answer determines the full function.
+\end{theorem}
+\begin{proof}
+Here \(L_0=0,\ q=m=4\). Name \(A\) by zero. In the binary plane
+all permutations of the nonzero elements are linear. In the cyclic
+group of order four choose which of \(B,C,D\) has name two.
+Interchanging one and three is an automorphism. These exhaust the
+possibilities. Subtracting \(k\) patterns gives the signed counts
+\((-2,1,1,1)\). The sum is zero in the plane and two in the cyclic
+group, distinguishing all four cases. The list itself cannot reduce
+to a singleton.
+\end{proof}

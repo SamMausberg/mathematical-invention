@@ -1,0 +1,130 @@
+\section{What all records reveal}\label{sec:common-totals}
+
+\begin{lemma}[Reading a linear record]\label{totals:linear}
+For a linear record viewed as the functional
+\(z\mapsto\sum_i(A_i z)(x_i)\) on \(\mathbb F_q^k\),
+\[
+                    s_b=\max_z|\{i:A_i z=b\}|.
+\]
+\end{lemma}
+\begin{proof}
+Correct the mismatched slots directly. Conversely on any
+feasible transcript vary unread slots in the restricted kernel.
+The answer annihilates this kernel and therefore agrees with
+a single combination of record rows there on the unread domain.
+The proof works on any one fiber with the same full kernel.
+\end{proof}
+
+\begin{theorem}[Pairwise intersections of positive lists]\label{totals:common}
+In the ranges of Theorem~\ref{counts:price} and the strict
+tests above, every function determined by every optimum factors
+through the total evaluated on \(C\), itself always determined.
+Below or at rank \(k\) take \(C=\langle D\rangle\).
+Otherwise, for the set \(\mathcal P\) of winners take
+\[
+ C=\begin{cases}
+ \bigcap_{P\in\mathcal P}P & n=1,\\
+ \bigcap_{P,Q\in\mathcal P}\langle D\cap P\cap Q\rangle & n\ge2 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+At low rank save exactly the demanded answers. For one slot
+use the affine cells. At two positions of a word the common
+positive members skip both, so changes there preserving the
+symbol preserve all their answers. Connect any two words of
+a class by setting one slot at a time to its target, using
+a reserved last slot to restore the symbol on each step,
+then setting that last slot too. This proves sufficiency.
+
+Conversely save the total on any winner. Also use \(P\)
+on slot one and \(Q\) on the rest with linear identifications
+to the same label space agreeing on
+\(R=\langle D\cap P\cap Q\rangle\). By Lemma~\ref{totals:linear}
+every demanded member saves every slot containing it.
+These records are optimal. For any \(b\in(P\cap Q)\setminus R\)
+the identifications can differ on \(b\), by extending bases
+with different images outside the image of \(R\).
+The sole numerical exception \(q=2,k=1\) admits no such \(b\).
+Thus the intersection of row spaces is precisely diagonal \(C\).
+Common functions are invariant under the sum of kernels.
+\end{proof}
+
+\begin{corollary}[First discrepancies]\label{totals:first}
+For binary requests of rank at least \(k\), the ordinary
+intersection suffices at
+\(k\le2\) or demand rank \(k+1\). It can fail at \(k=3\),
+rank five and two slots. For \(q>2\) it can already fail
+at \(k=2\), rank three and two slots.
+\end{corollary}
+\begin{proof}
+At rank above budget every winner is spanned by its demands.
+If two binary winners meet in a hyperplane \(I\) and
+\(a\in I\) is outside the span of its demands, choose a
+hyperplane in \(I\) containing those demands but missing \(a\).
+Adjoin independent uniform choices from \(P\setminus I\)
+and \(Q\setminus I\). This misses \(a\) and gets all the
+inside mass and in expectation half each outside mass.
+Some such space wins. This proves the claim in both binary
+ranges above budget. Use Theorem~\ref{avoid:choice} below
+for failure. Over larger fields give unit weight to two
+planes off their common line. Each gets \(q(q-1)\), any
+other at most \(2(q-1)\). Apply Theorem~\ref{totals:common}.
+\end{proof}
+
+\begin{theorem}[Arbitrary integer capacity]\label{totals:diagonal}
+For every \(K\ge1\), the maximal common answer is the total
+on \(C_*=\{b:t_b=0\text{ in every optimum}\}\).
+Requiring a space \(B\) of dimension \(j\) free costs exactly
+the optimum on \(B^\perp\) with \(\lfloor K/q^j\rfloor\)
+symbols, merging restricted demands and dropping zeros.
+Zero capacity means infeasibility.
+\end{theorem}
+\begin{proof}
+Save the projection of the total and apply the smaller record
+to letters projected onto \(B^\perp\) along a complement.
+Each probe costs one and the total correction is known.
+Conversely take a least populated group of symbols for one
+prescribed total on \(B\). Embed restricted words there by
+one fixed offset. Use the cheapest reader among merged demands.
+
+Join words sharing a symbol in some optimum. Components are
+cosets of a subspace \(N\) since translations and simultaneous
+nonzero scalar multiplications preserve optimality by correcting
+probes and answers. Slot permutations preserve \(N\) too.
+If \(\ell=\sum b_i(x_i)\in N^\perp\) has \(a=b_i-b_j\ne0\),
+subtract its swap. Every optimum reveals \(a(x_i-x_j)\).
+Choose \(a(v)=1\), and a value \(\eta\) of this difference
+using at most \(\lfloor K/q\rfloor\) symbols in one optimum.
+Project each letter to \(x_s-a(x_s)v\), add \(\eta v\) at \(i\),
+apply that record and save \(F_a\) as well. This fits and
+simulates every reader, hence is optimal. Adding \(v\) at
+\(i\) and subtracting it at \(j\) preserves this record
+but changes \(\ell\) by one. Thus \(N^\perp\) is diagonal,
+and separates the components.
+\end{proof}
+
+\begin{corollary}[Tests for compulsion]\label{totals:failure}
+At the first storage dimension where the subspace price fails
+over a given field, every cheaper record uses more than
+\(q^{k-j}\) symbols on every prescribed string of evaluations
+on any \(j\)-space, \(1\le j\le k\). No optimum then reveals
+any nonzero total for free. Over the binary field even one
+such record determines no nonconstant function of the string
+of any single direction.
+\end{corollary}
+\begin{proof}
+Embed restricted words by fixed offsets in the prescribed string.
+A smaller record contradicts the lower-dimensional price since
+the maximizing restricted spaces lift to spaces containing the
+chosen directions. At \(q=2,j=1\) any two strings thus share
+a symbol. Apply Theorem~\ref{totals:diagonal} for free totals.
+\end{proof}
+
+For positive \(w_a\), membership in \(C_*\) is equivalent to
+unchanged minimum cost on sufficiently small reductions of \(w_a\),
+by finiteness of the cost profiles. At zero weight enumerate
+minimizing covers as in \S190. A class passes each probe cap by
+constancy or a first query with all fibers passing the reduced cap.
+A minimizing cover with one class mixing two \(F_a\) values
+witnesses nonmembership, since both words may be assigned to it.

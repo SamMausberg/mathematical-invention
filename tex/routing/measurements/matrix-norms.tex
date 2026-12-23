@@ -1,0 +1,160 @@
+\section{Matrix norms and measurements}\label{sec:norms}
+
+For any norm \(\nu\) on real \(d\)-square matrices put
+\[
+ \mathcal E_\nu(R)=n^{-1}\sum_{z,x}\nu(V(z,x)),\qquad
+ \nu_1(M)=d^{-1}\sum_{ij}|M_{ij}|,\qquad
+ \gamma(\nu)=\min_f\int_{S^{d-1}}\nu(Jf).
+\]
+Use the notation of Proposition~\ref{routing:energy}, \(A=I_d\),
+\(\Pi=I-\theta\otimes\theta\), and unnormalized surface measure.
+Feasibility means \(f\in BV\),
+\(\Phi_0(f)=\int f\cdot\theta=1,\ \operatorname{div}_S(\Pi f)=0\).
+Thus \(\gamma(\nu_1)=\gamma_d\) and
+\(\sum_z\nu(U(z))\le\mathcal E_\nu(R)\).
+The mean charge \(\mathcal E_{\nu_1}(R)\) is at most \(\|R\|\).
+
+\begin{theorem}\label{norms:full}
+For fixed \(d,\nu\),
+\[
+ \min_{BR=I}\mathcal E_\nu(R)=\gamma(\nu)T+O(1).
+\]
+More generally the bounds of Theorem~\ref{routing:stencils} hold
+for any norm \(\nu\) on the \(m\)-square response matrices, replacing
+the entrywise sum at each pair of sites by \(\nu\), and the angular
+integrand by \(\nu((Jf)A)\).
+\end{theorem}
+\begin{proof}
+Since \(A\) is onto, \(M\mapsto\nu(MA)\) is a norm.
+Proposition~\ref{routing:energy} and Lemma~\ref{routing:annulus}
+use only coercivity, convexity and the triangle inequality for
+this norm. In Lemma~\ref{routing:local} replace \(v(z)\) by
+\(\nu(V(z))\). The principal matrix there is averaged against
+one scalar probability density \(\eta\), then reflected and
+averaged again. Its cost is bounded by \(\eta*v_e\) by convexity.
+All errors estimated entrywise, including those with \(Z_{ij}\),
+are still bounded by a fixed constant times the corresponding
+positive convolution by norm equivalence. The absorption with
+\(r^{-\alpha}\) is unchanged. The shifts in
+Lemma~\ref{routing:filter} act on whole matrices, so its estimate
+and the proof of the lower bound apply.
+
+In the upper construction of Theorem~\ref{routing:stencils},
+the principal derivative is transported as a whole by
+\(\phi_h\), with conjugation and Jacobian errors bounded
+by \(O(r^{-1/2})\) times the entrywise variation on each enlarged
+annulus. Cube integration is again common to all entries.
+The \(L^1\) bound on \(D^2Y\) absorbs the distinct shifts in the
+sampling formulas at bounded cost by norm equivalence.
+This proves the assertion for general differences. For full
+coordinate sections impose all squares in the lower bound.
+The upper construction is a convolution section after subtracting
+the mean from its kernel.
+\end{proof}
+
+Use the cutoff of Theorem~\ref{routing:fourier} with \(L=\sqrt T\),
+writing \(w_T=v,\ \Phi(r)=H_0(r),\ \chi=-r\Phi'\).
+In particular \(\Phi=\int w_T(s)\psi(e^{-s}r)\,ds\)
+for a smooth radial cutoff from one to zero between \(1/2\) and \(1\).
+Use the tests \(\Phi\) and \(\chi h(\theta)\) for fixed smooth real
+\(h\), the latter zero at zero.
+
+\begin{proposition}\label{norms:uniform}
+Uniform approximation of \((\Phi(|x-y|))_{x,y\in G}\) with bounded
+entrywise error requires rank \(\Omega(T^3/\log T)\).
+\end{proposition}
+\begin{proof}
+Subtract from each column its translate by
+\(\lfloor\sqrt N\rfloor e_1\). This does not increase rank.
+On a set of \(M\ge e^{c_d T}\) points at pairwise distances
+at least \(4\sqrt N\), the diagonal entries become
+\(T/2+O(\sqrt T)\) and the off-diagonal entries are bounded
+since \(|\Phi'|\le1/r\). Normalize each row to diagonal one.
+For the following argument see
+\href{https://web.math.princeton.edu/~nalon/PDFS/identity1.pdf}{Alon}.
+Let \(1/H=O(1/T)\) bound the off-diagonal moduli, \(H\asymp T\),
+and \(l=\lfloor\log M/(2\log H)\rfloor\).
+On \(m=\lfloor H^{2l}\rfloor\) points take entrywise powers \(l\).
+Squared trace divided by squared Frobenius norm gives rank at least
+\(m/2\). Expanding the powers in a rank-\(k\) factorization bounds
+this by \(\binom{k+l-1}l\le(e(k+l)/l)^l\), as required.
+\end{proof}
+
+\begin{theorem}\label{norms:recovery}
+Suppose trigonometric sums on selected nonzero frequencies and the
+constant approximate \(\Phi\) and \(\chi h\) with \(o(1)\) error in
+\(\|\cdot\|_\partial\), for each \(h\) in a fixed countable smooth
+family dense in \(C(S^{d-1})\). Require both signs in the spectrum.
+For maps correct on that Fourier space with
+\(\mathcal E_{\nu_1}=O(T)\), every subsequential weak limit \(Q\) of
+\[
+ Q_N=T^{-1}\sum_{z\ne0}\chi(|z|)U(z)\delta_{z/|z|}
+\]
+is \(Jf\) for feasible \(f=-Q\theta/(d-1)\), and along the subsequence
+\[
+ \gamma(\nu)\le\int\nu(Jf)\le\liminf \mathcal E_\nu(R)/T
+\]
+for every matrix norm. Continuous tests of \(Q_N\) are recovered
+to \(o(1)\) by linear measurements of the prescribed outputs.
+The minimum normalized cost tends to \(\gamma(\nu)\) uniformly
+on any family \(c|M|_F\le\nu(M)\le C|M|_F\) with fixed \(0<c<C\).
+For fixed accuracy on this family a finite list and fixed positive
+tolerance suffice for all large \(N\).
+\end{theorem}
+\begin{proof}
+Use \(g_0=\delta_0-1/n\) from an optimal full section. For a test
+\(H\) and its approximant \(P\),
+\[
+ |\langle H,g-g_0\rangle|
+ \le d\|H-P\|_\partial(\mathcal E_{\nu_1}(R)+C_{N,d})
+\]
+since \(P\) pairs to zero against the difference. For measurement
+of \(U_{ij}\) alone the error before normalization is at most
+\(d\|H-P\|_\partial\mathcal E_{\nu_1}(R)\), without correctness.
+These estimates replace the uniform approximation step of
+Theorem~\ref{routing:fourier}. The same summation by parts gives
+the flux and trace constraints, with the row bound controlled by
+\(d\mathcal E_{\nu_1}\). Lower semicontinuity gives the displayed
+inequality. Approximate continuous tests by the dense family,
+using the uniform mass bound and Corollary~\ref{routing:angular}.
+
+Theorem~\ref{norms:full} gives the opposite bound for the infima.
+The family of norms is relatively compact on the Frobenius unit
+sphere by equicontinuity. Uniformly close norms are multiplicatively
+close, so the same holds for all infima. If no finite stage suffices,
+take increasing \(N\) with violations for the first \(j\) tests at
+accuracy \(1/j\), \(j\to\infty\), and extract a convergent subsequence
+of norms. The limit inequality gives a contradiction.
+\end{proof}
+
+\begin{proposition}[Three values]\label{norms:rounding}
+Suppose the preceding approximants have absolute coefficient sum
+\(O_h(T)\) and \(\max_j|b_j(\xi)|\le C e^{-\sqrt T}\) on their
+nonzero frequencies. Replace each real sine or cosine demand divided
+by \(n\) by one demand with entries in \(\{-1,0,1\}/n\).
+There is a deterministic choice using \(O_d(\log N)\) bits of
+precision per entry preserving the price and measurement conclusions
+of Theorem~\ref{norms:recovery}. Errors of \(o(1)\) in \(\ell^1\)
+per normalized demand in the returned boundaries or the observation
+of the outputs are allowed for a common linear map of the indicated
+cost.
+\end{proposition}
+\begin{proof}
+Order vertices along a Hamiltonian path by alternating sweeps.
+Before division by \(n\), approximate the entries within \(n^{-3}\)
+by dyadic rationals, center and divide by \(1+2n^{-3}\).
+They lie in \([-1,1]\) and sum to zero. Difference the floors of
+successive partial sums. The cumulative discrepancy from the original
+is at most two. Thus the demand error is the boundary of a path flow
+of magnitude at most \(2/n\) per edge. Its image under \(R\) costs
+at most \(2d\mathcal E_{\nu_1}(R)\). In a measured symbol of \(U\)
+an additional factor \(b_j(\xi)\) occurs, so the substitution costs
+\(O(T e^{-\sqrt T})\). Likewise the original boundary measurement
+changes by \(O(e^{-\sqrt T})\) on replacing the demand itself.
+Consequently \(\widehat g(\xi)=1+o(1)\) on the selected frequencies
+and the symbol errors are uniformly \(o(1)\). After multiplication
+by the coefficient sums and division by \(T\) the errors vanish.
+This uses the original rule on the entire input space. Correctness
+is required only on the rounded list. For the price upper bound
+use full sections.
+\end{proof}

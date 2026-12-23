@@ -1,0 +1,202 @@
+\Needspace{20\baselineskip}
+\section{Which cuts force addition?}\label{sec:tests}
+
+A cheap exchange can leave some summands hidden. For instance,
+in the cyclic example choose two slots \(i,j\) that stay in \(B\).
+In \(f\), replace \(x_i+x_j\) by \(\tau(x_i+x_j)\), where
+\(\tau\) exchanges 0 and 1. Both cuts still work, and this term
+cancels when we update the record. Yet \(f\) has no representation
+as an abelian sum of individual letters, as we show below.
+
+\subsection*{The tree of blocks}
+The nonempty blocks of a request form a \emph{weakly partitive}
+family. They include all singletons and the whole set. For two
+overlapping blocks, Lemma~\ref{cuts:overlap} gives the intersection,
+both differences and the union. A block is \emph{strong} if no
+block overlaps it. The nonempty strong blocks form a tree under
+inclusion, with the slots as leaves. The children of each internal
+node partition it.
+
+We use the weakly partitive decomposition theorem in the form
+given by McConnell and de Montgolfier~\cite[\S2.2, Theorem~2,
+author version]{mcconnell}. Each nonsingleton block is a union
+of at least two children of its least enclosing node. At a
+\emph{complete} node all such unions occur, at a \emph{linear}
+node just the consecutive unions in some order, and at a
+\emph{prime} node only the whole node occurs.
+
+For quasigroups, Cheremushkin's canonical decomposition already
+allows arbitrary permutations of the inputs~\cite[Theorem~1,
+Lemma~3, Theorems~2--3 and Assertion~1]{chere}. Consider a product of
+at least three factors, each indecomposable for that group law.
+Lemma~3 there gives the maximal proper blocks. In the abelian case
+one can omit any one factor. In the nonabelian case one must omit
+the first or last.
+For a fixed order and arity at least three, Zaslavsky characterizes
+isotopes of iterated group products by 3-connectivity of the
+factorization graph
+\cite[Theorem~9.2, author version]{zaslavsky2012}. His Example~9.2
+uses diameters for an operation of arity \(2n-1\) arising from
+\(n\)-ary associativity. Here the prescribed sets may have no
+common interval order, and a cut prescribes different sets for
+the two requests.
+
+\begin{lemma}[Sums at a complete node]\label{cuts:coherent}
+Suppose a complete node \(A\) of the tree for \(f\) has children
+\(A_1,\ldots,A_h\), with \(h\ge3\). There is an abelian group on
+the output alphabet, with the base value as zero, such that
+\[
+ f(x)=\rho_{x_{A^c}}\left(\sum_{j=1}^h X_{A_j}\right),
+ \qquad \rho_0=\mathrm{id},
+\]
+where each \(\rho\) is a permutation. In particular the isolated
+section on any union of children is the sum of their labels.
+\end{lemma}
+
+\begin{proof}
+On three children the overlap lemma gives a product \(a*b*c\)
+of their labels. The union of the end children is also a block.
+The settings \((a,c)\) and \((a*c,0)\) agree when \(b=0\), hence
+\(a*b*c=a*c*b\) for every \(b\). Taking \(a=0\) proves commutativity.
+Each isolated pair of children now gives the same law. Triples
+sharing a pair agree, and we can pass between any two triples
+by replacing one child at a time.
+
+Since every pair of children has a block as its union, replacing
+their labels by their sum and zero preserves the answer in every
+exterior. Accumulate the total in one child and set the remaining
+children to base. This gives the formula at base exterior.
+The block property of \(A\) supplies the permutations.
+\end{proof}
+
+\subsection*{Prescribed families}
+We call \(f\) a \emph{sum} if for fixed bijections \(\lambda_i,\rho\)
+and an abelian group of order \(K\) we have
+\(f(x)=\rho(\sum_i\lambda_i(x_i))\).
+Every subset is then a block. A family \(\mathcal B\) \emph{forces
+addition} if both requests must be sums whenever all its cuts are
+feasible. Other cuts may also be feasible. The groups may differ.
+
+\Needspace{9\baselineskip}
+\begin{theorem}\label{th:force}
+Let \(n\ge3,\ K\ge4\). A family \(\mathcal B\) forces addition
+if and only if both \(\mathcal A=\mathcal B\) and
+\(\mathcal A=\{B^c:B\in\mathcal B\}\) pass these two tests.
+\begin{enumerate}
+\item Every \(X\subset[n]\) with \(2\le|X|<n\) overlaps some
+      member of \(\mathcal A\).
+\item If a nonabelian group of order \(K\) exists, no linear
+      order makes every member of \(\mathcal A\) an interval.
+      We count the empty set as an interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{cuts:exact} we can treat the two tables separately,
+taking a cyclic sum for the other table in any counterexample.
+
+Suppose the first test fails at \(X\). In \(\Z/K\Z\), let \(\tau\)
+interchange 0 and 1 and fix the other letters. Put
+\begin{equation}\label{eq:tau}
+ F(x)=\tau\left(\sum_{i\in X}x_i\right)+\sum_{i\notin X}x_i .
+\end{equation}
+This is reversible. Sets within \(X\), containing \(X\) or disjoint
+from \(X\) are blocks, since in each case the exterior merely
+permutes the partial value. No set \(B\) overlapping \(X\) is a
+block. Choose \(i\in B\cap X,\ j\in X\setminus B,\ k\in B\setminus X\).
+At zero elsewhere the settings \((x_i,x_k)=(0,0),(1,1)\) give
+the same value 1. Setting \(x_j=1\) gives 0 and 3 respectively.
+Thus \(F\) admits every prescribed block and fails to be a sum.
+
+If the second test fails, take the ordered product in a nonabelian
+group. Every interval is a block. On the first and third positions,
+\((1,1)\) and \((a,a^{-1})\) give equal products at identity
+exterior. Inserting \(b\) between them separates the outputs
+whenever \(ab\ne ba\).
+
+Conversely, the first test leaves only the root and the singletons
+as nonempty strong blocks. The root cannot be prime, since a pair
+must be overlapped. A complete root gives a sum by
+Lemma~\ref{cuts:coherent}. At a linear root the second test implies
+that all groups of order \(K\) are abelian. For any nonadjacent
+positions, take the interval between them, endpoints included,
+and drop opposite ends to form two overlapping intervals.
+Lemma~\ref{cuts:overlap} gives an abelian product of the two end
+letters in their singleton labels and the middle label, followed
+by an exterior permutation. Hence the ends form a block. This
+contradicts the interval description.
+\end{proof}
+
+\subsection*{Balanced tests}
+Give each slot its binary word of membership in the prescribed
+cuts. Distinct words are the separating-system condition of
+Katona~\cite[\S3]{katona}. Ordinary separation by halves takes
+\(\lceil\log_2 n\rceil\) tests~\cite[Theorem~3.1, author version]{halasi}.
+Here two words are forbidden.
+
+\begin{corollary}\label{cor:seven}
+For \(n=2m\ge6\) and \(K\ge4\), a balanced family forces addition
+exactly when its words are distinct and nonconstant, with one
+exception. If a nonabelian group of order \(K\) exists, exclude
+the family of all \(m+1\) consecutive windows of length \(m\) in
+any one order. The minimum size of a forcing family is
+\(\lceil\log_2(n+2)\rceil\).
+\end{corollary}
+
+\begin{proof}
+Equal words leave a pair unoverlapped. A constant word means that
+on one side all tests avoid that slot, leaving its complement
+unoverlapped.
+
+Conversely, suppose the words are distinct and nonconstant. If
+no test overlaps a proper \(X\) of size at least two, a test
+separating two members of \(X\) must lie strictly inside \(X\).
+Thus \(|X|>m\). Every test now meets \(X\), so every test must
+lie inside it. This leaves some word constantly zero. Complementing
+all the words proves the same assertion for the second table.
+
+If all tests are intervals, covering the two ends requires
+windows starting at 1 and \(m+1\). For \(1\le i<m\), separating
+\(i,i+1\) requires the window starting at \(i+1\). These exhaust
+the possibilities. The complements are windows after exchanging
+the two halves of the order, so one exception covers both tables.
+
+There are \(2^q-2\) nonconstant words of length \(q\). For
+\(q=\lceil\log_2(n+2)\rceil\), choose \(m\) distinct complementary
+pairs of them. Each test is balanced, and \(2m+2\le2^m\) for
+\(m\ge3\) gives \(q\le m\), ruling out the window exception.
+\end{proof}
+
+\Needspace{5\baselineskip}
+On a hundred slots take the seven-bit expansions of \(1,\ldots,50\)
+and their bitwise complements. Each bit selects fifty slots.
+If these seven cuts work, every cut works. Six bits give only
+62 nonconstant words. Even seven successful tests leave the
+conversion price open for \(K=4\), as the two sums in
+Section~\ref{sec:intro} show.
+
+\Needspace{6\baselineskip}
+\begin{corollary}[Sharp thresholds for addition]\label{cor:thresholds}
+Let \(n=2m\ge6,\ K\ge4\). More than half of all balanced cuts,
+or more than \(2^{n-1}+2\) cuts of arbitrary sizes, force addition.
+At exactly half, the only nonforcing balanced families consist
+of all halves containing a given slot or all halves avoiding it.
+\end{corollary}
+
+\begin{proof}
+A constant word permits half the balanced cuts. Equal words permit
+only the fraction \((m-1)/(2m-1)\), and the \(m+1\) windows are
+fewer than half since \(\binom{2m}{m}\ge\binom{2m}{2}>2(m+1)\).
+Thus equality requires the full family allowed by one constant word.
+
+Among all cuts, a set \(X\) of size \(k\) missed by the overlap test
+permits exactly
+\begin{equation}\label{eq:miss}
+             2^k+2^{n-k+1}-2
+\end{equation}
+subsets, supersets and disjoint sets together. This convex expression
+is largest at \(k=2,n-1\), and one interval order allows only
+\(1+n(n+1)/2<2^{n-1}+2\) sets. Both bounds are attained by
+\eqref{eq:tau} with \(|X|=n-1\) and a cyclic sum for the other
+table. Exchanging the tables complements the family.
+\end{proof}

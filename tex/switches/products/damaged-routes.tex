@@ -1,0 +1,128 @@
+\section{Selecting a question from damaged routes}\label{sec:switches}
+
+On a line of \(n\ge2\) independent switches in a nontrivial
+finite group \(G\) of order \(q\), write \(H=x_1\cdots x_n\)
+and \(F_D\) for the product omitting positions in \(D\).
+Write \(F_i\) for one omission. Save an arbitrary record
+\(h(x)\) before learning the request. Only this symbol
+survives and is free to read. Count individual switch
+readings with adaptive access and free computation.
+Write \(t_i\) for the least exact worst cost of \(F_i\)
+with this record.
+
+\begin{proposition}[Recovering the proposed record]\label{switch:path}
+For \(n\ge3\) the tables of the \(F_i\) alone, with common
+output names, identify the partition by \(H\), even with
+unrelated input names. The comparison graph is a path
+for nonabelian \(G\) and a clique otherwise.
+\end{proposition}
+\begin{proof}
+Independence identifies the omitted position. Join \(i,j\)
+if equality of the two answers depends only on their two
+settings. For \(i<j\) this tests \(Tx_j=x_iT\) with \(T\)
+the intervening product. Neighbors match bijectively.
+At nonneighbors vary \(T\) with equal noncentral settings.
+Use path order up to reversal (passing to the opposite group)
+or any order in the commuting case. Align names by the
+neighbor tests.
+
+Find \(b\) in the first two slots of \(F_n\) interchangeable
+with every setting. These are the central elements. Substitute
+\((p,b)\) for \((u,v)\) without changing the answer. This
+determines \(p=u\star v=uvb^{-1}\). Feed
+\((x_1\star x_2,x_3,\ldots,x_n)\) to the live slots of
+\(F_n\) to obtain \(Hb^{-1}\). To recognize the model,
+check the graph, alignments, substitutions, group laws
+with identity \(b\), and a single bijection taking all
+deleted \(\star\)-products to the given answers. Obtain it
+with one live position free and all others at \(b\).
+The central shift is fixed at a given length. These finite
+tests suffice without a promise on the tables.
+\end{proof}
+
+\begin{lemma}[Exact success classes]\label{switch:classes}
+For a request depending bijectively on each of \(r\)
+live positions separately, a cost below \(r\) needs at least
+\(q\) records. At such a cost with \(q\) records, on every word
+\[
+               h(x)=m\quad\Longleftrightarrow\quad
+                        F(x)=T_m(x),
+\]
+where \(T_m\) runs the reader with prescribed record \(m\).
+\end{lemma}
+\begin{proof}
+Complete impossible paths arbitrarily within the cost bound.
+Each nonempty transcript under independent uniform settings
+leaves a live position free, so the prediction succeeds
+on exactly a \(1/q\) fraction. The \(q\) success sets
+must cover all words and contain their respective record
+classes. Equality forces disjointness. The averaging is
+only a count of words.
+\end{proof}
+
+\begin{theorem}[Single omission]\label{switch:single}
+With fewer than \(q\) records the minimum of \(\max_i t_i\)
+is \(n-1\). With \(q\) records it is one for abelian \(G\)
+and \(\lceil n/2\rceil\) otherwise. The intact product
+attains all the latter prices.
+\end{theorem}
+\begin{proof}
+Read through the omitted switch from the nearer end and
+cancel the known portion from \(H\). In the abelian case
+read only that switch. Two requests jointly take \(q^2\)
+values by varying their omissions, so zero is impossible.
+Use Lemma~\ref{switch:classes} for the smaller alphabet.
+
+For the remaining lower bound take an abelian subgroup \(A\)
+normalized by \(b\) with \(\alpha(a)=b^{-1}ab\) nontrivial
+on it. To see existence choose a nonabelian subgroup \(K\)
+of least order. Maximal proper subgroups are abelian and
+contain its center \(Z\) by adjoining \(Z\). Distinct ones
+intersect in \(Z\) since they generate \(K\). If none is
+normal each is self-normalizing. With \(N=|K/Z|\), count
+nonidentity cosets by conjugacy classes of maximal subgroups,
+of respective orders \(u\) modulo \(Z\). Every element
+lies in a proper cyclic subgroup, giving
+\(1-1/N=\sum(1-1/u)\) with \(2\le u<N\).
+One term is too small and two too large. A normal maximal
+subgroup therefore serves, being larger than the center.
+
+Suppose \(t=\max t_i<\lceil n/2\rceil\), \(s=n-t>n/2\).
+Apply Lemma~\ref{switch:classes} before restricting to
+\(x_j=b^{-(j-1)}a_j b^j\) with \(a_j\in A\).
+In additive notation on \(A\), \(F_i\) on this slice is
+\[
+          \left(\sum_{j<i} a_j+\sum_{j>i}\alpha(a_j)\right)b^{n-1}.
+\]
+Fix a record attained there with indicator \(f\).
+On each leaf for this record the probed coordinates are
+fixed. The indicator on the others is zero or the test
+of one value of the displayed sum, with at least one live
+letter free. Thus \(f\) is nonconstant.
+
+Characters form a basis by simultaneous diagonalization
+of the commuting unitary translations, since evaluating
+a joint eigenfunction at zero determines it up to scale.
+Some character moves under \(\alpha^*\chi=\chi\circ\alpha\).
+On any nonzero leaf the expansion
+\([z=c]=|A|^{-1}\sum_\chi\overline{\chi(c)}\chi(z)\)
+gives every character, with distinct frequencies on the
+free coordinates. Some nonzero leaf for some \(i\) probes
+\(i\), since otherwise \(f\) would be independent of
+every coordinate. Take a moving character there. A nonzero
+global coefficient extends this frequency since restriction
+only combines coefficients with that restriction.
+
+Let \(B\) be the indices with moving labels in that global
+frequency. Then \(|B|\ge s\). For each \(i\in B\) some
+leaf for \(i\) contributes to this coefficient and must
+probe \(i\) since the label is nontrivial. At least \(s\)
+unread live positions remain, one in \(B\), so the character
+\(\chi_i\) there moves. All these positions lie in \(B\)
+and their labels are \(\chi_i\) on the left and
+\(\alpha^*\chi_i\) on the right. Consecutive indices of
+\(B\) have intersecting unread sets, with a common position
+on the same side of both. Injectivity gives equal characters
+throughout. The first and last also have a common position,
+strictly between them, forcing that character to be fixed.
+\end{proof}

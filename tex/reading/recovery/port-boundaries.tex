@@ -1,0 +1,106 @@
+\section{The price of concealing ports}\label{sec:port-boundaries}
+
+Let a loopless multigraph on \(n\ge3\) vertices have maximum
+degree \(\Delta\) and a designated connected spanning edge set.
+Each ordinary slot supplies \(p_v,z_v\) and a bit \(x_{v,e}\)
+per incident edge. A selector supplies \(p_*,z_*,c\).
+Use \(n\) gates. Emit the parity of all \(p\)'s and later ask for
+\[
+ \bigoplus z_v\ \oplus\ z_* \ \oplus\
+ c\bigoplus_{e=uv} x_{u,e}x_{v,e},
+\]
+where the first sum uses ordinary vertices.
+Prohibit decoding any individual designated port at a proper
+internal wire on its entire domain.
+
+\begin{proposition}[Prefix formula]\label{ports:prefix}
+For ordinary set \(U\) let \(d\) count crossing edges with
+multiplicity and \(\eta(U)\) indicate an internal edge.
+The joint row counts without and with the selector respectively
+are, for nonempty cuts,
+\[
+ 4\cdot 2^{d+\eta(U)},\qquad
+ 4(2^d+\eta(V\setminus U)).
+\]
+At two probes the avoidance width is the minimum over vertex
+orders of the largest second count on nonempty proper prefixes,
+including also the raw floor \(\max(8,2^{\Delta+2})\).
+\end{proposition}
+\begin{proof}
+Without selector, \(c=0\) tests both parities. Activation
+tests the internal sum and all crossing coefficients by
+varying the exterior. These bits are independent. With selector,
+active rows carry two bits including the internal sum in the
+second parity, and the crossing coefficients. Inactive rows
+add four exactly if the exterior polynomial has a quadratic
+term, since such a term cannot be affine by its four settings.
+Only outward ports at ordinary cuts are recoverable. An internal
+port varies with mate zero, and with selector any port varies
+at \(c=0\).
+By Lemma~\ref{decoder:root} an ordinary cherry would reveal
+an outward designated port. Thus the selector chain is forced
+and the canonical rows suffice.
+\end{proof}
+
+\begin{theorem}[Blocks and disclosure]\label{ports:blocks}
+Let \(K_w\) be the fewest parts of a vertex partition with
+at most \(w\) boundary edges per part and an internal order
+of cutwidth at most \(w\) in each induced graph. Cutwidth
+minimizes the maximum prefix boundary.
+For width \(W\), reading cost \(t\) and \(b\) ordinary cherries
+revealing a designated outward port,
+\[
+ K_{3w}=O_\Delta(t+b+1),\qquad
+ w=\max(\Delta,\lceil\log_2 W\rceil).
+\]
+It suffices to count disclosure of one prescribed outward
+port per possible cherry. Conversely for \(w\ge\Delta\)
+width \(2^{2w+4}\) and \(K_w+1\) probes suffice with no
+disclosure on any proper internal wire.
+\end{theorem}
+\begin{proof}
+Set \(c=1\), all remaining bits independent fair. For any
+unrevealing ordinary cherry choose colliding settings differing
+on the prescribed port. The first occurs with probability
+at least \(2^{-2(\Delta+2)}\). Substitution changes the answer
+with conditional probability half by its independent outside
+mate. On that input the reader must visit the cherry region
+below its exit. The disjoint charges give at most
+\(C=b+1+2^{2(\Delta+2)+1}t\) cherries in all.
+
+There are at most \(C-1\) binary branchings above cherries.
+List cherry vertices first, then the fresh leaves of each
+chain upwards, descendants before ancestors, splitting at
+the selector. On an interval with \(d>w\) edges to later
+vertices the outgoing port vector is uniform conditional
+on the past. At most \(W\) vectors have any identifying exit.
+With probability at least half another vector fits. Choose
+a colliding setting before revealing the future. Again
+the answer changes with probability half, forcing a visit
+to a fresh slot or step output within the interval. Any
+disjoint collection thus has at most \(4t\) members by
+expectation on the same distribution.
+
+Repeatedly take the shortest remaining chain prefix with
+more than \(w\) edges forward, separating its final vertex
+from the preceding part. Keep any final remainder intact.
+Include cherry vertices singly. Each of the \(M=O(C+t+1)\)
+parts has internal cutwidth at most \(w\) and at most \(w\)
+edges forward. Total incoming count is at most \(Mw\).
+Split greedily before incoming edges from earlier original
+parts would exceed \(w\). Single vertices fit. Consecutive
+new pieces of one original part have combined incoming count
+greater than \(w\), hence at most \(3M\) pieces overall by pairing.
+At most \(w\) other edges go to the preceding internal prefix.
+At most \(w\) in total go to the remaining suffix and later
+original parts by the forward bound at the piece end.
+
+Conversely start at the selector and process ordered blocks.
+Keep primary parity and \(c\), resetting local \(z\)-parity
+and internal quadratic sum per block. Count \(z_*\) in
+the first. When active retain pending internal ports and
+arrived external ports, at most \(2w\) bits. Suppress all
+port data and products when inactive. Read block ends,
+simulating the last from the root children. These reports
+give also every interblock term.
+\end{proof}

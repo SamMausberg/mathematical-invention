@@ -1,0 +1,65 @@
+\subsection*{Restrictions of a section}
+
+Let \(X\) be the zero-sum demands on a connected finite graph
+with quotient norm from the edge space \(\ell^1\) under the boundary
+map \(B\). Use linear maps and the tuple prices of
+Theorem~\ref{simultaneous:price}, with
+\(p(T)=\min_{BR=T}\|R:X\to\ell^1\|\).
+
+\begin{proposition}\label{routing:price}
+For \(T:X\to X\) and \(1\le k\le\dim X\),
+\(p_k(T)\le\sqrt{k}\,\|T\|\).
+On the coordinate torus \(p(I)=C_{N,d}\).
+The least price of agreeing with the identity on all demands
+supported in a coordinate box of side \(2\le q\le\lfloor N/2\rfloor+1\)
+is exactly the minimum section norm of that box. In particular
+\[
+ p_k(I)\ge (\gamma_d/d)\log(k+1)-O_d(1)
+ \qquad(1\le k<N^d).
+\]
+\end{proposition}
+\begin{proof}
+Take a trace test \(D\) in the polar of rank \(j\le k\).
+Since \(B^*\) is isometric, \(V=B^*D^*X^*\) has dimension \(j\)
+in edge \(\ell^\infty\). There is a projection \(P\) onto \(V\)
+of norm at most \(\sqrt j\) by
+\href{https://doi.org/10.1007/BF01106467}{Kadets and Snobar}.
+Indeed for \(j>0\) write \(V=\{(a_i^t x)_i:x\in\mathbb R^j\}\)
+and maximize \(\det M\), \(M=\sum_i t_i a_i a_i^t\),
+over probability vectors \(t\). The maximum is positive.
+Differentiating \(\log\det M\) towards each point mass gives
+\(a_i^t M^{-1}a_i\le j\). Project \(y\) by taking
+\(x=M^{-1}\sum_i t_i a_i y_i\). Then
+\(x^t M x\le\sum_i t_i y_i^2\) by Cauchy--Schwarz, so
+\(|a_i^t x|\le\sqrt j\,\|y\|_\infty\).
+Now set \(R^*=T^*(B^*)^{-1}P\), with the inverse on the image.
+Then \(DBR=DT\), whence
+\(\operatorname{tr}(DT)\le\|R\|\le\sqrt k\,\|T\|\).
+Apply Theorem~\ref{simultaneous:price}.
+
+Proposition~\ref{routing:projection} gives the torus norm.
+Taking circular distance from the low end of each box coordinate
+and clipping at \(q-1\) retracts the graph, mapping edges to edges
+or points. Both inclusion and retraction act contractively on
+shipments and hence on demands. Include demands and retract answers
+for the lower bound, reverse these operations for the upper bound.
+By Theorem~\ref{planar:box} the box norm is
+\(\gamma_d\log q+O_d(1)\). Take
+\(q=\min(\lfloor(k+1)^{1/d}\rfloor,\lfloor N/2\rfloor+1)\)
+and use a basis of the \(q^d-1\) dimensional space. Bounded values
+of \(q\) are absorbed by the constant.
+\end{proof}
+
+For prior bounds on the order of the planar projection norms see
+\href{https://arxiv.org/pdf/2305.12582\#page=18}{Dilworth, Kutzarova
+and Ostrovskii, Proposition 31 and Question 32},
+\href{https://www.mit.edu/~har/RoutingAnalco09.pdf\#page=2}{Lawler
+and Narayanan, Theorem 2.2 and the ensuing discussion} on routing,
+and \href{https://arxiv.org/abs/2605.24130}{Gurel-Gurevich,
+Nachmias and Sachdeva} on electrical flows.
+A section embeds the demand space into \(\ell^1\)
+with distortion at most its norm. The box retraction thus also
+gives the logarithmic lower order from the grid distortion bounds
+of \href{https://arxiv.org/abs/2602.14852}{Gartland and Ostrovskii}
+and \href{https://arxiv.org/abs/2602.19434}{Gartland, Ostrovskii,
+Rabani and Young}.

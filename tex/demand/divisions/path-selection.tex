@@ -1,0 +1,117 @@
+\section{Selecting a division from two paths}\label{sec:path-selection}
+
+Use arbitrary full products with at most \(L\) letters per slot.
+Pad paths to distinct probes. In this section \(S\) is the side
+\emph{seen} by the first reader. Distance between equal-sized
+sets is half symmetric difference.
+
+\begin{theorem}[Path selection]\label{path:select}
+Let two raw trees of depths \(p,q\) give sets \(A,H\) on
+each word. Suppose \(|A\cap H|\le\rho\) and
+\(|A(x)\setminus(A(y)\cup H(y))|\le a\) for every \(x,y\).
+Put \(l=a+\rho\) and
+\[
+ B=\rho+(2l+2\rho+3)l,\quad C=(5l+\rho+2)B,\quad R=(2B+1)C.
+\]
+A raw selector of depth \(R\) chooses among at most \(L^\rho\)
+realized first sets \(S\), ensuring on every word
+\[
+ |A\setminus S|\le11l,\qquad |H\cap S|\le11l+\rho.
+\]
+\end{theorem}
+\begin{proof}
+Fix a reference \(x\), write \(P=A(x)\), and count
+\(i=|A\setminus P|,\ k=|H\cap P|\). Then
+\(i-a\le k\le i+\rho\). Among disjoint changes at \(x\)
+giving \(i>2l\), discard those touching \(H(x)\cap P\),
+at most \(\rho\). For each other change mark the first
+\(l+\rho+1\) probes of its second path in \(P\), possible
+by the lower bound. Draw arrows to other changes hit by
+the marks. Greedy deletion of a minimum-degree vertex and
+reverse coloring give an independent fraction at least
+\(1/(2l+2\rho+3)\), by average degree in every induced graph.
+Install those independent changes on \(P\) alone.
+The second path is unchanged, so \(i\le l\). Restoring any
+one associated change outside \(P\) preserves its marks,
+giving \(i>l\). The first path must therefore hit every such
+change, at most \(l\). Thus at most \(B\) changes were possible.
+
+Any change giving \(i>3l\) shrinks to one giving \(i>2l\).
+Keep on \(P^c\) only the first \(3l+1\) first-path probes
+there. On this new word keep on \(P\) only the first
+\(2l+\rho+1\) second-path probes there. The two inequalities
+justify both stops. A maximal disjoint collection of changes
+of size at most \(5l+\rho+2\) giving \(i>2l\) thus has
+union of size at most \(C\). Agreement with the reference
+on this union ensures distance at most \(3l\).
+
+In each of \(2B+1\) rounds choose a consistent reference
+and read this union. For each survivor at most \(B\) rounds
+have reference distance greater than \(5l\). Installing
+the reference values on the union then moves the survivor
+by more than \(2l\), using only newly read positions.
+Two survivors share a close round, so final diameter is at
+most \(10l\).
+
+Use a maximal packing of first sets at distances greater
+than \(l\). Two sharing a compatible second leaf are within
+\(l\), by the two hypotheses. Conditioning on a first leaf
+increases each compatible second mass by at most \(L^\rho\)
+under the uniform product. These disjoint neighborhoods
+give the count. Choose a packing center within \(l\) of
+one survivor and use the triangle inequality.
+\end{proof}
+
+\begin{corollary}[One selector for all symbols]\label{path:all}
+For jointly uniform \(K\)-valued answers on every line
+and a saved \(K\)-symbol at budgets \(p+q=n+s\), \(p,q\le n\),
+take \(\rho=l=s\). One selector serves every prescribed
+symbol with at most \(12s\) probes across either side.
+\end{corollary}
+\begin{proof}
+Use the success sets in Theorem~\ref{cuts:exact}, which need
+only joint uniformity. At full depth choose predictions by
+a permutation sending the true symbol to the answer. Paths
+for any prescribed pair cover all slots. Select on one pair.
+Every first set contains the same second complement and
+therefore moves by at most \(s\) from the reference first
+set on that word. Every second set overlaps this reference
+by \(s\).
+\end{proof}
+
+\begin{lemma}[Depth on two sides]\label{path:sections}
+If a finite output costs \(r\) with one side given and \(t\)
+with the other given, its raw depth is at most
+\(E(r,t)=(r+t)(2rt+r+t)\).
+Alternatively if all output indicators have slot degree
+at most \(d\), depth at most \(4d^3\) suffices.
+\end{lemma}
+\begin{proof}
+At a word discard from disjoint sensitive changes those
+meeting the path on the first side with the second fixed,
+at most \(t\). Mark these first-side paths at changed words
+with their changed second sides. As above install an independent
+fraction \(1/(2t+1)\) on the first side alone. The answer is
+unchanged, but each corresponding second-side change now
+changes it. At most \(r\) are possible. All indicators have
+slot degree at most \(r+t\) by taking sections on each side
+and using uniqueness in a product basis. Query a maximum
+support across all indicators and repeat. As in
+Lemma~\ref{paritylist:degree} each support permits changing
+the actual output. This proves the first claim.
+
+For the second use the indicator of the actual output
+in that lemma. For \(b\) disjoint changes the symmetrized
+polynomial is in \([0,1]\) at all integers from zero to
+\(b\) and changes by one in the first step. Subtract
+\(1/2\) and write \(M\) for its uniform norm on the interval.
+The derivative is bounded by \(4d^2M/b\). Indeed evaluate
+on the longer half from a given point to an endpoint and
+rescale to \([-1,1]\). At 1 the derivative of each Lagrange
+cardinal polynomial at nodes \(\cos(j\pi/d)\) has sign
+\((-1)^j\) by the product formula. Their absolute sum is
+therefore the derivative of \(\cos(d\arccos x)\) at 1,
+namely \(d^2\). Reflection handles the other end.
+Thus \(M\le 1/2+2d^2 M/b\), giving \(b\le4d^2\).
+At most \(d\) slots per change suffice.
+\end{proof}

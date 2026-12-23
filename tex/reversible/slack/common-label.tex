@@ -1,0 +1,113 @@
+\section{One numbering for the whole family}\label{sec:common-numbering}
+
+\begin{theorem}[Common label]\label{slack:number}
+Under the marginal hypotheses of Section~\ref{sec:persistent}
+there is a label on at most \(K^2\) values, specified from
+the tasks and split, giving any requested feasible record
+at raw cost \(O_K(r^{14})\), zero at zero. Constants may be
+taken polynomial in \(K\).
+\end{theorem}
+\begin{proof}
+Use \(l=3M\). If a side is short, read it and supply the
+corresponding paid answer as label. Invert by unique success
+at cost \(Kr\) if the other side exceeds \(r\), otherwise
+read both. For large sides take \(E\) of Lemma~\ref{slack:persist}.
+Write \(D,C\) for projection depth and certificate bounds.
+If \(D=0\), all sets coincide since one absent row could
+be excluded on at most \(M\) coordinates. Use fixed names.
+
+We construct an ordered list, allowing repetitions, of
+length \(m_0=\max|E|\), whose column for any specified
+record costs \(O_M(C^3+C^2 D+D)\). Use the first actual
+row index as label. On a current cylinder let \(m\) be the
+largest remaining size, known from the tables. For \(m=1\)
+query a singleton. Otherwise take all original certificates
+of width at most \(C\) fixing \(m\) distinct signatures on
+some \(W\) of at most \(M-1\) records. Intersect with the
+cylinder, dropping fixed positions. Empty support gives
+a common order by those signatures. Query \(W\) together
+with the requested coordinate to identify its entries.
+Pad short lists by repeating the first row.
+
+Take a maximal disjoint collection of remaining supports.
+If fewer than \(N=20M(C+1)\), read their union. Every
+surviving certificate shrinks until \(m\) drops or one
+is fixed. There are at most \(M(C+1)\) rounds since every
+maximum has a certificate.
+
+Otherwise use \(N\) disjoint installations. At the word
+with installation \(j\), order by \(W_j\). At joint installation
+\(j,k\) compute the rank permutation \(\pi_{jk}\) from
+\(j\) to \(k\) by their union projection. Modified words
+cost only raw probes of unmodified positions. At most
+\(3CN^2\) ordered triples fail composition. Installing a
+third support changes a given pair projection for at most
+\(C\) choices, by its certificate there. Otherwise use
+the triple word. Choose a pivot \(p\) with at most \(3CN\)
+failures. Align order \(j\) by \(\pi_{pj}\), the same
+choice for all coordinates.
+
+For a requested entry query its joint projection with
+each \(W_j\) on the single installation. Ordered columns
+agree except on at most \(5CN\) ordered pairs. Beyond
+pivot failures each direction loses at most \(CN\) by
+the single-installation certificates. One column thus
+occurs at least \(N-5C\) times. Return the strict majority.
+For any \(M\) or fewer coordinates some installation gives
+all these majorities and preserves the original projection,
+since \(5MC+C<N\). Thus the list and \(E\) agree on
+all such projections. Any spurious or missing row could
+be excluded using at most \(M\) coordinates. The pair
+comparisons cost at most \(N^2D\), proving the bound
+with the certificate rounds. The proof uses certificates
+for stability even when finding the projection costs more.
+\end{proof}
+
+\begin{proposition}[Sharp size and a test for a bank]\label{slack:bank}
+Put \(n_*=\min(|A|,|B|)\ge H\).
+A label with \(J<m_0\) states cannot suffice at cost \(t\)
+if \(J(m_0-1)t\le n_*-H\). If \(|E|\) is constant, labels
+of size \(m_0\) and costs \(t_i\) with
+\(m_0M\max t_i\le n_*-H\) convert mutually in
+\(O_K((t_1+t_2)^2)\) probes.
+
+For \(b\) proposed records with slack \(R\ge r\) use
+\(l=\max(3M,b+1),d=lR\) and the corresponding \(H\).
+A target is available from the bank at cost \(O_K(ld^6)\)
+if on every upper projection to bank and target the bank
+determines the target. Otherwise cost exceeds \(n_*-H\).
+\end{proposition}
+\begin{proof}
+At a maximizing word distinguish the rows on at most
+\(m_0-1\) coordinates. Freeze decoder paths for every
+prescribed name. Persistence requires all signatures on
+that cylinder. Similarly in the constant-size case every
+predicted full list includes all true rows, since a missing
+row would fail on at most \(M\) coordinates. The matching
+permutation has certificates of width \(m_0(m_0-1)(t_1+t_2)\)
+using distinguishing coordinates. A total function with
+certificates of width \(c\) has at most \(c\) disjoint
+changes, so \(2c+1\) certificate rounds suffice.
+
+For the bank compute the upper projection by the incremental
+tests in Lemma~\ref{slack:persist}, including the bank among
+the slack records. If determination fails, trace a decoder
+on the prescribed common bank value. Both patterns persist
+on that path. If all tests pass, ranking the actual bank
+vector in its upper projection gives a label of size at
+most \(M\) obtainable from the bank with the same cost bound.
+\end{proof}
+
+At zero slack \(M-1\) records suffice by distinguishing
+the constant list. Equivalently for an interior split join
+\((A,F)\) to \((B,G)\) on each word. Exact records color
+components distinctly within each row and column by decoder
+inversion. Each component meets at least a \(1/K\) fraction
+of columns and each column meets at most \(K\) components.
+Quotient by agreement under every feasible coloring.
+For \(K=2\) any one feasible record suffices at all budgets
+with \(O(r^3)\) probes. On long sides the XOR of two records
+has both section depths at most \(2r\) by corrections.
+Apply Lemma~\ref{path:sections}. On a side of length at
+most \(r\) use the short-side argument after obtaining
+the corresponding paid answer from the given record.

@@ -1,0 +1,86 @@
+\section{Reading budgets for masks}\label{sec:mask-budgets}
+
+\begin{theorem}[Two witnesses at the root]\label{phase:budget}
+One observation is impossible. Two require
+\((1+o(1))q_0r\) width, sharp over trees.
+For \(t\ge3,\ t^2\log r=o(N)\), put
+\(D=\lfloor(N-2t+2)/(2t-5)\rfloor\). Then
+\[
+ q_0 b_{D+1-H}\lesssim t(D+1) Z_r W,\qquad
+ q_0 b_{\lceil N/(2t-4)\rceil}\lesssim t^2 Z_r W .
+\]
+At three observations the first length is \(N-3-H\).
+\end{theorem}
+\begin{proof}
+A proper signal misses a relevant slot, and the primary bit
+cannot see an empty mask. Write \(R=L^2\). At every gate
+joining two leaves put A and B with the same visible pair
+and hidden label throughout. If there is only one such gate
+put an extra identical A at the root leaf. Start elsewhere
+with blanks. At each of the \(C\) such gates different visible
+pairs separate by outside tests. At most \(W\) of \(Rr\)
+choices are unique. Every collision forces inspection of
+that A leaf since changing its label preserves the output
+and another A remains.
+
+Reserve one additional witness per root child. Use the child
+if a leaf. Otherwise choose the fresh leaf of a step nearest
+the root having just one internal child in this branch.
+If none exists take any B there. Replacing either witness
+by the empty mask preserves primary success and reverses the
+later answer. The two paths excluding the root are disjoint
+and avoid all charged A leaves. These charges persist with
+clean masks elsewhere. Thus at two probes \(W\ge Rr\).
+Read the two root operands using joint classes for attainment.
+
+Assume \(W<Rr/(t+1)\), else use private colors.
+Averaging gives \(2+C(1-W/(Rr))\le t\), hence \(C\le t-2\).
+For pair \(j\) the number \(E_j\) of labels unique anywhere
+satisfies \(\sum_j E_j\le CW\).
+The \(N-2C\) one-child steps form at most \(2C-1\) chains.
+Omit the root and reserved steps where applicable, losing at
+most two steps, at chain tops. The witness paths avoid all
+remaining fresh leaves and step outputs. Summing floors packs
+at least \(2t-5-(2C-2)\ge p=t-C-1\) intervals of length \(D\).
+
+For each nonexceptional choice process \(p\) such intervals
+upwards. From the actual entry commit a clean mask word
+colliding at exit with a violating one if possible, otherwise
+blanks. Each committed collision costs a probe among the
+fresh leaves and outputs, excluding entry. Only \(p-1\)
+are affordable. Assign the target to one remaining interval,
+whose clean exits now give its acceptance set.
+For interval \(i\) average the available symbol count for
+visible pair \(j\) over its \(D+1\) boundaries, writing
+\(\bar B_i(j)\). All wires are proper with a full pair below.
+By visible separation some \(j\) satisfies
+\(E_j+\sum_i\bar B_i(j)\le(t-1)W/R\).
+Apply Lemma~\ref{phase:extract} with all layers at bound
+\((D+1)\bar B_i(j)\), or retain layers below or equal to
+\(8t\bar B_i(j)\). In the latter case
+\((1-1/(8t))(D+1)-H\ge\lceil N/(2t-4)\rceil\)
+eventually by the margin of order \(N/t^2\).
+Use disjoint palettes and private colors for exceptions.
+\end{proof}
+
+\begin{proposition}[Fixed boundaries]\label{phase:upper}
+For \(2\le\ell\le N\) width \(O(q_0N\ell b_\ell)\)
+suffices with \(2+\lceil N/(\ell-1)\rceil\) observations.
+For \(\ell=\lceil N/k\rceil\) and fixed \(k\) one may thus
+use \(k+3\), also three for \(k=1\) and four for \(k=2\).
+\end{proposition}
+\begin{proof}
+Repeat the color list cyclically. Any stretch of at most
+\(\ell\) colors passes by padding with stays and rotating.
+Use the chain of Theorem~\ref{mask:upper} without restart
+addresses, retaining the cyclic index. Check the first
+label's color at ends of fixed blocks of length \(\ell-1\)
+after that label appears. Start at its appearance or the
+last checked boundary. At most \(\ell-1\) resolutions plus
+the closing color force all labels equal. Read the two root
+operands, first A and earlier boundaries. For one segment
+use Theorem~\ref{mask:upper}. For two, use separate balanced
+lengths on the two root children, reading both reports
+and at most two first A's. Check each local report, compare
+labels and use the initial intersection on a side without A.
+\end{proof}

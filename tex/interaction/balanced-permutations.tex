@@ -1,0 +1,150 @@
+\section{Balanced permutations at one gate}\label{sec:balanced-ports}
+
+Use \S\ref{sec:clique-cuts}, \(s=n/3\), and leading width
+\(\log W\le(2/3+o(1))n\log n\) at the minimum gate count.
+
+\begin{lemma}[Individual degrees]\label{inter:split}
+For smaller incident degrees \(d_v\) at a wire cut,
+\[
+ \log W\ge\sum_v\log(1+d_v)-
+ \begin{cases}O(n)&\text{cards},\\ O(n\log\log n)&\text{graphs}.\end{cases}
+\]
+The three classes of Proposition~\ref{clique:split} can be
+taken with at most \(d=n^{o(1)}\) defective partners per
+retained name in each other class. A card pair needs both
+directions in the designated branch.
+\end{lemma}
+\begin{proof}
+In the triangle proof of Lemma~\ref{clique:mixed} take
+the more frequent direction of the minority color for
+\(d_v\ge8\). It offers at least \(d_v/2\) choices and
+the opposite direction of the other color at least
+\(n-1-d_v/2\). Thus even excluding the hub and repeated
+partners there are \(\Omega(nd_v)\) ordered pairs.
+The same variance bound now gives conditional mean log
+choices at least
+\(\log(1+d_v)+\log((j+1)/n)-O(1)\).
+Average and sum as there. For graphs repeat the center
+argument with threshold \(\lceil\log^3 n\rceil\).
+Each remaining counted vertex has at least \(d_v/(2\log n)\)
+choices, and all smaller degrees together cost
+\(O(n\log\log n)\) in this estimate.
+
+Use the sink of Proposition~\ref{clique:split}. All but
+\(o(n)\) names have two branch degrees at least
+\(h=n/\log^8 n\), each contributing at least \(\log h\)
+at its cut. Thus for the smallest degrees \(e_v\),
+\(\sum_v\log(1+e_v)=o(n\log n)\), counting the exceptional
+names trivially. Delete \(o(n)\) names to make all remaining
+\(e_v\le n^{o(1)}\) by a threshold tending to zero slower
+than the mean normalized log. A defective pair spends
+one such incidence. Delete names above \(\log n\) times
+one plus the average defect degree.
+\end{proof}
+
+\begin{theorem}[All cells completable]\label{inter:product}
+For one ring, at one gate and with every charge zero,
+independent port injections and a decoding give
+\[
+          ((a,x),y)\longmapsto(a,xy),\qquad
+ a\in P,\quad x,y\in G=(S_k)^l,\quad Q=|G|,
+ \qquad |P|,Q=n^{s+o(n)} .
+\]
+All cells have the same number of used components and
+can win. Changing one operand changes the raw symbol.
+A fraction \(1-o(1)\) of cells share their symbol with
+\(Q^{1-o(1)}\) factorizations. The same fraction of decoded
+values admit such a fiber and there are \(n^{2s-o(n)}\)
+such symbols. For almost every \(a\) the whole square uses
+\(Q^{1+o(1)}\) symbols. In particular
+\(I\ge(s-o(n))\log_2 n\). The same conclusions hold for
+the graph promise, using the graph adjustments in the proof.
+\end{theorem}
+\begin{proof}
+Write \(U,V,Z\) for the classes with \(UZ,VZ,UV\) available
+respectively in the first, second and outside branches
+up to Lemma~\ref{inter:split}. Take
+\(k=\lfloor n/((d+1)\log^2 n)\rfloor\), rounding \(d\) up.
+Thus \(\log k\sim\log n\), \(k+kd=o(n)\).
+Each edge uses both cards. Reserve two disjoint pools of
+\(2d+3\) in each of \(U,V\) for the outside. Each pair
+of pools is connected by common neighbors and can attach
+any visible terminals. Thus one or two prescribed nonempty
+groups can be connected separately.
+
+Choose \(k\) labels \(u_i\) in \(U\), and separately
+match \(k\) fresh \(Z\) anchors to \(k\) fresh \(U\)
+names greedily. Every remaining free \(U\) name attaches
+to an anchor with at least \(k-d\) choices. These choices
+form \(a\). All but \(kd\) remaining \(Z\) names see every
+label. Use disjoint batches \(Z_b\) of size \(k\), choosing
+for each \(k\) fresh \(V_b\) names seeing the whole batch.
+At most \(kd\) additional names are unavailable at each
+step, so take \(l\) even with \(kl=s+o(n)\).
+Join \(Z_b[i]\) to \(u_{x_b(i)}\) on the first side and
+\(V_b[j]\) to \(Z_b[y_b(j)]\) on the second.
+
+There are exactly \(2k\) components, each meeting visible
+terminals. The partition there records precisely \(a,xy\).
+Connecting all wins. Connecting a block crossed by a
+competing partition and its complement separately distinguishes
+the two. This gives the decoding and both injections.
+Now \(\log(k!)=k\log k-O(k)\). Apply Lemma~\ref{inter:rank}
+with \(L=|P|Q^2,\ K=n\). Each decoded fiber has \(Q\)
+cells. Different \(a\)'s have disjoint symbol sets so all
+but fraction \(1/n\) use at most \(nW/|P|\) symbols.
+
+For graphs take single edges. All visible terminals lie
+in one outside component. For every outside component
+disjoint from the fixed selected support add a fixed inside
+edge to a visible terminal on its actual branch. These
+edges exist across outside components and merge no visible
+classes. Taking all outside edges now connects, and the
+live partition test of \S\ref{sec:graph-repair} reads the
+visible partition. The added vertices and edges are fixed.
+\end{proof}
+
+On this product sending \(y\) matches the lower bound
+to leading order. Even a helper needs
+\((s/2-o(n))\log_2 n\) bits at constant success by
+Lemma~\ref{inter:rank}. For the decoded table itself split
+the batches equally. Send the exclusive-or of fixed-length
+indices for \(x_2,y_1\). The parties can report
+\((a,x_1y_1)\) and \(x_2y_2\) with
+\(\lceil(\log_2 Q)/2\rceil\) helper bits.
+
+\begin{theorem}[\leanref{Interaction/Crossing}{12}{Obstruction to abelian reports}]\label{inter:abelian}
+Let \(G\) have order \(Q\) and \(\kappa\) conjugacy classes.
+An abelian sum of separate reports determining the product
+has range size
+\[
+                       R\ge (Q^5/\kappa)^{1/4}.
+\]
+This applies separately for each \(a\), with disjoint ranges
+if the sum recovers \(a\) too. On a typical square of
+Theorem~\ref{inter:product} no such sum can itself be
+decoded from the raw symbol.
+\end{theorem}
+\begin{proof}
+For any refinement with \(R\) symbols take a constant
+fiber of product \(w\) with row set \(T\) of size
+\(t\ge Q^2/R\). Write \(c_{ij}\) for its crossed table
+on \((i,j^{-1}w)\), \(i,j\in T\).
+There are at least \(t^4/R\) coincidences
+\(c_{ij}=c_{uv}\). For an abelian sum the constant diagonal
+makes these entries \(b+p_i-p_j\), so also \(c_{iu}=c_{jv}\).
+Even if only the products agree in both comparisons, right
+translate all indices by \(i^{-1}\). With \(i\) now the
+identity the equations say \(v=ju=uj\). There are \(Q\kappa\)
+commuting pairs since centralizer sizes sum to \(Q\)
+per conjugacy class. The original first index has only
+\(t\) choices. Thus \(t^4/R\le tQ\kappa\), giving the bound.
+
+For the batch group cycle lengths give
+\(\kappa\le2^{kl}=Q^{o(1)}\) by counting ordered compositions.
+With \(R=Q^{1+o(1)}\) and any fiber of size \(Q^{1-o(1)}\)
+only a vanishing fraction of the first coincidences can
+pass even the decoded second comparison. This contradicts
+the sum identity whenever the raw table determines the sum
+and the sum determines the product.
+\end{proof}

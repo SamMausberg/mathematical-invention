@@ -1,0 +1,164 @@
+\section{Matching, addition and join}\label{sec:ring-gates}
+
+\begin{theorem}[Independent factors at one gate]\label{ring:gate}
+Take a minimum-gate tree with
+\(\log W\le(2/3+o(1))n\log n\). For finite budget \(k\)
+let \(l=(n-2(k-1))/3=\Omega(n)\). At one actual gate,
+for fixed \(0<\alpha<1\), there are
+\(r=\lfloor\alpha l\rfloor\) terminals and an index set with
+\[
+ \log |I|=(l-r+o(n))\log n .
+\]
+With independent injective encodings and one decoding its
+whole indicated rectangle is
+\[
+ ((a,u,\pi),(v,b,\tau))\longmapsto
+ \begin{cases}
+ (a,b,\pi\vee\tau)&u=v,\\
+ \bot&u\ne v ,
+ \end{cases}
+\]
+for \(a,u,v,b\in I,\ \pi,\tau\in\Pi_r\).
+On that gate one may also take just the join of \(l-o(n)\)
+points with zero variable charges, or just the matching rule
+with \(\log |I|=(n/3+o(n))\log n\).
+Matching alone holds for every budget, including \(*\).
+The labels are exact for the specified tests.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{clique:split}. Remove \(o(n)\) names
+to make every missing cross degree \(o(n)\), for example
+those above \(\sqrt{nD}\). For the partition tests pin
+\(k-1\) disjoint reciprocal pairs on other names, distributed
+to leave \(l+o(n)\) names per class. Their two cards may be
+in different branches. Pin all other incidences there absent.
+Reserve \(r\) matched triples by Lemma~\ref{clique:triples}.
+Use the two diagonal links and forests of Theorem~\ref{clique:join}
+with both directions on each edge. In the outside branch
+the same method on \(x,y\), including diagonal pairs,
+can impose any further partition of the indices.
+
+On equal remaining sets \(P_i\) of size \(l-r+o(n)\)
+use Lemma~\ref{ring:dense}, trimming to a common index
+set with lists \(B_i\). Include the zero vector.
+Choose fixed connected realizations of
+\[
+\begin{array}{c|ccc}
+ &P_1&P_2&P_3\\\hline
+ A_1&-&B_2(a)& B_3(u)\\
+ A_2&B_1(b)&-&-B_3(v)\\
+ A_3&-B_1(b')&-B_2(a')&-
+\end{array}
+\]
+and attach the charge component to just the first triple by
+one fixed reciprocal \(A_1\) pair between \(z_1\) and \(P_2\).
+The three tests for balance are exactly \(u=v,\ a=a',\
+b=b'\). After balance the answer tests whether the join with
+the outside partition is indiscrete. An indiscrete outside
+tests success, and a two-block coarsening separating a pair
+joined in a competing partition distinguishes different joins.
+Matching the opposite middle index and supplying the discrete
+partition detects every input distinction. Apply
+Lemma~\ref{packet:transfer}.
+
+For pure join omit the charge sets and match almost all
+remaining names. For pure matching omit the triples and
+the pinned pairs, using all three cleaned classes. A connected
+balanced realization then passes for any budget. For \(*\)
+even unrestricted outside choices cannot see a change of
+partition at fixed charge.
+\end{proof}
+
+\begin{corollary}[\leanref{Rings/Diagonal}{60}{Paired sums and repeated symbols}]\label{ring:diagonal}
+For \(k=o(n)\) take \(r=\lfloor n/200\rfloor\).
+One may use \(p=\lfloor n/4\rfloor\) independent coordinates
+each ranging over \(M=\lfloor n/10000\rfloor\) successive
+integers starting at zero. At \(u=v=0\) all outputs are
+completable and the two end indices give their coordinatewise
+sums on fixed disjoint name pairs.
+For any fixed pair of partitions there is a square of order
+at least \(|I|^3/W\) with one raw output occurring exactly
+on its diagonal. Some choice of the first partition with
+the second discrete improves this guarantee by a factor
+\(B_r\). The pure matching test gives order
+\(n^{(1/3-o(1))n}\) on the same gate for all budgets.
+\end{corollary}
+\begin{proof}
+Use \(p+\lfloor n/100\rfloor\) names per charge set.
+Distribute the negative total as evenly as possible on the
+additional names, keeping magnitudes below \(n/200\).
+After reserving connectivity, a cut of smaller size \(j\)
+has at least \((p/2-o(n))j\) double edges by counting
+across the bipartition. Apply Lemma~\ref{clique:flow}.
+Read the sum on the corresponding \(P_2,P_1\) pair.
+
+There are \(|I|^3\) matching cells. A most frequent symbol
+fixes both ends and excludes every mismatch. The corresponding
+middle indices give the square, of order at least
+\(n^{(1/12-o(1))n}\) here. Varying the first partition as
+well fixes it by decoding when the second is discrete, so
+the same count gains \(B_r\). Use the full charge families
+for pure matching. The index exponent there is optimal
+since \(|I|^2\le W\).
+\end{proof}
+
+\begin{corollary}[Whole subtrees]\label{ring:subtrees}
+In the finite range of Theorem~\ref{ring:gate}, at
+\(\Omega(N)\) gates below each of its two inputs one obtains
+ordinary addition and join on all attainable products of a
+restricted cube, without the middle test. For \(*\) the
+charge part holds alone.
+\end{corollary}
+\begin{proof}
+After the same padding take two sets of size
+\(\lfloor l/20\rfloor\) on the input cross pair. Vary all
+available double-edge positions independently. Each selection
+has charge bounded by the opposite size. By
+Lemma~\ref{ring:bundles} the third class suffices for one
+or two bundles respecting its partition. Test charges with
+one and distinguish partitions with two. The whole input
+symbol determines these labels. At a descendant turn off
+all other free bits to read its own labels, ignoring the
+fixed padding. All child products occur. With \(b\) free
+bits exactly \(b-1\) gates have free bits on both sides,
+by suppressing unary steps.
+\end{proof}
+
+\begin{example}[Limits of live addition]\label{ring:limits}
+Even through the linear term at one or unlimited rings
+one cannot require two independent linear ranges on each
+of linearly many individual names on a wholly completable
+rectangle.
+\end{example}
+\begin{proof}
+Use combs within the construction of Theorem~\ref{ring:width}.
+At the first large merge only \(X_3\) is shared, and balance
+forces each contribution constant separately on a live
+rectangle. All middle failures may share one symbol.
+At the next merge newly forgotten names have the same
+restriction and the others receive only \(O(n/\sqrt\ell)\)
+new possible values each. The root requires balance everywhere.
+Every other gate has a bit operand. At leading precision one
+can even append the entire last clique one bit at a time,
+using the general \(2n\) bound after forgetting \(X_3\).
+This argument makes no claim about every finite minimizer.
+\end{proof}
+
+\begin{example}[Small decks]\label{ring:finite}
+For \(n=2,3,4,5\) finite evaluation gives
+\(W_1=2,4,11,43\) and \(W_*=2,4,8,20\), respectively.
+\end{example}
+\begin{proof}
+Group accepting selections by inside mask and count distinct
+lists of outside masks, adding the empty list if needed.
+Apply the split recurrence of Proposition~\ref{live:minimum}
+up to simultaneous permutations of names. For two through four names counting accepting sets by exact
+trail enumeration gives \(2,10,149\) and \(2,10,152\).
+The three differences at four are disjoint reciprocal pairs.
+These are finite checks only.
+\end{proof}
+
+Here a decoder can ignore two separately forwarded partitions.
+Even the matching diagonal is compatible with this behavior
+(Proposition~\ref{inter:forward}). For a test with every
+account zero see Theorem~\ref{inter:product}.

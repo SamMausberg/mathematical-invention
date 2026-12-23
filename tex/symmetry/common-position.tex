@@ -1,0 +1,155 @@
+\section{A common position}\label{sec:positions}
+
+\begin{proposition}[\leanref{Symmetry/CalibratedGaps}{73}{Calibrated gaps}]\label{position:gap}
+Let \(f:\mathbb N\to\{0,1\}\) be constant on each of
+\[
+ [0,15],\qquad [497,512],\qquad \{16,32,\ldots,496\},
+\]
+with \(f(0)\ne f(512)\). For \(1\le d\le256\) put \(h=16\lceil d/16\rceil\).
+Then \(i+d\le512\) and \(f(i)\ne f(i+d)\) for
+\[
+ i=\begin{cases}
+ h-d & f(16)\ne f(0),\\
+ 512-h & f(16)=f(0).
+ \end{cases}
+\]
+For each such \(d\) no single \(i\) works for all these functions.
+\end{proposition}
+\begin{proof}
+Both \(h\) and \(512-h\) belong to the third set, and \(0\le h-d<16\).
+The functions \(\mathbf1_{x>15}\) and \(\mathbf1_{x>496}\) have no
+common separating pair at distance at most \(256\).
+\end{proof}
+
+Let a finite group \(G\) act on nonempty finite sets \(X,D\).
+Fix a nonempty \(G\)-invariant family \(\mathcal F\) of maps
+\(X\to\{0,1\}\). Partition \(X\) by equality of all values
+\((f(x))_{f\in\mathcal F}\), with classes \(C\).
+For \(g\in\operatorname{Sym}(X)\) and \(d\in D\), let
+\[
+ J(g,d)=\{a\in G:ad=d,\ ag=ga\},\quad
+ N(g,d)=|\{x\in X^{J(g,d)}: f(x)=f(gx)\ \forall f\in\mathcal F\}|.
+\]
+
+\begin{theorem}[Fixed positions]\label{position:majority}
+With \(t_+=\max(t,0)\),
+\[
+ \min_{g,d}N(g,d)=
+ \min_{\substack{H\le G\\ D^H\ne\varnothing}}
+ \left(2\max_C|C\cap X^H|-|X^H|\right)_+ .
+\]
+In particular there is a \(G\)-equivariant choice of such a position
+for every \((g,d)\), with \(G\) acting by conjugation on \(g\),
+if and only if every indicated fixed set has a strict majority class.
+\end{theorem}
+\begin{proof}
+The permutation \(g\) preserves \(X^{J(g,d)}\). In a set of size \(n\),
+at least \(2a-n\) points of a block of size \(a\) return to that block.
+Conversely fix \(H,d\) with \(d\in D^H\). Order \(X^H\) in consecutive
+blocks by class. Shift cyclically by \(\lfloor |X^H|/2\rfloor\), fixing
+the complement, using the identity for an empty set. Only a strict
+majority block overlaps itself, and its complement has disjoint
+translates under the identity and the shift. Since \(H\le J(g,d)\)
+no other positions can contribute. A choice at one representative of
+each orbit extends equivariantly precisely when fixed by its stabilizer.
+\end{proof}
+
+\begin{counterexample}\label{position:cycle}
+Let \(C_4\) act regularly on four points and fix \(a,b,c\).
+Take \(D\) a singleton. Allow all assignments constant on the orbit
+of four and unequal at \(a,b\). For every \(g\) there is a position
+working for all assignments, and for each assignment there is a
+\(J(g,d)\)-fixed position working for it. For \(g=(a\,b\,c)\)
+no fixed position works for all assignments. Specifying whether
+\(f(a)=f(c)\) restores the equivariant choice for every \(g\).
+\end{counterexample}
+\begin{proof}
+The orbit of four meets its image. Every subgroup fixes three or seven
+points, so a binary assignment has a majority there. On the three fixed
+points no pair agrees universally until the last comparison is supplied.
+Either value then gives a majority on those three points.
+\end{proof}
+
+\begin{proposition}[Six letters]\label{position:six}
+Take as vertices the pairs and perfect matchings on six letters,
+with incidence given by membership. Let \(g\) be induced by an odd
+permutation of the letters. If the two parts are distinguished,
+some vertex is fixed by every graph automorphism commuting with \(g\).
+If the parts are indistinguishable this fails precisely for the
+\(90\) four-cycles. For every even number of letters \(n\ge8\),
+type \((4,3,1^{n-7})\) fails even with distinguished parts.
+\end{proposition}
+\begin{proof}
+On six letters the common-neighbour relation on distinct pairs is
+disjointness. The six stars are the only intersecting families of
+size five, so the part-preserving group is \(S_6\).
+The centralizer of a permutation on the letters fixes a pair exactly
+when there is a unique two-cycle or exactly two fixed letters.
+It fixes a perfect matching exactly when all moving cycles are even
+and there are zero or two fixed letters. Indeed independent rotations
+force the opposite pairing on each moving cycle. These tests give
+the assertions with distinguished parts.
+
+A part exchange commuting with \(g\) requires equal numbers of fixed
+vertices in both parts. For types \(2,2^3,3\cdot2,4,6\) these numbers
+are respectively \((7,3),(3,7),(1,0),(1,1),(0,1)\), by pairing
+equal cycles or using opposite points. An exchange exists. Among
+the \(\binom{15}{5}\) sets of five matchings, exactly six partition
+the edges of \(K_6\). Each matching occurs in two partitions and
+each pair of partitions shares one matching, by enumeration.
+The three matchings through an edge thus give a perfect matching
+on the six partitions. These are distinct for distinct edges,
+giving the exchange. Conjugation by it preserves order and parity
+in \(S_6\), hence preserves the class of four-cycles. Composing with
+a letter permutation gives an exchange commuting with any given
+four-cycle. Such an exchange fixes no vertex.
+\end{proof}
+
+\begin{theorem}[Removal of a mark]\label{position:mark}
+Fix \(G,D\) as above and a class of finite \(G\)-sets containing
+a fixed singleton and closed under sums and products. Suppose two
+members \(A,B\) are nonisomorphic and there is a \(G\)-equivariant
+bijection \(A\times D\to B\times D\) over \(D\). Then for some
+member \(X\) and some \(\mathcal F\) the choice in
+Theorem~\ref{position:majority} exists with \(D\) and fails with
+a fixed singleton. Conversely, such a failure gives such \(A,B\)
+if the class contains
+\[
+ E_j=\bigcup_C C^j\subseteq X^j\qquad(1\le j\le |X|).
+\]
+\end{theorem}
+\begin{proof}
+Write \(a_H=|A^H|\) and similarly for \(B\). The bijection condition
+is \(a_H=b_H\) whenever \(D^H\ne\varnothing\), by applying subgroup
+fixed counts to the stabilizer of one mark per orbit.
+Choose \(H\) with \(a_H<b_H\), interchanging the sets if necessary.
+On \(X=2A+1+2B\) allow all assignments constant on \(2A+1\).
+This class has a strict majority on the required fixed sets with
+the mark. No class has one on \(X^H\).
+
+Conversely take \(H\) failing the majority test. The counts
+\(|E_j^H|=\sum_C |C\cap X^H|^j\) determine all positive block sizes
+with multiplicity by Vandermonde inversion. For each \(K\) with
+\(D^K\ne\varnothing\) choose one \(T_K=E_j\) whose counts at \(K,H\)
+differ. Separate the positive and negative terms of
+\(\prod_K(T_K-|T_K^K|\,1)\). Their fixed counts agree at all
+such \(K\) and differ at \(H\).
+\end{proof}
+
+\begin{counterexample}\label{position:tuples}
+The closure under sums and products in Theorem~\ref{position:mark}
+alone does not suffice for its converse.
+\end{counterexample}
+\begin{proof}
+Let \(G=C_2\times C_2\) have subgroups \(H,K,L\) of order two.
+Generate the class by a singleton and \(T=G/H+G/K\), with
+\(D=G/K+G/L\). For every member the fixed counts at \(H,K\)
+agree, as do those at \(G,L\). Thus counts at \(1,K,L\), the
+subgroups fixing a mark, determine all counts.
+
+On \(X=3+2T\) take all functions constant on the three fixed
+points together with both copies of \(G/K\). This class contains
+seven of eleven points and all points fixed by \(K\) or \(L\).
+It contains just three of the seven fixed by \(H\).
+Apply Theorem~\ref{position:majority}.
+\end{proof}

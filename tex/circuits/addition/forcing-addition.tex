@@ -1,0 +1,266 @@
+\section{Addition in binary circuits}\label{sec:color-circuits}
+
+Let \(C\) have \(q\ge2\) colors, one denoted by \(0\).
+A list of odd length \(n\ge5\) is legal if just one color occurs
+an odd number of times. The required answer is that color.
+A test of order \(r\) allows all legal lists with at most \(r\)
+nonzero positions.
+
+A finite acyclic circuit with one output uses arbitrary binary
+tables. Each wire has at most \(q\) symbols and carries the same
+symbol at all uses. Count the two incoming edges with multiplicity,
+absorb unary functions into tables and discard unused vertices.
+Write \(n-1+s\) for the number of gates. All inputs are essential
+under the test of order one.
+
+A fork is a vertex of outdegree at least two. Cut at all \(b\)
+forks, leaving one leaf per use of the value. Order the resulting
+trees from sources to output. Each original position belongs to the
+tree ending at its first fork or the output. A copied input itself
+forms a one-leaf tree. Write \(k_i\) for the number of positions
+belonging to tree \(i\). Mark each gate with such positions below
+both its children. Within a tree, pruning to its own positions
+and suppressing unary vertices leaves precisely the marked joins.
+
+\begin{lemma}[Calibration]\label{colors:calibration}
+Under the test of order one, \(0\le b\le s\). The number of marks is
+\[
+                 \sum_i(k_i-1)_+\ge n-1-b .
+\]
+Every wire on a path from a position to its tree root has \(q\)
+symbols. The single changes from zero label these symbols bijectively
+by \(C\), independently of the position used. With all other inputs
+zero, the two-variable answer across any marked join is its entire
+table in these labels.
+\end{lemma}
+\begin{proof}
+The output is the sole sink. Summing outdegree minus one over
+all nonsinks gives \(2(n-1+s)-(2n-2+s)=s\). There are \(b+1\)
+trees and \(b+s\) leaves supplied by earlier trees. A nonempty
+pruning has \(k_i-1\) joins.
+
+With all side data at zero the final decoder from the given wire
+must return each varied color. All its influence passes through
+that wire, so the decoder is a bijection, the same for each
+position below it. Label by this decoder. A join with only one
+varying side passes the label unchanged. This also proves the
+assertion for two positions, whether or not their list is legal.
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Addition/MatchingTables}{48}{Two successive pairs}]\label{colors:matchings}
+On five free positions suppose the first two pass only through a
+single calibrated exit \(z=p(a,b)\), independent of the other three.
+Let the answer have the form
+\[
+      T_z(g(A_z(x),B_z(y)),t),\qquad A_0=B_0=\mathrm{id},
+\]
+where \(g\) is a calibrated join. Suppose either one of the two
+leg maps is the identity for all \(z\), or the last three positions
+belong to a single later tree with \(t\) entering its join
+unaffected by \(z\). On passing the legal tests, \(p=g\) is
+an elementary abelian addition with identity \(0\).
+In the latter tree the next join has the same table.
+\end{lemma}
+\begin{proof}
+All calibrations here and below may be made anew on a restriction
+whose fixed complement consists of equal pairs. Zeroing the other
+positions gives two unit identities and zero diagonals.
+Write \(F_z(x,y,t)\) for the displayed answer. For fixed \(a\),
+\(z\mapsto F_z(a,0,0)\) inverts both \(p(a,\cdot)\) and
+\(p(\cdot,a)\). Thus \(p\) is symmetric Latin. Its fibers give
+involutions \(\tau_z\) with \(p(x,\tau_z x)=z\),
+\(\tau_z0=z\) and \(\tau_0=\mathrm{id}\).
+Pairing equal colors gives
+\[
+ F_z(x,y,x)=\tau_z y,\qquad F_z(x,y,y)=\tau_z x,\qquad
+ F_z(x,y,\tau_z x)=y .
+\]
+Use first pairs \((y,\tau_z y)\), \((x,\tau_z x)\),
+\((x,\tau_z x)\), respectively. The first two identities exhaust
+each row and column of \(W_z(x,y)=g(A_z x,B_z y)\), and force
+both leg maps to be permutations.
+
+For fixed \(z,w\) put \(W_z(x,S_w x)=w\). Then
+\(T_z(w,x)=\tau_z S_w x\), and the second identity makes
+\(S_w\) involutive. The third gives
+\(T_z(w,\tau_z x)=\tau_z T_z(w,x)\).
+At \(z=0\) write \(L_w=S_w\), so \(T_0(w,x)=L_w x\),
+\(L_w0=w\), \(L_0=\mathrm{id}\).
+
+If \(A_z=\mathrm{id}\), then
+\(T_z(w,x)=T_z(0,L_w x)\), by taking \(B_z y=L_w x\).
+The bijections on both rows commute with \(\tau_z\), hence so
+does \(L_w\). Interchange the legs if necessary.
+For an unaffected last leg,
+\(T_z(w,x)=D_z(L_{U_z(w)}x)\) with permutations \(D_z,U_z\),
+since \(w\mapsto T_z(w,x)\) is bijective by the first identity.
+Compare with the row \(U_z(w)=0\) to obtain the same commutation.
+
+Maps commuting with every \(\tau_z\) are determined by their
+value at \(0\). Consequently \(L_aL_b=L_{L_a b}\).
+These translations form a group of involutions and commute.
+Now \(\tau_z\) and \(L_z\) agree at \(0\) and commute with every
+\(L_w\), so they agree everywhere. Thus \(p(x,y)=g(x,y)=L_x y\).
+The next join, when present, is \(T_0\).
+\end{proof}
+
+\begin{lemma}[Five positions]\label{colors:five}
+If at least three of five positions belong to one tree and
+the rest to later trees, the full five-variable answer is
+addition in an elementary abelian group on passing the legal tests.
+The same holds for two independent pair exits and a spare position.
+\end{lemma}
+\begin{proof}
+For independent pairs the preceding proof gives \(W_z=g\)
+and \(T_z(w,t)=z+w+t\). Otherwise take a minimal subtree
+containing at least three of the chosen positions. It has either
+two independent pairs or exactly three positions.
+In the latter case write its calibrated exit as \(h(g(a,b),c)\).
+Fix the two outside colors \(u,v\). Every permutation of
+\(u,v,t\) inside must yield \(t\). The decoder is a bijection,
+so the exit is symmetric. Setting one variable zero identifies
+the two tables and gives commutativity. Symmetry now gives
+associativity. The diagonal test makes each element self-inverse.
+The decoder sends \(u+v+t\) to \(t\), determining it everywhere.
+\end{proof}
+
+\begin{lemma}[One copied input]\label{colors:singleton}
+For five positions with a singleton tree followed by a four-position
+tree using its value twice, the three marked tables are a common
+elementary abelian addition on passing the legal tests.
+\end{lemma}
+\begin{proof}
+Call the singleton \(z\). Calibrate at \(z=0\). At fixed \(z\)
+the two uses introduce at most two unary changes on the reduced
+tree. They are permutations, since setting all four variables
+equal to \(z\) and varying any one exhausts its path.
+If the copies meet first, count their joint effect as one change.
+
+In the balanced tree write the first two pairs as \(x,y\)
+and \(t,u\). At baseline a lower join \(g\) and the upper join
+\(h\) satisfy \(h(g(x,y),x)=y=h(g(y,x),x)\).
+Thus \(g\) is symmetric Latin and \(h(w,x)=L_w x\) where
+\(g(x,L_w x)=w\). The unique zero of \(h(w,\cdot)\) is \(w\).
+Identical pairs therefore give the same lower table.
+If one pair is untouched up to its join, the other code at
+fixed \(z\) depends only on its ordinary \(g\)-value. Indeed,
+matching the untouched pair must give \(z\), which determines
+the other code by invertibility. Apply Lemma~\ref{colors:five}
+to the two ordinary codes. Otherwise one leg on each side changes,
+say by \(A_z,B_z\). Identical pairs then give
+\[
+ g(B_z x,y)=D_z(g(A_z x,y)),\qquad D_z(w)=L_w z .
+\]
+Putting \(y=0\) gives \(B_z=D_z A_z\), hence
+\(g(D_z v,y)=D_z(g(v,y))\). At \(v=0\) this says
+\(D_z(y)=g(z,y)\), proving associativity.
+
+In the chain \(x,y,t,u\), adjacent joins satisfy the same
+inversion identity as above. The middle join \(h\) is itself
+symmetric, and \(h(w,h(w,x))=x\) by the matching involutions.
+Thus \(h(g(w,x),w)=x\) gives \(g(w,x)=h(w,x)\), and the last
+join agrees as well. Denote the table by \(*\).
+If both copies enter before or at the first join, write its output
+as \(H(x,y,z)\). Taking \(t=x,u=y\) gives
+\(H(x,y,z)=x*(y*z)\). Permuting the three entries with the
+last two fixed still gives \(z\), so injectivity makes \(H\)
+symmetric.
+
+Otherwise the first output is \(P_z(x)*y\), possibly with
+\(P_z=\mathrm{id}\). Swapping the first two positions with
+\(t=x,u=y\) fixed gives \(P_z(x)*y=x*P_z(y)\). Thus
+\(P_z(x)=a*x\), \(a=P_z(0)\), and left translations satisfy
+\(L_{a*x}=L_xL_a\). All three are involutions, so the latter
+two commute. The first output is therefore \(P_z(x*y)\).
+With \(w=x*y\) write the answer as \(T_z(w,t,u)\). Then
+\[
+ T_z(w,t,z)=w*t,\qquad T_z(w,z,u)=w*u .
+\]
+For the first use \(x=t,y=w*t\), and similarly for the second.
+The single symbol passed from \(w,t\) to the last join is
+determined bijectively by \(w*t\) by the first identity.
+The second gives \(T_z(w,t,u)=((w*t)*z)*u\).
+Taking \(x=z,y=w*z,u=w*z\) gives \(T_z(w,t,w*z)=t\), hence
+\((w*t)*z=t*(w*z)\). Both chain cases give associativity.
+\end{proof}
+
+\begin{theorem}[Forced addition]\label{colors:operation}
+Suppose \(n>b+s+2\), in particular if \(n\ge2s+3\).
+Passing the test of order five forces \(q=2^d\). In the labels
+of Lemma~\ref{colors:calibration}, all marked tables are one
+addition on \(C\) isomorphic to that of \(\mathbb F_2^d\).
+Every entry of every marked table occurs on a legal test of
+order five. At most \(b+s\le2s\) gates are unmarked.
+\end{theorem}
+\begin{proof}
+Let \(A\) be the first tree with at least three own positions,
+which exists since \(n>2(b+1)\).
+For each earlier tree \(P\) with two positions, some later tree
+\(Q\) has at least two and a leg up to its first marked join
+unreached by \(P\). Indeed suppose otherwise. If \(P\) has
+\(r\) strict descendants, all other trees including \(P\)
+have at most two positions each. Each descendant needs at
+least one incoming edge from \(P\) or its descendants per
+position, on disjoint legs when there are two or more.
+The \(r\) potential senders, including \(P\) and excluding the
+output, send at most \(r+s-(b-r)\) edges. This would give
+\[
+                 n\le2(b+1-r)+2r+s-b=b+s+2 .
+\]
+
+A single known addition propagates across the pruned tree.
+For adjacent joins choose three leaves spanning them, with
+tables \(g,h\) oriented so that \(h(g(x,y),x)=y\).
+Either table being addition forces the other to agree.
+If at least five positions remain from \(A\) onwards, take
+three in \(A\) and fill to five there or later.
+Lemma~\ref{colors:five} starts the propagation by calibration.
+Otherwise \(A\) must be last. Take the last earlier pair
+tree \(P\), if any. Then \(Q=A\). Choose the unaffected leg,
+a position opposite it at its join, and a third position in \(A\).
+Lemma~\ref{colors:matchings} applies. Without an earlier pair,
+\(n\le b+4\) and \(n\ge2b+3\), leaving just \(n=5,b=s=1\).
+Apply Lemma~\ref{colors:singleton}.
+
+The law on \(A\) is elementary abelian, hence a vector space
+law over \(\mathbb F_2\). The triple \(x,y,x+y\) in \(A\)
+leaves its exit unchanged from zero. Placing \(x,y\) at any
+two later positions therefore gives answer \(x+y\) on the
+two-variable restriction. This settles all later joins.
+
+Work backwards through earlier pairs \(P\). Use the two positions
+in \(Q\) across the indicated join, writing \(x\) on the
+unaffected leg. With \(z=p(a,b)\) the earlier message in
+calibrated labels, the answer has form \(D_z(x+B_z(y))\).
+The two single changes at \(Q\) both induce the matching
+\(\tau_z\) of \(p\), by the row inversion in
+Lemma~\ref{colors:matchings}. Thus \(D_z\) is bijective and
+\(B_z(y)=B_z(0)+y\). The answer is \(\tau_z(x+y)\).
+Taking \(a=z,b=0,x=z\) gives \(\tau_z(z+y)=y\), so \(p\)
+is the same addition.
+
+To realize \(x,y\) at a mark put them below its two children
+and repeat \(x\) elsewhere in that tree or later. If there is
+no such position but one child has two positions, use \(x+y,y\)
+in place of \(x\) there, interchanging sides if necessary.
+A last pair with neither option has the earlier neutral triple
+in \(A\).
+\end{proof}
+
+\begin{corollary}[Identification]\label{colors:recognition}
+Under Theorem~\ref{colors:operation} the total answer function
+determines the law even without the wiring. If \(q\ge8\),
+legal answers alone do not.
+\end{corollary}
+\begin{proof}
+Delete the positions in singleton trees, at most \(b\).
+Any pair left has two-variable response \(x+y\). For positions
+in different trees replace the earlier color \(x\) by two
+colors \(y,x+y\) in its tree without changing the exit.
+This makes the test legal. Any two sets of at least \(n-b\)
+positions share a pair. Thus search for a common table on
+such a set. Conversely any bijection to the binary vector
+space preserving zero gives a solution by summation.
+For \(q\ge8\) one can move the sum of two distinct nonzero
+colors while fixing them and zero.
+\end{proof}

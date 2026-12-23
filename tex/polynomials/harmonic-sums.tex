@@ -1,0 +1,567 @@
+\section{Power sums and harmonic sums}\label{sec:harmonics}
+
+\begin{lemma}\label{harmonics:views}
+Let \(e_i:M\to M_i\) be jointly injective. Suppose prescribed
+values \(y_i\in M_i\) are attained simultaneously on each finite
+set of indices. They have a unique simultaneous realization in
+\(M\) if the image of \(M\) in \(\prod_i M_i\) is closed for the
+product of the discrete topologies. This condition is necessary
+for realization of every such family and holds for finite \(M\).
+\end{lemma}
+\begin{proof}
+Specifying finitely many coordinates gives a basis of open sets.
+Thus finite realizability means membership in the closure.
+Finite subsets of the product are closed.
+\end{proof}
+
+In Theorem~\ref{retract:prefix} the shorter partition is determined
+only under a compatibility hypothesis. For tables, truncation is
+already prescribed.
+
+For rational sequences indexed by \(n\ge1\), or their first \(N\)
+entries, write
+\[
+ Xf(n)=nf(n),\qquad \Delta f(n)=f(n)-f(n-1),\qquad
+ Tf(n)=\sum_{i=1}^n f(i)
+\]
+with zero initial value in \(\Delta\). Put \(s_b(n)=\sum_{i=1}^n i^b\)
+for integers \(b\ge0\), and let \(P=\operatorname{span}_{\mathbb Q}\{s_b:b\ge0\}\).
+
+\begin{theorem}\label{harmonics:tables}
+On each finite table the rules \(Fs_b=s_{b+1}\) and
+\(Gs_{b+1}=s_b\) determine unique linear operators. They commute
+with truncation and on all sequences give
+\[
+ F=TX\Delta,\qquad G=TX^{-1}\Delta=F^{-1},\qquad T=X+I-F .
+\]
+On whole columns \(P=n\mathbb Q[n]\), \(F(P)=n(n+1)\mathbb Q[n]\).
+For \(f\in P\),
+\[
+ Gf\equiv -f(-1)H_{(1)}\pmod P,\qquad
+ H_{(1)}(n)=Gs_0(n)=\sum_{i=1}^n\frac1i .
+\]
+The sequence \(H_{(1)}\) agrees with no rational function on a tail.
+\end{theorem}
+\begin{proof}
+Polynomial differences send \(n\mathbb Q[n]\) bijectively to
+\(\mathbb Q[n]\) by leading terms. The differences of \(s_1,\ldots,s_N\)
+on \(N\) rows form a Vandermonde matrix with rows scaled by
+\(1,\ldots,N\). Thus even the positive powers suffice to determine
+a linear operator. On differences the two rules multiply and divide
+by the row index. Summation by parts gives the identity for \(T\).
+
+For \(f\in P\) the constant coefficient of its difference polynomial
+is \(-f(-1)\), so \(f+f(-1)s_0\in F(P)\), giving the congruence.
+A rational representative \(R\) of \(H_{(1)}\) would satisfy
+\(R(n)-R(n-1)=1/n\) identically. The sum of the residues at all
+integer poles is zero on the left and one on the right.
+\end{proof}
+
+\begin{example}\label{harmonics:formulas}
+On polynomial formulas the rule on \(F(P)\) has a linear extension
+\(P\to P\) with any prescribed value at \(s_0\). None respects all
+finite tables. On \(N\) rows one can use \(G=p_N(F)\), where
+\[
+ t p_N(t)=1-\prod_{i=1}^N(1-t/i).
+\]
+No fixed polynomial works in all lengths.
+\end{example}
+\begin{proof}
+One has \(P=F(P)\oplus\mathbb Qs_0\). In Lemma~\ref{harmonics:views}
+take \(M=P\) and the observations to be all finite truncations.
+Every compatible family is finitely realizable, since each truncation
+is onto. The preceding theorem exhibits such a family outside the
+image. Finally \(F\) on \(N\) rows is conjugate
+to \(\operatorname{diag}(1,\ldots,N)\), and \(tp(t)=1\) cannot
+hold at every positive integer for a polynomial \(p\).
+\end{proof}
+
+\begin{corollary}\label{harmonics:calibration}
+Prescribing the linear rule \(Gs_b=s_{b-1}\) on any infinite set
+of positive exponents suffices at all lengths. Prescribing just
+\(k\) distinct positive exponents leaves \(Gs_0\) undetermined on \(k+1\)
+rows, in the absence of a separate inverse condition.
+\end{corollary}
+\begin{proof}
+A nonzero combination of \(r\) distinct monomials has at most
+\(r-1\) distinct positive zeros. Divide by the lowest monomial
+and apply Rolle's theorem inductively. Thus any \(N\) distinct exponents
+give a basis on \(N\) rows after differencing, including when
+one of the exponents is zero. With \(k\) prescribed columns,
+the last entry at length \(k+1\) remains free. At all later lengths
+extend the row functional from their span arbitrarily.
+\end{proof}
+
+\subsection*{Finite evaluation}
+
+For an integer \(q\ge1\) use letters \((a,k)\) with \(a\in\mathbb Z/q\) and
+positive integers \(k\). A word \(u=((a_1,k_1),\ldots,(a_d,k_d))\) has weight
+\(|u|=\sum k_i\). Write
+\[
+ H_u(n)=\sum_{\substack{1\le i_1<\cdots<i_d\le n\\
+                        i_j\equiv a_j\pmod q}}
+                     \prod_{j=1}^d i_j^{-k_j},\qquad
+ H_\varnothing(n)=1\quad(n\ge0).
+\]
+For \(q=1\) omit the residues. Juxtaposition denotes concatenation.
+
+\begin{theorem}\label{harmonics:window}
+For integers \(n_0,w\ge0\), \(m\ge1\), put \(L=m(q+1)^w\).
+The square matrix
+\[
+ \bigl(n^j H_u(n)\bigr)_{
+    \substack{n=n_0,n_0+q,\ldots,n_0+(L-1)q\\ |u|\le w,\ 0\le j<m}}
+\]
+is nonsingular, with \(0^0=1\). Fewer than \(L\) rows cannot separate
+all coefficient vectors. Thus the words are linearly independent
+over \(\mathbb Q(n)\) even on a tail of a single residue class.
+\end{theorem}
+For \(q=m=1\) see Hirose, Murahara and Saito,
+\href{https://arxiv.org/pdf/2610.27767v1}{Corollary~1.5}.
+Their Lemmas~2.10 and 2.11 and Theorem~2.13 give the differentiation
+argument for the auxiliary determinant when \(q=1\).
+\begin{proof}
+There are \(q(q+1)^{s-1}\) words of weight \(s>0\), by choosing
+breaks and residues. For nonempty \(u\) set
+\[
+ L_u(z)=\sum_{n\ge1}(H_u(n)-H_u(n-1))z^n,\qquad
+ L_\varnothing=1 .
+\]
+First take the columns \(z^j L_u\), \(0\le j<M\),
+\(1\le |u|\le w\). We prove by induction on \(w\) that their
+square array of consecutive coefficients starting at any power
+\(N\ge M\) is nonsingular. The case \(w=0\) is empty.
+
+Over \(\mathbb C\) replace the residue indicators in each letter
+by the character basis \(\lambda^i\), \(\lambda^q=1\).
+The last summation gives
+\[
+ L'_{v(\lambda,k)}=
+ \begin{cases}
+ z^{-1}L_{v(\lambda,k-1)},&k>1,\\
+ \lambda(1-\lambda z)^{-1}L_{\widetilde v},&k=1,
+ \end{cases}
+\]
+where \(\widetilde v\) multiplies the last character by \(\lambda\)
+and fixes the empty word. Thus each derivative is
+\(cL_b/(z-a)\), \(c\ne0\), with weight lowered by one. Each pair
+of a word \(b\) of weight below \(w\) and a pole \(a\in\{0\}\cup\{\lambda:\lambda^q=1\}\)
+occurs once, except \((\varnothing,0)\).
+
+In each word's columns use the basis \((z-a)^p\), \(0\le p<M\).
+Differentiate \(M\) times, moving the first row to \(N-M\) and
+scaling rows by nonzero falling factorials. Terms involving just
+one descent in weight give, by Leibniz's rule,
+\[
+ c(-1)^{M-p-1}p!(M-p-1)!(z-a)^{p-M}L_b .
+\]
+All further descents give lower weights with proper rational
+coefficients of pole orders at most \(M\). Indeed each derivative
+lowers degree at infinity by at least one. Partial fractions therefore
+give a triangular change to the columns
+\((z-a)^{-h}L_b\), \(1\le h\le M\), for the pairs above.
+Pure \(z^{-h}\) has zero entries on the rows used.
+
+The empty-word block spans \(P(z)/(1-z^q)^M\), \(\deg P<qM\).
+Its first \(qM\) rows are invertible. In each residue the \(M\)
+coefficient sequences are polynomials
+\(\binom{t-i+M-1}{M-1}\), \(0\le i<M\), evaluated at consecutive
+\(t\ge0\). They form a basis by triangularity at \(0,\ldots,M-1\).
+On all subsequent rows take coefficients after multiplication by
+\((1-z^q)^M\). This unit triangular operation kills the empty block
+there. For each remaining word multiply also by \(z^M\), shifting
+the row numbers up by \(M\). By partial fractions the factors now
+span the polynomials of degree below \((q+1)M\). This gives the
+induction with \((w,M,N)\) replaced by
+\((w-1,(q+1)M,N+qM)\).
+
+Return to the stated matrix. Keep its first \(m\) rows, invertible
+on the empty word, and take \(m\)-th backward differences of step
+\(q\) on the rest. For \(u\ne\varnothing\) the latter entries are
+coefficients of
+\[
+ (1-z^q)^m\theta^j\bigl(L_u/(1-z)\bigr),\qquad \theta=z\,d/dz .
+\]
+They are combinations of \(P_b L_b\), \(\deg P_b<qm\),
+\(|b|\le |u|\). Indeed before clearing denominators the rational
+factors are proper, of pole order at most \(j+1\) at roots of unity,
+with no other poles by the derivative formulas. Empty terms
+vanish on the remaining rows. At unchanged weight only \(u\)
+occurs, with factor \((1-z^q)^m\theta^j(1-z)^{-1}\).
+
+In residue coordinates \(L_u\) is supported on its last residue \(a\).
+Only shifts \(d+qt\), \(0\le t<m\), \(0\le d<q\),
+\(d\equiv n_0-a\pmod q\), contribute. On these shifts the
+unchanged-weight factors give the Vandermonde matrix
+\(((d+qt)^j)_{t,j}\) followed by a unit triangular change.
+Thus the remaining array is equivalent to one residue block of
+the consecutive array above with \(M=qm,\ N=n_0+qm\).
+That array splits into \(q\) square blocks since each shifted word
+is supported on one residue. This proves nonsingularity.
+Fewer rows fail by dimension. Clear denominators and start past
+their zeros for independence.
+\end{proof}
+
+\subsection*{Successive quotients}
+
+Take \(q=1\). Let \(V_w\) consist of columns obtained from \(P\)
+by rational linear combinations and \(X,F,G\), using the same
+finite expression at every length and at most \(w\) occurrences
+of \(G\) on any branch.
+
+\begin{theorem}\label{harmonics:filtration}
+For \(w\ge0\),
+\[
+ V_w=P\oplus\bigoplus_{0<|u|\le w}\mathbb Q[n]H_u,
+ \qquad V_w V_r\subseteq V_{w+r}.
+\]
+With all coefficient degrees below \(m\ge1\), including the term
+in \(P\), the first \(m2^w-1\) positive rows determine the column.
+Fewer scalar observations of rows do not suffice.
+\end{theorem}
+\begin{proof}
+Starting at \(H_{(1)}=Gs_0\), successive differences give
+\[
+ GH_{vk}=H_{v(k+1)},\qquad (GX-I)H_{vk}=H_{vk1}.
+\]
+This generates \(H_u\) for nonempty \(u\) with at most \(|u|\)
+uses of \(G\) per branch. Multiplying by \(X\) supplies polynomial
+coefficients.
+
+Conversely let \(P_p(n)=\sum_{i=1}^n p(i)\) for a polynomial \(p\).
+Interchanging sums gives
+\[
+ T(pH_{vk})(n)=P_p(n)H_{vk}(n)
+   -\sum_{i=1}^n P_p(i-1)i^{-k}H_v(i-1).
+\]
+Negative powers of \(i\) in the sum append letters of size at most
+\(k\). For nonnegative powers \(i^a\) and nonempty \(v\) the sum
+is \(T((X+I)^a H_v)(n)-(n+1)^aH_v(n)\). For empty \(v\) it is a
+power sum. Induction on length shows that \(T\), hence \(F\),
+preserves the displayed space. The summand for \(G(pH_{vk})\) is
+\[
+ i^{-1}(p(i)-p(i-1))H_{vk}(i-1)+i^{-k-1}p(i)H_v(i-1).
+\]
+The same reduction raises weight by at most one. For \(P\) use
+Theorem~\ref{harmonics:tables}. This gives the reverse inclusion.
+Sorting the two lists of indices in a product merges ties by adding
+the exponents, proving the product bound. Directness follows from
+Theorem~\ref{harmonics:window}. Its window starting at zero gives
+the stated count since the zeroth row already vanishes. The dimension
+is precisely \(m2^w-1\).
+\end{proof}
+
+\begin{theorem}\label{harmonics:doubling}
+Put \(D_w=V_w/F(V_w)\) and \(W_{w+1}=G(V_w)/V_w\).
+Then \(G\) induces \(D_w\simeq W_{w+1}\), and for \(w\ge1\)
+\[
+ W_w\oplus W_w\xrightarrow{\ \sim\ }D_w,\qquad
+ ([f],[g])\longmapsto [f+Xg].
+\]
+The dimension of \(D_w\) over \(\mathbb Q\) is \(2^w\), although
+\(F(V_w)\) restricts onto every finite table. A column in \(V_w\)
+belongs to \(F(V_w)\) exactly when all coefficients at weight
+\(w\) are divisible by \(n(n+1)\).
+\end{theorem}
+\begin{proof}
+The first isomorphism follows by inversion. For the second,
+\(V_{w-1}\subseteq F(V_w)\) and \(X\) preserves \(V_{w-1}\).
+At \(|vk|=w\) the summand for \(G\) above gives
+\[
+ G(pH_{vk})\equiv p(0)H_{v(k+1)}
+       +(p(0)-p(-1))H_{vk1}\pmod{V_w}.
+\]
+The choices \(p=1,n\) yield the two coordinate vectors.
+Each word of weight \(w+1\) occurs exactly once according as
+its last exponent exceeds one or equals one. Starting with
+\(W_1=\mathbb Q\,\overline{H_{(1)}}\), induction
+gives the words of weight \(w\) as a rational basis of \(W_w\)
+and proves the isomorphism. Both coefficients vanish precisely
+for the stated divisibility. For weight zero and for finite
+tables use Theorem~\ref{harmonics:tables}.
+\end{proof}
+
+\begin{proposition}\label{harmonics:order}
+For distinct integers \(a,b\ge1\), \(H_{(a,b)}-H_{(b,a)}\) agrees on no
+tail with a rational expression over \(\mathbb Q(n)\) in the
+single-index sums \(H_{(k)}\).
+\end{proposition}
+\begin{proof}
+In any polynomial in single-index sums the coefficient of a word
+depends only on the multiset of its letters. Indeed partition the
+labelled factors by equal indices, then order the blocks arbitrarily.
+Clear the proposed denominator. Choose a monomial of highest total
+degree in that denominator with nonzero coefficient. Adjoin \(a,b\)
+to its multiset and consider the increasing and decreasing orderings,
+allowing ties. Only this monomial can contribute to these words
+on the product side, since their length requires all indices
+distinct. Each ordering admits just one of the two orders of
+\(a,b\). Reversing the indices pairs their assignments, giving
+opposite nonzero coefficients. This contradicts the symmetry of
+the numerator by Theorem~\ref{harmonics:window}.
+\end{proof}
+
+\subsection*{Periodic data}
+
+Let \(x(n)=n\) and let \(e\) be binary of least eventual period
+\(q>1\). Form \(C(e)\) from \(x,e\) by rational linear combinations,
+pointwise products and
+\[
+ A=X\Delta,\qquad B=TX^{-1}=A^{-1}.
+\]
+No unit is supplied. Write \(C_\infty(e)\) for its image modulo
+eventual equality, taking this quotient after all operations.
+Indeed \(B\) may send a finitely supported input to a nonzero
+constant tail. Put
+\[
+ R=\mathbb Q[n,(n-j)^{-1}:j=0,1,\ldots].
+\]
+For any \(q\ge1\) let \(U_q\) be the finite linear combinations
+of the words \(H_u\) modulo \(q\), including \(H_\varnothing\),
+with coefficients in \(R\) chosen separately for each residue
+of \(n\). These expressions are unique on tails by
+Theorem~\ref{harmonics:window}. Write \(\delta_a\) for the
+indicator of \(n\equiv a\bmod q\). On tails put \(Sf(n)=f(n-1)\).
+
+\begin{lemma}\label{harmonics:primitive}
+The algebra \(U_q\) is closed under delay \(S\), and for
+\(f\in U_q\) there is \(g\in U_q\) with \((1-S)g=f/n\).
+In particular \(C_\infty(e)\subseteq U_q\).
+If \(e\) is periodic beyond row \(t\), each fixed expression
+has a representative valid for all \(n>t+c\) with pole locations
+at most \(c\), where \(c\) depends only on the expression and \(q\).
+\end{lemma}
+\begin{proof}
+Sort products as before, discarding ties of unequal residues.
+Delay sends a coefficient \(p_r(n)\) to \(p_{r-1}(n-1)\), and
+\[
+ S1=1,\qquad SH_{v(a,k)}=H_{v(a,k)}-\delta_a n^{-k}SH_v.
+\]
+For a coefficient \(b\) of a longest word \(H_v\) on the right
+of the difference equation write
+\[
+ b=(1-S)p+\sum_{a,k} c_{ak}\delta_a n^{-k},\qquad
+ c_{ak}\in\mathbb Q.
+\]
+For polynomials, iterating the equations for \(p\) around the
+residue cycle reduces to a step-\(q\) polynomial difference,
+solvable by leading terms and back substitution. In partial
+fractions, \(\delta_a(n-j)^{-k}\) for \(j>0\) is the delay of
+\(\delta_{a-1}(n-j+1)^{-k}\), so modulo differences move each
+pole to zero. Add \(pH_v+\sum c_{ak}H_{v(a,k)}\) to the primitive.
+The remaining terms from this step have strictly shorter length,
+proving termination.
+
+For actual columns two primitives on a tail differ by a constant.
+The calculation bounds the starting row uniformly. Products add
+lengths, delay preserves the length bound and increases the pole
+bound by at most one. Forming \(p\) does not move poles to the
+right. Each round at one length increases the pole bound by at
+most one through the displayed delay formula. A primitive increases
+the length bound by at most one. Thus at each operation one can
+increase \(c\) past all possible pole locations and delayed
+exceptional rows, then adjust the primitive by a constant. Starting
+with \(x,e\) proves the assertion by induction.
+\end{proof}
+
+\begin{theorem}\label{harmonics:endpoint}
+Unless \(e\) is periodic from the first row and \(e(q)=0\),
+one has \(C_\infty(e)=U_q\). In the exceptional case
+\(C(e)\) is generated by \(x,\delta_1,\ldots,\delta_{q-1}\)
+under the specified operations, and passage to tails is injective.
+Write \(J_q\) for its image. Every nonempty word occurring in
+\(J_q\) starts with a nonzero residue. Moreover
+\[
+ J_q\cap\mathbb Q(n)=P,\qquad
+ \{f\in J_q:f\text{ is periodic on a tail}\}
+    =\operatorname{span}_{\mathbb Q}\{\delta_a:1\le a<q\}.
+\]
+\end{theorem}
+\begin{proof}
+The backward product rule gives
+\[
+ fg/n=f\,Bg+g\,Bf-A((Bf)(Bg)).
+\]
+The operator \(X-A\) is delay with zero padding followed by \(X\).
+Hence
+\[
+ n(n-1)\cdots(n-q+1)e-(X-A)^qe
+\]
+has finite support. It vanishes before \(q\), equals \(q!e(q)\)
+at row \(q\) and tests equality at distance \(q\) thereafter. Outside
+the exceptional case isolate one nonzero row \(j\) by polynomial
+multiplication and scale its value to \(j\). Applying \(B\) gives
+an eventual unit. The product identity now gives division by \(n\)
+and hence delay on tails. Consecutive delays of \(e\) distinguish
+all phases by least period. Products of bits and their complements
+give every \(\delta_a\) eventually. Delaying \(1/n\) supplies
+the remaining generators of \(R\). To append \((a,k)\) apply \(B\)
+to a column with tail \(\delta_a n^{1-k}SH_v\). Correct the
+constant due to finitely many initial discrepancies with the
+eventual unit. This gives all of \(U_q\).
+
+In the exceptional case consider the available \(q\)-periodic
+functions \(\phi\) vanishing at residue zero. Their space is
+preserved by
+\[
+ K\phi=B(x\phi)-\bar\phi x,\qquad
+ \bar\phi=q^{-1}\sum_{i=1}^q\phi(i).
+\]
+Every element of the kernel is constant and hence zero.
+Thus \(K\) is onto by finite dimension. If two phases agree on this
+space, they agree one step earlier by
+\(\Delta\phi=K^{-1}\phi-\overline{K^{-1}\phi}\), since here the
+differences are periodic. Iteration and least period of \(e\)
+give equality of the phases. A rational linear combination
+separates all phases at once by avoiding finitely many proper
+hyperplanes. Its value at zero is zero. Polynomial interpolation
+without a constant term gives each \(\delta_a\) for \(a\ne0\).
+Conversely these indicators generate \(e\).
+
+For \(j\ge0\) define \(E_j:U_q\to\mathbb Q(t)\) by evaluating
+coefficients on phase \(j\) at \(n=j+t\), and each word through
+\(j\) with \(i^{-k}\) replaced by \((i+t)^{-k}\) at the original
+residues. Sorting products shows multiplicativity. The delay
+formula gives \(E_j(Sf)=E_{j-1}(f)\) for \(j\ge1\).
+We claim that every generated column has a representative \(f\)
+with nonempty words starting in nonzero residues and all \(E_j(f)\)
+regular at \(t=0\), giving the actual rows there, including zero
+at \(j=0\).
+
+The assertions hold for the generators and persist under sums
+and products. Under \(A=n(1-S)\) the positive rows follow from
+the delay formula. At phase zero no nonempty word can yield
+an empty term under delay, since that would require its first
+residue to be zero. The shifted empty coefficient is regular
+near \(n=0\) since its argument is near \(-1\). Thus the factor
+\(n\) gives the required zero.
+
+For \(B\) construct \(g\) by Lemma~\ref{harmonics:primitive}.
+Only the final step, at the empty word, could introduce forbidden
+words, necessarily of the form \(\sum_k c_{0k}H_{(0,k)}\).
+Now
+\[
+ E_j(g)-E_0(g)=\sum_{i=1}^j E_i(f)/(i+t).
+\]
+The right side is regular at zero. Taking \(j\) beyond the poles
+shows that \(E_0(g)\) is regular there as well. In the empty
+coefficient on phase zero of \((1-S)g=f/n\), the right side is
+regular at \(n=0\) by vanishing of \(E_0(f)\) there. The empty
+coefficient of \(g\) and its delay are regular. The only possible
+principal part left is \(\sum_k c_{0k}n^{-k}\). Hence every
+\(c_{0k}=0\). Subtracting \(E_0(g)|_{t=0}\) in the formal
+representative gives the actual rows of \(Bf\) by the display.
+
+A zero tail now forces a zero representative and thus zero at
+every row. A rational tail has only the empty coefficient,
+identical on all phases. Regularity at every nonnegative integer
+and vanishing at zero leave precisely \(P\). For a periodic tail
+refine all residues to a common multiple of the periods by splitting
+each indicator. By uniqueness on each finer phase, nonempty words
+are absent and the coefficients on the original phases are constant.
+The zero phase must vanish, proving the result.
+\end{proof}
+
+\begin{corollary}\label{harmonics:common}
+For \(a,b\ge1\), \(U_a\cap U_b=U_{\gcd(a,b)}\).
+For coprime least periods, if at least one column is exceptional,
+the intersection of the two generated tail algebras is \(P\).
+\end{corollary}
+\begin{proof}
+Refine to the least common multiple. For fixed exponents the
+coefficients form an array indexed by all summation residues and
+the final residue of \(n\). Descent to period \(a\) means invariance
+under adding \(a\) separately in each coordinate. Invariance for
+both \(a,b\) is invariance for their gcd by B\'ezout.
+For gcd one, any nonempty word with nonzero coefficient would
+expand in the exceptional period with that coefficient also on
+a word starting at residue zero. Theorem~\ref{harmonics:endpoint}
+excludes this and leaves precisely \(P\).
+\end{proof}
+
+\begin{theorem}\label{harmonics:uniform}
+For fixed \(q>1\), the intersection of \(C_\infty(e)\) over all
+binary \(e\) of least eventual period \(q\) is \(J_q\).
+The common tails obtained by a single expression independent
+of \(e\) are precisely \(P\).
+\end{theorem}
+\begin{proof}
+The intersection follows from Theorem~\ref{harmonics:endpoint},
+using \(\delta_1\) as an exceptional input. For a fixed expression
+choose \(K>c\) as in Lemma~\ref{harmonics:primitive}. For each
+large \(n\) take \(n-K\) initial zeros followed by the same
+periodic sequence of least period \(q\), starting at its first bit.
+By uniqueness of the representative, the output at \(n\) is
+already the common formal answer evaluated there. It is a single
+rational function of \(n\). Indeed before the restart each
+subexpression agrees with its value at zero input, in \(P\)
+since \(A,B\) preserve \(P\). Advance the last \(K\) rows by
+rational arithmetic, using previous values for \(A\) and the
+recurrence for \(B\). The bits are fixed throughout these rows.
+The exceptional input now forces the common tail into \(P\).
+Conversely \(x\) generates \(P\).
+\end{proof}
+
+\begin{theorem}\label{harmonics:clean}
+Fix \(q>1\). On the class of binary columns periodic from
+the first row with least period \(q\), each \(\delta_a\), \(a\ne0\), is obtained exactly
+by a single expression depending only on \(a,q\). The common tails
+obtainable by one expression on this class are precisely \(J_q\).
+\end{theorem}
+\begin{proof}
+Multiplication by a polynomial is available by rational linearity
+and multiplication by \(x\). Use \(Tf=B(xf)\). Write \(p_j(n)=n(n-1)\cdots(n-j+1)\),
+\(p=p_q\), and let \(S_0\) denote delay with zero padding.
+Though \(S_0\) need not be available, \(p_j S_0^j=(X-A)^j\)
+is. For \(1\le k\le q\) we can form
+\[
+ p(1-S_0^q)T^k e
+   =p(n)\sum_{i=1}^q\binom{n-i+k-1}{k-1} e(i).
+\]
+Indeed \(T\) commutes with \(S_0\) and \((1-S_0^q)e\) is supported
+on the first \(q\) rows. The polynomial formula holds from row
+\(q\) on, and \(p\) kills the preceding rows.
+
+The right side lies in the span of \(p_q,\ldots,p_{q+k-1}\),
+with \(Ap_j=jp_j\). Apply
+\(\prod_{j=q+1}^{q+k-1}(A-jI)/(q-j)\) to keep only the
+\(p_q\) component. By evaluation at row \(q\) the result is
+\(p\,T^k e(q)\). As \(k\) varies, the binomials at \(n=q\)
+form a basis of polynomials in \(i\) of degree below \(q\).
+Thus each \(p\,e(i)\), \(1\le i\le q\), is available uniformly.
+
+For \(0\le j<q\), the column \(p\,S_0^j e\) is also available by
+multiplying \((X-A)^je\) by \(p/p_j\), with \(p_0=1\).
+The first \(q\) bits and the last \(q\) bits through row \(n\ge q\)
+determine \(n\bmod q\), since no proper rotation fixes a period.
+For each of these \(2q\) bits we have its product with \(p\),
+and by subtraction the same for its complement. Multiply to test
+each pattern, then sum over patterns giving residue \(r\).
+This gives \(p^M\delta_r\) at every row for \(M=2q\), including
+\(r=0\).
+
+Fix \(a\ne0\) and take representatives \(0,\ldots,q-1\).
+By polynomial interpolation choose \(L_b\) congruent to
+\(\mathbf1_{b=c}\) modulo \((n-c)^M\) for each representative
+\(c\). For each \(b\) choose \(F_b\in\mathbb Q[n]\) with
+\[
+ F_b(n)\equiv
+ \mathbf1_{b-d\equiv a\bmod q}-\mathbf1_{b=a}
+ \pmod{(n-d)^M}\qquad(-q\le d<q).
+\]
+These simultaneous congruences are soluble by coprimality.
+Then \(F_b(0)=0\) and \(F_b(n)-F_b(n-q)\) is divisible by \(p^M\).
+Consequently the column
+\[
+ f_b=T\big((F_b(n)-F_b(n-q))\delta_0\big)
+\]
+is available. On phase \(r\) it equals \(F_b(n-r)\) by telescoping.
+Now \(L_a(0)=0\), so \(L_a+\sum_b L_b f_b\) is available. On
+phase \(r\) its polynomial is congruent to \(\mathbf1_{r=a}\)
+modulo \((n-b)^M\) for every \(b\), by taking \(d=b-r\).
+Correct the residual multiples of \(p^M\) separately with
+\(p^M\delta_r\). This gives \(\delta_a\) at all rows.
+The generators in Theorem~\ref{harmonics:endpoint} now yield
+all of \(J_q\) uniformly. The input \(\delta_1\) gives the upper
+bound.
+\end{proof}

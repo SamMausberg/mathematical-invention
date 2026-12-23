@@ -1,0 +1,145 @@
+\section{Tests at a prescribed grid length}\label{sec:grid-path}
+
+\begin{theorem}[Possible locations]\label{grid:locations}
+For \(N/T\to\infty,\ q\le W\le qe^{cT}\) with \(c>0\)
+small fixed, predetermined reading costs \(\Theta(N/T)\)
+even with feasible inputs alone. The lower bound holds
+for the mean size of the set of possible addresses
+of an adaptive reader over a list of \(O(T)\) questions.
+\end{theorem}
+\begin{proof}
+Cut a middle subtree into pieces with \(a\) to \(2a-1\)
+own slots as in Proposition~\ref{grid:disjoint} and
+Lemma~\ref{read:cut}. In each piece separately blank
+all else and realize the family of Corollary~\ref{grid:extra}
+of size \(S\ge e^{(\lambda+\beta)T}\).
+Its red vertices come from a common list \(P\) of size
+\(O(T)\). Some exit contains \(S/W\) representatives
+or more of the same closure. Their red membership strings
+on \(P\) differ collectively in at least
+\(\log_2(S/W)=\Omega(T)\) places. At each such question
+some path must touch the piece. Sum over pieces.
+Use the small block construction of
+Theorem~\ref{grid:replace} for the upper bound.
+\end{proof}
+
+\begin{theorem}[A necessary interval]\label{grid:verifier}
+Let \(N=T^3,\ W=2q\). If \(t=o(\sqrt T)\), some
+feasible mixed closure admits a family of \(r\) distinct
+equicardinal red memberships \(A\subseteq P\) and a
+verifier of \S\ref{sec:trace-machine} for
+\(\ell=\Omega(T/t^2)\) steps of width \(B\), with
+\[
+ r/B\ge e^{(\beta-o(1))T},\qquad
+ Y\text{ permits }A\ \Longleftrightarrow\ Y\subseteq A .
+\]
+Every subset \(Y\) of the list of implied red points
+in \(P\) is available. For \(W\le qe^{cT}\) one may
+replace \(\beta\) by \(\beta-c\).
+\end{theorem}
+\begin{proof}
+In the middle subtree keep nodes of size at least \(a\).
+By Proposition~\ref{grid:disjoint} there are \(O(t)\)
+terminals and forks. Terminals use \(O(ta)\) leaves.
+Some path gains \(\Omega(N/t)\) side leaves in groups
+of size below \(a\). Start with each representative
+below this path in turn. Split into \(b=\lceil4t(|P|+1)\rceil\)
+intervals of \(\Omega(N/(tb))\) side leaves by cutting
+greedily at half the mean. The overshoot is negligible.
+Allow implied red points of its closure and blanks.
+Membership in \(A\) preserves the hull. A violation
+changes at least its own test and preserves feasibility.
+By Lemma~\ref{mask:interval} one interval verifies a
+constant fraction of representatives.
+
+For each closure take the maximum \(B_c\) of its raw
+symbol counts on the path. Their sum is at most
+\((N+1)W\). Thus some closure has at least a constant
+times \(B_c S/((N+1)W)\) successful targets. It is
+mixed by the ratio. Thin to one size at cost \(|P|+1\).
+Combine consecutive side groups into batches with
+\(|P|\) to \(|P|+a\) slots, padding any remainder
+with blanks. This gives the assertion.
+\end{proof}
+
+\begin{corollary}[Many visits]\label{grid:visits}
+In this verifier \(d_F(A)\) counts intersections of
+subfamilies of \(F\) containing \(A\) as a member.
+At \(2q\) unit weights require \(K\ge e^{(\beta-o(1))T}\).
+Fix \(0<\delta<\beta\). Apart from an exponentially
+small fraction of targets each has a clean path visiting
+\(\Omega(T/t^2)\) states at distinct times with
+\[
+                d_{F_s}(A)\le e^{-\delta T/3}|F_s|.
+\]
+Their clean families outside \(A\) are disjoint along
+this path.
+\end{corollary}
+\begin{proof}
+Intersect all survivors. The intersection gives the
+same trace, and conversely each indicated intersection
+recovers itself. Use Theorem~\ref{mask:traces} with
+\(\log B=O(T)\) and \(\ell\to\infty\).
+As in Theorem~\ref{mask:parts} at most
+\(B e^{\delta T/3}B^{1/m}\) targets miss such a state
+in the next \(m\) layers, even with chosen clean starts.
+Take constant \(m\) making the last factor at most
+\(e^{\delta T/3}\). Use consecutive blocks of \(m+1\)
+steps. Drop exceptions and immediately after the visit
+feed \(A\), isolating it, then blanks. Any other
+target clean there cannot be clean at a later visit
+by splicing. The union of exceptions over polynomially
+many blocks is exponentially small. At each visit some
+pair intersection with \(A\) occurs at least
+\(e^{\delta T/3}\) times. Tagged choices partition the
+retained targets into at most \((m+1)B\) classes per
+block with cross-block intersections of size at most
+one. The displayed estimate uses the full families.
+\end{proof}
+
+\begin{proposition}[Limits of the tests]\label{grid:limits}
+At a feasible closure nonempty traces number at most
+\(F_c\). The graph of separately isolatable pairs has
+chromatic number at most \(1+\sqrt{2F_c}\).
+Yet even over one feasible closure \(K\) can be
+exponential in \(T\).
+\end{proposition}
+\begin{proof}
+Intersect the full grid memberships of the survivors
+and take the hull. It retains all required red extreme
+generators and uses only implied marks. With the blue
+generators it therefore realizes the same closure,
+with precisely this grid membership by convexity.
+The intersection identifies the trace. At failure allow
+one additional empty intersection. A minimal induced
+graph of chromatic number \(k\) has minimum degree
+at least \(k-1\), hence at least \(\binom k2\) edges.
+Cross-part isolation on \(s\) labels with no part
+larger than half likewise costs at least \(s^2/4\)
+traces. These square-root estimates summed over mixed
+closures fall exponentially short by the proof of
+Theorem~\ref{grid:moment}.
+
+Center the vertical coordinate and set
+\(a=\lfloor(n-1)/4\rfloor\). Blue \((0,0)\) and red
+\((a,\pm a)\) imply red throughout \(x\ge a,\ |y|\le x\),
+using lift coefficients \((x\pm y)/(2a),x/a-1\)
+on the two red and negative blue lifts.
+In \([2.8a,3.2a]\times[-.1a,.1a]\) place \(k=\Omega(T)\)
+successive vertices with primitive steps \((i,j)\),
+\(j>0,\ |i|<j/8,\ |i|+j\le c n^{1/3}\), in decreasing
+\(i/j\). Lemma~\ref{grid:primitive} gives the count
+and total length is \(O(c^3 n)\), so small fixed \(c\)
+works. Each uniquely maximizes some \(x+s y,\ |s|<1/4\),
+including against the anchors, by the sign change
+of the step increments. All subsets occur as memberships.
+Here \(d_F(A)=2^{|A|}\), giving \(K\ge(3/2)^k\).
+Some one size retains at least that divided by \(k+1\)
+since restriction only decreases the trace counts.
+\end{proof}
+
+The prediction against bounded adaptive reading at
+\(N=n^2,\ W=2q\) remains open. The predetermined price
+there is \(\Theta(n^{4/3})\). A bound on \(K\) below
+the required exponential rate for the particular large
+family would suffice by restriction.

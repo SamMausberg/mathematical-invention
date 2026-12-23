@@ -1,0 +1,184 @@
+\section{Reusing a fixed proportion}\label{sec:fixed-share}
+
+Use \S\ref{sec:mixture} with \(n\ge3\).
+Fix one rational \(0<t<1\). Write
+\(F_e(x,z)=T_e(tx+(1-t)z)\).
+
+\begin{theorem}[All sites]\label{mix:sites}
+Suppose an equivalence on \(\Delta\) respects every \(F_e\) in
+both arguments. Suppose a product of the \(D_e\), using every
+one at least once, is scalar. Then equivalence is equality or
+all strictly positive distributions are equivalent. Both cases
+occur. Instead of the product hypothesis one may require
+substitution also in the unnormalized split \(tx+(1-t)z\).
+\end{theorem}
+\begin{proof}
+On equal arguments \(F_e\) gives \(T_e\). The product hypothesis
+then supplies each inverse and hence the split. Let \(K\) be the
+rational span of differences \(v=y-x\) with \(x\sim y\).
+At a fixed positive \(a\), insert \(x\) with weight \(t^j\)
+by repeated splitting with a common auxiliary distribution
+\((a-t^jx)/(1-t^j)\). For large \(j\) this gives
+\(a\sim a+t^jv\). Apply \(T_e\) and subtract. As in
+Theorem~\ref{mix:exchange}, \(K\) is invariant under every map
+of Lemma~\ref{mix:invariant} with \(p_e=T_e(a)\).
+If any pair is lost, \(K=W\).
+
+Thus for each cut \(A\) there exist \(x\sim y\) of different
+\(A\)-mass. Fix positive \(z\) and vary it by a small rational
+\(u\in W_A=\{w\in W:s_A(w)=0\}\).
+The difference between the equivalent outputs on \(y,x\)
+changes by
+\[
+    (1-t)(b_y^{-1}-b_x^{-1})D_e u,\qquad
+    b_x=\mathbf1^\top D_e(tx+(1-t)z),
+\]
+and similarly for \(b_y\). These denominators are unchanged
+and distinct. Thus every sufficiently small rational vector in
+\(W_A\) is a sum of two actual equivalence differences. Two
+distinct cuts exist by separation. Their hyperplanes span \(W\),
+so every sufficiently small rational vector in \(W\) is a sum
+of four such differences, by a fixed rational linear right inverse.
+
+Join positive \(a,b\) by a segment with coordinates at least
+\(\rho>0\). Fix \(t^j<\rho/6\), then choose an integer \(m\)
+so \((b-a)/(mt^j)\) has the four-term representation.
+At each of the \(m\) steps implement those four differences
+in order at scale \(t^j\) as above. Each intermediate point
+has enough mass since one move costs at most \(t^j\) per coordinate.
+This proves collapse. Equality and equality of supports both work.
+\end{proof}
+
+The variable \(z\) in this argument ranges over a neighborhood.
+In Counterexample~\ref{mix:finite} even infinitely many local
+shares fail if their reduced denominators all omit the same
+sufficiently large prime. Its proof uses precisely integrality
+at that prime.
+
+\begin{proposition}[Reports and generation]\label{mix:marks}
+Give the points distinct mark sets of the same size.
+Suppose a report containing the true point is an intersection
+of mark supports, possibly empty as a list of restrictions.
+For every incident \(i,e\) suppose a point sharing all other
+marks of \(i\) but lacking \(e\) belongs to the report with
+conditional probability \(1/2\) given \(i\).
+Failure to certify \(e\) halves the weights on its support
+before normalization, irrespective of other report probabilities.
+
+For these halving operations at \(t=1/2\), starting from all
+point masses gives the whole rational simplex. A single positive
+seed with fixed labels generates a dense set but can miss uniform.
+\end{proposition}
+\begin{proof}
+Given \(i\) on the support, failure means precisely inclusion
+of the indicated neighbor. Off the support failure is certain.
+This proves the update by conditioning. Constant mark size makes
+the product scalar, so midpoints and updates are available.
+
+On any two points choose a mark on the second alone. It sends
+the first weight \(x\) to \(2x/(1+x)\). For odd
+\(2^N<m<2^{N+1}\), use \(x=(m-2^N)/2^N\) to get \(d/m\)
+with \(d\) prime to \(m\). For \(0<k<m\) choose
+\(0\le a<m\) so \(ad\equiv k2^L\bmod m\). For large \(L\)
+average \(a\) copies of \(d/m\), \((k2^L-ad)/m\) ones and
+zeros to fill \(2^L\) slots. Further dyadic averages of ones,
+one remainder fraction and zeros supply even denominators.
+For a general vector choose a positive pivot. Round the other
+weights up to dyadic numbers of total at most one. Within each
+rounded weight split off the required amount by the two-point
+construction, assigning all slack to the pivot.
+
+From a positive seed, repeating all marks absent at one point
+halves every competitor's relative weight at least once per
+round. Dyadic averaging gives density. But the seed proportional
+to \((1,3,\ldots,3)\) stays integral at three and congruent to
+the first point mass there, since normalization divides by a
+unit. Uniform cannot result.
+\end{proof}
+
+\begin{proposition}[Cuts from complete orders]\label{mix:logs}
+Given complete orders of the same finite set of tickets, a cut
+is a subset that can run first. With fixed prerequisites the
+cuts possible in every consistent system are the ideals of the
+intersection order. With arbitrary enabling rules persistent
+under adding completed tickets they are the unions of recorded
+prefixes. Thus reverse orders force every subset in the first
+model. In the second, every subset is forced exactly when each
+ticket occurs first somewhere.
+\end{proposition}
+\begin{proof}
+The intersection is the strongest compatible partial order.
+In the second model replay the prefixes, skipping completed
+tickets. Conversely require for each ticket all its predecessors
+from some one recorded order. This persistent rule allows the
+records, and every executed ticket brings a prefix with it.
+Apply the criterion to singletons.
+\end{proof}
+
+\begin{theorem}[Anonymous binary decisions]\label{mix:gaps}
+Suppose all subsets are available. Each ticket has several
+binary readings. The same decision function of length and yes
+count is used for each reading. Compare two batches of equal
+length \(s\le L\). There are \(3m\) unused common yes and
+\(3m\) unused common no tickets, constant across readings.
+At length \(3k\) the decisions at \(k,2k\) must differ for
+each \(k\in H\subseteq[2L,m]\). The batches are necessarily
+distinguishable on some reading after a common continuation if
+and only if the gcd \(g\) of their absolute count gaps is
+positive and divides some \(k\in H\).
+\end{theorem}
+\begin{proof}
+Zero gaps persist. If \(g>0\) divides no protected \(k\),
+use only counts modulo \(g\) at each length. Conversely for
+a reading with lower count \(a\) and gap \(d>0\), append
+\(u-a\) yes tickets and enough no tickets for length \(3k\),
+for any \(k\le u\le2k-d\). Indistinguishability equates
+decisions at \(u,u+d\). The least positive gap \(h\) connects
+each residue modulo \(h\) in the interval. Every other step
+fits from the first representative of every residue since
+\(h-1+L<k\). Contracting these classes leaves the classes
+modulo \(g\) by integer linear combination. If \(g\mid k\)
+this equates the protected answers.
+\end{proof}
+
+\begin{example}[An extra reading]\label{mix:triple}
+For the sixteen triples
+\[
+\begin{array}{cccccccc}
+ abc&ade&abd&bef&bde&bdf&bce&acd\\
+ cdf&abf&def&cde&bcf&acf&aef&ace
+\end{array}
+\]
+a panel lists all eight subsets of its triple \(B\). A reading
+\(J\) counts subsets missing all of \(J\). Including totals,
+singles give rank six and singles with pairs give rank fifteen.
+Exactly twelve triple readings separately restore full rank.
+\end{example}
+\begin{proof}
+The count is \(2^{3-|J\cap B|}\). By triangular expansion
+the row spans through each degree are those of containment
+indicators. Singles sum to three times the constant. Their
+independence follows by comparing triples differing in one
+letter, which connects all letters. Similarly the fifteen
+pairs span the lower degrees. Their containment matrix omitting
+\(abc\) has determinant \(96\). For verification, in lexicographic
+pair order eliminate with the first available nonzero pivot,
+swapping it into place. The pivots in order are
+\[
+                1,1,1,1,2,1,-1,1,1,1,1,-4,2,3,2.
+\]
+A kernel vector on the full list is
+\[
+             v=(-1,-1,0,-1,1,-1,0,1,0,1,1,-1,1,-1,0,1).
+\]
+The cubic term gives count difference \(-v_J\) for a listed
+triple and zero otherwise. Start with two panels of each type
+and move one from \(bce\) to \(abd\). Adding \(v\) preserves
+positivity and changes the \(abc\) score from \(102\) to \(103\).
+Thus \(k=512\) detects this difference in Theorem~\ref{mix:gaps}.
+More generally \([2L,3L-1]\) contains a multiple of every
+positive gap gcd at most \(L\). One universal checkpoint for
+histograms of size \(N\) must be divisible by each \(1,\ldots,N\)
+if two panel types differ in any reading, by moving that many
+panels between them.
+\end{proof}

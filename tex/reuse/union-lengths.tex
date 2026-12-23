@@ -1,0 +1,131 @@
+\section{Uniform and prescribed lengths}\label{sec:union-reuse}
+
+Take total questions on unions of items, with blanks and
+repeated items. Write \(J=|M|,\ q=|P|\) for the joint
+and primary continuation counts, \(N\) for length.
+Let \(a\) bound representative lengths for joint classes,
+hence also distinguishing additions. Assume raw alphabets
+fit or charge them separately, using \(a\ge2\).
+
+\begin{theorem}[Switching between runs]\label{read:switch}
+The exact uniform width for bounded reading is \(J\).
+At \(N\ge6a\) take \(l\) pieces of Lemma~\ref{read:cut}.
+For \(W<J\),
+\[
+       t\ge l\frac{J-W}{W(J-1)},\qquad
+       W\ge\frac{J}{1+t(J-1)/l}.
+\]
+More generally choose \(S\) distinct joint classes over
+\(c\) primary classes with respective multiplicities \(F_i\).
+Put \(V=W-q+c\). If \(S>V\), then
+\[
+       t\ge l\,\frac{\max\{2(S-V),S(S/V-1)\}}
+                             {\sum_i F_i(F_i-1)} .
+\]
+\end{theorem}
+\begin{proof}
+Compute joint classes and use two probes for sufficiency.
+Run each representative in every piece simultaneously.
+Every exit then has that joint class. It determines the
+primary class since all additions fit outside. Other
+primary classes consume at least \(q-c\) symbols.
+For multiplicities \(m_j\) on the remaining symbols,
+\(\sum m_j(m_j-1)\) exceeds or equals both numerators
+inside the maximum, by \(u(u-1)\ge2(u-1)\) on integers
+and Cauchy's inequality. Only pairs over the same primary
+class can agree. Average to get one such pair \(X,Y\)
+with at least the displayed number of agreements. Ignoring
+primary restrictions gives the first bound.
+
+Choose a distinguishing later test after addition \(Z\).
+Orient so \(X\cup Z\) differs in that answer from
+\(X\cup Y\cup Z\). Reserve \(X,Z\) outside. Switch one
+region at a time between agreeing exits as in
+Theorem~\ref{read:stable}. Each region includes a whole
+piece and only whole pieces or blank filler. Every switch
+changes the answer with the same outside test, proving
+the bounds.
+\end{proof}
+
+\begin{lemma}[Two boundaries]\label{read:two}
+Use the cuts and notation of Theorem~\ref{read:switch}.
+Suppose over each selected primary class \(i\) the \(F_i\)
+representatives have distinct binary strings on one
+common list of later questions without additions.
+Let \(w_i>0\) sum to one. For independent uniform
+selection within each class, take class weights
+\(w_i=\sqrt{F_i}/\sum_j\sqrt{F_j}\).
+At any piece with at most one incoming piece the probability
+that the representative is unique within its class given
+both boundary symbols is at most
+\[
+                          V/\sum_j\sqrt{F_j}.
+\]
+If the strings in each class have relative distance
+at least \(\delta\), then
+\[
+                  t\ge\frac{l\delta}{4}
+                       (1-V/\textstyle\sum_j\sqrt{F_j}).
+\]
+\end{lemma}
+\begin{proof}
+Write \(u_i,v_i\) for the numbers of symbols used over
+class \(i\) on the incoming and outgoing sides, taking
+one per class at a missing boundary. Both sums are at
+most \(V\). At most
+\(\min(F_i,u_i v_i)\le\sqrt{F_i u_i v_i}\)
+representatives are unique. Sum with the indicated
+weights and apply Cauchy's inequality. Within each
+nonsingleton cell draw a uniformly different alternative.
+The ordered pair is symmetric. A uniform question
+therefore detects a switch with probability at least
+\(\delta/2\) in the following sense. On a differing bit
+at least one orientation changes under union with the
+other history. Keep a reserve copy of the original outside
+and switch just the piece. Its boundaries still agree.
+Sum over the pieces in Lemma~\ref{read:cut} and average.
+\end{proof}
+
+\begin{theorem}[Short runs]\label{read:short}
+Slots hold blanks, \(A_x\) or \(B_y\), \(x,y\in[L]\),
+\(L\ge2\). Require presence of A and at most one distinct
+B. Later ask if there is at most one distinct A. Then
+\(q=2(L+1)+1,\ J=(L+2)^2\).
+For \(\log N=o(\log L)\), \(N\to\infty\), three probes
+suffice at \(L^{3/2+o(1)}\) symbols. Any bounded cost
+requires \(W\ge(1-O(1/N))L^{3/2}\).
+\end{theorem}
+\begin{proof}
+Each family has statuses empty, singleton value and
+several. The primary keeps B status and A presence,
+collapsing at several B's. Continuations distinguish
+exactly the indicated classes by introducing a missing
+family or a second value. Use pieces of two to three own
+slots. Repeat \(B_y,A_x\), reserving \(A_x\) outside.
+Each boundary determines \(y\) by a B test. The counting
+proof of Lemma~\ref{read:two} with \(L\) classes of
+\(L\) choices bounds uniqueness by \(W/L^{3/2}\).
+Every collision changes the single question after switching.
+Thus \(t\ge(l/2)(1-W/L^{3/2})\), with \(l=\Omega(N)\).
+
+Choose \(d\to\infty\) with \(d\log(2N)=o(\log L)\).
+Put \(R=\lceil(2dL)^{1/(2d-2)}\rceil,\ M_0=NR\).
+In \(\{0,\ldots,R-1\}^d\) some squared norm occurs
+at least \(R^{d-2}/(2d)\) times. Assign distinct pairs
+\((a,v)\) to A labels using these vectors \(v\) and
+\(a\in\{0,\ldots,M_0-1\}^d\), enough by construction.
+
+In a chain keep B status. For A keep empty, permanent
+discrepancy or first position, count \(k\) and vector
+\(u\), starting at \(a_1+v_1\). At each new A require
+\(u=a+kv\), entering discrepancy on failure. Otherwise
+add \(v\) and increment \(k\). All coordinates stay below
+\(2M_0\). This costs \(O(LN^2(2M_0)^d)=L^{3/2+o(1)}\)
+by \(d\log R=(\log L)/2+o(\log L)\).
+Simulate the last step from the root inputs. In the
+nonempty surviving case inspect the first A and accept
+exactly for \(u=a_1+kv_1\). Then the increments average
+to \(v_1\). Equal squared norms give zero sum of squared
+distances to \(v_1\). The checks now force all offsets
+equal too. Constant labels always pass.
+\end{proof}

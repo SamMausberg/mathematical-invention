@@ -1,0 +1,444 @@
+\section{Selection under an extension bound}\label{sec:selection}
+
+On the coordinate torus of dimension \(d\ge2\) and side \(N\),
+write \(T=\log N\). Use the prices of Section~\ref{sec:prices}.
+For \(S\subset X\) put
+\[
+ A_S(Q)=\min_{\substack{BU=\iota\\q(U)\le Q}}\|U\|,\qquad
+ q_{\rm full}(U)=\min_{\substack{R\iota=U\\BR=I}}\|R\|,
+\]
+with empty minimum \(+\infty\). In \(q(U)\) there is no boundary
+condition outside \(S\). For the ordinary square grid \(H=[L]^2\), \(L\ge2\),
+write \(B_H\) for its boundary, \(X_H\) for its transportation space,
+\(m=2L(L-1)\) and
+\[
+ b=b(L)=\min_{B_HJ=I}\|J\|=\lambda\log L+O(1),\qquad
+ \lambda>0,\quad\lambda\log(2\lambda)=1
+\]
+by Theorems~\ref{planar:profile} and~\ref{planar:box}.
+
+\begin{lemma}\label{selection:blocks}
+For \(r,M\ge1\) integers and \(N\ge K L\sqrt{rM}\), the torus
+contains \(M\) disjoint copies of \(H\) and \((r-1)Mm\) further
+disjoint unit edges. Write \(\mathcal X,\mathcal Y\) for the
+respective \(\ell^1\) sums of their demand and edge spaces, and
+\(B_0:\mathcal Y\to\mathcal X\) for blockwise boundary. The inclusions
+\(I_X,I_E\) have contractive left inverses \(D_X,D_E\) with
+\(B_0D_E=D_XB\). Distinct blocks have distance at least three.
+\end{lemma}
+\begin{proof}
+Project to the first two coordinates. In one half of the planar torus
+pack square copies with disjoint collars of width \(3L\), in the other
+pack single edges with collars of width three. Leave gaps of at least
+two, including across the seams. Square arrays of cells of sides
+\(10L\) and \(12\), respectively, suffice for a large absolute \(K\).
+
+For one square prescribe the identity in local coordinates on its
+vertices and one corner on the complement of its collar. This is
+\(1\)-Lipschitz into the real square with the \(\ell^1\) metric.
+The map \((x,y)\mapsto(x+y,x-y)\) is an isometry onto
+\(\ell^\infty_2\). Extend each transformed coordinate by the infimum
+of its prescribed values plus distance, invert and clip to the square.
+Round each coordinate \(a\) to \(\lfloor a+u\rfloor\), using a common
+uniform \(u\in[0,1)\) across vertices. Monotonicity and unbiasedness
+preserve distances in expectation. Use the interval version on
+single edges.
+
+Send each vertex mass to the rounded law minus the corner mass
+in every block. Send an oriented edge to the expected shortest
+path joining its rounded endpoints in each block. At most one block
+contributes, with expected length at most one. This gives the boundary
+identity and both contractions by the quotient norm. Included demands
+and edges are recovered exactly.
+\end{proof}
+
+\begin{lemma}\label{selection:signs}
+Let \(h\) be a power of two, \(0<\epsilon\le1/6\),
+\(M\ge K_0 h r^2/\epsilon^2\) and \(rM\le h^2\), with \(K_0\)
+an absolute constant. There are \(r\) arrays of \(M\) sign rows in
+four groups of \(h\) columns. For some common \(F_0\) with
+\(|z|/\sqrt3\le F_0(z)\le|z|\) in Euclidean length, each array satisfies
+\[
+ \left|M^{-1}\sum_{\sigma}|\langle\sigma,z\rangle|-F_0(z)\right|
+       \le\epsilon |z|\qquad (z\in\mathbb R^{4h}).
+\]
+For any two distinct rows across all arrays and any group \(c\),
+\[
+ h^{-1}|\langle\sigma_c,\sigma'_c\rangle|\le\mu=32/\sqrt h .
+\]
+\end{lemma}
+\begin{proof}
+Index columns by \(F=\mathbb F_{4h}\), grouped into cosets of
+a binary subspace of codimension two. For \(a\in F^4\) take
+\[
+ \sigma_a(u)=(-1)^{\operatorname{Tr}\sum_{i=1}^4 a_i u^{2^i+1}}
+\]
+with binary trace. Use the Delsarte--Goethals rank calculation
+of \href{https://arxiv.org/pdf/1904.07842v2}{Can, Rengaswamy,
+Calderbank and Pfister, Lemma 6}. For distinct parameters let
+\(c\) be their difference and \(j\) its last active index. The
+polar form of the exponent difference has radical given by
+\[
+ \sum_{i=1}^j(c_i x^{2^i}+(c_i x)^{2^{-i}})=0
+\]
+by trace invariance under Frobenius, using inverse iterates for
+negative indices. The trace pairing is nondegenerate since the
+trace polynomial is nonzero of degree less than \(|F|\).
+Raising the equation to \(2^j\) gives a polynomial of degree
+\(2^{2j}\) with leading coefficient \(c_j^{2^j}\).
+Thus the radical has size at most \(256\). After adding any linear
+form, square the character sum over \(F\) and group by differences.
+The inner sum vanishes off the radical, so the modulus is at most
+\(16\sqrt{|F|}\). Each coset indicator is an average of four signed
+linear characters. This gives the group bound.
+
+For uniform \(a\), the product on two or four distinct columns
+\(u_l\) has mean zero. Otherwise \(v=(u_l)_l\) is orthogonal over
+\(F\) to \(v^2,v^4,v^8,v^{16}\), with powers taken componentwise.
+These span \(v\), since a first dependence among the five vectors
+must involve \(v\) by inverse Frobenius. Thus \(\sum_l u_l=0\).
+For two distinct columns this is impossible. For four, the sum of
+cubes would be
+\((u_1+u_2)(u_1+u_3)(u_2+u_3)\ne0\).
+Hence \(Y=\langle\sigma_a,z\rangle\) has second moment \(|z|^2\)
+and fourth moment at most \(3|z|^4\). Interpolation gives the
+stated bounds for \(F_0(z)=\mathbb E|Y|\).
+
+For \(M\) independent samples the expected supremum of the absolute
+empirical error on the unit ball is at most \(4\sqrt{4h/M}\).
+Indeed subtract an independent empirical mean by Jensen, randomly
+exchange each paired sample and use the triangle inequality. This
+costs twice the expected supremum with independent random signs on
+the summands. Removing the outer absolute value costs at most another
+factor two by symmetry and the option \(z=0\). The inner absolute
+values can only decrease this expectation. With other signs fixed,
+the sum of the two suprema for one sign is
+\(\sup_{z,w}(A_z+A_w+|t_z|-|t_w|)\) for the other terms \(A\)
+and the current linear term \(t\). Replace the difference by
+\(|t_z-t_w|\) and interchange \(z,w\) to obtain the uncontracted
+sum of suprema. Iterate and use
+\(\mathbb E|\sum_i\pm\sigma_i|^2=4hM\).
+Markov's inequality over the \(r\) arrays gives failure probability
+at most \(1/2\) for large \(K_0\), while parameter collisions have
+probability at most \((rM)^2/(2|F|^4)\). Fix a successful sample.
+\end{proof}
+
+Assume both lemmas apply. Give horizontal edges two colours
+according to the parity of the starting horizontal coordinate, and
+vertical edges two further colours similarly. Thus incident edges
+have distinct colours. Write \(\sigma^{l}_{s,e}\) for the group of
+the colour of \(e\) in row \(s\) of array \(l\), \(0\le l<r\).
+Let \(b^0_{s,e}\) be the edge demand in square \(s\) and \(b^l_{s,e}\)
+for \(l>0\) the demand on a separate single edge for each triple.
+Define \(S_r\) by the list
+\[
+ x_{ej}=\sum_{l=0}^{r-1}\sum_{s=1}^M \sigma^l_{s,e,j} b^l_{s,e},
+ \qquad e\in E_H,\quad 1\le j\le h .
+\]
+All entries are ternary. Each demand has norm \(rM\).
+For \(z=(z_e)_e\), \(z_e\in\mathbb R^h\), put
+\[
+ x(z)=\sum_{e,j} z_{e,j} x_{ej},\qquad
+ v^l_{s,e}=\langle\sigma^l_{s,e},z_e\rangle,\qquad
+ v=\sum_{l=0}^{r-1}v^l
+\]
+with zero extension to the other blocks. The prescribed flow
+\(I_Ev\) has boundary \(x(z)\). Write
+\[
+ x^0(z)=B I_Ev^0,\qquad Z=\|x^0(z)\|_X,\qquad
+ V=\|v^0\|_1,\qquad D_0=\sum_{l>0}\|v^l\|_1 .
+\]
+
+\begin{proposition}\label{selection:local}
+The list is a basis of dimension \(mh\), with joint support
+\(O(rML^2)\). There is a projection onto \(S_r\) of norm
+\(O(\sqrt h)\). Moreover
+\[
+ \frac1{30r-1}\le p_{\rm loc}(S_r)-1\le\frac{K}{r},
+ \qquad p_{\rm loc}(S_1)\le12 .
+\]
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{selection:blocks}, \(\|x(z)\|_X=Z+D_0\).
+Each array has empirical absolute moments between \(1/3\) and
+\(2\) times Euclidean length. Thus
+\[
+ \begin{split}
+ V&\le2M\sum_e|z_e|,\\
+ Z&\ge\tfrac12\|B_0v^0\|_1
+ \ge\frac M6\sum_{u\in H}\left(\sum_{e\ni u}|z_e|^2\right)^{1/2}
+ \ge\frac M6\sum_e|z_e| .
+ \end{split}
+\]
+Indeed at a vertex the signed incident groups are disjoint.
+Use degree at most four and count both ends of each edge.
+Also \(D_0\ge (r-1)\kappa V\), where
+\(\kappa=(1-\sqrt3\epsilon)/(1+\sqrt3\epsilon)\),
+by comparing the moments group by group. This proves independence.
+Returning the prescribed flows \(I_Ev\) costs at most
+\((V+D_0)/(Z+D_0)\) on a nonzero mixture, giving both upper bounds.
+
+For \(r=1\) the values at the copies of a vertex \(u\) form the
+signed incident row matrix \(F_u\) applied to its coefficient groups.
+By Cauchy--Schwarz, \(F_u^t F_u\ge(M/9)I\), and each row has length
+at most \(2\sqrt h\). Thus every column of
+\((F_u^tF_u)^{-1}F_u^t\) has length at most \(18\sqrt h/M\).
+Apply these inverses to any demand and keep each edge estimate at
+its starting vertex. For \(r>1\) instead use the starting vertices
+of the \((r-1)M\) isolated edges for each \(e\). The same argument
+gives column lengths at most \(9\sqrt h/((r-1)M)\).
+In both cases the sum of recovered group lengths is
+\(O(\sqrt h\,\|x\|_1/(rM))\). Re-encode to obtain the projection,
+using \(\|x\|_1\le2\|x\|_X\) and the upper moment bound.
+
+Let \(\|U\|=1+\delta\) for a local section. For each single list
+member assign potentials \(1/2,-1/2\) at the sources and sinks and
+zero elsewhere. Only the prescribed edges have difference of modulus
+one, and all other differences are at most \(1/2\). Thus the load
+of its answer off the prescribed edges is at most \(2\delta rM\).
+The discrepancy on them is at most this much by taking boundaries
+and using disjoint endpoints. Take three consecutive edges around a
+square, one list member per edge. Some choice of overall signs
+forms a directed path in either direction in at least \(M/4\) copies,
+by averaging independent signs. The fourth edge then saves at least
+\(M/2\) in total, while the prescribed flows have disjoint supports.
+Thus \(3rM-12\delta rM\le(1+\delta)(3rM-M/2)\), as required.
+\end{proof}
+
+Put
+\[
+ \kappa=\frac{1-\sqrt3\epsilon}{1+\sqrt3\epsilon},\qquad
+ B_r=1+\frac{b-1}{r},\qquad
+ B_r^+=1+\frac{b-1}{1+(r-1)\kappa}.
+\]
+
+\begin{theorem}\label{selection:transfer}
+Let \(U\) be any local section on \(S_r\), \(D=\|U\|\).
+For any linear \(R:X\to\ell^1(E)\) set
+\[
+ \eta=\max_e\frac1{hrM}\sum_{j=1}^h\|R x_{ej}-U x_{ej}\|_1 .
+\]
+Then
+\[
+ B_r\le D+(1+b)(\eta+\mu\|R\|),\qquad
+ B_r\le D+\eta+\mu\|R\|\quad\text{if }BR=I.
+\]
+In particular
+\[
+ \begin{split}
+ \frac{b}{1+r b\mu}&\le p(S_r;I)\le b,\\
+ B_r-(1+b)\mu Q&\le A_{S_r}(Q)\le B_r^+\qquad(Q\ge b),\\
+ q(U)&\le K\sqrt h\,D,\qquad
+ q_{\rm full}(U)\le 2C_{N,d}+b+K\sqrt h\,(D+B_r^+).
+ \end{split}
+\]
+\end{theorem}
+\begin{proof}
+Write \(D_s\) for the component of \(D_E\) in square \(s\).
+On the edge space of \(H\) form
+\[
+ A\delta_e=\frac1{Mh}\sum_{s,j}\sigma^0_{s,e,j}D_s U x_{ej},
+ \qquad
+ W\delta_e=\frac1M\sum_s D_s R b^0_{s,e}.
+\]
+Correctness on \(S_r\) gives \(B_H A=B_H\).
+After contraction the isolated edges account for at least
+\((r-1)M\) of the load on each list member by their prescribed
+boundaries. Thus \(\|A\|\le rD-(r-1)\).
+The map \(W\) kills \(\ker B_H\) since each summand factors through
+the boundary in one copy. Also \(\|W\|\le\|R\|\), and if \(BR=I\)
+then \(B_H W=B_H\).
+
+Replacing \(U\) in \(A\) by \(R|_{S_r}\) costs at most \(r\eta\)
+by simultaneous contraction. Expand \(R x_{ej}\). The terms from
+the same square give \(W\). Every other pair of rows has normalized
+correlation at most \(\mu\) in absolute value. Hence
+\[
+ \|(A-W)\delta_e\|_1
+ \le r\eta+\frac{\mu}{M}\sum_{l,s'}\sum_s
+                 \|D_s R b^l_{s',e}\|_1
+ \le r(\eta+\mu\|R\|).
+\]
+Apply Lemma~\ref{selection:factor} and divide by \(r\).
+Moreover for an optimal \(J\) on \(H\) and \(P=JB_H\),
+\(AJ\) is a section and \(WP=W\). Thus
+\[
+ b\le\|AP\|=\|W+(A-W)P\|\le\|R\|+br(\eta+\mu\|R\|).
+\]
+Taking \(\eta=0\) gives the global lower bound.
+
+Apply \(J\) blockwise and the unique section on each single edge,
+writing \(J_0\) for the direct sum. Then \(R_0=I_E J_0 D_X\)
+has norm at most \(b\), is correct on all block demands, and has
+norm at most \(B_r^+\) on \(S_r\), since
+\[
+ (bZ+D_0)/(Z+D_0)\le B_r^+
+\]
+by the moment bounds in Proposition~\ref{selection:local}.
+For an optimal ambient section \(R_*\),
+\(R_1=R_0+R_*(I-I_XD_X)\) is a full section agreeing with \(R_0\)
+on block demands. If \(\Pi\) is the projection onto \(S_r\)
+constructed above, use \(U\Pi\) for an extension and
+\(R_1+(U-R_1|_{S_r})\Pi\) for a full section, by
+Lemma~\ref{preservation:correction}.
+\end{proof}
+
+\begin{proposition}\label{selection:excess}
+The local excess is given by
+\[
+ p_{\rm loc}(S_r)-1
+  =\min_A\sup_{z\ne0}
+       \frac{\|A x^0(z)\|_1-Z}{Z+D_0},
+\]
+where \(A\) ranges over local sections on the span of \(x^0(z)\)
+with output supported on the square edges. There is a linear map
+\(R_{\rm iso}\) of norm at most one such that every local section
+\(U\) on \(S_r\) satisfies
+\[
+ \begin{split}
+ \|U-R_{\rm iso}|_{S_r}\|
+     &\le4\left(\|U\|-1+\frac1{1+(r-1)\kappa}\right),\\
+ q(U)&\le 1+K\sqrt h\,(\|U\|-1+1/r).
+ \end{split}
+\]
+For the prescribed section \(U:x(z)\mapsto I_Ev\),
+\(\|U-R_{\rm iso}|_{S_r}\|\le1/((r-1)\kappa+1/12)\).
+\end{proposition}
+\begin{proof}
+Project every answer by \(I_E D_E\) without increasing its norm.
+The isolated portion is forced, and \(x^0\) is injective in \(z\).
+Conversely any such \(A\) together with the prescribed isolated
+portion gives a local section. Subtract the input norm to get the
+identity.
+
+Let \(R_{\rm iso}\) be \(R_0\) with only the single edge outputs kept.
+On \(x(z)\) it returns the prescribed isolated flows. Use potentials
+\(1/2,-1/2\) on their oriented endpoints and zero elsewhere,
+orienting by the signs of the flows. They pair with the input to
+give \(D_0\), so off the isolated edges the answer has load at most
+\(2(\|U\|(Z+D_0)-D_0)\). Taking boundaries at the isolated endpoints
+bounds the discrepancy on those edges by the same quantity.
+Divide by \(Z+D_0\), using \(Z\le V\) and
+\(D_0\ge(r-1)\kappa V\). For the prescribed answer the discrepancy
+is just \(V\), and \(Z\ge V/12\).
+Extend by \(R_{\rm iso}+(U-R_{\rm iso}|_{S_r})\Pi\).
+\end{proof}
+
+\begin{theorem}\label{selection:budget}
+Let \(d\ge2\) be fixed and \(w=w_N\to\infty\) with \(T^2w\le N^2\).
+For any integers \(1\le r=o(\log w)\) there are spaces \(S_r\)
+on the entire sequence of sufficiently large tori with dimension and
+joint support \(o(T^2w)\), spanned by ternary demands. With
+\[
+ \ell=1+\log w,\qquad L=\lfloor\sqrt w/\ell^7\rfloor
+\]
+one has
+\[
+ \begin{split}
+ p_{\rm loc}(S_r)-1&\asymp 1/r,\qquad
+ p(S_r;I)=b(L)+O(1/T),\\
+ A_{S_r}(CT)&=1+\frac{b(L)-1}{r}+o(1)
+       \sim\frac{\lambda\log w}{2r}
+ \end{split}
+\]
+for every fixed \(C>0\) with \(CT\ge b(L)\) eventually, in particular
+for \(C\ge\lambda\). For arbitrary \(w_N\to\infty\) the same dimension
+and support bounds permit \(p_{\rm loc}\to1\) and
+\(A_{S_r}(CT)\to\infty\) for every fixed \(C>0\), with finite minima
+for all sufficiently large \(N\).
+
+Conversely on any \(k\)-dimensional \(S\) every local section has
+\(q(U)\le\sqrt k\,\|U\|\). Thus bounded local price and
+\(k=O(T^2)\) imply \(A_S(CT)=p_{\rm loc}(S)\) for all sufficiently
+large fixed \(C\).
+\end{theorem}
+\begin{proof}
+Round \(T^2\ell^6\) up to a power of two \(h\), take
+\(\epsilon=\ell^{-2}\) and \(M=\lceil K_0 h r^2/\epsilon^2\rceil\).
+Since \(\ell\le1+2T\),
+\[
+ \frac{rM}{h^2}=O\left(\frac{r^3}{T^2\ell^2}\right)=o(1),
+ \qquad
+ rML^2=O(T^2w\,r^3/\ell^4)=o(T^2w).
+\]
+Both lemmas apply. The global error is at most \(r b^2\mu=O(1/T)\).
+In the constrained minimum the lower error is
+\(O((1+b)T/\sqrt h)=o(1)\) and the upper error is
+\(O(b\epsilon/r)=o(1)\), by Theorem~\ref{selection:transfer}.
+Now \(\log L=\tfrac12\log w-7\log\ell+o(1)\).
+For the assertion with arbitrary \(w_N\), apply the construction
+to \(\min(w_N,T)\) and let \(r\) grow as the square root of its
+logarithm, rounded up.
+
+Finally embed \(X\) isometrically in a finite \(\ell^\infty\) by
+the vertices of its dual ball. The projection in the proof of
+Proposition~\ref{routing:price} onto the image of \(S\) has norm
+at most \(\sqrt k\). Restrict it to \(X\) and compose with \(U\).
+\end{proof}
+
+\begin{corollary}\label{selection:revision}
+Suppose the hypotheses of the construction hold with
+\(L\to\infty\), \(r=o(b)\) and \(rT=o(\sqrt h)\).
+Uniformly over local sections with any common norm bound,
+\[
+ q_\eta(U)\gtrsim_\delta\sqrt h/r
+       \quad(0\le\eta\le(1-\delta)/r,\ 0<\delta<1),\qquad
+ q_{\rm full}(U)\asymp_d b\sqrt h/r .
+\]
+If \(\|U\|=1+O(1/r)\), in particular for exact local minimizers,
+\(q(U)\asymp\sqrt h/r\).
+
+Suppose also \(r\to\infty\), \(\epsilon\to0\) and \(C>0\) is fixed.
+Among sequences with \(\|U\|=p_{\rm loc}(S_r)+o(1)\) the least
+possible revision to achieve an extension of norm at most \(CT\)
+has size \((1+o(1))/r\). More precisely, all such sequences require
+at least \((1-o(1))/r\), and one attains this order with leading
+constant one. Exact optimizers all require and admit revision of order
+\(1/r\). If the revised map must still be correct on \(S_r\) and
+\(CT\ge b\), the least revision is instead asymptotic to \(b/r\)
+for every bounded sequence of local sections.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{selection:transfer}, any \(R\) satisfies
+\[
+ \|R|_{S_r}-U\|+\mu\|R\|
+ \ge (B_r-\|U\|)/(1+b)=(1+o(1))/r .
+\]
+The full section version has right hand side \(B_r-\|U\|\sim b/r\).
+Use the extension bounds there and in
+Proposition~\ref{selection:excess}, since \(C_{N,d}=O_d(T)\).
+For budget \(CT\) the term \(\mu CT=o(1/r)\). The prescribed
+section and \(R_{\rm iso}\) attain the upper revision bound since
+\(\kappa\to1\). For exact minimizers use the general discrepancy
+estimate there. Under continued correctness the least revision
+differs from \(A_{S_r}(CT)\) by at most \(\|U\|\), by the triangle
+inequality. The two bounds on this minimum give its asymptotic.
+\end{proof}
+
+\begin{example}\label{selection:scales}
+For \(r=1\) take \(\epsilon=1/6\), \(M=\lceil36K_0 h\rceil\).
+Under the packing condition with \(T=o(\sqrt h)\), \(L\to\infty\) and \(CT\ge b\), one has
+\(A_{S_1}(CT)\sim b\), with additive error \(o(1)\) when
+\(T\log L=o(\sqrt h)\). In particular \(L=\lfloor T\rfloor\)
+and \(h\) rounded up from \(T^3\) to a power of two give dimension
+\(\asymp T^5\) and constrained price \(\sim\lambda\log T\) for
+every fixed \(C>0\). Taking \(L=\lfloor N/T^4\rfloor\) and \(h\)
+rounded up from \(T^6\) gives price \(\sim\lambda T\) for
+\(C\ge\lambda\). Alternatively, fix \(L\) with \(b(L)>24\).
+Then every section within \(o(1)\) of local optimality has
+\(q(U)\asymp\sqrt{\dim S_1}\) as \(h\to\infty\) subject to the
+packing condition.
+\end{example}
+\begin{proof}
+Apply Theorem~\ref{selection:transfer} with \(B_1=B_1^+=b\).
+In the fixed grid case \(\|U\|\le12+o(1)\), so \(b-\|U\|\)
+stays positive and \(\dim S_1=mh\) with \(m\) fixed.
+\end{proof}
+
+\begin{question}\label{selection:fourier}
+For the Fourier spaces of Theorem~\ref{measurements:distribution},
+does \(A_{S_N}(CT)-p_{\rm loc}(S_N)\to0\) for some fixed \(C\)?
+The constrained prices are bounded for sufficiently large \(C\)
+by the electrical section in Theorems~\ref{measurements:bounded}
+and~\ref{planar:electrical}.
+\end{question}

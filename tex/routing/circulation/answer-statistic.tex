@@ -1,0 +1,94 @@
+\subsection*{A statistic of the finite answers}
+
+\begin{theorem}\label{cubic:finite}
+For coordinate moves in three dimensions take any fixed comparison
+matrix of generic rank two. Let \(W\) now denote the tangent field
+of Theorem~\ref{cubic:observable} and \(u\) the translation average
+of the answers. There are smooth radial cutoffs \(0\le\chi_N\le1\),
+supported in \(1<r<N/4\) and equal to one except for intervals
+of bounded logarithmic length in that range, such that every
+admissible \(U\) satisfies, with \(\theta_z=z/|z|\) on shortest lifts,
+\[
+ -\tfrac12\sum_{z\ne0}\chi_N(|z|) W(\theta_z)\cdot u(z)\theta_z
+ \ge \Lambda\log N-3.00003 E_N(U)-O(1).
+\]
+The constant is independent of \(U,N\).
+If \(\limsup E_N(U)/\log N\le1.91597\), the lower limit of the
+statistic divided by \(\log N\) exceeds \(0.0015\).
+
+Under the hypotheses of Theorem~\ref{windows:measure}, the test
+\(\phi(w,r)=\alpha(w)\beta(|r|)W(r/|r|)\) has measurement
+above \(0.0015\) with probability tending to one, for nonnegative
+smooth compactly supported bumps of integral one against \(dw\)
+and \(d|r|\), respectively, with \(\beta\) supported off zero.
+\end{theorem}
+\begin{proof}
+Use \(V=Kb\) from Lemma~\ref{routing:filter} and write \(E=E_N(U)\).
+Then \(\sum|K(z)|/(1+|z|)\le CE\) by the row estimate in
+Lemma~\ref{windows:limits}. Take \(\chi_N\) supported in
+\([A,\epsilon N]\) with first two derivatives in \(\log r\)
+bounded by \(\eta\le1\). Fixed smooth ramps of length \(O(1/\eta)\)
+in that variable suffice for large \(N\). Choose \(A>4\)
+large and \(\epsilon>0\) small enough for the local source identity.
+Write \(\chi=\chi_N\), \(r=|z|\), \(\theta=\theta_z\).
+Testing \(BK\) against \(\int_r^\infty\chi(v)\,dv/v\) gives
+\[
+ \sum_z(\chi/r)\theta\cdot K
+ =\log N+O_{A,\epsilon,\eta}(1)+O(E/A).
+\]
+Indeed the test at zero is the logarithmic integral of the cutoff,
+and the first-difference errors are \(O(1/r^2)\) for \(r\ge A-1\)
+and zero below. Likewise for a fixed smooth degree-zero matrix \(D\),
+\[
+ \sum_z\chi D:V=-\sum_z\chi\,\operatorname{div}D\cdot K
+                 +O_D((\eta+A^{-1})E).
+\]
+The derivative of the cutoff contributes at most \(C_D\eta/r\)
+and second derivatives of the product at most \(C_D/r^2\).
+Apply this first to \(S_0\), then to \(W\otimes\theta\).
+Their row divergences are \(-(\Lambda\theta-W)/r\) and \(2W/r\).
+Consequently the sum of the first pairing and minus one half the
+second is \(\Lambda\log N\) up to the stated errors.
+
+The first pairing is at most \(3(1.000007)E\) by the filter estimate
+on the ball. Replacing \(V\) by \(u\) in the second costs
+\(O((\epsilon+N^{-1})E)\). The coefficients in these error bounds
+are independent of the three cutoff parameters. Fix \(\eta,\epsilon\)
+small enough and \(A\) large enough to absorb all errors proportional
+to \(E\) in the remaining \(0.000009E\) for large \(N\).
+Use the zero cutoff and enlarge the constant for the finitely many
+smaller \(N\).
+The last assertion follows from Theorems~\ref{windows:measure},
+\ref{cubic:observable} and \ref{cubic:upper} by polar integration.
+\end{proof}
+
+\ifdefined\WithProofs\clearpage\fi
+\begin{corollary}[Circulation from prescribed demands]\label{cubic:fourier}
+In dimension three one can choose a Fourier subspace \(S\) of
+dimension \(O((\log N)^3)\) and a real linear functional of the
+outputs on its basis such that every linear map \(R:X\to\ell^1\)
+with \(BR|_S=I|_S\) satisfies
+\[
+ \mathcal L_N(R|_S)\ge\Lambda\log N-3.00003\|R\|-O(1).
+\]
+Here \(X\) and the global norm are as in Theorem~\ref{routing:fourier}.
+\end{corollary}
+\begin{proof}
+Use the construction of Theorem~\ref{routing:fourier} with
+\(L\) fixed and large. Select the frequencies for \(H_0\)
+and for all entries of \(\chi W\otimes\theta\) at fixed accuracy
+\(\delta>0\). Write \(C=\|R\|\). Then
+\(\sum H_0 g=\log N+O(L+1)+O(\delta C)\).
+As in Theorem~\ref{cubic:finite}, summation by parts with \(S_0\)
+and \(W\otimes\theta\) gives
+\[
+ -\tfrac12\sum_{z\ne0}\chi W\cdot U(z)\theta
+ \ge\Lambda\log N-3.000021 C-O(1/L+\delta)C-O_L(1).
+\]
+Here \(U=Kb\) already, so no filtering is needed.
+Replace the matrix test by its approximant at a further cost
+of at most \(3\delta C/2\). Choose \(L\) large and then \(\delta\)
+small to absorb the errors proportional to \(C\).
+The resulting left side is determined by the prescribed outputs. Use the
+Fourier identity in the proof of Corollary~\ref{routing:angular}.
+\end{proof}

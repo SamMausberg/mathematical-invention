@@ -1,0 +1,143 @@
+\section{Counting different solutions}\label{sec:count-records}
+
+Use two \(K\)-valued answers jointly uniform on each line,
+slot size \(L\), and fixed \(K,L,s\). Let \(\mathcal C_s\)
+mean cuts allowing \(s\) probes each across a known split,
+and \(\mathcal H^{\rm all}_s\) records of total price at
+most \(n+s\). Write \(V(b)=\sum_{i\le b}\binom ni\).
+
+\begin{theorem}[Polynomial factors]\label{slack:count}
+At a fixed split there are \(n^{O(1)}\) feasible records.
+At global budgets \(p+q=n+s,\ p,q\le n\), the maximum
+count over tables lies between
+\[
+ \binom{n-s}{p-s}^{L^s}\quad\text{and}\quad n^{O(1)}
+ \binom np^{L^s}.
+\]
+Listing is polynomial in full table size. For any \(t=o(n)\)
+there is a subfamily of \(\mathcal H^{\rm all}_s\) with
+both conversion directions above \(t\) pairwise, losing
+only \(o(n)\) in log count.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{slack:number} specifies one label. At most
+\(K^2\) bounded trees describe a record from it. Now
+use Corollary~\ref{path:all}. Abstract selector trees with
+at most \(L^s\) cut names have polynomial count. Given
+actual cuts, multiply polynomial bounds at boundedly many
+leaves with slack \(12s\). The binomial ratio is at most
+\(n^s\). For the lower bound use independent cyclic totals
+with copies to fill the alphabet. On each setting of \(s\)
+address letters choose independently \(p-s\) remaining
+positions for the first visible side. Save the sum of
+the two hidden totals on data. Different choices change
+which raw letter matters.
+
+To list fixed-split records enumerate the polynomially many
+row options from all prescribed predictions of bounded
+depth and unique success, and similarly columns. Sample
+\(O(\log n)\) columns covering every pattern on \(2s\)
+slots by greedy coverage, since each pattern has constant
+density. Include all single variations in \(2s+1\)
+designated slots per sample. At a disagreement two different
+predictions on one name can be frozen by a pattern and the
+answer varied to make just one correct. Thus the sample
+distinguishes options in every row. Enumerate its column
+options, reconstruct rows and test columns. On a short
+side enumerate the bounded list of entire sections indexed
+by that side, using the long-side predictions, or brute
+force if both short. This uses \(2^{O(\log^2 n)}\) trials,
+polynomial in \(L^n\). Include selector and cut enumeration
+and filter by recursion on prescribed names and partial
+assignments, minimizing worst child depth plus one until
+constant. The bounded projections and certificates of the
+preceding proofs can likewise be tabulated within polynomial
+time in explicit size. For binary line balance on a bit cube with at least two
+bits per slot and line nonconstancy of the difference the same counts and
+enumeration follow from Theorem~\ref{path:recover}, using
+ordinary section trees for corrections. Here the lower
+example uses two independent bits per slot.
+
+Keep a largest abstract selector class. If a conversion
+costs at most \(t\), on each leaf the corresponding cuts
+must differ in at most \(t+48s+R\) slots, with \(R\)
+the selector bound. Otherwise after removing fixed letters
+and a conversion path on a prescribed name, one orientation
+has more than \(24s\) mismatches. Opposite paid readers
+see that orientation only through cross probes. A free
+slot there realizes any prescribed pair of names by making
+both guesses right. This contradicts conversion. Each cut
+name therefore has at most \(V(t+48s+R)=2^{o(n)}\)
+neighbor choices by the binomial bound. Delete neighbors
+greedily and use the fixed-split count.
+\end{proof}
+
+\begin{proposition}[Shallow tests]\label{slack:tests}
+At fixed later depth \(t\) and fixed finite output alphabet,
+all columns available from \(\mathcal H^{\rm all}_s\)
+within \(t\) are simultaneously distinguished with high
+probability on \(O(n)\) independent uniform words.
+The least number \(M_s\) of Boolean questions, unasked and
+never free at any optimum, each costing at least two at
+some optimum, whose joint floors of two exclude every
+record on the cuts \(\mathcal C_s\), obeys for large \(n\)
+\[
+ |\mathcal C_s|/V(4s+2)\le M_s\le n^{O(1)}|\mathcal C_s|.
+\]
+At zero the upper factor can be \(K^{K^2}\).
+\end{proposition}
+\begin{proof}
+Freeze two disagreeing selector and later paths. Split
+the remaining slots into four intersections of cuts.
+Resample each in turn, preserving the actual names.
+For each record retain the path into that block of the
+reader seeing it across its split. This costs at most
+\(24s\) fixed letters together. If a slot remains, the
+two guesses are correct together on fraction at least
+\(K^{-2}\) by line uniformity, since guesses for the same
+answer agree. Otherwise retain the original letters.
+Thus disagreement has density at least
+\(L^{-2R-2t}(L^{-24s}/K^2)^4\).
+Union bound using Theorem~\ref{slack:count}. Given feasible
+traces with prices this tests shallow equality, including
+covers of cheap records. Sampled answers alone need not
+give feasibility. For cyclic sums and fewer than \(K^n\)
+samples add to the second answer the indicator of a missed
+first-column vector. Lines remain uniform. On any split
+with two or more slots per side fix second letters to
+zero and preserve first partial sums at that vector.
+The first decoder forces the record to depend only on the
+row there. A changed column forces it constant across rows
+by the second decoder, impossible on the original column.
+
+For two later readers at different cuts remove their two
+paths and use the preceding free-slot argument. At distance
+above \(4s+2t\) all prescribed guesses coincide, giving a
+raw depth-\(t\) reader. Thus any harmless floor \(t+1\)
+excludes cuts only within this diameter. Use \(t=1\).
+Conversely for each feasible record use
+\([h=c][\text{slot }1=b]\). Its density is \(1/(KL)\)
+by unique success with a spare free slot on the larger
+hidden side. This excludes raw one-probe reading, free
+reading at any uniform optimum and requested columns.
+It is hard at some endpoint by the diameter bound on
+exact cuts. Use the count, or component colorings at zero.
+\end{proof}
+
+For unrestricted exclusions the same gate works by the
+shorter paid reader, but the ordinary scale loses force.
+In the sharpness example of Theorem~\ref{core:sharp} take
+\(m\) pairs, \(m\) even, and two unpaired address slots.
+At each address choose any half of the pairs and save
+the Klein sum of the hidden data labels. Price is at most
+\(n+2\). A nonraw one-probe splice must have two prescribed
+guesses differing as functions of data on at least \(L\)
+addresses. Even two distinct address predicates disagree
+on fraction at least \(1/L\) if different as functions.
+There the question is nonraw on data, since every name
+remains possible after two probes. Each such address
+determines the chosen cut uniquely among covered records
+by diameter two and spacing four. Hence at least
+\(\binom m{m/2}^{16}=2^{8n-O(\log n)}\) questions are
+needed despite linearly many intact nonlinear pairs after
+any sublinear fixing.

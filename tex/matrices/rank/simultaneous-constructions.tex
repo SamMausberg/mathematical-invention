@@ -1,0 +1,142 @@
+\section{Simultaneous linear constructions}\label{sec:simultaneous}
+
+Let \(X\) be a real Banach space and \(Y\) a real vector space
+with a separating family of linear functionals. All maps \(X\to Y\)
+below are linear and continuous in each of these coordinates.
+For a space \(\mathcal A\) of maps, write \(\operatorname{Ref}_k\mathcal A\)
+for the maps agreeing on each \(k\)-tuple with some member of
+\(\mathcal A\), allowed to depend on the tuple. Take \(k\ge1\).
+
+\begin{theorem}[Finite-rank reduction]\label{simultaneous:reduction}
+Suppose \(\mathcal A\) has at most countable algebraic dimension and
+its finite-rank part \(\mathcal F\) has dimension \(r<\infty\). Put
+\[
+ D=X/\bigcap_{S\in\mathcal F}\ker S,\qquad
+ W=\sum_{S\in\mathcal F} S(X),\qquad B=\mathcal F^\perp
+ \subseteq\operatorname{Hom}(W,D)
+\]
+under the trace pairing. Let \(B_k\) be the span of members of \(B\)
+of rank at most \(k\). Lifting maps \(D\to W\) to \(X\to Y\), one has
+\[
+ \operatorname{Ref}_k\mathcal A=\mathcal A+B_k^\perp,\qquad
+ (\operatorname{Ref}_k\mathcal A)/\mathcal A\simeq(B/B_k)^* .
+\]
+The sharp uniform sufficient size for equality with \(\mathcal A\)
+is \(\lfloor(\sqrt{8r+9}-1)/2\rfloor\).
+\end{theorem}
+\begin{proof}
+The spaces \(D,W\) are finite dimensional by a basis of \(\mathcal F\).
+Take a finite list with every nontrivial linear combination of infinite
+rank. Its values are independent modulo any fixed finite-dimensional
+space \(V\subset Y\) on a dense open subset of each closed affine
+subspace of finite codimension. Indeed restrict to the direction
+space, which preserves infinite rank modulo \(V\). At a point of
+maximum evaluation rank \(p\), change basis so the first \(p\) values
+are independent and all others zero modulo \(V\). If another map
+remains, take first derivatives along arbitrary lines in the
+vanishing minors of size \(p+1\). Its entire image lies in the span
+of the first \(p\) values modulo \(V\), a contradiction.
+One may append a basis of \(V\) to the columns since the coordinates
+span the dual on each finite-dimensional subspace. A nonzero minor
+on the direction space gives a nonzero leading coefficient on
+parallel lines through any point of the translate. This proves density.
+Compare \href{https://msp.org/pjm/2002/203-2/pjm-v203-n2-p10-s.pdf\#page=11}
+{Meshulam and \v Semrl, Theorem 2.7}.
+
+Take a countable basis of a complement to \(\mathcal F\) in
+\(\mathcal A\). If \(T\) lies outside \(\mathcal A\) plus the
+finite-rank maps, adjoin it to this basis. Baire's theorem gives
+one input separating all finite sublists modulo \(W\).
+Thus for \(T\in\operatorname{Ref}_k\mathcal A\) we may subtract
+a member of \(\mathcal A\) and assume \(T\) has finite rank.
+Vary the first point of a tuple by the common kernel of \(T\)
+and \(\mathcal F\). Separate the complement basis there modulo
+\(W+T(X)\) by the same argument. Any successful map belongs
+to \(\mathcal F\), hence works on the original tuple.
+In particular \(T\) factors from \(D\) to \(W\).
+
+In finite dimensions, failure to agree on \((x_i)_{i=1}^k\)
+is separated on the product of the ranges by covectors \(\ell_i\).
+The resulting test \(\sum_i x_i\otimes\ell_i\) annihilates
+\(\mathcal F\), and every rank-at-most-\(k\) test has this form.
+This is the finite-dimensional reflexivity criterion of Kraus and
+Larson, see \href{https://files.ele-math.com/articles/oam-10-30.pdf}
+{Rudolf, (2)}. The intersection of the lifted space with \(\mathcal A\)
+is \(B^\perp\), giving the quotient.
+
+Let \(j\) be the least rank of a separating test for any one map.
+Put the test in identity block form with pairing one. In its
+\(j\)-square block the directions preserving the \(r+1\) pairings
+have dimension at least \(j^2-r-1\). They contain no nonzero symmetric
+matrix, since a real eigenvalue would give a singular separating test.
+Thus \(j(j+1)/2\le r+1\), the square case of
+\href{https://arxiv.org/pdf/1102.4027\#page=3}{Meshulam's affine
+rank bound}. Trace-zero symmetric matrices match the identity
+on any proper subspace by correcting the trace on its orthogonal
+complement. Add independent diagonal coordinates for intermediate
+values of \(r\), extending the target by zero.
+\end{proof}
+
+\begin{proposition}[Infinitely many exceptions]\label{simultaneous:infinite}
+Allow \(\dim\mathcal F=\aleph_0\) with \(\dim\mathcal A=\aleph_0\).
+A pointwise match still admits subtraction of an old map leaving
+a finite-rank remainder. If this remainder first fails for \(\mathcal F\)
+at size \(j\), the original map first fails for \(\mathcal A\) at
+\(j\) or \(j+1\). It can also pass every finite tuple without
+belonging to \(\mathcal A\).
+\end{proposition}
+\begin{proof}
+Separate the complement basis modulo an increasing exhaustion of
+\(W\) by finite-dimensional spaces, appending the remainder's range
+when needed. Baire's theorem still applies. Add this one separating
+point to the failing tuple instead of varying its first point.
+On \(\ell^2(\mathbb N_0)\) take the span of the identity and
+\(x\mapsto x_i e_0\) for \(i>0\). For \(x\mapsto x_0e_0\)
+the finite-rank part fails at \(e_0\) but the whole space first
+fails at \((e_0,e_1)\). For the last assertion take instead
+scalar outputs and all coordinate functionals, including coordinate
+zero. They span the dual on each finite-dimensional subspace,
+yet their algebraic span misses \(\sum_{i>0}2^{-i}x_i\).
+Completeness matters even at \(r=0\). On finitely supported
+real arrays on \(\mathbb N^2\) with the Euclidean norm,
+take the span of the infinite-row projections. Every nonzero
+member has infinite rank. Each finite tuple admits a finite
+sum acting as identity, but none acts as identity everywhere.
+\end{proof}
+
+\begin{theorem}[Price on tuples]\label{simultaneous:price}
+For nonzero finite-dimensional real \(X,Y\) let \(K\) be the unit
+ball of a norm \(p\) on \(\operatorname{Hom}(X,Y)\).
+Let \(p_k(T)\) be the least \(a\ge0\) for which every \(k\)-tuple admits
+agreement with \(T\) by a member of \(aK\). For the trace polar,
+\[
+ p_k(T)=\max_{D\in K^\circ,\ \operatorname{rank}D\le k}
+                \operatorname{tr}(DT).
+\]
+The first \(k\) attaining \(p(T)\) for \(T\ne0\) is the least rank
+on the norming face of \(T\). The first attaining it simultaneously
+for all \(T\) is the largest rank of an extreme point of \(K^\circ\).
+\end{theorem}
+\begin{proof}
+Separate the tuple of prescribed outputs from the image of \(aK\).
+As in Theorem~\ref{simultaneous:reduction} this gives exactly the
+tests of rank at most \(k\), now normalized by their support on \(K\).
+The rank slice is compact. Equality of the support functions
+everywhere is equivalent to its convex hull being \(K^\circ\),
+or to containing every extreme point. For a fixed \(T\) equality
+requires just one maximizer in the slice.
+\end{proof}
+
+\begin{example}\label{simultaneous:examples}
+For the operator norm a single input suffices. For the Frobenius norm
+on real matrices one has
+\(p_k(T)^2=\sum_{j\le k}\sigma_j(T)^2\), with singular values in
+decreasing order padded by zeros.
+\end{example}
+\begin{proof}
+Use a norming input for the first claim. On a subspace with orthogonal
+projection \(P\), the minimum Frobenius norm extension is \(TP\).
+In right singular coordinates its squared norm is
+\(\sum_j\sigma_j^2 P_{jj}\), maximized by projection onto the first
+\(k\) directions since \(0\le P_{jj}\le1\) and the trace is at most \(k\).
+\end{proof}

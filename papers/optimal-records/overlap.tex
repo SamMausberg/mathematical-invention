@@ -1,0 +1,58 @@
+\section{Overlapping blocks}\label{sec:overlap}
+
+Changing the letters on \(U\cup V\) permutes the rows and columns
+of the two Latin squares in Theorem~\ref{transfer:price}.
+For crossing cuts, the row labels come from the overlapping blocks
+\(B,C\) of \(f\). Their three parts, in order, are \(U,I,V\).
+The column labels come from \(B^c,C^c\) in \(g\), with parts
+\(V,J,U\). The middle parts give exactly the labels \(r,s\).
+
+Two blocks \emph{overlap} if they meet and neither contains the
+other. Ordering the arguments by first difference, intersection,
+second difference and exterior gives the group factorization
+of Belousov~\cite[Theorem~2.1, case~\(\mathrm{II}_2\), p.~36]{belousov1972}.
+Cheremushkin~\cite[2.4, p.~98]{chere} writes the product for
+arbitrary sets of variables and specifies uniqueness up to isomorphism.
+See also Zaslavsky~\cite[Corollary~9.5(c), author version]{zaslavsky2012}.
+To compare different overlaps we use the isolated sections themselves
+as labels.
+
+\begin{lemma}[Overlap]\label{cuts:overlap}
+Let \(L,M,R\) be disjoint and nonempty, with \(L\cup M\) and \(M\cup R\)
+blocks of \(f\). Then \(L,M,R\) and \(L\cup M\cup R\) are blocks.
+There is a group law \(*\) on the output alphabet, with the base
+output as identity, such that
+\[
+ f(u,v,w,z)=\rho_z\bigl(f_L(u)*f_M(v)*f_R(w)\bigr),
+ \qquad \rho_0=\mathrm{id},
+\]
+where \(u,v,w\) are the inputs on \(L,M,R\), \(z\) is the exterior
+and each \(\rho_z\) is a permutation.
+\end{lemma}
+
+\begin{proof}
+Write \(0\) for a base tuple or the base output. The three labels
+\(a=f_L(u),\ b=f_M(v),\ c=f_R(w)\) vary independently. At middle input \(0\) we may replace \(u\) by any setting
+with label \(a\), using the block \(L\cup M\), and similarly
+for \(w\) using \(M\cup R\). Thus \(f(u,0,w,z)=F_z(a,c)\).
+Varying one letter at either end proves bijectivity in each argument.
+Define \(a*c=F_0(a,c)\). Its identity is \(0\).
+
+We can now move the middle label to either end. For each label
+\(t\) choose \(u_t,w_t\) with \(f_L(u_t)=f_R(w_t)=t\).
+Since \(f_{M\cup R}(v,0)=b=f_{M\cup R}(0,w_b)\), we have
+\[
+ f_{L\cup M}(u,v)=f(u,0,w_b,0)=a*b.
+\]
+Moving \(b\) to the left gives \(f_{M\cup R}(v,w)=b*c\).
+In every exterior we can therefore replace \((u,v)\) by
+\((u_{a*b},0)\) or \((v,w)\) by \((0,w_{b*c})\). The two choices give
+\[
+ F_z(a*b,c)=f(u,v,w,z)=F_z(a,b*c).
+\]
+Taking \(z=0\) gives associativity, and bijective translations
+give inverses. Taking \(a=0\) yields \(F_z(b,c)=F_z(0,b*c)\).
+Thus \(\rho_z(t)=F_z(0,t)\) gives the required factorization.
+The union is a block, and cancellation shows that each of the
+three parts is a block as well.
+\end{proof}

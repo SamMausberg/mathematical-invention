@@ -1,0 +1,206 @@
+\section{Collision detection and unseen inputs}\label{sec:collision}
+
+A detector on at most \(q\) positions over the palette must
+give zero on every injection and one with probability at least
+\(1/2\) on independent uniform inputs. Write \(T_q\) for its
+minimum gate count. Write \(S_q\) for the minimum surplus
+of a perfect solver with independent error at least \(1/2\)
+against every bijectively named abelian prediction.
+
+\begin{lemma}[Routing a sample]\label{collision:router}
+For \(\sqrt q\le M=o(q)\) a specified sample of \(M\)
+positions admits a count of equal pairs capped at any
+\(1\le h<q\), in \(O(M\log q)\) gates. The count never
+overestimates and is exact with probability \(1-o(1)\) on
+independent inputs.
+\end{lemma}
+\begin{proof}
+Let \(w=\lfloor(\log_2 q)/2\rfloor\). Ignore one color and
+use it for empty slots. A mask on \(2w\) slots fits on one
+wire. We first compact a selection of at most \(\gamma w\)
+of these slots into \(w\) slots, with \(\gamma=1/32\).
+Choose four random neighbors with replacement for each left
+slot among the right slots. The probability of an expansion
+failure at size \(k\le\gamma w\) is at most
+\[
+ \binom{2w}k\binom wk(k/w)^{4k}\le [2e^2(k/w)^2]^k.
+\]
+The sum is below one. Each permitted selection thus admits
+a matching. Otherwise an alternating search from an unmatched
+left vertex in a maximum matching reaches fewer right than
+left vertices despite reaching all their neighbors. Fix a
+matching per allowed mask, using no edges on overflow.
+Compute the mask by taking the union of individual contributions.
+For each edge a binary table on the mask and letter transmits
+the letter if matched and the empty symbol otherwise. Merge
+nonempty values at each right slot. This costs \(O(w)\)
+gates, including selection by any fixed slot and letter tests.
+
+Use the least power of two \(B\) with
+\(B\lfloor\delta w\rfloor\ge M\), for a sufficiently small
+absolute \(\delta>0\). Distribute positions evenly among
+\(B\) buffers of \(w\) slots. Assign colors to \(B\) destinations
+by a balanced partition. At stage \(j\) merge adjacent groups
+of \(2^{j-1}\) initial buffers. In each resulting group keep
+one buffer per prefix of \(j\) destination bits. Compact from
+the two corresponding predecessor buffers selecting the
+required next bit. Each occurrence travels at most once.
+There are \(B\) buffers per stage. Compare all nonempty pairs
+inside each final buffer and add indicators with cap \(h\).
+The total cost is \(O(Bw\log B+Bw^2)\). Constant and unary
+tables may take a repeated input.
+
+Before losses a particular buffer takes at most \(2^j\delta w\)
+independent trials of probability at most \(2/2^j\). A union
+bound over subsets of \(\lceil\gamma w\rceil\) trials gives
+overflow probability at most
+\((2e\delta/\gamma)^{\gamma w}=O(q^{-4})\) for small
+\(\delta\). Sum over buffers and add \(M/q\) for the ignored
+color. Without losses equal letters meet and every pair is
+counted once.
+\end{proof}
+
+\begin{theorem}[Equivalent costs]\label{collision:threshold}
+At width \(q\) with free copying,
+\[
+             c\sqrt q\le T_q\asymp S_q\le C\sqrt q\log q .
+\]
+Either threshold \(1/2\) may independently be replaced by
+any fixed number strictly between zero and one.
+\end{theorem}
+\begin{proof}
+A detector of size \(g\) uses at most \(g+1\) influencing
+positions by the input count. Remove the others since every
+injection extends. A union bound gives the lower bound for
+\(T_q\). In \(M\) independent samples the count of equal pairs
+has mean \(\mu=\binom M2/q\) and variance at most \(\mu\)
+by pairwise independence, even for intersecting pairs.
+Lemma~\ref{collision:router} with a sufficiently large constant
+times \(\sqrt q\) positions suffices. Even at
+\(M=\lceil\sqrt q\rceil\), exactly two doubles and otherwise
+distinct letters have probability
+\(3\binom M4(q)_{M-2}/q^M\to e^{-1/2}/8\).
+
+Use a fixed number of disjoint copies of an optimal detector.
+Switch a sum tree to a constant when at least two copies fire.
+Only one can fire legally. Independently, the switch probability
+can exceed any fixed threshold below one by a positive margin.
+The copies fit by the upper bound just proved. Every named
+prediction is uniform, so its unconditional agreement on the
+switch costs at most \(1/q\). This gives \(S_q=O(T_q)\).
+
+Conversely take an optimal solver, so \(s=O(\sqrt q\log q)\)
+and \(s=\Omega(\sqrt q)\) by Theorem~\ref{range:law}.
+From the \(O(s+1)\) block sums compute the modified function
+of Theorem~\ref{factor:two} and compare with their total less
+\(\sigma\), in \(O(s)\) gates. On independent uniform sums
+the discrepancy has probability at least the chosen threshold
+minus \(r/q^2\). Discard nonsingleton settings with forbidden
+zero pairs, losing at most \(p/q=o(1)\). Fix an allowed
+setting retaining at least the threshold less \(o(1)\)
+conditional discrepancy. On every injection of the remaining
+singleton variables the discrepancy is zero by
+Theorem~\ref{pool:exact}. Hardwire the settings. A fixed
+number of disjoint copies combined by OR reaches any desired
+fixed threshold. Thus \(T_q=O(S_q)\).
+\end{proof}
+
+\begin{lemma}[\leanref{Duplicates/Prediction/HiddenAnswers}{49}{Indistinguishable answers}]\label{collision:hidden}
+Suppose \(q\) possible solvers give identical permissible
+transcripts. On an event of probability \(1-\beta\) on the
+test input, let their \(q\) answers be distinct. For every fixed
+prediction procedure some solver gives success at most
+\(\beta+(1-\beta)/q\), even with the test input and adaptive
+questions.
+\end{lemma}
+\begin{proof}
+Couple all coins. The next question and reply agree across
+solvers by induction. Off the event at most \(q\) answers
+match, on it at most one. Average first over solvers and then
+over inputs and coins.
+\end{proof}
+
+\begin{theorem}[A common operation and incompatible answers]\label{collision:family}
+Let \(\sqrt q\ll M=o(q)\) with \(M/\sqrt q\to\infty\),
+\(M\log q=o(q)\), and \(2\le h\le(1-\delta)\binom M2/q\)
+for fixed \(0<\delta<1\). There are \(q\) perfect solvers
+of surplus \(O(M\log q)\) agreeing with a common sum on
+\emph{every ordering} with \(D<h\). For \(h\ge3\) their
+whole operation is identifiable from these answers.
+Even given that operation, any predictor restricted to this
+evidence has worst-case independent success \(o(1)\).
+In particular \(M=\lfloor q^{2/3}\rfloor\) permits
+\(h\sim q^{1/3}/4\), within the three-repetition regime of
+Corollary~\ref{range:learn}.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{collision:router} and switch to the hidden
+color on reaching \(h\). The count never invents a pair.
+The same switch event for all colors has complement of
+probability at most \(1/(\delta^2\mu)+o(1)\) by the variance
+bound. Apply Lemma~\ref{collision:hidden}. If \(h\ge3\) all
+one-edit words are available. In this family their answers
+are exact, so even the unrepeated learner works. Taking
+\(M\le q^{2/3}\) growing suitably above \(\sqrt q\) also
+gives vanishing agreement with every named prediction within
+any budget \(s/(\sqrt q\log q)\to\infty\).
+\end{proof}
+
+\begin{corollary}[Fixed evidence range]\label{collision:fixed}
+Fix \(h\ge3\). For \(s=o(T_q)\) learning the operation
+suffices for independent prediction with vanishing error.
+For \(s/T_q\to\infty\) even unlimited evidence with \(D<h\)
+admits the preceding worst-case failure.
+\end{corollary}
+\begin{proof}
+In the first case \(s=o(q)\). If the identified operation
+had error bounded below along a subsequence, the extraction
+in Theorem~\ref{collision:threshold} using just that operation
+would give a detector of cost \(O(s+1)\), impossible. Recovery
+uses Corollary~\ref{range:learn}, since \(T_q=O(\sqrt q\log q)\).
+In the second case run a slowly diverging number of disjoint
+optimal detectors with total cost \(o(\min(s,q))\). Switch
+to the hidden color on at least \(h\) successes. Each success
+certifies a different pair, and independent trials give a
+switch with high probability. Use Lemma~\ref{collision:hidden}.
+\end{proof}
+
+\begin{corollary}[Block information and growing edits]\label{collision:blocks}
+Both failures of block prediction in Theorem~\ref{dup:exact-escape}
+hold already for \(T_q=o(s)\), \(s=o(q)\). Moreover the
+perfect circuits can agree with the same sum on every input
+with \(D<h\), for any \(h\ge2\) with \(hT_q=o(s)\).
+In the random distinct edit experiment of
+Counterexample~\ref{edit:many}, disagreement tending to one
+against every naming is possible with \(s=o(q)\) whenever
+\(t/(\log q)^2\to\infty\), \(2t+1\le q\).
+\end{corollary}
+\begin{proof}
+Replace the first sample test of Theorem~\ref{dup:exact-escape}
+by \(l\) disjoint optimal detectors with \(l/h\to\infty\)
+and \(l T_q=o(s)\). Their total number of positions is
+\(o(s)\). Switch at \(h\) successes. On independent inputs
+this occurs with high probability by the variance bound,
+independently of both remaining samples. Keep the original
+nonlinear and weighted sums there. The two conditional proofs
+apply unchanged, and \(O(s)\) ordinary blocks still suffice
+by keeping all sampled positions as singletons.
+
+For edits choose \(M\) with \(M\sqrt t/q\to\infty\) and
+\(M\log q=o(q)\). Route this sample, switching to a constant
+on detecting two pairs. The \(t+1\) doubled colors give
+expected sample count \((t+1)(M)_2/(n)_2\to\infty\) with
+variance at most the mean by negative covariance of disjoint
+pair inclusions. Losing one color costs at most one pair.
+The routing bound still holds uniformly on each such
+multiset. At level \(j\) at most \(4n/2^j\) occurrences
+have the specified prefix by balance and multiplicity at
+most two. The chance that any \(k\) specified slots all
+have it is at most \((4/2^j)^k\) by sampling without
+replacement. Decrease \(\delta\) in Lemma~\ref{collision:router}
+accordingly. Each named prediction on the random roles is
+uniform by simultaneous translation, so the constant agrees
+with it with probability \(1/q\). This last argument concerns
+random roles. The switch estimate alone holds for prescribed
+roles under a uniform shuffle.
+\end{proof}

@@ -1,0 +1,93 @@
+\section{What spanning determines}\label{sec:span-rows}
+
+Test the minimal members of a nonempty increasing positive
+family for equal size and basis exchange. These are the basis
+axioms of a matroid \(M\) on the items \(E\). The positives
+are precisely its spanning sets. For rank \(r\ge1\) prescribe
+the answer on ranks \(r-1,r\), or on any increasing domain
+containing both and no further positives.
+
+\begin{theorem}[Residual matroid]\label{span:residual}
+At a tree wire with positions \(A\), put \(B=E\setminus A\).
+Among \(X\subseteq A\) with \(X\cup B\) spanning the exact
+row is the labeled matroid \((M/X)|B\). All remaining selections
+have one zero row if any occur. On live selections these
+distinctions are compulsory. For every shape the minimum
+alphabets equal the total spanning minima, and every solver
+admits repair to total spanning. At a positive row one recovers
+all deficits
+\[
+ r-r_M(X\cup Y)=
+  \min\{|Z|:Z\subseteq B\setminus Y,\ R_A(X)(Y\cup Z)=1\}.
+\]
+\end{theorem}
+\begin{proof}
+One addition changes rank by at most one. Each rank \(r-1\)
+set can be extended, so Proposition~\ref{live:boundary} applies.
+For a positive row the minimal winning completions are the bases
+of the residual matroid, since contraction subtracts \(r_M(X)\)
+and the outside still spans the contraction. Extending a basis
+proves the deficit formula. Apply Theorems~\ref{live:repair}
+and \ref{live:point} and Proposition~\ref{live:minimum}.
+In a loopless matroid each element is essential by deleting
+it from a basis containing it.
+
+With unrestricted unions the coarsest join description in
+Lemma~\ref{packet:closure} is the ordinary flat. For an
+increasing predicate the maximal changes over the elements
+are precisely maximal negatives, here the hyperplanes.
+Indeed extend any changing negative to a maximal negative,
+which still changes on the same addition. If \(e\) raises rank,
+extend a basis of the selection together with \(e\) to a basis.
+Closing that basis minus \(e\) gives a hyperplane separating
+\(e\) from the selection. If it does not raise rank there is
+no such hyperplane.
+\end{proof}
+
+\begin{lemma}[\leanref{Continuations/Interfaces}{20}{Composition of boundary spaces}]\label{span:compose}
+Represent \(M\) over a field in its column span \(V\).
+Let \(P,Q,R\) be the spans available at two children and
+outside, \(S\le P,T\le Q\) the two selected spans. Put
+\(H_1=S\cap(Q+R)\), \(H_2=T\cap(P+R)\). Then
+\[
+ (S+T)\cap R=(H_1+H_2)\cap R,\qquad S\cap T=H_1\cap H_2.
+\]
+For positive children these data decide whether the parent
+row is positive and, if so, determine its boundary space.
+\end{lemma}
+\begin{proof}
+If \(s+t\in R\), subtract the other summand to see that
+\(s\in H_1,t\in H_2\). The other inclusions follow directly.
+For positive children,
+\(\dim S=\dim V-\dim(Q+R)+\dim H_1\) and similarly for \(T\).
+The two identities give \(\dim(S+T+R)\) by inclusion and
+exclusion of dimensions. Test equality with \(\dim V\).
+A zero child forces a zero parent.
+\end{proof}
+
+\begin{proposition}[Binary dual descriptions]\label{span:binary}
+For binary columns let \(D_B\) be the outside column map,
+\(R=\operatorname{im}D_B\) and \(S\) the chosen inside span.
+At a positive row each of
+\[
+ H=S\cap R,\quad D_B^{-1}(H),\quad
+ K=\{\ell D_B:\ell\in V^*,\ \ell|_S=0\}
+\]
+determines exactly the residual matroid.
+\end{proposition}
+\begin{proof}
+The middle space is \(K^\perp\) by separation by linear forms,
+maps onto \(H\), and is the space of residual dependencies.
+Its minimal nonempty supports are the circuits. Over the
+binary field subtracting a contained circuit strictly shrinks
+the support, so their indicators generate the whole space.
+Equivalently, relative to any outside basis a nonbasis column
+has ones precisely at those places where it may replace a
+basis member. For selected outside span \(U\) the deficit is
+\(\dim R-\dim(H+U)\) by surjectivity onto \(V/S\).
+
+Over \(\mathbb F_3^2\) use the coordinate basis outside and
+\((1,1),(1,-1)\) inside. Selecting either one alone makes
+either outside element suffice. The residual matroids agree
+and the boundary lines differ.
+\end{proof}

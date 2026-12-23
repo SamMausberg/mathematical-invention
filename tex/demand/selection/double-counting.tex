@@ -1,0 +1,120 @@
+\section{Selection by two counts}\label{sec:two-counts}
+
+Let \(n\ge1\) slots range independently over \(V=\mathbb F_q^d\).
+Given a record of at most \(K\) values, write \(t_b\) for the least
+worst number of adaptive whole-slot probes recovering
+\(F_b=b(\sum_j x_j)\), and \(s_b=n-t_b\).
+Take nonnegative weights with positive support \(D\subset V^*\setminus\{0\}\).
+Write \(w(T)=\sum_{b\in T}w_b\), \(M_i=\max_{\dim P=i}w(P)\).
+First take \(K=q^k,\ 1\le k\le d,\ M=M_k\).
+
+\begin{theorem}[Eight values and arbitrary binary demand]\label{counts:price}
+The minimum of \(\sum w_bt_b\) over arbitrary records is
+\[
+                         n(w(D)-M)
+\]
+if \(k\le3\), if \(\dim\langle D\rangle\le k+1\), if \(n\le q+1\),
+or if \(q=2,\ k=4,\ \dim\langle D\rangle\le6\).
+This resolves the eight-value question after \S194.
+At demand rank greater than \(k\), every optimum cuts every
+one-slot line into \(K\) affine cells of equal size. For each cell
+the directions are \(P^\perp\) for a maximizing \(P\).
+On every word the padded readers skip precisely \(D\cap P\)
+at that slot. In particular all optimal savings on \(D\) are sums
+of \(n\) winning indicators.
+\end{theorem}
+\begin{proof}
+Save the total on a basis of a winner. This gives the price,
+already minimal at demand rank at most \(k\). Otherwise divide
+weights by \(M\). Apply Lemma~\ref{counts:dual} with
+Propositions~\ref{counts:field} and~\ref{counts:six}, or
+apply Lemma~\ref{counts:short}. The padding is that of
+Lemma~\ref{counts:paths}.
+\end{proof}
+
+\begin{lemma}[\leanref{Demand/Selection/PaddedPaths}{24}{Two counts on padded paths}]\label{counts:paths}
+Supply the symbol of a class of density \(p>0\). Extend readers
+arbitrarily on impossible branches and pad to exactly \(t_b\)
+distinct probes everywhere. Choose a uniform slot and uniform
+settings of all other slots. Let \(J\) be the demands skipping
+the slot, \(r=\dim\langle J\rangle\), and \(y\) the class fraction
+on this line divided by \(p\). Then
+\[
+ py\le q^{-r},\quad {\bf E}y=1,\quad
+ {\bf E}1_{b\in J}={\bf E}(y1_{b\in J})=s_b/n\qquad(b\in D).
+\]
+Some word in the class has \(\sum_j q^{r_j}\le n/p\).
+\end{lemma}
+\begin{proof}
+Suppress repeated probes by caching. A skipped coordinate can
+vary without changing that reader's entire path, even outside
+the class. On the class all skipped forms are constant along the
+line. This bounds the fraction by the relative kernel size.
+The two counts average the same fixed number of skips per word,
+over all words and over class members. Finally
+\({\bf E}(yq^r)\le1/p\).
+\end{proof}
+
+\begin{lemma}[Strict coefficients]\label{counts:dual}
+Normalize \(M=1\), take a largest class and suppose \(h_b>0\)
+on \(D\), zero elsewhere. It suffices for the price and equality
+conclusions that for every \(T\le\langle D\rangle\), \(s=\dim T\),
+\[
+\begin{array}{ll}
+ w(T)+(1-q^{s-k})h(T)<1 & (s<k),\\
+ \sum_{b\in T}[w_b-(q^{s-k}-1)h_b]_+<1 & (s>k).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+At \(y=0,q^{k-r}\) and hence between,
+\(yw(J)+(y-1)h(J)\le y\). Use \(T=\langle J\rangle\),
+clipping negative terms at the upper endpoint if \(r>k\).
+At rank \(k\) use \(w(J)\le1\). Average by the two counts.
+Equality on a nonempty slice requires \(r=k,\ y=w(J)=1\),
+so \(J=D\cap T\) and \(p=1/K\). All classes are therefore
+largest. For each symbol all line fractions are at most \(1/K\)
+and hence equal to it. The kernel bound is saturated.
+\end{proof}
+
+\begin{corollary}[A rank test at any storage dimension]\label{counts:slope}
+The same conclusions hold if, for some \(\lambda>0\),
+\(M_s<M_k+\lambda(q^s-q^k)\) for every \(s\ne k\).
+Weak inequalities suffice for the price. In particular independent
+requests of arbitrary weights admit the rule for every \(k\).
+\end{corollary}
+\begin{proof}
+Average the supporting line on the largest class using
+\({\bf E}(yq^r)\le1/p\le q^k\). Strictness forces all occupied
+ranks to equal \(k\), and all their weights to equal \(M_k\).
+Finish as above. For independent requests the successive gains
+are decreasing in the weak sense and the horizontal increments
+grow by a factor \(q\). At rank above budget the slopes therefore
+drop strictly at \(k\).
+\end{proof}
+
+\begin{lemma}[Short words]\label{counts:short}
+For \(n\le q+1\) the price and equality conclusions hold without
+a rank test.
+\end{lemma}
+\begin{proof}
+Take \(M=1\), rank above budget. On every word
+\(\sum_j w(J_j)\) is the fixed saving. Let \(H,E\) count
+scores above and equal to one. Their lines have \(y\le1/q,1\)
+respectively. At saving at least \(n\), either \(E=n\) or
+\(1\le H\) and \(H+E\le n\). If the saving exceeds \(n\),
+use instead thresholds strictly above one summing to the saving,
+avoiding the finitely many scores at each coordinate.
+This is possible for \(n\ge2\), and gives \(1\le H\le n-1,E=0\).
+At saving exactly \(n\) retain threshold one, so \(H+E\le n-1\)
+unless all scores equal one. Hence with class mean \({\bf E}_*\),
+\[
+ 1\le {\bf E}_*(H+E/n)\le {\bf E}(H/q+E/n)\le1.
+\]
+Positive \(H\) in the last equality requires \(H=q,E=0\).
+The first equality excludes this on the class and the middle
+requires positive class fraction on every high line. Thus all
+scores equal one everywhere and \(y=1\) on every line.
+The one-slot case follows directly from the line bound. Apply
+the argument to each largest class as in Lemma~\ref{counts:dual}.
+\end{proof}

@@ -1,0 +1,184 @@
+\section{Additions and replacement after a run}\label{sec:grid-reuse}
+
+A reader knows the solver and the later question. One probe
+reads an original input or a wire from the run. Allow adaptive
+choices, free computation and require exact worst-case answers.
+
+\begin{lemma}[Convex suffix]\label{grid:chambers}
+If only the two signs of \(m\) points in strictly convex
+position remain available, earlier selections have at most
+\(2^{O(m)}\) rows, independently of their number of positions.
+\end{lemma}
+\begin{proof}
+Record the full strict colorings on these points extending
+the selection. Perturbation makes partial success equivalent
+to extension by one of them. For \(m>0\) normalize the form
+at one point to \(+1\) or \(-1\). In each affine parameter
+plane the other evaluations give lines, with an open convex
+region allowed by earlier marks. A chamber gives one coloring.
+Opposite signs to the fixed point form an interval around
+the polygon cut there. Except at the constant chamber at
+most four single flips preserve this property.
+
+In a nonempty region take a compact polygon inside containing
+an interior witness for every attained chamber by thickening
+their convex hull and perturbing generically. Its boundary
+crosses each line at most twice, transversely and away from
+vertices. If it avoids the constant chamber record an initial
+chamber and at most \(2m\) bounded-degree steps. Otherwise
+split the cyclic walk there and sort excursions by first
+crossed line. Each line starts at most two. Record counts
+and bounded-degree steps through each return. This costs
+\(O(m)\) bits including the cases of no crossings and empty
+regions.
+
+Adjacent chambers specify the open crossed edge by the
+other signs. On each crossed line the two endpoint edges
+of the polygon section, possibly identical, specify exactly
+the edges meeting its interior. Both incident chambers
+are attained. When crossings occur every attained chamber
+is found this way by a segment to another witness avoiding
+vertices. With no crossing store the only chamber.
+The two charts suffice.
+\end{proof}
+
+\begin{theorem}[Two optimal solvers on one tree]\label{grid:suffix}
+On a fixed bit comb there are two solvers of its exact
+minimum width such that testing whether every individual blue
+addition from a specified set \(P\) preserves feasibility
+costs at most two probes in one and \(\Theta(T)\) in the
+other. The lower bound uses a fixed known \(P\) and feasible
+original inputs.
+\end{theorem}
+\begin{proof}
+Reserve \(3t\) points in convex position, \(t=\lfloor
+\epsilon T\rfloor\), in consecutive cyclic triples
+\(a_i,p_i,b_i\). Use the lattice chain construction of
+Theorem~\ref{grid:width} in a subgrid. Take \(P=\{p_i\}\).
+Order all other bits first, beginning with the red bits
+of a chain of length \(cT\) on another disjoint subgrid,
+then process six bits per reserved triple. The maximum row
+count \(W\) is at least \(2^{cT}\) by opposite blue tests,
+independently of small \(\epsilon\).
+
+Use rows to the suffix, then keep the entry row and every
+suffix bit so far until the answer. By Lemma~\ref{grid:chambers}
+this fits within \(W\) for small \(\epsilon\).
+Penultimate wire and last bit allow arbitrary suffix changes.
+
+Alternatively always send exact rows. Turn on only red
+\(a_i,b_i\) and optional red \(p_i\). At the end of each
+triple its optional bit has disappeared. Indeed for any
+future blue \(z\), the chord \(p_i z\) crosses \(a_i b_i\).
+Positivity on that latter segment and negativity at \(z\)
+force positivity at \(p_i\). With no future blue all
+selections succeed. Thus each observed value depends on
+at most one optional bit. Extremality makes the later
+answer yes precisely when no optional bit is set.
+On that input an unread bit could flip, so at least \(t\)
+probes are needed. The entry row and \(6t\) inputs suffice.
+\end{proof}
+
+Now use \(N'\) independent slots, each blank or any signed
+point, allowing repetition, \(N'/T\to\infty\). Put
+\(Q=\{C(X):X\subseteq E\}\), \(q=|Q|\).
+
+\begin{proposition}[Repeated points]\label{grid:repeat}
+Every tree has minimum width \(q\), \(\log q=\Theta(T)\).
+In any solver the two root inputs suffice for all additions,
+and even one fixed blue addition requires two probes.
+For \(d=\lceil CT\rceil\) with sufficiently large fixed \(C\),
+every nonroot wire above at least \(d\) slots is bijectively
+labeled by closures at width \(q\). A nonroot gate with at
+least \(d\) slots per operand costs exactly
+\(\lceil\log_2 q\rceil\) bits of interaction there and
+\(\Omega(T)\) when \(\log W=(1+o(1))\log q\).
+Such a gate occurs at depth bound
+\(\lceil\log_2 N'\rceil+O(1)\). A comb can use at most
+\(\lceil\log_2(2n^2+1)\rceil\) per gate at exact width.
+\end{proposition}
+\begin{proof}
+Each closure has a generator of length at most \(d\) by
+Lemma~\ref{grid:weight}. One-color chain subsets give
+the count lower bound and pairs of hulls the upper bound.
+At every proper wire a free outside slot permits any opposite
+mark or the empty test, distinguishing all attainable closures.
+Some proper wire has at least half the slots. Use closure
+joins for sufficiency. The root operands determine the
+total closure. No single observation suffices. Empty and
+one red at the proposed point are initially feasible.
+Place the red outside any proposed proper observation,
+leaving that value and the root answer unchanged.
+Apply Theorem~\ref{inter:join} on one
+representative per state, noting that at equality even
+the actual operands have no duplicates. The heavy path
+argument of Theorem~\ref{grid:bury} starting in a larger
+root child gives the depth claim. On a comb send the fresh
+slot.
+\end{proof}
+
+\begin{theorem}[\leanref{Geometry/Replacement/FirstWire}{23}{Replacement after erasing a color}]\label{grid:replace}
+Keep all reds, erase blues and insert blue at a point
+chosen later. For some absolute \(c>0\), even allowing
+width \(q+\lfloor 2^{cT}\rfloor\), the best worst-case
+probe count over trees and solvers is \(\Theta(N'/T)\).
+The lower bound holds on feasible runs for \(p=(2,0)\)
+alone. The upper bound uses width \(q\).
+\end{theorem}
+\begin{proof}
+Group slots into blocks of at most \(\lfloor c_0T\rfloor\)
+and keep both hulls inside blocks. By Lemma~\ref{grid:weight}
+choose \(z\) small, then \(c_0\) small so the number of
+records fits \(q\). Switch to closures above the blocks.
+Read one report per block to reconstruct the red hull.
+
+Order leaves so subtrees are intervals. At exact width it
+suffices to repeat red \((1,0)\), blue \((0,0)\), blank.
+Changing any blank to red \(p\) leaves every large interval's
+closure unchanged by extrapolation. It changes the later
+answer. Only small observations can see the flip, each
+covering fewer than \(d\) candidates.
+
+For the extra symbols we need many distinct backgrounds.
+Reflect horizontally, so \(p=(n-3,0)\). Put blue at
+\((0,0)\) and red at \((n-4,0)\). Choose an upper lattice
+chain of \(m=\Omega(T)\) points near \((n/2,n/8)\), with
+supporting slopes in \([1/3,2/5]\). Use the reversed
+primitive path of Theorem~\ref{grid:width} with small
+constant, translated within \(n/100\) in both coordinates
+of that center. Each point uniquely maximizes some \(h_s\)
+on the chain. Its value is strictly between the red anchor's
+and zero. Thus distinct red subsets yield distinct signed
+closures even with both anchors. For an omitted point,
+threshold \(h_s\) strictly between the other selected values
+(including the red anchor) and that point, declaring lower
+values red. This allows its opposite. All selections are
+feasible, force red \(p\) by the two anchors, and their
+ordinary red hulls miss \(p\) by horizontal coordinate.
+
+Increase \(C\) if needed. In a period of length \(d\)
+include the anchors, one slot per chain point occupied
+according to the chosen subset, and at least \(d/2\)
+permanent blanks. Repeat, truncating at \(N'\).
+Every interval of length at least \(d\) has precisely
+the chosen closure, also after a single permanent blank
+flips to red \(p\). There are \(\Omega(N')\) candidates.
+For each take the first ancestor with at least \(d\)
+leaves. At a proper such wire all \(q\) closures occur and
+at most \(2^{cT}\) have multiple symbols. The ancestor
+depends only on the position. Averaging over the \(2^m\)
+backgrounds with \(cT<m-1\) gives one for which at least
+half the candidates have an unsplit closure there or reach
+the root first. The root answer always stays feasible.
+For each retained candidate equality at that first large
+wire propagates to every higher observation. A probe
+distinguishing its flip must therefore lie below that wire
+and cover fewer than \(d\) candidates. The unchanged run
+must distinguish all these flips, proving the bound.
+\end{proof}
+
+An extra bit can carry direct occurrence at a predetermined
+point. This distinguishes a flip in the three-letter
+periodic example, yet need not decide hull membership
+since a segment may contain the point. The tradeoff
+for substantially greater width remains open.

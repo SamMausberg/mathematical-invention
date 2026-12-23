@@ -1,0 +1,78 @@
+\section{Extracting moving colors}\label{sec:phases}
+
+Use the mask graph and regime of \S\ref{sec:mask-graph}.
+Put \(H=1+\lfloor\log_2 r\rfloor\) and
+\(Z_r=(\log r)^2/\log\log r\) for large \(r\).
+
+\begin{lemma}[\leanref{Masks/Extraction/DegreeDoubling}{42}{Repeating a witness}]\label{phase:extract}
+In a \(D\)-step interval experiment, \(D\le N\), let each
+target \(x\) in a subset have its own start and final acceptance
+set, testing membership in every mask with blanks allowed.
+If \(I\) is any set of more than \(H\) layers among \(0,\ldots,D\)
+with at most \(B\) states each, the induced graph has a sequence
+of \(|I|-H\) proper colorings passing the return test with
+\(O(BZ_r)\) colors.
+\end{lemma}
+\begin{proof}
+At physical state \(s\) let \(F_s\) be the cleanly reachable
+targets and \(d_s(x)=1+\deg_{F_s}(x)\). A violation cannot
+reach a clean state of the same target by blank completion.
+Thus repeating any one of the \(d_s(x)\) choices of singleton
+\(x\) or edge to a neighbor gives distinct states at every
+positive later time. A differing neighbor separates two paths.
+
+Independently for each target start a phase with a uniform such
+choice, repeat it until the current degree including self at least
+doubles, then start anew. Delete phase starts including a possible
+last one, at most \(H\). For any visit to \(v\) of degree \(d\)
+to survive, the phase's starting degree \(a\) exceeds \(d/2\).
+Conditional on the past just before the draw, at most one of
+its choices can reach \(v\) in the required positive time.
+Sum the bounds \(1/a\) over eligible starts, then average.
+On \emph{each} history this sum is at most \(4/d\) by doubling.
+
+Order targets at \(v\) by decreasing degree. Earlier retained
+neighbors of a target have independent indicators of sum of
+means at most four. Conditional on the target's own path
+this still holds. The probability of at least \(j\) is at most
+\(4^j/j!\) by summing over subsets. A union bound over at most
+\(r(D+1)\) visits permits \(j=O(\log r/\log\log r)\).
+Greedily shade each retained state in this order.
+For the \(i\)-th retained visit in \(I\) record its physical
+time, state and shade. Its time has rank between \(i\)
+and \(i+H\) in \(I\).
+
+A forbidden return splices paths at equal physical visits.
+After the first genuine switch the next mask excludes the
+initial label by properness, since the paths never use blanks.
+The next meeting is strictly later. At closure the violation
+has reached a clean state, impossible.
+\end{proof}
+
+\begin{corollary}[Partial rows and larger masks]\label{phase:rows}
+The minimum full-target interval width \(v_D\) satisfies
+\(b_{D+1-H}\lesssim Z_r v_D\) for \(D+1>H\), and
+\(v_D\le1+(D+1)b_{D+1}\).
+For larger masks join any co-occurring pair. If each pair
+has a witnessing mask of size at most \(A\), extraction costs
+\(O(B\log r(A+\log r))\) colors.
+\end{corollary}
+\begin{proof}
+Apply the lemma to all layers. Conversely initialize with
+the target color, skip blanks by keeping an index, resolve
+masks by properness, and check the final color as in
+Theorem~\ref{mask:upper}. This is equivalent to partial
+binary rows, extending every reachable entry multiplied by
+the mask indicator, including zeros. For larger masks choose
+one witness per neighbor. At most \(A\) indices give the same
+trace on the starting family, increasing the mean bound to
+\(4A\). Use the same factorial bound.
+\end{proof}
+
+With \(M\) possible initial intersections the chain construction
+costs \(O(q_0 N\ell b_\ell+(L+1)M)\) plus any raw input charge.
+Small witnesses matter. With just one half-set in addition
+to empty and singletons the graph has a half-size clique,
+but a saved membership bit checks all half-set tests after
+the first A. Use one part for the singleton comparisons.
+This gives the sharp exponent \(1/2\) by Lemma~\ref{mask:path}.

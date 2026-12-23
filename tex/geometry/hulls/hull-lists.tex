@@ -1,0 +1,88 @@
+\section{Many hulls on a short list}\label{sec:common-list}
+
+\begin{theorem}[A common list of vertices]\label{grid:list}
+For every \(\epsilon>0\) and large \(n\), at least
+\(\exp((\lambda-\epsilon)T)\) hulls have vertices in
+one list of \(O_\epsilon(T)\) grid points and lie in
+\(x+y\le2(n-1)-a n\) with \(a>0\) independent of
+\(\epsilon\). Thus \(\log H=(\lambda+o(1))T\).
+\end{theorem}
+\begin{proof}
+In the open quadrant of steps \((-i,j)\) take independent
+multiplicities \(k\) of primitive steps with weights
+\(e^{-s k(i+j)}\), \(s=(1+\tau)s_0,\ 0<\tau<1/10\).
+By Lemma~\ref{grid:primitive} the log normalizer is
+asymptotic to \(K/(4s^2)\) and the mean length to
+\(n/(1+\tau)^3\), omitting negligible axes.
+
+Put \(m=n^{1/3}\). Truncate to \(l m\le i+j\le Lm\)
+and \(0\le k\le b\), renormalizing. Losses in log
+normalizer and mean are arbitrarily small in units \(T,n\).
+Indeed use at most \(4r\) steps of length \(r\) and the
+integrable tails of \(x\log(1-e^{-x})^{-1}\) and
+\(x^2/(e^x-1)\) by Riemann sums, then uniform geometric
+tails on the compact interval. For \(l<1,L>2,b\ge1\)
+the mean of \(U=\sum k\min(i,j)\) is at least \(2an\)
+for some absolute \(a>0\). Use an interior sector at
+lengths \(m\) to \(2m\) with positive occurrence probability
+bounded below. Variances of both \(U\) and length are
+\(O_{l,L,b}(n^{4/3})\). With probability tending to one,
+\(U\ge an\) and length lies within \(n^{5/6}\) of its
+mean, hence below \(n-1\). Dividing this probability
+by the largest possible atom there bounds log count
+below by log normalizer plus \(s\) times mean length
+minus \(o(T)\). Taking \(\tau\) small then the truncation
+broad gives at least \((\lambda/4-\epsilon/8)T\).
+
+Divide the quadrant into \(O(1+T/A)\) intervals of width
+at most \(A/T\), for a large constant \(A\). The integer
+determinant separates distinct directions by at least
+\(1/(Lm)^2\). In one nonempty interval fix a primitive
+\(v\). Every possible prefix displacement \(z\) there
+has \(|\det(v,z)|=O_{L,b}((1+A)^2)\) since each determinant
+is at most \(L^2 A\). For fixed determinant the displacements
+differ by integer multiples of \(v\) and have length
+\(O_{L,b}((1+A)m)\). As \(\ell(v)\ge lm\) this gives only
+polynomially many choices in \(1+A\), independently of
+\(n\). Fix all interval totals by popularity, losing
+\(O_{l,L,b}((1+T/A)\log(2+A))\le\epsilon T/8\)
+in log count by choosing \(A\) large. The starts are now
+fixed and the prefix bound gives \(O_\epsilon(T)\) possible
+vertex positions.
+
+Take four independent paths of this common displacement
+\((-u,v')\), rotating by successive quarter turns.
+They close with side spans \(u+v'\le n-1\). Relative
+to each directed edge successive transverse increments
+are first nonnegative then nonpositive, so every edge
+supports the polygon. Distinct directions recover all
+four choices. Translate the lower left box corner to zero.
+On the first path from rightmost to topmost the deficit
+\(2(u+v')-x-y\) is horizontal distance already traversed
+plus vertical distance remaining, at least \(U\).
+The maximum of \(x+y\) occurs on this path by angular
+order. The four lists and counts give the result.
+\end{proof}
+
+\begin{corollary}[Independent blue extremes]\label{grid:extra}
+One list \(P\) of \(O(T)\) later points gives at least
+\(\exp((\lambda+\beta)T)\) different feasible pairs of
+signed closure and red membership string on \(P\), for
+some \(\beta>0\).
+\end{corollary}
+\begin{proof}
+Use the upper right square of side \(an/8\).
+Every point there exceeds the entire red family for
+\(x+ry,\ |r-1|\le a/8\). Place a decreasing chain there
+by taking partial sums of primitive \((i,-j)\), \(i,j>0\),
+\(|i/j-1|<a/16,\ i+j\le c_a n^{1/3}\) in increasing
+slope order. There are \(\Omega_a(T)\) steps and total
+length \(O(c_a^3 n)\). Each vertex uniquely minimizes
+one such form by choosing a supporting slope between
+incident slopes, or beyond at an end. Select an arbitrary
+blue subset. Adding red at a point of difference rejects
+precisely the subset containing it by its minimizing form.
+The blue log count thus contributes at least \(\gamma T\)
+independently. Take \(\epsilon<\gamma/2\) above. Membership
+on the vertex list identifies each red hull by convexity.
+\end{proof}

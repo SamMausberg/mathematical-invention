@@ -1,0 +1,108 @@
+\section{Which information survives repetition}\label{sec:minimum}
+
+For total answers let \(M\) identify multisets agreeing
+in every coordinate after every addition. Use finite \(M\)
+and let \(\pi:M\to P\) be the primary quotient.
+Fix a common positive \(\omega\) with
+\(2\omega x=\omega x=e_x\) for every \(x\), by eventual
+periodicity. Put
+\[
+ \sigma x=e_x+x,\quad A=\sigma M,\quad
+ L=|A|+|P\setminus\pi A|,\qquad
+ U=|(\pi,\sigma)M|.
+\]
+Both maps are additive and \(\sigma^2=\sigma\).
+Work on trees, optimizing solver and shape for fixed
+\(W\ge|P|\).
+
+\begin{theorem}[\leanref{Reuse/StableSums}{57}{Stable sums}]\label{read:stable}
+The least worst reading cost is bounded for \(W\ge |M|\),
+at least logarithmic below \(|M|\), linear for \(W<L\)
+and at most logarithmic for \(W\ge U\).
+At exact primary width the classification is complete.
+For injective \(\pi\) the cost is bounded. Otherwise it
+is linear if
+\[
+           \pi u=\pi v,\qquad e_u+u\ne e_u+v
+\]
+for some ordered pair, and of order \(\log n\) if none
+exists.
+\end{theorem}
+\begin{proof}
+Two root operands suffice for \(M\). Below \(|M|\)
+joint capacity is bounded. A middle subtree as in
+Lemma~\ref{read:cut} would admit representatives of all
+classes, with all distinguishing continuations outside.
+Apply Theorem~\ref{read:joint}.
+
+The image \(A\) is a disjoint union of groups \(A_e\)
+indexed by \(e=\omega x\), with identity \(e\).
+Indeed \(\omega a=e,\ e+a=a\) there, and
+\(e+(\omega-1)a\) is the inverse. Also
+\(\sigma u=\sigma v\) implies \(e_u=e_v\) by multiplying
+by \(\omega\), hence \(e_u+u=e_u+v\).
+If this latter equality holds for both orders then
+multiplication by \(\omega\) gives
+\(e_u=e_u+e_v=e_v\), hence equality under \(\sigma\).
+Thus a violation within a primary fiber forces \(U>|P|\)
+and \(L>|P|\) since \(\pi\sigma x\) depends only on
+\(\pi x\). Without a violation \(U=|P|\).
+
+At width \(U\) compute \((\pi,\sigma)\) in balance.
+Open the two root inputs and group records at each depth
+by this value. For a group with more than \(\omega|M|\)
+members its exact sum in \(M\) is determined. Change lifts
+one at a time. Among the other summands some \(z\) occurs
+at least \(\omega\) times. Then
+\(e_z+u=\sigma z=e_z+v\) for any two lifts.
+Accumulate these sums and open only the bounded number
+of remaining records, reading leaves literally.
+
+For the lower bound take linearly many pieces by
+Lemma~\ref{read:cut} with fixed size threshold admitting
+all representatives. The exterior admits a reserve and
+any one of a fixed finite list of distinguishing tests. Use pieces
+with at least two own slots so all exits are gates.
+Each exit distinguishes all primary classes. For each
+\(e\) run an independent experiment putting a uniform
+element of \(A_e\) in each piece, independently by piece.
+Reserve one more \(e\) outside. Blank all unused slots.
+At a piece, condition on all other choices. If the exit
+map on \(A_e\) is noninjective, two choices agree there
+but give distinct totals by group cancellation. One
+outside test and a later question distinguish them. With
+probability at least \(1/|A_e|\) the actual choice belongs
+to this pair. Its reader for that test must touch this
+piece. Summing over all questions and tests bounds the
+sum of noninjectivity probabilities over pieces by
+\(O(t)\) for each group.
+
+At any piece where all these conditional maps are injective,
+their ranges have a collision across different groups
+if \(W<L\). Indeed each lies over \(\pi A\), and the other
+primary classes take at least one symbol each. The maps
+depend only on choices below the piece. Thus, conditionally,
+the actual exits of some two groups agree with probability
+bounded below by a positive constant. With \(l\) pieces,
+some two fixed runs for distinct \(e,f\) agree at
+\(\Omega(l)-O(t)\) exits, unless already \(t=\Omega(l)\).
+For one group only, injectivity itself is impossible.
+
+Orient so \(e+f\ne e\). Cut only at agreements. Below each
+take its region down to the next cuts, excluding those
+cut subtrees. Change just that region from the \(e\)-run
+to the \(f\)-run. Its lower boundaries agree, so the
+entire computation there follows the other run, leaving
+the top symbol fixed. The regions are disjoint. Each
+switch changes the total's idempotent from \(e\) to
+\(e+f\), since at least one complete piece changes and
+the reserve remains. Again some test and question require
+a probe inside. Summation gives \(l=O(t)\).
+Reading all slots suffices.
+\end{proof}
+
+For union questions \(\sigma\) is the identity, so both
+thresholds equal \(|M|\). For general monoids \(L<U\)
+is possible. A transient primary class can admit several
+stable sums even if all stable elements over its eventual
+image already have individual records.

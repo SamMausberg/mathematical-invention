@@ -1,0 +1,134 @@
+\section{Successive thresholds for counting}\label{sec:flag-counts}
+
+Fix \(H\ge2\). The primary answer counts A and B
+together, capped at \(H\). Later ask for at least
+\(H\) B's. In a second version add C. One C and at
+least two C's are distinct primary answers overriding
+the count. The later test additionally requires at
+most one C. Both versions allow blanks.
+
+\begin{lemma}[Available states on a path]\label{price:checkpoints}
+Take successive checkpoints on an upward path. At
+each step vary one fresh side letter from A to B.
+Suppose fixed background below and along the experiment
+contains \(b\) B's and at most one C, with room for
+\(H\) exterior letters. If at most \(a\) raw states
+are possible at each checkpoint and \(b+a\le H\),
+\(a\ge1\), there are \(O_H((t+1)^a)\) checkpoints.
+\end{lemma}
+\begin{proof}
+Pad outside with \(H-1-b\) B's. On the unchanged
+baseline mark at most \(t\) steps hit by the reader,
+including the path and all side branches since the
+previous checkpoint. In a consecutive unhit stretch
+any nonempty set of changes up to a checkpoint must
+alter its state, since matching it would preserve
+all observations and flip the test. This settles
+\(a=1\). Otherwise put B at the first step of the
+stretch. At each later checkpoint there at most
+\(a-1\) states remain under further changes. Recurse
+on each of at most \(t+1\) stretches, adjusting the
+exterior padding.
+\end{proof}
+
+\begin{theorem}[Alternating logarithms]\label{price:flags}
+Write \(p=H+1,\ J=(H+1)(H+2)/2\) in the first
+version. Increase these by \(2,H+2\) respectively
+in the second. Widths below \(p\) are eventually
+impossible. From \(J\) the price is constant,
+from \(p+H\) to \(J-1\) logarithmic. At
+\(W=p+j-1,\ 1\le j\le H\) it is \(\Theta(Q+F)\)
+at every feasible depth, with unrestricted order
+\(F\) given by
+\[
+\begin{array}{l|l|l}
+ &j&F\\\hline
+ \text{without C}&\text{all}&n^{1/j}\\
+ \text{with C}&2r-1&n^{1/r}\\
+ \text{with C}&2r&(n\log n)^{1/(r+1)}
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Without C the joint classes split count \(i\) by
+B count from zero to \(i\), capped at \(H\), tested
+by adding B's. With one C retain just that B count,
+with more retain nothing further. Thus \(p,J\) are
+the quotient sizes. The stable value splits exactly
+the positive no-C counts by B presence over the
+primary quotient. Repetition saturates each positive
+count and multiple C's absorb. Hence \(U=p+H\).
+Apply Theorems~\ref{read:stable} and \ref{price:depth}.
+
+Work in the middle subtree keeping sizes at least
+\(h\), enlarged as necessary. By the antichain bound
+\(O(t)\) terminals and forks leave \(O(t)\) chains
+with one small side subtree per step. At a step
+let \(u\) count symbols at saturation without C,
+\(v\) those with one C when allowed. Other primary
+classes require \(u\le j\) without C, \(u+v\le j+1\)
+with C.
+
+In total \(O((t+1)^a)\) steps have \(u\le a\)
+for \(1\le a\le H\). Run Lemma~\ref{price:checkpoints}
+with all A in the subtree, one selected letter per
+indicated step. The first marking with \(H-1\)
+outside B's serves every chain simultaneously.
+Group skipped steps into the next indicated step on
+that chain. The regions are disjoint, leaving \(O(t)\)
+unhit stretches in total. Use the recursion with
+\(a-1\) states after the first B in each.
+For \(v\le a\) the same order holds per path by
+placing one C below the first such step.
+
+This settles the first row. With C, steps with
+\(u\le r\) cost \(O((t+1)^r)\) in number.
+For odd \(j\) the rest have \(v\le r-1\), giving
+the same total by the terminal paths, none remaining
+at \(r=1\). For even \(j\) they have \(v\le r\).
+Keep sizes at least \(s=\max(h,\lceil\sqrt t\rceil)\).
+Only \(O(t/\log(2+t))\) terminal paths remain.
+Discarded subtrees with steps cost \(O(ts)\) leaves.
+Thus \(n=O((t+1)^{r+1}/\log(2+t))\), giving the
+last lower bound since already \(\log t=\Omega(\log n)\).
+
+For attainment put \(b=\lceil Q+F\rceil\).
+On a chain use \(a-1\) nested flags for B presence
+in the current intervals of lengths
+\(b,b^2,\ldots,b^{a-1}\), aligned at fixed starts.
+The flags have only \(a\) joint values by nesting.
+Use chains on blocks of size at most \(L=\Delta\)
+with a balanced primary tree above. Upon reaching
+saturation include the letter reaching it and ignore
+earlier ones for the flags. Use \(a_0=j\) states
+without C. With C use \(a_0=r,\ a_1=r\) for odd
+\(j\), and \(a_0=r+1,\ a_1=r\) for even \(j\),
+respectively at no-C saturation and after one C.
+Reset all flags at the first C. For even \(j\) with
+C reduce \(L\) to \(\min(L,b^r)\). Depth fits as
+in Theorem~\ref{price:log}.
+
+Read block outputs, rejecting two C's. Locate a single
+C within its block and omitted early active letters
+in each no-C portion by binary search on monotone
+prefix counts and direct inspection. Read coarsest
+interval ends and descend only in occupied intervals
+until finding \(H\) B's, using actual prefix values
+at truncated ends and reading letters at the bottom.
+Simulate any lost final update from its operands.
+Intervals can begin with ignored letters before
+activation. At most \(H\) occupied intervals per
+level need opening across blocks in order, so cost
+is
+\[
+ O_H\big(\lceil n/L\rceil\log(2+L)+n/b^{a_0-1}+b\big)
+\]
+plus \(O_H(1+L/b^{a_1-1}+b)\) for a post-C portion.
+At one state scan directly. These are \(O_H(b)\)
+since the extra cutoff uses \(n\log n\le b^{r+1}\)
+and \(L\le b^{a_1}\) whenever needed.
+\end{proof}
+
+Thus all reciprocal integer powers occur, including
+the predicted cube root. The exclusion of intermediate
+logarithms fails already at \(H=2,\ W=6\) with C.

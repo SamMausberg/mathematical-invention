@@ -1,0 +1,127 @@
+\section{Forced choices on runs}\label{sec:run-choices}
+
+\begin{theorem}[Joint limits on color tests]\label{runs:choice}
+Cap activity at two. Allow A and \(k\ge2\) colors, asking
+later whether two different colors occurred. Then
+\(W_*=k+4,\ R=|M|=2k+4\). The listed bits test presence
+of a color or presence of a color other than \(i\).
+Write \(Q_i\) for the three classes none, only \(i\), other.
+At \(W_*\) impose limit \(L\ge5\) on any family of extra
+quotients, identified by kernels. The price has order
+\[
+ \begin{cases}
+ \log n+n/L &\text{a listed bit is limited},\\
+ \log n+\min(\sqrt n,n/L)&\text{otherwise if all }Q_i
+                                  \text{ are limited},\\
+ \log n&\text{otherwise}.
+ \end{cases}
+\]
+At logarithmic price some \(Q_i\) occurs on a run of length
+\(\Omega(n/\log n)\). No particular \(i\) is forced. For two colors widths three
+through five cost linear reading, six and seven logarithmic
+reading, and eight suffices for constant cost without bans.
+\end{theorem}
+\begin{proof}
+Continuation gives empty, singleton and mixed, with union
+collapsing all mixed outcomes. Apply Theorem~\ref{runs:list}
+using cherries, since two letters suffice. All but \(O(t+1)\)
+gates lie in its runs. Split further where the closure of
+Lemma~\ref{runs:tuples} changes, discarding boundedly many
+gates per run. Throughout each constant stretch the maximal
+tuples exhaust the saturated alphabet. Denote them by
+least live level \(N,U_i,D\) for none, singleton and mixed.
+Blanks and A preserve them. All letters preserve \(D\),
+and \(i\) preserves \(U_i\). A different color kills
+coordinate \(i\). A change \(U_i\to U_j\) strictly increases
+domain size since \(j\) must have been unspecified.
+After leaving \(N\) by a color one cannot return.
+
+From \(N\), color \(i\) must go to \(U_i\) except in the
+last \(O(t+1)\) steps of a stretch. Reach \(N\) colorlessly
+by the empty-level test. If the destination is \(U_j\)
+with \(j\ne i\), place blanks afterwards. Inserting \(j\)
+at any subsequent step preserves all gates but changes
+the joint answer. At \(D\) use any different color.
+Each later slot must be read. Remove these tails and choose
+a singleton of smallest domain size. No other singleton
+can enter it. From \(N\) the partition into \(N\), this
+singleton and the rest implements its \(Q_i\). Hence
+\(n=O((t+1)^2+(t+1)L)\) under all these limits,
+giving the second lower bound and the long-run assertion.
+
+For upper bounds use ordinary union with resets or the
+following chain after the two ignored letters. Order the
+colors. From \(N\) select the first color. At \(U_i\)
+keep repeats, move to larger colors and send smaller ones
+to absorbing \(D\). Search the first color and first
+departure in logarithmic cost. From \(N\), for \(i<j\),
+the pair \(ij\) collides with blank then \(j\), ruling
+out \(Q_j\). Other saturated seeds ignore a color.
+A nonconstant mark quotient identifying none with \(i\)
+collapses all others to mixed, a listed bit. Otherwise
+each color distinct from mixed is solitary and gives
+\(Q_i\) as a factor. If exactly one is solitary the law
+is \(Q_i\), and if none, a listed bit. Thus ordering a
+missing \(Q_i\) first suffices in the last case.
+Even the any-color bit need not occur bijectively since
+\(N\) separates positive colors. With \(i\) first the
+other-than-\(i\) bit fails bijectivity by step two even
+from \(U_i\), comparing a larger \(j\) followed by blank
+or by \(i\).
+
+For the square-root option use blocks of
+\(\lceil\sqrt n\rceil\). At alternating positions send
+color one from \(N\) directly to \(D\). At a block start
+first convert incoming \(D\) to \(U_1\). Probe ends and
+scan the first retained block containing color. If unmixed
+with color \(i\), the next block starts after conversion
+in \(U_i\), even for an ambiguous \(D\) at color one.
+A departure cannot return within the block. This tests
+the suffix in \(O(\sqrt n)\).
+In three successive steps without conversion a normal
+one among the first two followed by \(j>1\) defeats
+\(Q_j\) as above. A special one among the last two
+preceded by blank or color two defeats \(Q_1\).
+Any six steps contain three consecutive conversion-free
+ones for large \(n\). An initial pair ignores the first
+mark and the final primary output cannot decode a nonconstant
+mark test. This proves the stated cutoff.
+\end{proof}
+
+\begin{theorem}[A group and one defect]\label{runs:defect}
+With the same cap, offer ordinary active letters for each
+element of a fixed finite abelian group \(V\) and a defect.
+Ask later for zero sum with at most one defect.
+At \(W_*=|V|+3\) the operation of \(V\) with an absorbing
+defect occurs bijectively on \(O(t+1)\) runs covering all
+but \(O(t+1)\) gates, each run of this cover of length
+\(O(t+1)\). Limiting this law or any nonconstant factor
+in quotient decoding costs \(\Theta(\sqrt n+n/L)\), as
+does limiting bijective occurrences of the full law.
+\end{theorem}
+\begin{proof}
+Continuation gives \((v,0),(v,1)\) and a dead class
+by correcting the sum and testing with another defect.
+Projection gives the asserted law. Every count-projection
+pair occurs on two letters, so again use cherries.
+One fresh letter realizes the whole test, exhausting the
+saturated symbols. Thus from step two each table on all
+saturated symbols and all letters is determined up to
+consistent bijections. From the defect-free seed use a
+defect first. A second anywhere later changes only that
+leaf and the joint sum. This bounds each length as in
+Theorem~\ref{price:or} and gives both lower bounds.
+Use ordinary projection with blocks of length
+\(\min(L,\lceil\sqrt n\rceil)\). Two defective blocks
+settle failure, at most one requires scanning. The proof
+of Proposition~\ref{runs:avoid} excludes all unlisted laws
+on long runs at the unrestricted optimum order and gives
+the whole-wire conclusion. At that order dropping runs
+shorter than \(\delta\sqrt n\) loses only \(O(\delta n)\)
+further gates.
+\end{proof}
+
+Three color parities required equal give
+\(V=\mathbb F_2^3/\langle111\rangle\), hence five operation
+values at width seven. The trivial group gives \S214
+with the later bit complemented.

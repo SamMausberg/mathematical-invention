@@ -1,0 +1,206 @@
+\section{A common gate in clique problems}\label{sec:clique-cuts}
+
+Consider the graph promise of \S\ref{sec:graph-repair} or
+any ring budget of \S\ref{sec:ring-rows}. Use the minimum
+number of gates. Degrees count individual input positions.
+In these estimates logs are natural and
+\[
+   \ell=\log n,\quad h=n/\ell^8,\quad D=n^{1/4},\quad s=n/3,\quad m=2s .
+\]
+Integer choices allow rounding.
+
+\begin{lemma}[Integral accounts]\label{clique:flow}
+On double edges (both directions available) of an undirected
+graph, a sum-zero integer demand \(b\) is attainable using
+at most one direction per edge exactly when
+\(
+       |\sum_{x\in U} b_x|\le|\partial U|
+\)
+for all vertex sets \(U\).
+\end{lemma}
+\begin{proof}
+Necessity follows by summing. Give both directions capacity
+one, with a source feeding positive demands and negatives
+feeding a sink at their stated magnitudes. Augment along
+residual paths by integral amounts. If no path remains before
+saturation, the reachable set gives a cut of capacity below
+total demand, contradicting the inequality. Cancel opposite
+uses.
+\end{proof}
+
+\begin{lemma}[Mixed incidences]\label{clique:mixed}
+At a wire cut count by \(H,R\) the names with degree on
+\emph{each} side at least \(h,D\), respectively.
+In either problem, in either direction, the log alphabet is
+at least
+\[
+             (H+(R-H)/4-o(n))\ell .
+\]
+For cards, on any specified set \(T\) of names counted in
+\(H\), apart from an auxiliary set of size \(O(n/\ell^2)\),
+one can vary the accounts on one side independently over
+\(M_0=\lfloor n/\ell^{16}\rfloor\) consecutive values in
+balanced connected tests confined to \(T\) and that set.
+
+More precisely let \(d_v\) be the smaller degree and
+\(P=\{v:d_v\ge n/\ell\}\). On graphs with inside degrees
+\(a_v\) the lower bound \(\sum_{v\in P}\log(a_v/\ell)-O(n)\)
+also holds. On cards one has
+\[
+            |P|\ell+2\sum_{v\in P}\log(d_v/n)-O(n).
+\]
+\end{lemma}
+\begin{proof}
+For graphs, with inside \(A\) and outside \(F\), sample
+centers with probability \(1/\ell\). Keep a choice with at
+most \(2n/\ell\) centers, at least half the expected number
+of center neighbors in \(A\) for every counted vertex, and
+a noncenter in each \(F\)-component of size at least \(D\).
+Use Markov, the bound \(\Pr(Z<\mu/2)\le e^{-\mu/8}\)
+for independent indicators of total mean \(\mu\), and
+\(n\ell^{-D}=o(1)\). The tail follows by applying Markov to
+\(2^{-Z}\). Join one noncenter representative of each large
+component to the others using \(A\). Attach each center
+in a small component to its own reserved noncenter in a
+large component outside the representatives. Insufficient
+room implies \(R=o(n)\). Attach one vertex of each small
+component without centers to a representative. Now each
+remaining counted noncenter outside the reserves and
+representatives chooses one neighboring center independently.
+All centers are distinct in the resulting partition on the
+large components via their representatives or reserved
+points. With all \(F\) present the graph connects, and the
+representative test of \S\ref{sec:graph-repair} reads every
+choice. Only \(O(n/\ell+n/D)\) vertices were lost.
+Each remaining vertex in \(P\) had at least \(a_v/(2\ell)\)
+choices. If there are too few reserves then \(R=O(n/\ell+n/D)\),
+which also suffices.
+
+For cards use threshold \(a=h\) or \(D\). At a name of
+both degrees at least \(a\), some direction has at least
+\(a/2\) inside and the opposite at least \(a/2\) outside.
+Indeed if the latter fails, interchange directions, using
+both degree bounds. Sample auxiliary names with probability
+\(\ell^{-2}\). With high probability their number \(u\)
+lies between \(n/(2\ell^2)\) and \(2n/\ell^2\), and all
+chosen neighborhoods supply at least \(a/(4\ell^2)\) of
+them. For each nonauxiliary name choose two independent
+uniform lists of length \(\lfloor a/\ell^8\rfloor\)
+without replacement from the respective neighborhoods.
+Use the higher threshold when possible. Each helper has
+expected load at most \(8n/\ell^6\). All loads can be made
+at most \(u/4\), by
+\(\mathbb E e^{Z}\le\exp((e-1)\mu)\) and a union bound.
+
+Start with the whole directed auxiliary clique and all
+opposite pairs from tested names to it. Delete equally long
+prefixes from each name's two lists. This preserves balance
+there, giving the independent intervals. On the clique delete
+cards correcting its remaining imbalance by
+Lemma~\ref{clique:flow}, since each demand is at most \(u/4\)
+in magnitude. Each clique pair retains a direction, and all
+tested names remain attached. The two partial accounts are
+opposites. Every whole test passes for any budget, so differing
+accounts force differing symbols. Multiplying interval sizes
+proves the first estimate.
+
+For the sharper card inequality use a full reciprocal star
+at a hub. Number the other \(l=n-1\) names uniformly from
+zero. Mark their cards independently as spokes or connectors
+with equal probabilities. At position \(i\) of \(v\in P\)
+choose outgoing and incoming colors opposite with at least
+\(d_v/3\) nonhub choices each as above. Among later positions
+pair \(r<s\) with \(r+s=i+l\). Use triangles \(i,r,s,i\)
+with those spoke colors at \(i\) and connector \(r\to s\),
+requiring the indicated marks. No card repeats. A spoke
+identifies its earlier endpoint and a connector determines
+the owner by the sum. Independently select an initial segment
+of the \(K_v\) usable triangles at each owner. At the first
+differing owner later triangles cannot alter its differing
+inside charge.
+
+Given \(i\) with \(j=l-1-i\ge2\), the mean \(\mu\) of
+\(K_v\) is at least \(c j(d_v/n)^2\) by the
+\(\lfloor j/2\rfloor\) disjoint pairs. Variance is at most
+\(\mu+O(\mu^2/n)\). Indeed the number of successful ordered
+quadruples before marking is at most the square of the
+successful pair count, and the sampling denominators differ
+by a factor \(1+O(1/n)\). Thus the probability of falling
+below half the mean is \(O(1/\mu+1/n)\), giving conditional
+mean log choices at least
+\(\log(j+1)+2\log(d_v/n)-O(1)\), trivially also for
+\(j<2\) or bounded mean. Average over positions using
+\(\log(l!)/l=\ell-O(1)\) and sum, losing one hub term.
+\end{proof}
+
+\begin{proposition}[A three-way split]\label{clique:split}
+Suppose \(\log W\le(2/3+o(1))n\ell\).
+One actual gate has child sets \(A_1,A_2\) and outside \(A_3\)
+with disjoint classes \(X_i\) of size \(s+o(n)\).
+In each class \(X_i\) its names have degree below \(D\) in
+\(A_i\) on a common retained set of \(n-O(D)\) names.
+Between \(X_j,X_k\) all but \(O(nD)\) pairs belong to \(A_i\)
+for distinct \(i,j,k\), in both directions for cards.
+\end{proposition}
+\begin{proof}
+Keep the degree-two root and orient a tree edge toward a
+side if more than \(4h\) names have degree at most \(2h\)
+off that side. Opposite sets of such names are disjoint
+and their sizes would satisfy \(ab\le2h(a+b)\), impossible.
+Follow arrows to a node with none outgoing. It cannot be a
+leaf. The root would give \(H=n-O(h)\), also impossible.
+At the three branches all but \(O(h)\) names have at least
+two degrees at least \(h\). Hence by Lemma~\ref{clique:mixed}
+each cut has \(H_i=m+o(n)\) and \(R_i-H_i=o(n)\).
+The actual wire sides are \(A_1,A_2,F_3\) with \(F_i=A_i^c\).
+
+There are \(s+o(n)\) names of degree below \(D\) in \(A_i\)
+since only \(O(h)\) have such small degree in \(F_i\).
+Only \(O(D)\) names have \(F_i\)-degree below \(n/12\):
+each would use at least \(n/5\) incidences of \(A_i\) toward
+the first set, which has at most \(nD\) altogether. Remove
+these exceptions for all \(i\), leaving \(U\). Let \(X_i\)
+be the names of \(A_i[U]\)-degree below \(D\). They are
+disjoint by the complement degree bound and contain the earlier
+small sets within \(U\). Their sizes follow, and summing the
+two small degrees counts the missing cross pairs.
+\end{proof}
+
+\begin{lemma}[Matched triples]\label{clique:triples}
+In the three classes one may match \(s-o(n)\) triples
+\((x_i,y_i,z_i)\) so that their internal pairs have the
+prescribed locations and, for any two triples and any two
+classes, at least one of the two cross choices has its
+prescribed location. For cards both directions are available
+there. The conclusion holds also for three prescribed
+equal-sized linear subsets, losing \(o(n)\) triples.
+\end{lemma}
+\begin{proof}
+Trim to equal sizes and use independent uniform orderings.
+The expected number of bad diagonal pairs is \(O(D)\).
+Two specified cross choices are both missing with probability
+\(O((nD)^2/n^4)\), by counting ordered disjoint missing pairs.
+Delete indices in all defects in a realization losing
+\(O(D+D^2)=o(n)\).
+\end{proof}
+
+\begin{theorem}[A full join]\label{clique:join}
+For the graph promise at the leading width above a single
+gate computes the join of arbitrary pairs of partitions of
+\(s-o(n)\) points by separate injective encodings and one
+output decoding.
+\end{theorem}
+\begin{proof}
+Discard the \(O(D)\) vertices in \(X_1,X_2\) missing more
+than \(n/20\) prescribed cross edges. All remaining ones lie
+in one \(A_3\)-component by common neighbors. Match triples
+as above. Insert \(y_i z_i\) in the first child and \(x_i z_i\)
+in the second. Implement a forest of the first partition on
+indices by available \(y_i z_j\) or \(y_j z_i\), and likewise
+with \(x,z\) for the second. The triples now have exactly the
+joined partition. Attach one vertex of every \(A_3\)-component
+missing the triples to \(x_1\) by a fixed inside edge. All
+selections have positive row. Read the partition on the \(x_i\)
+as in \S\ref{sec:graph-repair}. The other input discrete proves
+each encoding injective.
+\end{proof}

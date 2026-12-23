@@ -1,0 +1,129 @@
+\section{Independent records and extra gates}\label{sec:repeatable}
+
+Call a profile repeatable if every finite sum of members
+is safe, allowing repetitions. Write \(q\) for the greatest
+height of a tower ending in a repeatable profile, with
+the letter profile at zero. For finite positive tree
+degree \(r\), \(r-1\le q\le r\). Indeed a further level
+can start at zero and absorb preceding records indefinitely.
+On a finite monoid close under addition in the power set
+to test repetition.
+
+\begin{theorem}[Surplus classification]\label{cap:surplus}
+For a fixed finite monoid and an essential scalar task,
+\(s=o(n)\) extra gates and \(1\le r<\infty\), optimal
+depth at fixed width has order
+\[
+          \log n+\min\{n^{1/r},(n/(s+1))^{1/q}\},
+\]
+omitting the second choice at \(q=0\). For \(q\ge1\)
+this holds at every surplus. At zero degree sublinear
+excess cannot suffice and unbounded degree permits every
+tree. For arbitrary presentations the classification
+still holds if \(q=r-1\), and the lower bound always holds.
+\end{theorem}
+\begin{proof}
+Use the tree or \(k\) blocks as in Corollary~\ref{cover:prices},
+now computing level \(q\) in each. Merge the actual sets
+of possible sums exactly above them in a balanced tree
+using a fixed number of bit wires per set and constant
+many gates per merge. Repetition gives safety throughout.
+Decode the last set. The number of distinct required answers
+is at most \(W\) by a first cover. Encode the answer in
+bits then assemble prefixes if necessary. For \(q=r-1\)
+the map construction of that corollary already works
+without finiteness.
+
+Cut at copies. Give each nonfinal gate with own descendants
+its actual profile on these inputs with everything else
+blank. This is safe. Pruning unary steps can only enlarge
+the family toward the exit. The capacity bound for a type
+\(P\) applies to its own leaves, folding unary steps into
+gates or using raw leaves. Every such type has degree at
+most \(r\), and a repeatable type at most \(q\), since
+the tower extracted in Theorem~\ref{cap:poly} ends inside
+it. Thus for \(q=r\) summing over trees, splitting at
+the final gate, gives \(n=O((s+1)d^r)\) at depth \(d\ge1\).
+This includes the zero-degree obstruction.
+
+Otherwise there are only \(O(d)\) nonrepeatable gates with
+own descendants. For each nonrepeatable profile take a
+shortest unsafe sum of \(l\) members. There cannot be \(l\)
+incomparable occurrences of this profile in original
+reachability. Choose symbols containing the respective
+sets. Own descendant letters vary independently as in
+Lemma~\ref{cover:independent}. The unsafe sum gives two
+assignments preserving all those symbols and changing a
+required answer. Summing the constant antichain bounds
+over profiles and grouping by path length proves the claim.
+Removing these gates and the answer gate leaves
+\(O(s+1+d)\) pieces with repeatable exit profiles or lone
+leaves. Hence
+\[
+                    n=O(d^r+(s+1)d^q).
+\]
+Use fan-in as well and invert, absorbing \(s=o(n)\)
+when \(q=0\).
+
+For an infinite presentation choose a finite truncation
+preserving all shapes by Lemma~\ref{cap:prune}, retaining
+also essentiality witnesses. If \(q=r-1\) some sufficiently
+large truncation still excludes repeatability at height
+\(r\). Otherwise pull covers back to count vectors and
+use the slot limit of Theorem~\ref{cover:tower}.
+Any failure of repetition in the limit uses finitely many
+members and summands with conflicting requirements, so
+would already fail along the subsequence. Take images in
+the original monoid. This proves the assertion. For
+\(q=r\) the ordinary tree bound per cut piece suffices.
+\end{proof}
+
+\begin{proposition}[Both cases in every degree]\label{cap:both}
+For every finite \(h\ge1\) there are finite questions
+with \(r=h\) and respectively \(q=h-1,h\).
+In \S\ref{sec:three-depths}, widths 76 through 78 have
+\(q=0\) and width 79 has \(q=1\).
+\end{proposition}
+\begin{proof}
+One part of height \(h\) with one copy at base cost forces
+the root ambiguity at level \(h\). Its square is unsafe.
+For the other case use three disjoint versions, identifying
+only empty and giving all six terminal words
+\(a_i=2A_{R_i}, b_i=2B_{R_i}\) a common answer \(F\).
+For \(i\ne j\) allow a fresh \(T_{ij}\) with any submultiset
+of \(a_i\) or \(b_j\), each tested word with its own
+private answer. Pay for answers, internal splits and one
+additional record. The cross tests force two records for
+\(F\), leaving all vertex allocations minimal. Use the
+old tower through \(h\) and put all \(a_i\) together and
+all \(b_i\) together. A cross test with a vertex knows
+the version and hence the only possible branch, with
+at most one eligible word per factor. A bare test with
+a terminal selects one word. Partial tests have private
+records. At level \(h+1\) repeating the root ambiguities
+would require pairs \(a_i,b_i\) together for each \(i\),
+impossible in two records by the cross tests.
+
+Nevertheless arbitrary products at level \(h\) are safe.
+Ignore blanks. A terminal admits only a bare cross test
+as further nonempty operand. A cross test with ordinary
+factors forces one version as above. An internal test
+with two further factors requires the two specified child
+markers. Without tests two factors can yield marker and
+data alternatives only at one vertex or at \(F\), with
+equal answers. Three or more can give only pure data,
+unique per factor. This proves repetition.
+
+Finally in two successive covers of the three-group task
+each must split all three active complete bits by the
+inactive singleton test of Theorem~\ref{cover:three}.
+This also rules out repeating a first cover below 79.
+At 79 both covers exhaust their budgets. Combining two
+unsplit inactive singleton roles across levels forces a
+default per group in the second. Two groups have equal
+defaults, giving an unsafe sum by interchanging the active
+group. The first true-bit record is repeatable by the
+existence of the next level. This recovers the same
+width-79 law, with improvement at scale \(\sqrt n\)
+and logarithmic depth at surplus of order \(n/\log n\).
+\end{proof}

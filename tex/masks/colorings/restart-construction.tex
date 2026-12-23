@@ -1,0 +1,108 @@
+\section{Mask graphs and restarts}\label{sec:mask-graph}
+
+Let \(G\) be a graph on \(r\ge3\) labels, \(L=r^2\).
+Use \(N-1\) binary gates on \(N\) slots, each blank,
+\(A_{u,x}, B_v\) or a mask, \(u,v\in[L],\ x\in[r]\).
+Masks are empty, singletons or edges. Require some A
+and agreement in each visible index \(u,v\) separately.
+Later require also agreement of the hidden A labels
+and membership of their common value in every mask.
+Use the observation model of \S\ref{sec:joint}, charging
+all alphabets. Assume \(\log r=o(N),\ \log N=o(\log r)\).
+
+The primary quotient has \(q_0=(L+1)^2+1\) classes.
+Remember empty or the one value on each side, collapsing
+visible disagreement to failure. One added A and B
+test the Cartesian product of possible completions.
+Over each viable state with A there are \(r+1\) joint
+classes by the surviving label or failure, distinguished
+by another A. Before A there are \(2+r+|E(G)|\) per viable
+state by the intersection of masks, tested by a first A.
+There is one over failure. Thus uniform joint width is
+\((1+o(1))q_0r\) by Theorem~\ref{read:switch} and the
+sum of square roots of fiber sizes is
+\((1+o(1))q_0\sqrt r\). If masks are ignored the before-A
+multiplicity falls to one, leaving both leading counts
+unchanged. Each position matters, forcing a tree.
+Primary width is exactly \(q_0\) for large \(N\) by a
+middle cut. The permitted singles and edges are read
+off from later success on adding a mask to an A and B.
+
+Let \(b_\ell(G)\) be the least maximum color count of
+proper colorings \(c_1,\ldots,c_\ell\) satisfying for
+each \(m\le\ell\), with \(x_{m+1}=x_1\),
+\[
+      c_i(x_i)=c_i(x_{i+1})\quad(1\le i\le m)
+                  \quad\Longrightarrow\quad x_1=\cdots=x_m .
+\]
+Any two layers together identify a label by switching
+there and back.
+
+\begin{theorem}[Coloring construction]\label{mask:upper}
+For each fixed \(k\ge1\), \(2k+1\) observations suffice
+at width \(q_0 b_{\lceil N/k\rceil}(G) r^{o(1)}\).
+For chromatic number \(\chi\) three suffice at width
+\(q_0\sqrt{\chi r}\,r^{o(1)}\).
+\end{theorem}
+\begin{proof}
+Keep the primary state on a chain. Before A store the
+mask intersection, costing \(O((L+1)r^2)=O(q_0)\)
+symbols. Check the first A against it, saving its position
+and starting at \(c_1(x_1)\). Skip blanks and B.
+Further A's and masks give singleton or mask candidate
+sets. At step \(i\) resolve the next label by its current
+color \(c_i\). Properness gives at most one. If absent
+set permanent failure, otherwise send its color at \(i+1\).
+
+After \(\lceil N/k\rceil\) updates resolve the next
+label as usual but restart at its first color and save
+the restart slot index. There are at most \(k-1\)
+restarts. Read the two root operands to simulate the
+last update and read the first A when needed. At each
+restart inspect its slot and preceding wire, recovering
+the old final color and new first label, even for an
+edge. Check every first label equals the original and
+every segment ends with its color at the corresponding
+time. The displayed rule forces agreement throughout.
+The indices and counters cost a polynomial in \(N\).
+
+For a fixed proper coloring retain the part and use
+within each part of size \(g\) the equal-norm vectors of
+Theorem~\ref{read:short}, replacing \(L\) there by \(g\)
+and taking \(d\to\infty\) with \(d\log(2Nd)=o(\log r)\).
+Use \(a_x+i v_x\) at time \(i\). The displayed equalities
+telescope to \(\sum_{i\le m}v_{x_i}=m v_{x_1}\).
+Equal norms force identical increments, hence identical
+offsets. Rounding costs at most \(2^{O(d)}\), giving
+\(\sqrt g\,r^{o(1)}\) colors uniformly per part.
+Sum by Cauchy's inequality. For ignored masks skip them
+and use one part.
+\end{proof}
+
+\begin{lemma}[Path extraction]\label{mask:path}
+Every bounded reader requires
+\(W\ge(1-o(1))q_0\sqrt r\), even ignoring masks.
+If \(W\le(1-\epsilon)L^2r\), a proper path has
+\(\Omega_\epsilon(N/t)\) consecutive steps with fresh
+slots, starting above at least two leaves and with room
+outside for all primary tests.
+\end{lemma}
+\begin{proof}
+Use two to three own slots per piece by Lemma~\ref{read:cut}.
+Repeat \(A_{u,x},B_v\), reserving another \(A_{u,x}\)
+outside. Boundary symbols determine \((u,v)\) by outside
+tests. As in Theorem~\ref{read:short}, at each piece with
+at most one incoming edge at most \(W\sqrt r\) targets
+are unique given both boundaries. Any other permits an
+invisible switch to a different label. Thus a fixed
+fractional deficit from \(L^2\sqrt r\) forces linear cost.
+
+Within a middle subtree take disjoint rooted subtrees of
+at least two leaves. With the same repetitions a fraction
+at least \(\epsilon\) have a rival at each exit, so there
+are at most \(t/\epsilon\) such subtrees by averaging.
+There are that many cherries at most and fewer forks
+with two internal children. The remaining steps form
+\(O_\epsilon(t)\) chains, giving the result for bounded
+\(t\ge1\).
+\end{proof}

@@ -1,0 +1,276 @@
+\section{Cyclic and noncyclic erasure rules}\label{sec:charges}
+
+\begin{proposition}[Two erasures]\label{charges:block}
+For erasures \(AC,BBC\) the charges of \(A,B,C\) may be taken
+as \(-2,-1,2\). A list leaves \(i\) precisely when its integer
+charge equals that of \(i\) and \(i\) occurs. The unique minimizing
+kernel gives addition modulo five. Yet an arbitrary block can
+communicate with a decoder seeing the complement using just four
+symbols. Four are necessary if both sides have size at least ten.
+\end{proposition}
+\begin{proof}
+After removing the survivor the counts satisfy \(2c=2a+b\),
+so \(b\) is even and \(c=a+b/2\). In the group on the letters
+the relations give \(C=-A,\ A=2B\), leaving \(B\) free.
+The charge difference \(B-A\) generates the integers. The positive
+color differences are \(1,3,4\), giving least modulus five.
+The four classes
+\[
+              \{0,2\},\quad\{1,3\},\quad\{4,6\},\quad\{5\}
+\]
+modulo seven conceal none of the signed differences.
+
+On \(t\ge3\) positions one obtains every charge in
+\([-2t,2t-6]\) by increments \(0,1,4\) from all \(A\)'s.
+Indeed for an increment \(4u+v\le4t-6,\ 0\le v<4\), one has
+\(u+v\le t\). Reserving an \(A\) gives \([-2t,2t-10]\) for
+\(t\ge4\). For charges \(0,\ldots,6\) on the block, any two
+at distance \(1,3,4\) can thus be distinguished using a common
+complement containing \(A\). Among seven consecutive integers
+no three avoid these distances, since their two successive gaps
+would both be two.
+\end{proof}
+
+\begin{theorem}[\leanref{Circuits/Erasures/ChargeShifts}{23}{Five states}]\label{charges:five}
+For \(AC,BBC\), width five is necessary and sufficient when
+\(n\ge s+11\). At width five at least \(n-4s-69\) gates add
+modulo five on the product of their actual ranges. Each input
+is an original color or a bijectively labeled five-state port,
+each output has all five labels and every cell occurs legally.
+In a tree with \(n\ge56\) this holds at every gate leaving at
+least two positions outside.
+\end{theorem}
+\begin{proof}
+Cut at forks and use the order of Theorem~\ref{rules:arithmetic}.
+For a trial on \(j\) positions take a lowest vertex with at least
+\(j\) fresh positions. It has at most \(2j-2\). Contract its
+subtree to a common message from two trial assignments. For \(r\)
+fresh positions remaining in the current tree, with later own
+counts \(k_l\), track
+\[
+                    r+\sum_{l\ {\rm later}}(k_l-j+1)_+ .
+\]
+When \(r<j\), pass to the next tree with at least \(j\) own positions.
+The quantity cannot decrease on passing, since the new tree recovers
+the discount \(j-1\). Each trial costs at most \(2j-2\). Saved
+choices remain independent as before. Fill unused positions as they
+are passed by a single alternating stream \(C,A,C,A,\ldots\)
+of total charge zero or two, excluding positions kept in reserve.
+
+Suppose first that width four suffices. Take \(j=2\). The initial
+quantity is at least \(n-b\ge11\). In each of the first two trials
+use the five charges \(-4,-3,-2,0,1\). Some difference is hidden.
+A hidden \(1,3,4\) suffices for contradiction. Two hidden twos
+give four and a five and a two give three by subtraction.
+Indeed after at most two trials leave seven untouched positions
+in reserve. The outside charges lie in \([-8,4]\). To reach the
+two named charges the common reserve charge lies in \([-5,7]\),
+attainable by Proposition~\ref{charges:block}. Only the answer
+\(A\) can require a separate presence check. If absent outside,
+the trial positions contribute at least \(-4\), so the required
+reserve charge is at most two and can include \(A\).
+
+It remains that both trials hide \((-4,1)\). In the third use
+\(-3,-2,0,1,4\), leaving five reserve positions. For a directly
+forbidden difference take both first charges one. The required
+reserve lies in \([-9,0]\), attainable with \(A\).
+Otherwise the two histories may be chosen as follows, before
+adding the alternating stream.
+\[
+\begin{array}{c|c|c|c}
+ \text{third pair}&\text{trial totals}&\text{targets}&
+ \text{reserve before stream correction}\\ \hline
+ (-2,0)&(-3,0)&(-1,2)&2\\
+ (-2,4)&(0,1)&(-2,-1)&-2\\
+ (-3,4)&(-4,-1)&(-1,2)&3
+\end{array}
+\]
+Subtract zero or two in the last column. The second row permits
+an \(A\) in the reserve. All cases contradict correctness.
+Addition modulo five gives the upper bound.
+
+For the table assertion fix a baseline alternating \(A,C\) in
+the ordered list. Call a vertex eligible if after its contraction
+the tracked quantity for \(j=3\) is at least 34. At an eligible
+vertex fix earlier trees at baseline. Two assignments on the same
+at most four own positions, with all other positions below it at
+baseline, cannot give the same symbol at charges differing by
+\(\delta\not\equiv0\bmod5\).
+
+Indeed contract the common symbol and make three further trials
+on triples with charges \(-5,-4,\ldots,0\). If a fourth fresh
+position occurs, give it the next stream color before testing.
+At least 22 untouched positions remain. Earlier trees and the
+first contracted subtree together contribute at most \(2+2+16\)
+in absolute value by the interval order. With the three triples
+and the new stream, outside charges lie in \([-35,22]\). The
+22 reserve positions realize \([-44,34]\) with \(A\), sufficient
+to expose any signed color difference. Thus each further hidden
+difference is two or five, and two cannot occur beside either.
+All three are five. Since \(|\delta|\le16\), some shift by
+\(5j,\ |j|\le3\) gives a signed color difference unless \(\delta\)
+is divisible by five. For positive \(\delta\) use \(1,-3,3,4\)
+in the four nonzero residue classes.
+
+Any two own positions give all residues, so they label the five
+symbols bijectively by the total own charge. Compare two choices
+of positions on their union. This gives one labeling for all
+trials on at most four positions. At an eligible join combine
+representatives changing at most two positions per child and
+complete to a promised list with the same reserve bound.
+Discard joins with a one-position child containing an external
+leaf, at most \(b+s\) joins. All remaining children exhaust their
+alphabet or are original inputs.
+
+At the first tree with an ineligible join put
+\(D=\sum_{l\ {\rm later}}(k_l-2)_+\) and \(t=34-D>0\).
+As in Theorem~\ref{rules:arithmetic} at most \(2t\) joins there
+are ineligible, and later trees have at most \(D+b\) joins.
+Subtract these losses from \(n-b-1\).
+
+In a tree all eligible gates thus compute true charges by induction.
+At any remaining vertex leaving at least two outside positions
+one child has at least twelve positions. Each block of size at
+least two can realize every residue with absolute charge at most
+six by using two or three positions and padding by \(AC\).
+To distinguish two cells of different residue sums choose named
+charges of the same ordered difference modulo five. Choose the
+common outside residue accordingly. Use bounded representatives
+outside and on the smaller child, then tune the large child to
+the exact target. This needs absolute charge at most fourteen,
+attainable with \(A\). Thus distinct sums require distinct symbols.
+The same construction realizes each cell legally.
+\end{proof}
+
+\begin{corollary}[The last two tables]\label{charges:last}
+For \(AC,BBC\) at width five every named residue forces its answer
+on every word if \(n\ge C(s+1)\), or if \(s=0,\ n\ge56\).
+In particular the possible answers on \(A^n\) are
+\[
+\begin{array}{c|ccccc}
+ n\bmod5 & 0 & 1 & 2 & 3 & 4\\ \hline
+ \text{answers} & A,B,C & A & A,B,C & B & C
+\end{array}
+\]
+In a tree of length at least 56 the penultimate gate with one
+exterior position can use three states and needs at least three.
+On any three distinct words all choices respecting the named
+totals are jointly attainable in a tree.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{rules:answers} and Corollary~\ref{rules:pairs}
+for the general length bound. The residue of \(A^n\) is \(-2n\).
+For trees use Theorem~\ref{charges:five}.
+The tuning argument applies to each named root cell and to
+each penultimate cell followed by a last letter, using its actual
+charge. The allowed final charges are
+\[
+\begin{array}{c|ccccc}
+ \text{subtotal}&0&1&2&3&4\\ \hline
+ \text{last charge modulo five}&2,3,4&2,3&2&4&3,4
+\end{array}
+\]
+so rows \(1,3\) may coincide, as may \(2,4\). The first three
+require distinct answers in column two.
+
+For the three-word assertion use a root split separating the
+subtotals of words with the same unnamed total whenever possible.
+This suffices since the root cells then distinguish all requests
+needing distinction. If only two words have the same total, one
+position on which they differ suffices.
+
+Suppose all three totals are the same unnamed \(z\in\{0,1\}\)
+and no split separates the three. Subtract the first word
+coordinatewise from the other two, working modulo five. Every
+subset sum of the resulting columns lies on an axis or the diagonal.
+At least two of these lines occur among nonzero columns since the
+words differ. Comparing columns on different lines by adding them
+forces the forms
+\[
+                  (u,0),\quad(0,u),\quad(-u,-u)
+\]
+for one \(u\ne0\). No type repeats, since twice one plus another
+lies on none of the lines. Total difference zero therefore forces
+each type once. At each of these three positions one word differs
+from the other two, a different word at each position. If two
+requested answers agree, isolate the third word by its position.
+
+Otherwise keep the three ordinary rows described above. With
+last charges \(2,3,4\) they give respectively \(3,2,2\) at total
+zero and \(4,4,3\) at total one. At some one of the three positions
+the ordinary answer for the repeated letter differs from the
+requested answer for the single differing word, since those three
+requests are distinct. Use that position last. One of the repeated
+words already gets its requested answer. Use another of the
+three positions next to last. The three words now give distinct
+pairs of a penultimate input cell and a last letter. For each
+penultimate cell needing changes give it a new row satisfying
+its named requirements and its free requests. At most two extra
+rows suffice.
+\end{proof}
+
+\begin{counterexample}[Six states]\label{charges:six}
+An addition chain modulo six solves the same problem. At interior
+steps with ten positions on either side no compatible labeling
+by addition modulo five with distinct color names exists.
+All six states are distinguishable by common legal continuations.
+\end{counterexample}
+\begin{proof}
+For proposed output labels \(f\) one would have
+\(f(z-1)-f(z-2)=x_B-x_A\) around a six-cycle. Summing contradicts
+distinctness modulo five. For distinct prefix residues \(r,s\)
+choose named charges \(x,y\) with \(x-y\equiv r-s\bmod6\).
+Use prefix charges \(z\in\{0,\ldots,5\}\) representing \(r\) and
+\(z+y-x\) representing \(s\), both realizable with \(A\).
+Append the common charge \(x-z\). Likewise each transition cell
+admits a promised completion.
+\end{proof}
+
+\begin{proposition}[Two groups of order nine]\label{charges:nine}
+For erasures \(AC,B^kC\), \(k\ge2\) even, the eventual minimum is
+\[
+         m=\min\{t\ge2:t\nmid k-1,\ t\nmid k+1,\ t\nmid 2k\}.
+\]
+The unique minimizing kernel gives cyclic addition. Single blocks
+still need at most four symbols. For \(k=840\) the width is nine.
+
+On eight colors \(a,b,c,d,\bar a,\bar b,\bar c,\bar d\) take the
+erasures
+\[
+              ab\bar c,\qquad a\bar b\bar d,\qquad acd,\qquad bc\bar d
+\]
+and their simultaneous bar reversals. The unique minimum quotient
+is the plane over \(\mathbb F_3\).
+\end{proposition}
+\begin{proof}
+In the first case use charges \(-k,-1,k\). Differences generate
+the integers since \(\gcd(k-1,2k)=1\). A block of charge \(z\)
+can send the parities of \(z\) and \(\lfloor z/(2k)\rfloor\),
+distinguishing the odd differences and \(2k\) respectively.
+For any odd prime power \(r=p^a,\ a\ge2\), choose
+\(k=\operatorname{lcm}(1,\ldots,r-1)\). Smaller moduli divide
+\(2k\), whereas \(r\) divides none of the three differences.
+Thus \(m=r\), giving an unbounded ratio with the rules fixed
+before taking the length large.
+
+In the second case in \(\mathbb Z^8/L\) any three of the four
+opposite pair sums add to zero. They equal some \(t\) with
+\(3t=0\). Then \(c=a+b+t,\ d=a-b+2t,\ 3a=3b=0\).
+The group has order at most 27 and mass modulo three is onto,
+so its subgroup of differences has order at most nine.
+Conversely send \(a,b,c,d\) to \(u,v,u+v,u-v\) for a basis
+of the plane, and barred letters to negatives. The patterns
+vanish and the differences generate the plane. No proper quotient
+can separate eight colors. Thus the two regular actions in
+Theorem~\ref{rules:arithmetic} are distinguished by the presence
+or absence of a nine-cycle.
+\end{proof}
+
+\begin{example}[Ambiguous reductions]\label{charges:ambiguous}
+If only uniquely reducible lists require an answer, the rules
+\(AA,AB,BB\) admit a solver returning the first position.
+\end{example}
+\begin{proof}
+At odd length precisely the constant lists have a unique possible
+survivor. Even lengths have no singleton reduction.
+\end{proof}

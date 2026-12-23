@@ -1,0 +1,84 @@
+\section{The price of switching parities}\label{sec:compatible-leaves}
+
+On a full product keep one arbitrary symbol \(h\). Write \(t(F)\)
+for the least worst depth of a deterministic adaptive reader given
+that symbol, and \(D\) for depth without it. A probe returns one
+whole slot. Each request pays its own worst case. A floor on \(t\)
+therefore binds every reader. Write \(P_A=\bigoplus_{j\in A}x_j\)
+for parity on variable positions \(X=[m]\), and \(P=P_X\).
+
+\paragraph{Two products.}
+In the first product a letter is \((x,u)\) from \(L\) possibilities,
+a bit times a finite set, and \(H=H(u)\) is binary.
+Keep a bit and ask for \(F_Z=H\oplus Z(x)\).
+In the second, \(X\) consists of single bits. There are also \(4m\)
+common slots \(Y\) of even alphabet size \(Q\). A function \(C(Y)\)
+into this alphabet is bijective in each argument separately.
+Pair the answers by a fixed-point-free involution \(\pi\).
+Keep one alphabet symbol and ask for \(F_Z=\pi^{Z(x)}C\).
+For \(Q=2\) take \(C\) to be parity.
+Price \(p=t(F_0), q=t(F_P)\), with excess \(s=p+q-m\).
+
+\begin{lemma}[\leanref{Demand/Alternatives/PrescribedReaders}{48}{Prescribed symbols}]\label{switching:correction}
+On letters put \(g=h\oplus H\). Then
+\(q=D(g\oplus P)\), and \(p=D(g)\) if fixing \(2p\)
+or fewer slots cannot decide \(H\). If \(D(H)=m\), then \(s\ge0\).
+
+On separate slots \(s\ge0\) always. In the binary case
+\[
+ \min(t(F_Z),4m)=\min(D(h\oplus C\oplus Z),4m).
+\]
+For general pairs and \(p+q<2m\), on each word the predictions
+\(G_\sigma\) of the first reader on all prescribed symbols form a
+permutation. The second predictions are \(\pi^P G_\sigma\).
+\end{lemma}
+\begin{proof}
+Complete impossible paths arbitrarily within budget. Pad to the
+declared depths without repeated probes. On letters at \(q<m\)
+an unread \(x\) balances the target at each prescribed-bit leaf.
+Each success set has measure half under uniform input. They cover
+the product, hence coincide with their respective record classes.
+Reader zero computes \(g\oplus P\). The reverse inequality uses
+the record, and handles \(q=m\) too. The two first predictions
+cannot agree if their paths together leave \(H\) undecided.
+Thus reader zero then computes \(g\).
+If \(p+q<m\), fix a first leaf on a prescribed symbol.
+At every completion some \(x\) outside both paths can toggle \(h\)
+with \(H\) unchanged, using the computation of \(g\oplus P\).
+Hence that leaf decides \(H\).
+
+On separate slots one free common slot gives success fraction
+\(1/Q\) and the same partition argument. This proves the truncated
+identity. Two equal first predictions could be made simultaneously
+correct by varying a common slot outside both paths. Similarly
+making the first correct forces the second prediction as stated.
+Their paths must cover \(X\) since a missed bit would reverse
+the pairing. This proves the sum bound as well.
+\end{proof}
+
+\begin{lemma}[\leanref{Demand/Alternatives/LeafPacking}{60}{Packing compatible leaves}]\label{switching:pack}
+Use trees for \(g,g\oplus P\) of depths \(p,q\) on letters,
+or, at \(p+q<2m\), both prediction trees for one symbol on separate slots.
+Define
+\[
+ B=L^s\quad\text{or}\quad
+ B=B_Q(s)=\max_{i+2j\le s}2^iQ^j
+       =2^{s\bmod2}\max(4,Q)^{\lfloor s/2\rfloor},
+\]
+respectively, with nonnegative integer indices. For any first leaf
+the compatible second leaves have total uniform mass at least \(1/B\).
+First leaves with probe sets \(A,A'\) sharing such a leaf satisfy
+\(|A\setminus A'|\le s\). Hence any family separated by more than
+\(s\) in this distance has size at most \(B\).
+\end{lemma}
+\begin{proof}
+Intersecting cylinders with probe sets \(A,D\) cover \(X\) by
+parity. Thus \(X\setminus D\) supplies \(m-q=p-s\) or more common
+positions to all first leaves meeting this second leaf.
+Conditioning on a first leaf multiplies each compatible mass
+by the product of alphabet sizes on the overlap. On letters
+the overlap is \(s\). Otherwise \(i\) shared variables and \(j\)
+shared common slots cost at least \(i+2j\) beyond coverage.
+Conditional masses sum to one. Separated leaves use disjoint
+collections of second leaves.
+\end{proof}

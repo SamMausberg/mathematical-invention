@@ -1,0 +1,194 @@
+\section{Answers outside the promise}\label{sec:color-extension}
+
+Keep the notation of Section~\ref{sec:color-circuits} and suppose
+\(n>b+s+2\). A tree is empty if \(k_i=0\), large if \(k_i\ge3\).
+A leg runs from a position up to, but excluding, its first
+marked gate. Say a large tree is controlled if one earlier
+nonempty tree can reach every leg through empty trees alone,
+allowing direct edges.
+
+\begin{lemma}[\leanref{Circuits/Prediction/ForkCount}{49}{An uncontrolled tree}]\label{colors:count}
+Some large tree is uncontrolled.
+\end{lemma}
+\begin{proof}
+Write \(e,t\) for the counts of empty and large trees.
+If all large trees are controlled, choose one source apiece.
+The last edges entering the legs are distinct and come from
+at most \(t+e\) senders. Beyond two uses per fork there are
+only \(s-b\) uses. Consequently
+\[
+ n\le 2(b+1-e-t)+\sum_{k_i\ge3}k_i
+   \le 2(b+1-e-t)+2(t+e)+s-b=b+s+2 .
+\]
+\end{proof}
+
+Suppose henceforth that the circuit is correct on every legal
+list. A context of a tree consists of the earlier nonempty
+tree exits. These determine the intervening empty exits.
+
+\begin{lemma}[Conditional permutations]\label{colors:latin}
+At every attainable context each nonempty tree exit is bijective
+in each own position separately, with the others fixed arbitrarily.
+All choices of nonempty tree exits are simultaneously attainable.
+\end{lemma}
+\begin{proof}
+Induct in tree order. Keep the context fixed. Let \(d\) count
+earlier singletons and \(i\) earlier trees with at least two
+positions. Put \(K=\sum(k_j-2)\) over these \(i\) trees,
+and let \(R\) count positions from the current tree onwards.
+Then
+\[
+                  K+R=n-2i-d\ge d+3 .
+\]
+The singleton colors are fixed. In each of the \(i\) trees reserve
+two positions. Fill the other \(K\) arbitrarily. Each reserved
+pair is now the graph of a permutation, by induction, since
+its exit is prescribed. Thread these permutations in any order,
+matching the second color of each pair to the first of the next.
+Only the starting color and its image under the composition
+are left unmatched. The original context is preserved.
+
+Leave one current position free. If \(i=0\), use the other
+\(R-1\) positions to match the singletons and pair the surplus.
+If \(i>0\) and \(R\ge2\), use the \(K\) slots, the starting
+color and \(R-2\) other positions to match the singletons and
+pair the surplus. The last reserved position among the \(R\)
+matches the final image. In each case the required answer is
+the free color. For \(R=1\) match the singletons among the
+\(K\) slots and pair the surplus there. Start the chain with
+the free color. The required answer is its image under a
+permutation. All surplus counts are even since \(n\) is odd.
+
+Thus at this context varying each own position exhausts every
+wire on its path for some fixing of the others. All unary maps
+on the pruned tree are permutations, since they depend only
+on the context. Every binary join is already Latin by
+Theorem~\ref{colors:operation}. This proves the assertion for
+arbitrary fixings. Successively prescribing exits proves the
+last claim.
+\end{proof}
+
+\begin{lemma}[Conditional addition]\label{colors:context}
+At a fixed context the exit of each large tree has the form
+\[
+                   D\left(\sum_j a(x_j)\right)
+\]
+over its own positions, with permutations \(D,a\) in calibrated
+labels. In any uncontrolled large tree one may take
+\(a=\mathrm{id}\) at every context.
+\end{lemma}
+\begin{proof}
+Fix any three own positions. We can fix the other current and
+later positions so that on each permutation of \(x,x,y\)
+the answer is one and the same bijection of \(y\) alone.
+Use the preceding proof with three free positions. If \(i=0\)
+use \(R-3\ge d\) slots. If \(i>0\) and \(R\ge4\), use
+\(K+1+R-4\ge d\) and reserve one to match the final image.
+If \(i>0,R=3\), use \(K\ge d\) and start the chain at \(y\).
+Although the earlier representatives now vary with \(y\), all
+earlier exits remain fixed.
+
+For adjacent joins of the pruned tree choose three positions
+spanning them. With the fixing just obtained the answer is
+\[
+           D_1\big(F(a_1(x)+a_2(y))+a_3(z)\big)
+\]
+with permutations throughout, where \(F\) is the unary map
+between joins. Setting \(z=x\) gives
+\(F(a_1(x)+a_2(y))=a_3(x)+d_1(y)\).
+Since \(a_1,a_2\) are onto, setting each argument of the
+resulting separated sum to zero gives
+\(F(u+v)=F(u)+F(0)+F(v)\). Thus every intervening map is
+affine. Expanding the tree now gives an exit
+\(D(\sum_j b_j(x_j))\), where each \(b_j\) is the leg
+permutation followed by an invertible linear map. For any
+two positions repeat \(x\) there and use a third as above.
+The downstream decoder is injective by varying the third
+color. Hence \(b_j(x)+b_l(x)\) is constant. Absorb the constants
+into \(D\), obtaining the asserted form.
+
+Consequently the class of \(a\) under postcomposition by
+invertible affine maps is the class of every leg permutation.
+Changing one earlier nonempty exit while fixing all others
+leaves at least one leg unchanged in an uncontrolled tree.
+Indeed dependence could pass only through empty trees.
+By Lemma~\ref{colors:latin} the contexts form a product.
+The class therefore agrees with its value at the zero run,
+where every leg is the identity.
+\end{proof}
+
+\begin{lemma}[\leanref{Circuits/Prediction/FixedMessages}{39}{Fixed messages}]\label{colors:fibre}
+At any fixed context, two positions of a tree with \(k_i\ge2\)
+admit a fixing of its remaining positions for which the exit
+is a permutation of the pair sum.
+\end{lemma}
+\begin{proof}
+Choose an uncontrolled large tree \(A\). Its assertion already
+holds by Lemma~\ref{colors:context}. Let the tested pair belong
+to another tree \(B\). Fix an attainable context at \(B\).
+Keep earlier singleton colors and choose any later singleton
+colors. Reserve two positions in each tree with at least two,
+using the specified pair in \(B\), and one extra position in
+\(A\). If there are \(d\) singletons and \(m\) nonempty trees,
+this leaves \(n-2(m-d)-1\ge d\) positions. Match the singleton
+colors and pair the even surplus. This fixes in particular the
+remaining positions of \(B\), independently of its tested pair.
+
+Give the tested pair arbitrary values and complete a run.
+For earlier trees use the prescribed exits, attainable with
+the chosen fillers by Lemma~\ref{colors:latin}. Freeze all tree
+exits at their values in this run. The two slots in \(B\) now
+have the form \(y,P(y)\) with \(P\) a permutation.
+Give the extra slot in \(A\) the color \(y\). Its two other
+slots then have the form \(u,c+u+y\) for a fixed \(c\), since
+its exit is a permutation of its sum. The other reserved pairs
+are graphs of fixed permutations.
+
+Thread the pairs starting at \(y\) in \(B\), passing next
+through \(A\), then through all remaining pairs in any order.
+The initial \(y\) is paired with the extra slot. The unique
+remaining color is
+\[
+                         R(c+P(y)+y),
+\]
+where \(R\) is the composition of the remaining permutations.
+Every \(y\) gives a legal run with the same messages, hence
+the same final answer. Thus \(P(y)+y\) is constant.
+The tested pair was arbitrary, so every fiber of the two-variable
+exit consists of all pairs with one given sum. This proves the claim.
+\end{proof}
+
+\begin{theorem}[Unrestricted answer]\label{colors:extension}
+If \(n>b+s+2\), in particular if \(n\ge2s+3\), correctness on
+all legal lists forces the answer on every list to be
+\[
+                              x_1+\cdots+x_n
+\]
+in the law of Theorem~\ref{colors:operation}.
+At any context every wire above own positions within its tree
+carries a permutation of their sum. On each connected component
+of directly adjacent marked gates these permutations are affine
+with one common linear part. This part is the identity if the
+component receives an original input directly.
+\end{theorem}
+\begin{proof}
+In Lemma~\ref{colors:context} the pair assertion gives
+\(a(x)+a(y)=a(x+y)+a(0)\) by comparing with \((x+y,0)\).
+Thus every large tree sends a permutation of its sum. Pairs
+do also by Lemma~\ref{colors:fibre}, and singletons by
+Lemma~\ref{colors:latin}.
+
+Freeze an arbitrary run. Match all singleton colors in the
+\(n-2(m-d)\) free slots of the preceding construction, pair
+the surplus except for one slot, and thread the reserved pairs
+starting at the color of that slot. This is a legal representative
+with the same messages. Every tree sum was preserved, so its
+answer is the original total sum.
+
+Freeze the other inputs above and outside a given wire. Varying
+the positions below it makes the final answer their sum plus
+a constant. The decoder must be bijective. At a mark the three
+wire permutations therefore satisfy \(c(u+v)=a(u)+b(v)\).
+Setting each argument to zero gives one common linear part,
+which passes along shared wires.
+\end{proof}

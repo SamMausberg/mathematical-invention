@@ -1,0 +1,254 @@
+\section{Information with an enlarged norm bound}\label{sec:robust-info}
+
+Retain the graph and parameters of Section~\ref{sec:robustness}.
+Given \(W\in\mathcal W_b\), an encoder sends a message. The decoder
+knows only the old data and that message, and returns \(U\in\mathcal H_b\).
+The cost is \(c_W(U)\), with \(W\) fully known at continuation.
+Use the following three infima.
+\begin{itemize}
+\item \(K_p\) is the least worst cost in either of two models with
+\(p\) real numbers. The encoder is continuous on \(\mathcal H_b\)
+and receives the restriction of any supplied section on \(W\) of
+norm at most \(b\), with the worst case also over this choice.
+Alternatively it is continuous in \(W\) on each admissible
+Grassmannian of fixed dimension.
+\item \(F_h\) is the least worst cost with \(2^h\) possible messages,
+given \(W\), without a continuity condition.
+\item \(E_h\) is the supremum over finite laws of \(W\) of the least
+expected cost for that law. The encoder sees \(W\) and sends a finite
+signal \(Y\) with mutual information \(I(W;Y)\le h\) bits. Both
+stages may randomize, with \(U\) conditionally independent of \(W\)
+given \(Y\).
+\end{itemize}
+Take \(p,h\) nonnegative integers. No continuity is required of
+the decoder.
+
+\begin{lemma}\label{robustness:entropy}
+For every \(d\)-dimensional real norm ball, \(d\ge1\), and \(h\ge0\)
+there is a finite law of \(X\) on the unit ball such that every
+estimate \(\widehat X\) with \(I(X;\widehat X)\le h\) bits satisfies
+\[
+ \mathbb E\|X-\widehat X\|\ge c\,2^{-h/d}
+\]
+with an absolute \(c>0\).
+\end{lemma}
+\begin{proof}
+Use the uniform law on a maximal \(\epsilon\)-separated set for
+\(\epsilon=2^{-h/d}/4\). Covering by balls gives entropy at least
+\(h+2d\) bits. For every \(y\) at most \((1+2t/\epsilon)^d\)
+of the points lie within \(t\), by disjoint interiors.
+Consequently
+\[
+ \sum_x\exp(-2d\|x-y\|/\epsilon)
+ \le\int_0^\infty e^{-t}(1+t/d)^d\,dt\le 2^d,
+\]
+using \(k!\le d^k\) for \(k\le d\).
+Nonnegativity of relative entropy against these normalized weights
+bounds the conditional entropy by
+\(d+(2d/\epsilon)(\log_2 e)\mathbb E\|X-\widehat X\|\).
+It is at least \(2d\).
+\end{proof}
+
+\begin{lemma}\label{robustness:continuous}
+For every \(\tau>0\) there are sections on \(W\in\mathcal W_b\)
+of norm at most \(b+\tau\) whose restrictions to \(S\) are in
+\(\mathcal H_b\) and vary continuously in \(W\) at fixed dimension.
+This holds for the general quotient of Section~\ref{sec:robustness}.
+\end{lemma}
+\begin{proof}
+The admissible part of each Grassmannian is compact. Along a
+convergent sequence precompose the sections with auxiliary orthogonal
+projections onto the spaces and pass to a converging subsequence.
+The limit restricted to the limiting space is still admissible.
+Extend each chosen norm-\(b\) or cheaper section to \(X\) by
+lifting a complementary basis. Its restriction to nearby spaces
+costs at most \(b+\tau\) by continuity. Combine finitely many such
+extensions by a continuous partition of unity on this cover.
+Each old restriction costs at most \(b\), so the same holds for
+the combination.
+\end{proof}
+
+\begin{lemma}\label{robustness:operations}
+There are four fixed affine readings
+\(\mathcal D_i(U):Z\to Z_B\) on \(\mathcal H_b\).
+For \(D'=U-U'\), write \(D_i'=\mathcal D_i(U)-\mathcal D_i(U')\)
+and \(\mu_i=m_i(U)-m_i(U')\). Then
+\[
+ \|D_i'-H\operatorname{diag}(\mu_i)|_Z\|\le C_0\delta,\qquad
+ 1+q(D')\asymp1+\max_i e(D_i'),
+\]
+where \(e\) is the least extension norm to \(E_G\) with values in
+\(Z_B\).
+\end{lemma}
+\begin{proof}
+Put \(G_i=(J(U)-J(U'))\widehat I_i\). Then \(CG_i\) is
+multiplication by \(\mu_i\) and \(\|D'I_i-G_i|_Z\|=O(\delta)\).
+On hub demands route each hub to its site representative by paths
+of length at most four, giving \(L_0\) with \(L_0BH=0\).
+The columns of \(G_i-H\operatorname{diag}(\mu_i)\) have zero
+terminal boundary and total boundary zero at each site by collapse.
+Thus
+\[
+ Y_i=(I-L_0B)(G_i-H\operatorname{diag}(\mu_i)):E_G\to Z_B,
+ \qquad D_i'=D'I_i-Y_i|_Z .
+\]
+Here \(Y_i\) has bounded norm, and the first error is
+\((I-L_0B)(D'I_i-G_i|_Z)\).
+The construction is linear in differences, so one can fix the
+uniform history as origin. Precompose any extension of \(D'\)
+with \(\widehat I_i\) and subtract \(Y_i\) for one direction.
+Conversely for extensions \(X_i\) of \(D_i'\) use
+\(D'P_0+\sum_i(X_i+Y_i)K_i\) by Lemma~\ref{robustness:coordinates}.
+\end{proof}
+
+\begin{theorem}\label{robustness:width}
+Write
+\[
+ u_k=\log(1+N^2/(k+1)),\qquad v_k=\log(1+N^4/(k+1)),\qquad
+ \Phi_k=1+\min(u_k,\delta u_k^2)+\delta v_k .
+\]
+Uniformly for large \(N\), in both continuous models,
+\[
+ K_p\asymp\Phi_p+\mathbf1_{p<4} L,\qquad
+ F_h\asymp E_h\asymp\Phi_h+2^{-h/4}L .
+\]
+The lower bounds allow all correct histories. Linear readings
+suffice on a supplied restriction. The same estimates hold for
+reconstructing \(U\) from \(\mathcal H_b\) or \(\mathcal E_b\),
+with cost \(1+q(U-\widehat U)\), output in \(\mathcal H_b\),
+and encoders and laws on the input history.
+
+At fixed \(\delta>0\) bounded cost requires order \(N^4\) readings
+or bits and this order suffices. At \(\delta=0\) the thresholds
+are four readings and \(4\log_2 L+O(1)\) bits.
+Four readings suffice for bounded cost precisely if
+\(\delta L^2=O(1)\).
+\end{theorem}
+\begin{proof}
+For the lower bounds consider continuous families of presentations
+\(A\) on norm balls, hence continuous \(Aj\) and \(BA D\) since
+\(MBA=I\). For a parameter \(x\), a fixed affine reading of the
+decoded history gives an estimate within \(O((1+c_W)/D_*)\)
+of \(x\), or \(O(q/D_*)\) for reconstruction, at each of these
+positive scales \(D_*\).
+\begin{itemize}
+\item On the four-dimensional cube use constant fields equal to
+the uniform matrix plus \(c\sum_i x_iD_i\) for the matrices in
+Lemma~\ref{robustness:plateau} and small fixed \(c>0\).
+The four \(\beta\) readings on a square of side
+\(\lfloor N/20\rfloor\) give \(D_*\asymp L\).
+\item On the \(m\)-cube use \(m\) patches of radius \(r\) from that
+lemma. The central readings give
+\(D_*\asymp\min(\log r,\delta\log^2 r)\).
+\item On the \(m^2\)-dimensional matrix ball of
+Theorem~\ref{robustness:transfer} take squares of side \(r\).
+The reading \(\mathcal R/\delta\) gives \(D_*\asymp\delta\log r\).
+\end{itemize}
+If the parameter dimension \(d>p\), antipodes on its unit sphere
+give identical messages by radial parametrization and
+\href{https://doi.org/10.4064/fm-20-1-177-190}{Borsuk, Satz II}.
+One error is at least one. This is the width argument of
+\href{https://gwern.net/doc/cs/algorithm/1989-devore.pdf\#page=5}
+{DeVore, Howard and Micchelli, Theorem~3.1}.
+For \(E_h\), use Lemma~\ref{robustness:entropy} and data processing
+through the induced finite law of \(W\) or \(Aj\). The mean error
+is at least \(c2^{-h/d}\), and \(F_h\ge E_h\).
+With \(k=p\) or \(h\), take \(m=k+1\) for patches and
+\(m=\lceil\sqrt{k+1}\rceil\) for transfers.
+Choose \(r=\lfloor c_0 N/\sqrt m\rfloor\) with small fixed \(c_0\).
+Then \(\log r\) is comparable to \(u_k\) and \(v_k\), respectively,
+whenever the corresponding term is larger than a fixed constant.
+Otherwise cost one suffices for that lower bound.
+
+For the upper bounds partition the histories by readings, returning
+one actual history in each occupied cell. It suffices to bound
+\(1+q(D')\) within cells by Proposition~\ref{robustness:repair}.
+For encoders continuous in \(W\) first apply
+Lemma~\ref{robustness:continuous}, paying an additional \(\tau\).
+For budgets \(k\le N\) both logarithms are comparable to \(L\).
+Read the four \(m_i\) at one edge if \(p\ge4\), or divide each
+bounded range into \(2^{\lfloor h/4\rfloor}\) intervals.
+By Lemmas~\ref{robustness:oscillation} and~\ref{robustness:operations},
+\(\|D_i'\|\lesssim\min(1,\delta L)+\epsilon\)
+where \(\epsilon=0\) for exact readings, \(2^{-h/4}\) for bits.
+With fewer than four real readings use no information and
+\(\epsilon=1\). Extend by \(D_i'P_N\).
+
+Suppose \(k>N\). First read all four means on each path of an
+\(r\)-mesh, exactly for real readings or to precision \(1/L\)
+for bits. Choose the smallest spacing using at most half the
+budget according to the bound \(C_0 N^2/r^2\) for readings,
+multiplied by \(\log(2+L)\) for bits. Thus \(r\le N/2\).
+Within this record, with \(\rho=\delta+1/L\),
+\[
+ \|D_i'\|\lesssim\min(1,\delta\log(2r))+1/L,\qquad
+ \|A_i\|\lesssim\rho,\quad A_i=D_i'T_r|_Z .
+\]
+Indeed every edge lies in a parallel translate within distance
+\(r\) of a mesh path. Compare means and descend by trisection
+using Lemma~\ref{robustness:oscillation}. On the mesh itself
+the mean absolute value of \(\mu_i\) on each path is \(O(\rho)\),
+which suffices since \(T_r\) has constant amounts there.
+
+Choose \(s\ge r\) and enumerate mesh levels \(s=s_0,\ldots,s_l=N\).
+For real readings record the four \(\mathcal D_i\) on a basis of
+\(T_sZ\) in all fine coordinates, dropping known constants.
+Then \(A_i\) vanishes there. For bits, within each first record
+take nets of the four restrictions to \(T_{s_a}Z\) for \(a<l\),
+of radius \(\rho 2^{-a}\) in maximum operator norm.
+Their diameter before approximation is \(O(\rho)\) since \(T_r\)
+fixes these spaces. The dimension is at most \(C_0 N^4/s_a^2\).
+Disjoint balls about a maximal separated set show that the total
+bit count is at most
+\[
+ C_1\sum_{a<l}(1+a)N^4/s_a^2\le C_2 N^4/s^2 .
+\]
+The latter bound also covers the number of exact readings.
+At \(s=N\) both counts are zero. Choose the smallest allowed \(s\)
+fitting the remaining half budget. Within a joint record
+\(\|A_i|_{T_{s_a}Z}\|\le2\rho 2^{-a}\).
+An extension of \(D_i'\) is
+\[
+ D_i'P_r+A_iP_s+\sum_{a<l} A_iT_{s_a}P_{s_{a+1}} .
+\]
+Indeed on cycles the last two terms telescope to \(A_i\) by
+Lemma~\ref{robustness:mesh}. Their combined norm is
+\(O(\rho\log(2s))\). Thus the price is at most a constant times
+\[
+ 1+\min(\log(2r),\delta\log^2(2r))+\delta\log(2s).
+\]
+Here \(\log(2s)\lesssim 1+v_k\) and
+\(\log(2r)\lesssim1+u_k\) except for the extra
+\(\log(2+\log(2+L))\) in the bit estimate.
+If \(h\ge N^3\) then \(r=1\). Otherwise \(v_h\gtrsim L\)
+and when the extra logarithm exceeds \(1+u_h\), its square is
+\(O(L)\), absorbed after multiplication by \(\delta\).
+\end{proof}
+
+
+\begin{proposition}\label{robustness:synthesis}
+Fix \(0<\delta\le1\). Suppose a list of histories in
+\(\mathcal H_b\) allows cost at most a fixed \(K\) on every
+\(W\in\mathcal W_b\) by affine combination after revelation.
+Its size is \(\Omega_{\delta,K}(N^4)\), and \(O(N^4)\) suffice
+at cost \(b\). With convex combination at least
+\(\exp(c_{\delta,K} N^2\log N)\) are necessary, and
+\(\exp(O(N^4))\) suffice at some bounded cost.
+\end{proposition}
+\begin{proof}
+Fix \(r\) large enough for error less than \(\delta/8\) in
+Theorem~\ref{robustness:transfer}, and use \(m\gtrsim_r N^2\).
+The readings must affinely span the matrix space. Otherwise a
+unit dual functional constant on them takes both values
+\(\pm\delta\) on the target ball. Conversely an affine basis of
+\(\mathcal H_b\) has size at most \(1+\dim S\dim Z_B\) and can
+synthesize every informed restriction.
+
+For convex combinations use the \(m^m\) targets with one positive
+unit entry per column. Some stored reading divided by \(\delta\)
+has sum at least \(7m/8\) over the selected entries.
+Each column permits at most one entry above \(1/2\), and more than
+\(2m/3\) selected entries must exceed this value. A stored history
+can therefore serve at most \(2^m m^{m/3}\) targets this way.
+For the upper bound use selection in Theorem~\ref{robustness:width}.
+\end{proof}

@@ -1,0 +1,123 @@
+\section{Exact duplicate trees}\label{sec:duplicate-trees}
+
+Use \S\ref{sec:duplicate-sums} with \(q\ge8\).
+A fragment is a tuple of length at most \(q+1\) with all
+entries distinct except possibly one pair. A hole in it is
+a position whose deletion leaves distinct entries.
+
+\begin{lemma}[\leanref{Duplicates/Structure/HoleExchange}{21}{Changing the background}]\label{dup:background}
+Suppose a binary tree node on \(m\le q\) leaves reports,
+in bijective labels, the sum in a given abelian group on every
+fragment. Then each child admits bijective labels reporting
+its own sum on every fragment. The table adds whenever either
+child sum is attainable with distinct letters.
+\end{lemma}
+\begin{proof}
+Put a hole in the right child. Take distinct letters \(A\)
+on the left and distinct letters \(D\) at the other right
+positions, disjoint from \(A\). Let \(v_D(t)\) be the right
+message when its sum is \(t\), varying the hole. The row at
+the left message carries \(v_D(t)\) to the total \(\sum A+t\)
+in output labels. Both maps are bijective by width.
+Thus backgrounds \(D,D'\) differing in one entry give the same
+map, since a common \(A\) exists by \(m\le q\).
+All ordered injections are connected by such changes. A spare
+letter permits any transposition. To cover every fragment put
+the hole at any position. Fix one left tuple \(A\) and a disjoint right
+background for each hole. The same row determines every map
+on the entire group. Invert the common map to label the right
+wire. Interchange sides and use each row obtained above.
+\end{proof}
+
+\begin{theorem}[The exceptional cell]\label{dup:exact-tree}
+Every width-\(q\) duplicate finder with \(q\) gates and zero
+legal error is a tree. For one abelian law with fixed identity,
+consistent bijective labels fixing inputs make every gate add,
+with the output read after subtracting \(\sigma\), subject only
+to the following exception. If \(2G=0\) and both child sizes
+belong to \(\{2,q-2\}\), the cell \((0,0)\) may be arbitrary.
+All such choices work. On independent uniform letters
+\[
+             \Pr(f(X)\ne L(X))\le 1/(4q),
+\]
+with asymptotic equality possible for powers of two. For other
+orders there is equality of functions on every word.
+\end{theorem}
+\begin{proof}
+Filling all but one position by a permutation forces the
+remaining letter as answer. Thus every input matters and
+the slot count gives a tree. Every subtree reports the same
+message on all orders of any fragment. Indeed complete the
+fragment to a legal word by filling the outside with the letters
+missing after removing a hole. The outside can be held fixed
+under reordering. Varying that hole gives a bijective downstream
+decoder, proving the assertion.
+
+Take the larger root child of size \(l\le q\), with at least
+three leaves. At a bottom pair \(x,y\) its raw table
+\(R_y(x)\) is symmetric and Latin by the preceding tests.
+Choose a third position \(z\) in this child. For any three
+distinct colors \(a,b,e\) fill its other \(l-3\) leaves with
+distinct colors avoiding those three. For \(y,z\) distinct
+among the three, symmetry gives as permutations
+\[
+                         D_z R_y=D_y R_z ,
+\]
+where \(D_z\) carries the pair message to the child exit.
+Fix \(e\) as the identity. Eliminating \(D_y,D_z\) shows
+that \(R_e^{-1}R_a\) and \(R_e^{-1}R_b\) commute for every
+\(a,b\). These translations take \(e\) to their indices.
+Their abelian permutation group is transitive and hence regular.
+Transport its law to the colors. The pair now reports their sum.
+
+For an injective background of \(l-1\) letters the child message
+as a function of the total is bijective by varying a hole.
+Replace one background letter \(y\) by a new one, compensating
+in the hole to keep the sum. Place those two positions at the
+bottom pair by symmetry. The pair message is unchanged, hence
+so is the exit. Connectivity and symmetry give one encoding of
+the total on every fragment of the child.
+
+In any abelian group of order \(q\) the sums of \(h\) distinct
+letters, \(1\le h<q\), fill the group except when \(2G=0\)
+and \(h=2,q-2\), in which case only zero is missed.
+Take complements to assume \(h\le q/2\). For \(h=2\) a missing
+\(z\) requires \(x=z-x\) for every \(x\).
+For \(h\ge3\) remove any \(h-2\) distinct letters and subtract
+their sum from the target. At least \(q-2(h-2)\) ordered pairs
+of the remaining letters have that residual sum, allowing
+equality within the pair. If all are diagonal, the residual
+lies in \(2G\) and doubling is noninjective. This cannot hold
+for every removal since exchanging one letter would put every
+difference in the proper subgroup \(2G\).
+In the exceptional group \(\sigma=0\) by counting each bit.
+
+Let the other root child have size \(r=q+1-l\).
+At each injective tuple on this side, varying a hole on the
+larger side gives a full column adding the tuple sum, with
+the final offset. Distinct sums require distinct messages.
+In fact equal sums give equal messages. Some row is bijective
+by fixing distinct letters on the larger side and varying a
+hole on the other. If one sum is missing, \(r=2,\ l=q-1\).
+Every row is then bijective by the same argument, since every
+larger sum is attained by distinct letters. The last column
+is forced by elimination. The root therefore adds everywhere.
+Completing any fragment on the smaller side and cancelling
+the larger sum shows that it too reports its sum on fragments.
+
+Descend by Lemma~\ref{dup:background}. At leaves the labels
+are the original names. The distinct-sum calculation leaves
+only the stated cells. Neither child can give zero there on
+distinct letters, so the two zeros cannot occur together in
+a fragment. Induction proves sufficiency.
+
+There are at most \(q/4\) possible exceptions. Four-leaf
+subtrees are disjoint. If a size-\(q\) exception occurs, its
+children have sizes \(q-2,2\), leaving room for at most
+\(q/4-1\) smaller exceptions. Compare to the unmodified tree
+at the first error. Each specified cell has independent-input
+probability \(q^{-2}\) by disjointness. For sharpness group
+\(q\) leaves into fours and shift the exceptional value by
+the same nonzero element in each. Exactly one hit has probability
+\((q/4)q^{-2}(1-q^{-2})^{q/4-1}\) and changes the answer.
+\end{proof}

@@ -1,0 +1,130 @@
+\section{Counting near one witness}\label{sec:local-moment}
+
+\begin{theorem}[A local mass bound]\label{local:moment}
+In Theorem~\ref{local:joint} take \(m=0\), and apply the
+tests at \(w_0+s_0\) with multiplication only through
+degree one. A witness at \(s=r\) forces the record
+\(G\oplus P_x(V)\) up to sign, with
+\(|V^c\triangle S|\le w_0\) for every imposed set.
+At \(s=r+1\) there are at most \(L\) imposed sets.
+In particular the predicted excess \(r+\lceil\log_L j\rceil\)
+is exact through \(L^2\) restrictions. At larger sizes the
+lower bound is at least \(\max(r+2,a)\).
+\end{theorem}
+\begin{proof}
+Take a second path \(V\) compatible with the witness.
+Its complement \(Z\) is within \(w_0\) of \(S\). Fix the
+non-\(x\) bits on \(Z\) arbitrarily and consider
+\[
+ \phi=\chi_V\,\mathbb E_{x_Z} f_2.
+\]
+Only \(T\supseteq Z\) survive, hence \(|T\setminus Z|\le s\).
+Each \(\chi_T v_T\) has degree at most \(p-r\) by the
+preceding proof. Removing the \(|Z|=p-s\) occupied slots
+leaves degree at most \(s-r\). At the path setting \(\phi\)
+is a unit sign. If constant it therefore forces
+\(f_2=\pm\chi_V\), with that same sign for every fixing.
+All second paths must then use \(V\), proving the assertion
+at equality independently of separation.
+
+Otherwise \(\phi\) is additive across slots. Take the last
+nonconstant summand in path order. Fix its predecessors
+to path values. After each choice there the residual is
+constant, a unit sign if any descendant reads exactly \(V\),
+zero otherwise by averaging the missing \(x\) on each leaf.
+Thus the summand has range at least one. Give its maximizing
+and minimizing letters weights \(+1,-1\), all others zero.
+The mean of the weight times \(\chi_V f_2\) is at least
+\(1/L\) by additivity. Paths missing two or more members
+of \(V\) contribute zero. Thus mass at least \(1/L\)
+has second complement within \(w_0+2\) of \(S\), also
+after undoing the fixings. These events are disjoint by
+spacing.
+\end{proof}
+
+\begin{corollary}[All target subsets]\label{local:forecast}
+Take \(L=8\), \(N\ge2,\ r\ge1,\ s_0=r+\lceil\log_8 N\rceil\),
+\(u=2s_0\). Use any surjection from disjoint group parities
+in \(A\) to all \(r\)-subset parities in \(B\), and extend
+\(A\) by one of \(N\) disjoint equal blocks. Lengths of
+groups, blocks and \(B\) at least \(100u\) suffice for
+Theorem~\ref{local:moment}, hence exactness through 64.
+For sufficiently large lengths at fixed \(r,N\) exactness
+holds for all \(j\).
+\end{corollary}
+\begin{proof}
+Every tested monomial misses a free slot per address group.
+The span test is immediate. Surviving top coefficients
+of the mean are positive. In degree one choose \(r+1\)
+linear coefficients of one weak sign, one nonzero,
+possible with more than \(2r\) survivors. Their index
+union gives nonzero top product. Degree zero is immediate.
+
+For fixed degree \(l\) choose a nonzero coefficient on
+\(I\), then \(l+r\) further indices on which for each
+\(J\subseteq I\) the signs of coefficients on extensions
+of \(J\) by \(l-|J|\) of these indices are constant, allowing
+zero. Finite homogeneous subsets suffice. For subset size
+one use pigeonhole. For larger size choose a long sequence
+retaining a reservoir on which each already chosen subset
+of size one less has constant extension color, by repeated
+pigeonhole. Apply induction to those colors, then repeat
+for the finitely many tests. Choose a minimal \(J\) giving
+nonzero sign. On extending it to size \(l+r\) all nonzero
+\(l\)-coefficients contain \(J\) and have that sign, giving
+injectivity. Apply Theorem~\ref{local:joint}.
+\end{proof}
+
+Positivity alone at six survivors for \(l=r=2\) fails.
+Weight pairs \(12,34,56\) by \(16,2,2\) and others by one.
+The degree-four part after multiplication of
+\((y_1-y_2)(y_3+y_4-y_5-y_6)\) in sign coordinates vanishes
+by expansion.
+
+\begin{example}[Genuinely adaptive rows]\label{local:switched}
+For \(r=2b\), nonparity rows of adaptive depth \(2b\)
+and fixed-location cost \(3b\) realize the same joint law
+at the larger spacing.
+\end{example}
+\begin{proof}
+Pair \(2b\) cyclic groups of power-of-two size
+\(M>w_1+3s_0+r,\ M\ge4\). In each pair independently
+multiply into the row sign
+\[
+ ((1+u_i)v_j-(1-u_i)v_k)/2 .
+\]
+Use uniform control in the first group and two targets
+in the second chosen by uniform start, forward step one
+or two equiprobably and fair ordering. Long parity groups
+realize these draws. Degree proves adaptive optimality and
+each nominated letter matters. Adding opposite orders
+gives \(u_i(v_j+v_k)\), and three consecutive targets
+isolate individual terms by pair sums. Thus the span
+contains all transversals. The mean is the product of
+group averages. Top multiplication by a group sum adds
+an unused index in every way. For this operator \(U\)
+on degree \(l\) among \(c\) survivors,
+\(U^*U-UU^*=(c-2l)I\) by cancelling exchanges.
+This proves injectivity on each multidegree.
+\end{proof}
+
+These tests distinguish systems with identical single prices
+and identical imposed questions. On sufficiently large common
+regions use changing parity targets of size two or two shared
+controls alone. In the latter add \(Z_R\) to the paid
+\(P_z\), cancelling it in the questions. At \(L=8\) the
+first surcharge two increases on the second restriction
+or only on the sixty-fifth, respectively. Even a fixed mixed
+graph can give any single surcharge \(r\) in the target
+example. Use enough address groups to map odd vectors and
+weight-two vectors to a default, zero to a different row
+and remaining even vectors onto all rows. Cross edges are
+complete, and exactly the pairs in different address groups
+give internal edges by the rectangle at zero. This works
+for one or \(r\) targets with the same questions.
+
+\begin{question}[Linear spacing]\label{local:open}
+Does the exact additive price hold beyond 64 under just
+the displayed \(100u\) size guarantee? A separately computed
+selector need not be recognized on either original tree.
+\end{question}

@@ -1,0 +1,132 @@
+\section{Pairwise optimal couplings}\label{sec:couplings}
+
+For a finite family of finitely supported laws on \(\mathbb R^d\),
+let \(J\) be the minimum of
+\(\sum_{i<j}\mathbb E\|X_i-X_j\|^2\) over joint laws with the given
+marginals. Let \(L\) be the sum of the separate pairwise minima.
+A family is compatible if \(J=L\). A minimal obstruction is an
+incompatible family whose proper subfamilies are compatible.
+
+\begin{theorem}[Two atoms]\label{coupling:two}
+Suppose each law is uniform on \(a_i\pm v_i\), with \(v_i\ne0\).
+For \(d=1\) every family is compatible. For \(d\ge2\) the largest
+size of a minimal obstruction is \(2\lfloor d/2\rfloor+2\).
+On a minimal obstruction of size \(m\),
+\[
+ \frac{J-L}{L}\le\frac{4b_m}{m(m-1)-2mb_m},
+ \qquad b_m=
+ \begin{cases}
+  1/2 & m\text{ odd},\\
+  1/(2\cos(\pi/m)) & m\text{ even}.
+ \end{cases}
+\]
+The bound is sharp for each possible \(m\).
+\end{theorem}
+\begin{proof}
+Write \(X_i=a_i+\epsilon_i v_i\). For a nonorthogonal pair the
+signs must multiply to the sign of the inner product. Such constraints
+are consistent precisely when every cycle has positive sign product.
+Random simultaneous reversal supplies fair marginals. On a line
+the signs of the \(v_i\) give a solution.
+
+A shortest negative cycle has no chord, hence in a minimal obstruction
+it uses all vertices. Switching signs leaves just the closing edge
+negative. The Gram matrix has nullity at most two by the recurrence
+along the cycle. For odd \(m\) one can make every edge negative.
+Taking absolute values preserves membership in the kernel by positive
+semidefiniteness. A zero entry then forces both neighbours to vanish,
+so nullity is at most one. This proves the size bound.
+
+Let \(w_i\) be the absolute edge inner products, \(W=\sum_i w_i\)
+and \(S=\sum_i\|v_i\|^2\). One can violate just the cheapest edge,
+so \(J-L=4\min_i w_i\). With only the closing edge negative choose
+\(\theta=\pi\) for odd \(m\) and \(\theta=\pi-\pi/m\) otherwise. Then
+\[
+ 0\le\left\|\sum_{j=0}^{m-1}e^{ij\theta}v_j\right\|^2=S-W/b_m.
+\]
+Use \(L\ge(m-1)S-2W\) and \(\min_i w_i\le W/m\).
+For equality take zero centres and Gram matrix \(I+b_m A\), where
+\(A\) is the cycle adjacency matrix with negative closing edge.
+Its eigenvalues before scaling and adding the identity are
+\(2\cos((2j+1)\pi/m)\), \(0\le j<m\), by geometric progressions.
+The resulting rank is \(m-1\) for odd \(m\) and \(m-2\) otherwise.
+\end{proof}
+
+\begin{proposition}\label{coupling:finite}
+Suppose each law is uniform on \(k\ge2\) distinct points.
+With \(p=d(k-1)\), every minimal obstruction has size at most
+\(\max\{(k!)^{d-1}p,p+2\}\).
+For \(k=3,d=2\) the largest size lies between four and ten.
+\end{proposition}
+\begin{proof}
+Center each cloud. Optimality maximizes the expected inner
+product. A pair table is a mixture of permutation matchings by
+extracting a supported matching (Hall's condition follows from
+the margins), subtracting its smallest weight and repeating.
+Every permutation used in an optimum is optimal.
+Sort by the first axis of a generic frame. The other orders
+give at most \((k!)^{d-1}\) types. Within a type the common label
+is forced by strict rearrangement. Choose a basis sublist in
+each type in the space of centered matrices of dimension \(p\).
+Couple these basis clouds. Against one opposite basis cloud,
+restore each omitted cloud by its type label. The test on its
+basis, itself and that opposite cloud witnesses a joint label
+table maximizing all these scores. Every maximizer of the basis
+scores gives the same additional score by linearity. Repeat
+against already restored clouds on the other side. Thus the
+claimed size of tests suffices.
+
+For planar triples suppose a minimal failure has more than ten
+members. Discarding a positive scaled copy up to translation and
+permutation would allow restoration by copying labels, as would
+two collinear clouds on parallel lines by sorting projections.
+Neither occurs. Join clouds with a unique optimal matching.
+If a path of three exists, align these anchors by the forced
+common label. Adjacent matrices are independent, since negative
+proportionality scores below the permutation average zero.
+Dependence of all three would allow restoring the last by
+linearity as above, using four-cloud tests.
+
+Otherwise in the four-dimensional centered matrix space the
+orthogonal complement of the anchors is a line spanned by \(N\).
+Each other cloud \(Z\) has a nonempty list of permutations optimal
+against all anchors by the four-cloud test. The matrices \(ZP\)
+for this list lie on a sphere and differ along \(N\), hence
+number at most two. Call two choices flexible.
+If \(N\) has rank two, flexible choices differ by a three-cycle
+\(C\). On the contrast plane their first matrix is proportional
+to \(N(I-C)^{-1}\). Changing cycle direction multiplies the
+inverse by \(-C\). Thus at most two flexible clouds survive
+the scaled-copy exclusion. Include with them and the anchors
+one fixed witness for each choice excluded by some fixed cloud,
+at most nine clouds. Restore all other fixed clouds. The witnessed
+exclusions guarantee the flexible comparisons even for mixtures,
+and fixed pairs are forced by five-cloud tests.
+
+If \(N\) has rank one, flexible choices differ by transpositions.
+A three-cycle would force collinearity since \(I-C\) is invertible
+on contrasts. Both orders could then be optimal only if each
+anchor projects constantly on that line, precluding dimension
+three. The zero column of the transposition difference picks
+the same distinguished anchor label for every flexible cloud.
+If none is flexible choose any label. Conditional on that label
+every point is fixed, and on its complement each cloud is uniform
+binary. Each pair can attain its optimum with these distinguished
+points matched by the tests with anchors. Hence residual pairwise
+optimality suffices. Every four residual laws pass by conditioning
+a test with the anchors. Theorem~\ref{coupling:two} gives a joint
+law, which mixed with the distinguished assignment provides the
+original coupling.
+
+Thus components have size at most two. In every generic frame
+there are at most six components by types, so there must be
+exactly six and each uses just one type. Within a doubleton the
+unique matching therefore agrees with sorting along every generic
+axis. Corresponding oriented differences are positive multiples.
+In a noncollinear triangle addition makes all multipliers equal.
+The collinear case gives parallel lines. Both were excluded.
+For the lower bound use a failing planar four-cycle of binary
+laws from Theorem~\ref{coupling:two}, adding the same sufficiently
+remote point to each. Every optimal permutation fixes it by the
+quadratic cost, so conditioning recovers the binary obstruction.
+\end{proof}

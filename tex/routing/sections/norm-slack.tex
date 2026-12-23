@@ -1,0 +1,491 @@
+\section{Sections with an enlarged norm bound}\label{sec:robustness}
+
+Let \(B:F\to X\) be a finite real quotient of an edge space
+with the sum norm, \(Z_B=\ker B\), \(0\ne S\subseteq X\).
+Write \(a(W)\) for the minimum norm of a linear section on \(W\),
+\(c_W(U)\) for the minimum with prescribed restriction \(U\) to \(S\).
+For \(b\ge1\) put
+\[
+ \mathcal H_b=\{U:S\to F:BU=\iota_S,\ \|U\|\le b\},
+ \qquad \mathcal W_b=\{W\supseteq S:a(W)\le b\}.
+\]
+Assume \(\mathcal H_1\ne\varnothing\). Suppose \(M:X\to D=\ell^1_t\)
+restricts to an isometry \(j\) on \(S\).
+For \(D':S\to Z_B\) let
+\[
+ q(D')=\min_{Y:D\to Z_B,\ Yj=D'}\|Y\|,
+ \qquad
+ \mathcal E_b=\{Aj:A:D\to F,\ \|A\|\le b,\ MBA=I,\ BAj=\iota_S\}.
+\]
+
+\begin{proposition}\label{robustness:repair}
+For a nonempty set \(\mathcal P\) of correct histories put
+\(d_q(U,\mathcal P)=\inf_{H\in\mathcal P}q(U-H)\).
+If \(M\) is contractive, then
+\[
+ b^{-1}\sup_{U\in\mathcal E_b}d_q(U,\mathcal P)-1
+ \le\sup_{W\in\mathcal W_b}\inf_{H\in\mathcal P}c_W(H)
+ \le b+\sup_{U\in\mathcal H_b}d_q(U,\mathcal P),
+\]
+omitting the first inequality if \(\mathcal E_b\) is empty.
+For \(A\) as above, \(T=BA\), \(W=TD\) belongs to \(\mathcal W_b\)
+and \(\|u\|\le\|Tu\|\le b\|u\|\). With \(U_T=Aj\), every
+history \(U\) satisfies
+\[
+ q(U-U_T)\le b(c_W(U)+1),\qquad c_W(U)\le b+q(U-U_T).
+\]
+
+For general \(M\), repair on any \(W\supseteq S\) gives
+\(c_W(H)\le c_W(U)+\|M\|q(H-U)\).
+If \(jS\subseteq D_0\subseteq D\) admits a projection from \(D\)
+of norm \(p\), take \(A:D_0\to F\) with \(BAj=\iota_S\),
+\(BA\) injective and \(\|Au\|\le b\|BAu\|\).
+Then \(W=BA D_0\in\mathcal W_b\) and
+\[
+ q(U-Aj)\le p\|A\|(c_W(U)+1).
+\]
+\end{proposition}
+\begin{proof}
+Add \(YM|_W\) to a section with restriction \(U\), where
+\(Yj=H-U\) and \(BY=0\). On \(BA D_0\) the section
+\(BAu\mapsto Au\) costs at most \(b\).
+For any competitor \(V\) there, precompose \(VBA-A\) with the
+projection onto \(D_0\). This extends \(V|_S-Aj\) with range in
+\(Z_B\). For \(D_0=D\) the norm conditions follow from \(MT=I\)
+and contractivity. Take the indicated extrema.
+\end{proof}
+
+\subsection*{Four cycle spaces}
+
+Use the diagonal graph of Sections~\ref{sec:fields}
+and~\ref{sec:diagonal} with \(d=4\).
+The base \(G\) is the square torus of side \(N=2\cdot3^{2k}\),
+\(k\ge1\), with edges oriented from black to white. Write
+\(E_G=\ell^1(E(G))\), \(Z=\ker\partial\), \(L=\log N\),
+\(0\le\delta\le1\), \(b=1+\delta\).
+In the fine graph \(B\) is the hub-to-terminal boundary.
+There are \(16N^2\) hubs, \(40N^2\) terminals and \(160N^2\) edges.
+Use negative terminal evaluation \(M\) into the terminal space
+\(D\). Thus \(j\) identifies \(S\) with the kernel of unsigned
+hub-by-terminal incidence. The uniform column lift is \(J_*\),
+assigning \(1/4\) to each incident edge.
+By Theorem~\ref{alternatives:fields}, \(\mathcal H_1\) consists
+of the histories \(U_P=J_Pj\) of doubly stochastic fields with
+common diagonal.
+
+For \(1\le i\le4\), \(\widehat I_i:E_G\to D\) places coefficients
+on the positive mixed terminals of row \(i\), and \(I_i:Z\to S\)
+is the induced isometry. Let
+\[
+ (K_i z)_e=z_{e,\mathrm{row}\ i,+}-z_{e,\mathrm{row}\ i,-}
+           +z_{e,\mathrm{col}\ i,+}-z_{e,\mathrm{col}\ i,-}.
+\]
+Write \(C:F\to E_G\) for the collapse and \(H:E_G\to F\)
+for the representative paths of Theorem~\ref{alternatives:tests},
+using the first row and representatives \((1,1)\) at black sites
+and \((1,2)\) at white sites. Thus \(C\) vanishes on local edges
+and gives \(e/2,-e/2\) on mixed edges at black and white sites
+respectively. Thus \(CH=I\), \(\|C\|=1/2\), \(\|H\|=2\),
+\(MBH=0\) and
+\[
+ CZ_B\subset Z,\quad HZ\subset Z_B,\quad
+ CU_P I_i=(x_i-1/2)I_Z
+\]
+for shared diagonal \(x\).
+
+\begin{lemma}\label{robustness:coordinates}
+Each \(K_i\) has norm one, \(K_i jS\subset Z\) and
+\(K_i\widehat I_l=\mathbf1_{i=l}I\).
+There is a uniformly bounded \(P_0:D\to S\) such that
+\[
+ z=P_0jz+\sum_i I_iK_i jz\quad(z\in S),\qquad
+ S\simeq\ell^1_{25N^2}\oplus_1 Z^4
+\]
+with absolute isomorphism bounds.
+Consequently \(\dim S=29N^2+4\). The \(40N^2\) columns of
+a presentation \(T=BA\) as in Proposition~\ref{robustness:repair}
+add \(11N^2-4\) directions. Expansion of an old basis in them
+gives \(29N^2+4\) comparisons.
+\end{lemma}
+\begin{proof}
+For edge \(e\) and line \(l\), \(c_{e,l}\) denotes the two mixed
+terminals minus the two local line terminals.
+Subtract each negative terminal coefficient times \(c_{e,l}\).
+Write \(u_{e,l}\) for the remaining positive terminal coefficients.
+At white sites add their incident sums to the local line coefficients.
+Now at either colour the off-diagonal hub equations say that
+the adjusted rows have one common value and columns its negative,
+since the off-diagonal bipartite graph is connected.
+The diagonal equations say precisely that the incident sum of
+\(u_{e,\mathrm{row}\ i}+u_{e,\mathrm{col}\ i}\) is zero for every \(i\).
+These are the four cycle conditions.
+
+The removed coefficients, remaining column coefficients and
+one common value per site are free, in counts \(16N^2,8N^2,N^2\).
+Read them on all of \(D\), using the first adjusted row for the last.
+Reverse the operations, taking zero cycles, to define \(P_0\).
+Each entry is used boundedly often. The reconstruction from just
+the cycles is \(\sum_i I_i K_i jz\).
+\end{proof}
+
+\subsection*{Mesh and square estimates}
+
+\begin{lemma}\label{robustness:mesh}
+For \(r=1,3,\ldots,N/2\) in powers of three let \(D_r\) interpolate
+vertex masses bilinearly to the corners of the containing mesh cell.
+There are contractions \(T_r:E_G\to E_G\), \(\partial T_r=D_r\partial\),
+projecting onto flows on the mesh of spacing
+\(r\), constant along each directed mesh path. They preserve cycles,
+have rank \(2(N/r)^2\), \(T_1=I\), and \(T_rT_s=T_s\) if \(r\le s\).
+At the additional level \(N\) set \(T_N=0\).
+At every level there are maps \(P_r:E_G\to Z\) with
+\[
+ P_r|_Z=(I-T_r)|_Z,\qquad \|P_r\|\le C_0\log(2r),\qquad P_1=0 .
+\]
+In particular \(S\) admits a projection \(P_S:D\to S\)
+of norm \(O(L)\).
+\end{lemma}
+\begin{proof}
+Work in positive coordinate orientations.
+Let \(D_r\) replace a vertex by the product interpolation law on
+its cell corners. Map a horizontal step to the convex average
+of the two parallel cell sides divided by \(r\), interpolating
+by height. Use the transposed rule vertically.
+Then \(\partial T_r=D_r\partial\) and every whole mesh path is
+fixed, giving the claims on \(T_r\). Retain both arcs at \(r=N/2\).
+Take \(D_N\) constant on vertices with value a fixed point mass.
+
+Construct \(B'_r\) on vertex masses with \(\partial B'_r=I-D_r\),
+starting with \(B'_1=0\). At each step \(r\to s\) route a unit
+at each \(r\)-mesh vertex to its \(D_s\) law at cost \(O(r)\)
+and add this routing composed with \(D_r\) to \(B'_r\).
+Interpolation gives \(D_sD_r=D_s\). On an edge boundary the
+increment costs \(O(1)\) since \(\|D_r\partial e\|_1\le2/r\).
+Take \(P_r=I-T_r-B'_r\partial\) and
+\(P_S=P_0+\sum_i I_iP_N K_i\).
+\end{proof}
+
+\begin{lemma}\label{robustness:squares}
+For a square \(Q\) of side \(s<N/6\) let \(\iota_Q\) include its
+edge space into \(E_G\) and let \(Z_Q\) be its cycle space.
+There is a contraction \(\rho_Q\) back, fixing the square and
+sending \(Z\) into \(Z_Q\), zero on edges away from a collar of
+width \(2s\). For squares with these collars separated by at least
+two steps, \(\sum_Q\|\rho_Q u\|\le\|u\|\).
+For \(s\le N/16\) one can pack at least \(c(N/s)^2\) such squares.
+
+Let \(\lambda_Q\) be the minimum cycle projection norm on \(Q\)
+and \(q_Q\) the least norm of extension of an endomorphism of \(Z_Q\)
+to all square edges with values in \(Z_Q\). Then
+\[
+ \lambda_Q\asymp\log(2s),\qquad
+ f_Q(I)=1,\quad |f_Q(D')|\le q_Q(D')/\lambda_Q\le\|D'\|
+\]
+for some linear functional \(f_Q\).
+\end{lemma}
+\begin{proof}
+Use the construction of Lemma~\ref{selection:blocks}.
+The identity on \(Q\) and constant corner off the collar are
+jointly \(1\)-Lipschitz since the diameter is \(2s\). Extend the
+sum and difference coordinates separately, invert, clip and round
+using common thresholds. This gives the simultaneous contractions.
+Spacing \(8s\) suffices. The projection estimate follows from
+Theorem~\ref{planar:box} since the complementary projection is a
+section composed with boundary and the two norms differ by at most
+one. For small sizes use \(\lambda_Q\ge1\).
+Take a functional norming the identity as in
+Lemma~\ref{futures:rounding}.
+\end{proof}
+
+\subsection*{Local estimates}
+
+\begin{lemma}\label{robustness:readings}
+For \(U\in\mathcal H_b\) let \(p_t\) be the vector of incident
+answers at terminal \(t\) on the following input of coefficient one
+there. Use the local row-minus-column vector \(r_v\) for a row,
+\(-r_v\) for a column and \(c_{e,l}\) for a mixed terminal.
+Write \(J(U)\) for the disjoint columns \(p_t\), and \(m_i(U;e)\)
+for the black diagonal entry on the positive row-\(i\) terminal of
+\(e\). Then the columns sum to one, with entries at least
+\(-4\delta\), and
+\[
+ \|U-J(U)j\|\le C_0\delta,\qquad
+ \|CUI_i-\operatorname{diag}(m_i-1/2)|_Z\|\le C_0\delta .
+\]
+At each hub all readings of its entry agree to \(O(\delta)\).
+The two endpoint diagonal entries of index \(i\) agree with
+\(m_i(U;e)\) to \(O(\delta)\).
+\end{lemma}
+\begin{proof}
+Writing \(F_t(z)\) for the incoming block at \(t\) gives
+\(\sum_t(\|F_t(z)\|_1-|z_t|)\le\delta\|z\|_1\),
+with nonnegative summands. This bounds the negative mass on a
+probe of norm at most eight as claimed.
+Group terminals into ten classes by the eight local line labels
+and the two mixed signs. Each probe \(s_t\) vanishes at all other
+members of its class \(A\). Apply the excess bound on \(A\) to
+\(z-\sum_{t\in A}z_t s_t\), which vanishes there and has norm
+at most \(9\|z\|\). Cross terms from each probe cost at most
+\(8\delta\) off its own block in the class. This proves the first
+operator estimate. Apply conservation on \(r_v,c_{e,l}\), using
+the estimate and bounded lengths, for agreement at hubs.
+Unit sums on a mixed line and the corresponding local line compare
+the two diagonals. Collapse the positive row blocks to get the
+second estimate.
+\end{proof}
+
+\begin{lemma}\label{robustness:oscillation}
+Suppose multiplication by a scalar edge function \(m\) on \(Z\)
+is within operator norm \(\epsilon\) of a map into \(Z\).
+On every straight segment \(I\) of length \(r\le N/2\),
+\[
+ r^{-1}\sum_{e\in I}|m(e)-\bar m_I|\le C_0\epsilon ,
+ \qquad \operatorname{osc}m\le C_0\epsilon L .
+\]
+Parallel segments with identical longitudinal interval at transverse
+distance at most \(r\) have means within \(O(\epsilon)\).
+These conclusions apply to \(m_i(U;\cdot)\) with \(\epsilon=O(\delta)\).
+\end{lemma}
+\begin{proof}
+Use the perimeter cycle of a square with side \(I\).
+Prescribe increments on that side equal to the signs of
+\(m(e)-\bar m_I\) minus their mean and set the potential zero on
+the other three sides. The increments sum to zero and the boundary
+values are \(2\)-Lipschitz by the distance to the nearer endpoint.
+Extend with this constant by the infimum formula.
+Pairing its gradient with the multiplied cycle gives the indicated
+absolute sum up to sign. This costs \(O(\epsilon r)\) since
+gradients annihilate cycles.
+
+On a rectangle between aligned segments test by the longitudinal
+coordinate. The same argument gives the parallel comparison.
+Partition each coordinate circle into two halves.
+On a half-side square with coordinates measured from a corner,
+the potential \(\min(x,y)\) compares the two opposite-to-corner
+sides. Varying the corner compares all incident perpendicular
+sides. All coordinate spans are at most \(N/2\), so the potentials
+extend with constant one. These comparisons connect all half
+segments in a bounded number of steps. Nested trisection from a
+half segment down to an edge costs \(O(\epsilon)\) per step by
+the mean oscillation estimate. Finally \(CUI_i\) maps to \(Z\)
+by comparison with an exact field.
+\end{proof}
+
+\begin{lemma}\label{robustness:plateau}
+There are affine readings
+\[
+ \beta_{Q,i}(U)=\tfrac12+f_Q(\rho_Q C U I_i\iota_Q|_{Z_Q})
+\]
+on all histories. On \(\mathcal H_1\) these equal the shared
+diagonal entries. Their linear parts are bounded on differences
+\(D'\) by both \(\|D'\|/2\) and \(q(D')/(2\lambda_Q)\).
+If the positive row-\(i\) columns of \(A\) over \(Q\) in a
+presentation of \(\mathcal E_b\) are probability columns with
+constant black diagonal entry \(x\), then for every section \(V\)
+on \(BA D\),
+\[
+ |\beta_{Q,i}(V|_S)-x|\le(\|V\|-1)/\lambda_Q .
+\]
+
+In disjoint patches of \(\ell^\infty\) radius \(r\le N/10\) separated by
+at least two steps, with \(r\) sufficiently large, these presentations
+can prescribe independently the first entry
+\(1/4+t a\), \(-1\le t\le1\), throughout each central square
+of side \(\lfloor\sqrt r\rfloor\), with
+\[
+ a\asymp\min(1,\delta\log r).
+\]
+The columns depend affinely on the parameters, have demand
+support within \(O(r)\) of their terminal and equal the uniform
+columns off the patches and their incident edges.
+\end{lemma}
+\begin{proof}
+The readings are defined since \(CUI_i\) maps to \(Z\) for every
+history. Precompose any extension of the difference with
+\(\widehat I_i\iota_Q\) and postcompose with \(\rho_Q C\).
+This gives the asserted bounds. On the indicated columns
+\(VBA-A\) has norm at most \(2(\|V\|-1)\) by
+Proposition~\ref{alternatives:terminals}. Use the same compositions.
+
+For \(i,j,k\) distinct let
+\[
+ D_i=\tfrac12[(P^{jk}-I)-(P^{ij}-I)-(P^{ik}-I)]
+\]
+using transpositions, with \(j,k\) fixed for each \(i\).
+This symmetric matrix has zero line sums and diagonal \(e_i\).
+In a patch about \(o\) put \(s=\lfloor\sqrt r\rfloor\),
+\(d(v)=d_\infty(v,o)\) and
+\[
+ g(v)=\min\{1/8,\ \gamma\delta[\log(r/\max(s,d(v)))]_+\}.
+\]
+Add \(t g(v)D_1\) to the uniform matrix at \(v\).
+All site matrices are doubly stochastic. At every terminal use the
+entries at its incident hubs. This provisional assignment cancels
+at every hub on old inputs. Only a mixed terminal \(u\) of index
+one can have sum different from one. With its diagonal site \(v\)
+and other site \(w\) the excess is \(\xi_u=t(g(v)-g(w))\).
+Subtract \(\xi_u\) from its diagonal entry, leaving a probability
+column, and add a signed flow of amount \(\xi_u\) along a fixed
+path from that diagonal hub to a root hub at \(o\).
+This restores the hub boundary except at the root, where the
+total error vanishes on \(S\) since
+\[
+ \sum_u \xi_u z_u=t\langle g,\partial K_1 jz\rangle=0 .
+\]
+The path has length at most \(8+4d(v)\) using representatives,
+and \((8+4d(v))|\xi_u|\le C_0\gamma\delta\) by neighbouring
+distances. Choose \(\gamma\) small. At most one patch contributes
+to any column. On central edges no path correction occurs and
+\(a=g(o)\), giving the claim.
+\end{proof}
+
+\begin{theorem}\label{robustness:cost}
+Uniformly for \(0\le\delta\le1\) and large \(N\),
+\[
+ R_N(\delta)-1\asymp\min(L,\delta L^2),\qquad
+ R_N(\delta)=\sup_{W\in\mathcal W_b}\min_{U\in\mathcal H_1}c_W(U).
+\]
+For every \(U\in\mathcal H_b\) there is \(U_P\in\mathcal H_1\) with
+\[
+ \|U-U_P\|\le C_0\min(1,\delta L),\qquad
+ q(U-U_P)\le C_0\min(L,\delta L^2).
+\]
+Both orders are necessary in the worst case even for
+\(U\in\mathcal E_b\).
+\end{theorem}
+\begin{proof}
+Form the local row arrays of Lemma~\ref{robustness:readings}.
+They have row sums one, column sums \(1+O(\delta)\) and entries
+at least \(-4\delta\). By Lemma~\ref{robustness:oscillation} the
+diagonals differ by \(O(\delta L)\) across sites.
+For \(\delta L\le1\) set every diagonal to that of one site,
+then correct line sums on off-diagonal cells only.
+Indeed the row and column deficits have equal totals and can be
+routed on a fixed spanning tree of the connected off-diagonal
+bipartite graph. All changes cost \(O(\delta L)\) per entry.
+Add the same \(a=C_0\delta L\) throughout and divide by \(1+4a\)
+to restore nonnegativity. The resulting field gives the ordinary
+bound by the block estimates, also on mixed terminals.
+For \(\delta L>1\) use the uniform field.
+Compose the difference with \(P_S\) for the \(q\)-bound and apply
+Proposition~\ref{robustness:repair} to an informed restriction.
+
+Conversely use one patch of radius \(\lfloor N/12\rfloor\)
+and \(t=1\) in Lemma~\ref{robustness:plateau}.
+The central and an untouched square of the same size prescribe
+values differing by \(a\). Every exact optimum has equal readings.
+The two error bounds on a section give
+\(\|V\|-1\ge a\lambda_Q/2\) if \(V|_S\in\mathcal H_1\).
+For \(U=Aj\) the readings take their prescribed values exactly,
+so the two bounds on differences prove the remaining assertions.
+\end{proof}
+
+\subsection*{Transfers between squares}
+
+Take \(m\) input squares \(Q_i\) and \(m\) output squares \(Q'_j\)
+of side \(r\) with all collars separated as in
+Lemma~\ref{robustness:squares}. Identify them with a standard
+square \(Q\), including orientation signs. For a real matrix
+\(P\) put \(|P|=\max_i\sum_j|P_{ji}|\) and
+\[
+ D_P=\sum_{i,j}P_{ji}\iota_{Q'_j}\rho_{Q_i},\qquad
+ A_P=J_*+\tfrac\delta2 H D_P K_1 .
+\]
+
+\begin{lemma}[\leanref{Routing/Sections/SignedReadings}{24}{Simultaneous readings}]\label{robustness:signed}
+Let \(f\) be linear with \(\lambda |f(y)|\le p(y)\), where
+\(p\) is a norm and \(\lambda>0\). If \(e_j=2f(y_j)\) and
+\(2p(\sum_j\sigma_jy_j)\le B\) for all signs, then
+\(\lambda\sum_j|e_j|\le B\).
+\end{lemma}
+\begin{proof}
+Take the signs of the readings and apply \(f\) to the signed sum.
+\end{proof}
+
+\begin{theorem}\label{robustness:transfer}
+For \(|P|\le1\), \(A_P\) presents a member of \(\mathcal E_b\).
+On histories set
+\[
+ \mathcal R(U)_{ji}=2f_Q(\rho_{Q'_j} C U I_1\iota_{Q_i}|_{Z_Q}).
+\]
+Then \(\mathcal R(A_P j)=\delta P\) and
+\(|\mathcal R(U)|\le\delta\) for \(U\in\mathcal H_b\).
+The linear part on differences has norm at most \(1/\lambda_Q\)
+in \(q\). For every section \(V\) of norm \(K\) on \(BA_P D\),
+\[
+ |\mathcal R(V|_S)-\delta P|
+       \le\frac{b(K-1)+2\delta}{\lambda_Q}.
+\]
+\end{theorem}
+\begin{proof}
+The simultaneous contraction gives \(\|D_P\|\le1\) and \(D_P Z\subset Z\).
+The extra flow has zero terminal boundary and takes \(S\) to
+cycles. The identity follows from \(CH=I\) and the disjoint collars.
+For each input \(i\), any signed sum of the output folds is a
+contraction sending \(Z\) into \(Z_Q\). Use Lemma~\ref{robustness:signed} with the same
+\(f_Q\) on all terms. Composing an extension on \(\widehat I_1\iota_{Q_i}\)
+with \(C\) and that sum bounds the absolute column sum by the
+extension cost divided by \(\lambda_Q\).
+On old cycle inputs the output collars meet no input terminals,
+so for \(U\in\mathcal H_b\) the load there is at most \(\delta\)
+per unit input by the block excess bound. This gives
+\(|\mathcal R(U)|\le\delta\).
+On a single input column, \(VBA_P\) and \(A_P\) cost at most
+\(bK,b\), respectively, and each spends at least one at the
+specified terminal. Apply the same extension argument to
+\(VBA_P-A_P\), counting only load in the output collars.
+\end{proof}
+
+\begin{corollary}\label{robustness:remote}
+Take \(m=1,\ P=(1),\ r\asymp N\).
+There is a fixed distribution on unit simple cycles \(u\) in \(Q_1\)
+such that every section as above, on inputs \(I_1\iota_{Q_1}u\),
+has expected load on mixed edges over the support of the output fold
+at least
+\[
+ \delta-\frac{b(K-1)+2\delta}{\lambda_Q}.
+\]
+This is additional to unit load at the input terminals.
+The informed restriction spends exactly \(\delta\) there per
+unit cycle. In particular at bounded \(K\) every old restriction
+costs at least \(1+\delta-O_K(1/L)\).
+If \(V|_S\in\mathcal H_b\), the probability of spending less than
+\(\delta-\tau\) there is at most
+\((b(K-1)+2\delta)/(\lambda_Q\tau)\) for \(\tau>0\).
+The best price with exact old optimality on this space is
+\(1+\Theta(\delta L)\).
+\end{corollary}
+\begin{proof}
+Unit cycles here are normalized in the sum norm. They generate
+the unit ball of \(Z_Q\) by decomposing signed circulations without
+cancellation. By polarity \(f_Q\), of ordinary dual norm one, is
+a convex combination of evaluations \(D'\mapsto\phi(D'u)\)
+on such cycles and unit dual functionals. Use the marginal on
+\(u\), computable by finite linear programming.
+For the informed restriction \(H\) uses only mixed terminals
+in the output square, with twice the sum norm of its argument.
+The expected remote load dominates the scalar reading since
+\(\|C\|=1/2\). Apply Theorem~\ref{robustness:transfer}, then
+Markov's inequality to the nonnegative shortfall when the old
+norm is at most \(b\). At norm one there is no remote load.
+Conversely the informed restriction differs from the uniform
+history by norm at most \(\delta\), so repair via \(P_S\) suffices.
+\end{proof}
+
+\begin{proposition}\label{robustness:individual}
+Any prescribed unit old input can individually be restored to
+its response under any norm-one history at cost at most \(2b+1\)
+on any \(W\in\mathcal W_b\), allowing other old answers to change.
+Moreover there is a proper \(W\in\mathcal W_1\) admitting two
+norm-one sections whose old restrictions have \(q\)-distance
+of order \(L\).
+\end{proposition}
+\begin{proof}
+For the first assertion add the difference at the prescribed input
+times a norming functional extended to \(W\).
+For the second adjoin to \(S\) the local first-row column demand
+for the identity field at one site. It has nonzero hub boundary
+and the constant field interchanging indices two and three has
+the same column. Restrict both canonical sections and use
+Theorem~\ref{alternatives:tests}.
+\end{proof}

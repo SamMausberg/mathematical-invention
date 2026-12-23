@@ -1,0 +1,158 @@
+\section{Translations from unordered partitions}\label{later:translations}
+
+A cut of a finite set is a map to \(\mathbb F_2\) taken up to complementation.
+It is balanced if its two fibres have equal size.
+Let \(W=\mathbb F_2^n\times\mathbb F_2\), \(n\ge4\), and put
+\[
+ H(a,u)=u+f(a),\qquad e=(0,1),
+\]
+where \(f\) has odd support size. Let \(\mathcal C\) be the set of cuts
+\(H(\,\cdot+t)\), \(t\in W\). Form a family \(\mathcal P\) of cuts of \(W^2\)
+by choosing two distinct forms among \(x,y,x+y\), applying a member of
+\(\mathcal C\) to each, and taking any Boolean function of the two bits.
+
+\begin{lemma}\label{later:derivatives}
+The cuts in \(\mathcal C\) separate points. For each \(x\), the unique
+point separated from \(x\) by every cut is \(x+e\). The sum of two
+distinct cuts is nonconstant and unbalanced, in either orientation.
+\end{lemma}
+\begin{proof}
+Write \(A=f^{-1}(1)\). For \(b\ne0\), the weight of
+\(f(a+b)+f(a)\) is \(2(|A|-|A\cap(A+b)|)\), congruent to \(2\)
+modulo \(4\) since translation by \(b\) pairs the intersection.
+Thus the derivative takes both values with unequal multiplicities.
+Translation by \(e\) complements \(H\).
+\end{proof}
+
+\begin{theorem}\label{later:rows}
+Suppose only the points and the cuts in \(\mathcal P\) are given.
+Fix \(o\in W\). From each table take the rows at \(o\) and \(x\),
+forgetting their orientations independently. Let \(D_x\) be the set
+of resulting ordered pairs of distinct balanced cuts. For
+\(x\notin\{o,o+e\}\),
+\[
+ D_x=\{(h,h\circ t_x): h\in\mathcal C\},
+ \qquad t_x(y)=x+y+o .
+\]
+For \(x=o,o+e\) the set is empty. These data determine the ternary
+operation \((x,y,z)\mapsto x+y+z\) on the given points.
+\end{theorem}
+\begin{proof}
+Two distinct balanced cuts realize all four bit pairs. A Boolean
+function of them with balanced output must be a projection up to
+complementation. Indeed, no single atom has half the mass, and the
+sum of the bits is unbalanced by Lemma~\ref{later:derivatives}.
+
+In the basis \(x,y\) all balanced rows coincide as cuts. In the basis
+\(x,x+y\) a balanced row is the cut on the sum restricted to that row.
+In the basis \(y,x+y\), if the two arguments coincide as cuts on both
+rows, the balanced rows agree. Otherwise the rule is a projection up
+to complementation, and distinct balanced rows require the sum.
+Every shifted sum occurs. Its cut is invariant under just the two
+translations by \(0,e\), by Lemma~\ref{later:derivatives}.
+
+Any nonempty \(D_x\) yields \(\mathcal C\) by first projection, hence the
+opposite of each point. For such \(x\) and any \(y\), the equations
+\[
+ h(z)+h(x)=j(y)+j(o)\qquad ((h,j)\in D_x)
+\]
+have \(z=t_x(y)\) as a solution. Separation gives uniqueness. The two
+remaining translations are the identity and the opposite permutation.
+\end{proof}
+
+\begin{proposition}\label{later:overlap}
+The symmetric tables in \(\mathcal P\) with more than two distinct
+rows in a consistent orientation are precisely the cuts \(H(x+y+t)\).
+For two presentations on the same points with translation groups
+\(T,T'\), the two families of these sum cuts are disjoint or have
+\(\lvert T\cap T'\rvert/2\) members in common. If \(T\ne T'\), at most
+\(2^{n-2}\) members are common.
+\end{proposition}
+\begin{proof}
+The separate forms yield at most two rows. For a symmetric table in
+the basis \(x,x+y\), fix either value of the second bit and choose a
+nonzero sum \(s\) giving that value. Some \(x\) and \(x+s\) differ on
+the first bit, since \(H\) has no nonzero period. Symmetry makes the
+first bit immaterial. Transposition handles the other basis.
+A sum table has distinct rows.
+
+Choose a common sum table and orient it. Its row permutations by \(T\)
+give all oriented sum tables, without repetition, and likewise for \(T'\).
+Forgetting orientation halves the intersection. A common subgroup
+of index two in both groups would determine both groups uniquely.
+Indeed, fix the image of a point in the other orbit. Commutation with
+the subgroup determines the translation on the first orbit and
+involutivity determines it on the second.
+\end{proof}
+
+\section{Selection in a symplectic space}\label{sec:symplectic}
+
+Let \((V,B)\) be symplectic over \(\mathbb F_2\) of dimension \(n\ge6\).
+Consider associative bilinear products \(ab\) on \(V\) with \(aa=0\)
+such that \(T(a,b,c)=B(ab,c)\) is alternating. Write \(N_a b=ab\).
+
+\begin{lemma}\label{later:contraction}
+For every symplectic basis \((p_i,q_i)_{i=1}^{n/2}\),
+\[
+ \sum_i T(x,p_i,q_i)=0\qquad(x\in V).
+\]
+\end{lemma}
+\begin{proof}
+The sum pairs \(T(x,\cdot,\cdot)\) with the inverse symplectic
+bivector, so is independent of the basis. The operator \(N_x\) is
+self-adjoint and \(N_x^2=0\). Its image is isotropic and its kernel
+is the orthogonal complement of its image. Choose the \(p_i\) to
+span a Lagrangian containing the image. Then \(N_xp_i=0\).
+\end{proof}
+
+\begin{theorem}\label{later:selection}
+For \(S\subseteq V\), knowledge of \(N_s\) for \(s\in S\) determines
+every such product uniquely if and only if \(S^\perp\) contains no
+totally isotropic three-dimensional subspace. The minimum number of
+queries in the worst case is \(n-4\), even for adaptive choice.
+\end{theorem}
+\begin{proof}
+Put \(E=S^\perp\). Via \(B\), the difference of two compatible forms
+lies in \(\bigwedge^3 E\). By Lemma~\ref{later:contraction} it lies in
+the kernel of the map
+\[
+ u\wedge v\wedge w\longmapsto B(u,v)w+B(v,w)u+B(w,u)v .
+\]
+The maximal isotropic dimension in \(E\) is
+\(\dim E-\tfrac12\operatorname{rank}(B|_E)\). If this is at most
+two then \(\dim E\le4\). In dimension three the map is nonzero on
+the one-dimensional domain. In dimension four \(E\) is symplectic
+and the four basis triples in a symplectic basis map to different
+basis vectors. In lower dimensions the domain vanishes.
+
+Conversely, the exterior product of a basis of an isotropic
+three-space in \(E\) defines a nonzero form by \(B\). Its product
+takes values in that space and vanishes with either argument there.
+It is associative and agrees with the zero product on all queries.
+This applies along the branch of zero replies to fewer than \(n-4\)
+queries. A basis of a symplectic subspace of dimension \(n-4\)
+suffices.
+\end{proof}
+
+\begin{corollary}\label{later:sumtables}
+On \(V\times\mathbb F_2\) define
+\[
+ (a,u)\oplus(b,v)=(a+b+ab,u+v+B(a,b)),\qquad
+ h_t(a,u)=u+B(a,t)+\mathbf1_{\{a=t\}} .
+\]
+These laws are elementary abelian. The indexed tables
+\(h_t(x\oplus y)\), \(t\in S\), taken up to complementation, determine
+every such law precisely under the condition of
+Theorem~\ref{later:selection}.
+\end{corollary}
+\begin{proof}
+Associativity follows from that of the product and
+\(B(ab,c)=B(a,bc)\). The identity is \((0,0)\) and each element is
+its own inverse. For \(x=(a,u)\) the row is
+\[
+ h_t(x\oplus y)=u+B(a,t)+h_{a+t+at}(y).
+\]
+Indeed \(a+b+ab=t\) is equivalent to \(b=a+t+at\).
+Distinct indices give distinct cuts since a nonzero linear form has
+weight \(2^{n-1}>2\). Each table thus determines \(N_t\) and conversely.
+\end{proof}

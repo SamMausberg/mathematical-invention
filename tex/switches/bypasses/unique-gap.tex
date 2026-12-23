@@ -1,0 +1,153 @@
+\section{Equality with a unique longest gap}\label{sec:tight-pair}
+
+Write \(F_{ij}\) for the product omitting both letters.
+Take \(n\ge4,\ i<j,\ \ell=i,\ r=n+1-j\).
+
+\begin{theorem}[Tight pairs]\label{switch:tight}
+Suppose \(t_i+t_j=d_{ij}\) and just one of \(L,M,R\)
+is longest. A zero price forces its requested record.
+For positive prices the possibilities are as follows.
+\begin{itemize}
+\item Longest \(R\) forces \(i=1\), the partition of
+\(F_{ij}\) and prices \((j-1,1)\). Reverse for \(L\).
+\item Longest \(M\) forces either \((\ell,r)\) and
+\(t_k\ge b_k\) throughout, or \((r,\ell)\) and
+\(t_k\ge\max(d_{ik},d_{jk})\) for \(k\ne i,j\).
+\end{itemize}
+In particular some member of \(H,F_i,F_j\) costs no more
+under any given nonnegative demand.
+\end{theorem}
+\begin{proof}
+Zero follows by surjectivity. Otherwise both costs are
+below \(n-1\). On an admissible word the paths split
+the complement of the longest gap into disjoint read
+sets \(I,J\), exhausting both budgets. For a fixed symbol,
+change a letter in \(I\), solving in the gap to preserve
+the answer of \(j\). The path for \(j\) stays fixed.
+Lemma~\ref{switch:classes} preserves the symbol, so if
+admissible the other read set is still the complement.
+The same holds interchanging sides. Thus on the propagated
+domain the two predictions are \(U(x_I),V(x_J)\).
+This step accounts for adaptive probe order.
+
+Suppose \(R\) is longest. Propagate to all admissible
+prefixes. At fixed \(M\) the two distinguished cosets
+range over nonidentity pairs off the diagonal, connected
+by single changes since there are at least three choices.
+Before changing one middle letter choose the first coset
+avoiding both old and new conjugates. Vary \(L\) freely.
+Now
+\[
+                 UV^{-1}=LMbM^{-1}a^{-1}L^{-1}.
+\]
+For a change in \(I\) the new value times the inverse of
+the old ignores \(J\). For a change in \(J\) use the
+inverse of the old times the new. Varying \(a\) through
+two distinct allowed cosets gives in either order the
+conjugate by \(L\) of a noncentral element. Hence all
+slots of \(L\) are on its side. Likewise for \(b\).
+
+Every slot of \(M\) is on the side of \(b\).
+Indeed take \(L=e\), the other middle slots identity
+and vary \(b\) between noncommuting \(b_1,b_2\).
+Take the chosen slot identity or \(b_1\). Avoid in
+\(\bar a\) the identity and images of
+\(b_1,b_2,b_1b_2b_1^{-1}\), possible also at order four
+since the last two images agree. Both ratios vary by
+noncommutation. This proves the assertion. A nonempty
+\(L\) would put everything on one side, hence \(i=1\).
+
+Here it suffices that \(b\) be noncentral, since only
+the \(M,R\) separation is needed. Every symbol occurs
+with such a \(b\) by the success identity for \(j\)
+on fixing its omitted letter. Propagate on this larger
+domain, repeating the argument for \(M,b\).
+The lone \(a\) cannot be in \(I\). At \(M=e\)
+changing it from identity gives left ratio
+\(ba^{-1}b^{-1}\), varying with \(b\). Thus \(J=\{1\}\)
+and \(a^{-1}V(a)=C\) is constant for this symbol.
+The success test for \(j\) gives the entire class \(MR=C\)
+even for central \(b\). Reverse in the opposite group
+for longest \(L\).
+
+Now suppose \(M\) is longest. Start with \(\bar a,\bar b\)
+in different nonidentity conjugacy classes of \(Q\).
+This ensures admissibility for every solved \(M\).
+For either fixed coset there are at least two choices
+for the other since each nonidentity conjugacy class
+has size at most \(|Q|/2\), and order four is abelian.
+Propagate with \(L,R\) arbitrary, varying either
+distinguished letter with the other fixed as allowed.
+Put \(X=(L,a),Y=(b,R)\), retaining individual slots,
+\(A=LaL^{-1}, B=R^{-1}bR\). Then \(V=AUB^{-1}\).
+In \(A=VBU^{-1}\) with \(Y\) fixed, a change of \(a\)
+has one ratio independent of the opposite side, whereas
+both ratios conjugate a noncentral element by \(L\).
+Thus \(L\) is on the side of \(a\). Likewise use
+\(B=V^{-1}AU\) for \(R,b\).
+The two read sets are \(X,Y\) in some order.
+
+If \(I=X\), \(AU=VB=C\), giving the test \(H=C\).
+If \(I=Y\), \(UB^{-1}=A^{-1}V=C\), giving \(F_{ij}=C\).
+Constancy holds on the propagated component by changing
+one side at a time. Fix \(a\) to its starting value.
+For every \(L\) the reader on \(X\) now proves this
+class test for all \(Y,M\) by the success identity.
+
+Choose any \(Y\) with \(b\) noncentral and solve \(M\)
+for class membership. The other reader has budget \(r\)
+and \(|M|\ge r\). In the intact case it predicts
+\(CB^{-1}\). If it read the entire middle it could see
+nothing else, yet varying \(b,R\) with \(bR\) fixed
+can change \(F_j\). Here \(R\) is nonempty if the middle
+fits the budget, since \(|M|=r=1\) would force \(n=3\).
+In the second case it predicts \(CB\) and must read \(b\)
+since the test ignores \(b\). Thus in either case a
+middle slot is free. Changing any unread slot of \(Y\)
+can change \(B\), compensating in the middle. The reader
+must read exactly \(Y\). Its test thus holds for arbitrary
+\(X,M\). By reversal we have proved the class test whenever
+either distinguished letter is noncentral.
+
+In the intact case choose \(H=C\) with \(a,x_k\)
+noncentral for \(k\ne i,j\). The fixed-product variation
+of Theorem~\ref{switch:mean} still applies. While fixing
+the product each free letter ranges bijectively over the
+group. At most \(q/4\) choices make \(a\) central and
+at most \(q/2\) preserve a given conjugate of a noncentral
+letter by its centralizer. Thus \(t_k\ge b_k\).
+
+In the second case fix \(a=e\). Choose \(x_k\) noncentral
+and solve \(F_{ij}=C\) at a fourth slot. Choose \(b\)
+making \(j,k\) admissible on the shorter line deleting
+\(i\). Reader \(k\) must read both \(i,j\) since either
+varies in the class, keeping \(b\) noncentral. Remove
+the probe of \(i\). On the shorter line the answer
+omitting \(j\) is fixed. Below the shorter pair distance
+at least two slots are free. An unread \(k\) compensates
+a change at another free survivor. Otherwise there are
+two free stretches and the pair variation applies with
+\(b\) fixed. Removing one position reduces distance by
+at most one, proving \(t_k\ge d_{jk}\). Reverse for
+\(d_{ik}\). These bounds also hold for the actual
+\(F_{ij}\) partition by fixing each omission in turn
+and removing its mandatory probe.
+
+Finally in the omitted-pair cases mix \(F_i,F_j\)
+with fractions \(t_j/d_{ij},t_i/d_{ij}\). The two
+prices match and all others weakly improve. Use
+Theorem~\ref{sel:dual}'s weighted comparison.
+\end{proof}
+
+\begin{example}[Conditional renaming]\label{switch:conditional}
+A tight middle pair need not identify the partition.
+\end{example}
+\begin{proof}
+At \(n=6,\ i=2,\ j=5\) permute the output names of
+\(H\) nontrivially just when both letters are central.
+Read the omitted letter. If noncentral use the nearer
+endpoint. Otherwise read the other distinguished letter,
+undo the permutation if needed and cancel centrally.
+Both prices are two by the pair bound. Every product
+occurs with and without the permutation.
+\end{proof}

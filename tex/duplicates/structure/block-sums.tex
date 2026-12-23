@@ -1,0 +1,206 @@
+\section{Block sums of a permutation with a duplicate}\label{sec:duplicate-sums}
+
+Let \(G\) be a finite abelian group of order \(q\to\infty\).
+Write \(\sigma=\sum_{x\in G}x\). A legal word is a uniform
+permutation of \(G\) with an independent uniform letter inserted
+at a uniform position. Its duplicate is the total minus \(\sigma\).
+For a fixed partition of the \(q+1\) positions into \(b\) nonempty
+blocks, let \(P\) be the joint law of their sums. Independent
+uniform letters give the uniform law \(U\) on \(G^b\).
+Let \(u,p\) count blocks of sizes one and two, respectively.
+Write \(d=|2G|\), \((q)_j=q(q-1)\cdots(q-j+1)\),
+\(\tau_j=(q)_j/q^j\) and
+\[
+             w(z)=\frac q{q-1}
+             \left(1-\frac{\mathbf1_{2G}(z)}d\right).
+\]
+
+\begin{theorem}[Singletons and pairs]\label{dup:density}
+For \(u\le K\sqrt q\), the density of \(P\) relative to \(U\)
+differs in \(L^1(U)\) by \(O_K(q^{-1/2})\) from
+\[
+ D(y)=\frac{\mathbf1\{\text{singleton values distinct}\}}{\tau_u}
+                \prod_{j:\,|B_j|=2} w(y_j).
+\]
+Thus the approximating law samples the singletons without
+replacement and each pair independently without replacement
+within that pair. All other coordinates are independent uniform.
+\end{theorem}
+\begin{proof}
+First remove a uniform set \(S\) of \(s\le(K+1)\sqrt q\) letters
+and permute \(R=G\setminus S\), of size \(N\), into blocks of sizes
+at least two. Use uniform measure \(V\) on the slice of total
+\(\sum_R x\). We compare the density \(f\) with the product of the
+pair factors, omitting one factor if all blocks are pairs.
+We shall bound the mean squared \(L^2(V)\) error by \(O_K(1/q)\).
+
+Characters on the slice are products of characters, modulo common
+multiplication on all blocks, which only changes a constant phase.
+This follows by eliminating one coordinate. Use the same phase
+for both coefficients. In each direction shift a most frequent
+character by position count to the trivial one. Write \(\gamma_i\)
+for the distinct characters, \(\gamma_0=1\), \(n_i,k_i\) for
+their position and block counts, \(1\le i\le l\) for the nontrivial
+classes and \(a=N-n_0\).
+The expectation \(F\) of this character product under permutation
+is the coefficient of \(\prod z_i^{n_i}\) in
+\(\prod_{x\in R}\sum_i z_i\gamma_i(x)\), divided by the
+multinomial coefficient. Integrating on circles
+\(|z_i|=\sqrt{n_i/N}\), and bounding the product of squared
+moduli by the power of their mean, gives
+\[
+ |F|^2\le C e^{\min(s,C_Ka)}(n_0/N)^{n_0}
+                     \prod_{i=1}^l C n_i(n_i/N)^{n_i}.
+\]
+Indeed \(\Psi=\sum z_i\gamma_i\) has squared norm sum \(q\)
+on \(G\) by orthogonality. On \(S\),
+\(|\Psi|^2\ge 1-a/N-2\sqrt{la/N}\) by retaining the constant
+and mixed terms. Thus the \(N\)-th power of the mean over \(R\)
+is at most both \(e^s\) and \(e^{C_Ka}\). The remaining factors
+follow from \(j!\asymp\sqrt j(j/e)^j\).
+
+Call classes of size below \(\theta N\) small. Absorb \(e^{C_K n_i}\)
+into \((A n_i/N)^{n_i}\) together with \(C n_i\). Choose
+\(\theta=\theta_K>0\) so this bound decreases in the small range.
+Summing over the name and support of one small nontrivial class
+costs \(O_K(1)\) for a single pair, \(O_K(q^{-1})\) for one larger
+block. For \(k\ge2\) blocks the cost is at most
+\[
+ q\binom{\lfloor N/2\rfloor}{k}(2Ak/N)^{2k}
+            \le q(C'_K k/N)^k .
+\]
+The sum to \(\theta N/2\) is \(O_K(1/q)\) by successive ratios
+after decreasing \(\theta\). If \(B\) bounds the single-class sum,
+\(l\) unordered classes cost at most \(B^l/l!\), allowing overlaps
+in the upper bound. Marking one class other than a single pair
+costs \(O_K(e^B/q)\).
+
+If some nontrivial class is large, so is the trivial one.
+Pay \(e^s\) for omissions and a polynomial for names, counts
+and prefactors of the boundedly many large classes. After the
+small classes are specified, assignment of the remaining blocks
+costs at most \(\exp H(k)\), where, over large classes,
+\[
+ H(v)=\sum_i v_i\log\left(\frac{\sum_jv_j}{v_i}\right).
+\]
+Indeed this bounds the multinomial coefficient. By monotonicity
+in each coordinate and homogeneity \(H(k)\le H(n)/2\).
+The large-class product is at most \(e^{-H(n)}\), with
+\(H(n)\gg_K N\). Their total cost is exponentially small.
+
+It remains to compare at most \(L=\lceil\log q\rceil\) distinct
+nontrivial characters on separate pairs. The factorial tail
+above \(L\) costs \(o(1/q)\). For the model omit a coordinate
+which is a nonpair if possible. The others are independent under
+\(V\). A pair gives
+\[
+       \mathbb E_U w(y)\gamma(y)=
+                 -\mathbf1_{\gamma^2=1}/(q-1)\quad(\gamma\ne1)
+\]
+by deleting the diagonal from two uniform letters. Hence its
+product has the same factorial tail bound, by summing squares
+over supports. For \(l\le L\) there are at most \(q^{2l}/l!\)
+assignments, with each coefficient bounded by \(C_K^l q^{-l}\)
+in either comparison on distinct names. Cross inverses, repeated
+names in the model, or supports touching an omitted pair lose
+a factor at least \(q/(1+l)^2\) in the count. Their squared cost
+is \(O_K(1/q)\). On the remaining supports the representatives
+agree since the trivial class has strict majority.
+
+For \(\psi=(\gamma_1,\gamma_1,\ldots,\gamma_l,\gamma_l)\),
+inclusion and exclusion gives
+\[
+ (N)_{2l}F=\sum_{\pi\in S_{2l}}\operatorname{sgn}(\pi)
+ \prod_{J\text{ cycle of }\pi}
+                  \sum_{x\in R}\prod_{i\in J}\psi_i(x).
+\]
+Indeed permutations preserving a tuple with repeated entries
+cancel by a transposition. Normalize each cycle of length \(j\)
+by \(N^{-j/2}\). For singleton factors
+\(z_\gamma=N^{-1/2}\sum_R\gamma(x)\) we have
+\(|z_\gamma|\le C_K\) and \(\mathbb E_S|z_\gamma|^4=O_K(1/q)\).
+The sum is the negative sum on \(S\). For independent letters
+its fourth moment before normalization is \(O(s^2)\) by expansion,
+and conditioning on distinctness costs at most \(1/\tau_s=O_K(1)\).
+
+Singletons and transpositions of equal involutory characters give
+\(\prod_i(z_{\gamma_i}^2-\mathbf1_{\gamma_i^2=1})\).
+Putting the \(z\)'s equal to zero costs \(O(C_K^l l^2/q)\)
+in mean square by telescoping. Other transpositions cost
+\(s/N\) each in modulus, and longer cycles at most \(N^{-j/6}\).
+For \(r\) indices in these other cycles there are at most
+\((2l)^r2^l\) choices. Use the transposition bound at \(r=2\),
+then sum a geometric series from \(r=3\). This remainder is at
+most \(C_K^l(1+l)^3/\sqrt N\) in modulus.
+Finally \(N^l/(N)_{2l}=(q-1)^{-l}(1+O_K(l/\sqrt q+l^2/q))\).
+The squared error per direction is at most
+\(q^{-2l} C_K^l(1+l)^6/q\) in expectation. Summation and Parseval
+give the asserted mean square bound. A removed pair factor costs
+\(O(1/q)\) in \(L^1\) since \(\mathbb E|w-1|\le2/(q-1)\)
+and the other factors have bounded product.
+
+For a full permutation first expose all singletons. They are
+distinct, and conditioning on them gives precisely the preceding
+random deletion. Integrate the conditional \(L^1\) bound, using
+Cauchy--Schwarz. Now condition on the insertion position. Its
+chance of being a singleton is \(O_K(q^{-1/2})\). Otherwise remove
+it and apply the full permutation estimate. If its shortened
+block is a singleton, dropping its distinctness requirement and
+renormalizing costs \(O_K((u+1)/q)\). Dropping a pair factor costs
+\(O_K(1/q)\). In both cases that coordinate is uniform on the
+reference slice and all density factors together are bounded.
+Projection to the other coordinates gives product uniform measure
+there. Inserting the extra letter makes the affected coordinate
+independent uniform. Restore any pair factor required by its final
+size at cost \(O_K(1/q)\) and average over the insertion.
+\end{proof}
+
+\begin{corollary}[Transfer of events]\label{dup:transfer}
+For any sequence of groups and partitions the following conditions
+are necessary and sufficient, with implications required for every
+sequence of events \(A\).
+\[
+\begin{array}{c|l}
+ P(A)\to0\ \Rightarrow\ U(A)\to0 & u=o(\sqrt q),\
+                    \mathbf1_{\{d=1\}}p=o(q)\\
+ U(A)\to0\ \Rightarrow\ P(A)\to0 & u=O(\sqrt q)\\
+ d_{\rm TV}(P,U)\to0 & u=o(\sqrt q),\quad p/(qd)\to0
+\end{array}
+\]
+For \(u/\sqrt q\to\lambda<\infty,\ p/q\to\rho\) and fixed \(d\),
+the limiting distance is
+\[
+ 1-\mathbb E\min\{e^{-\lambda^2/2},e^\rho(1-1/d)^Z\},
+ \qquad Z\sim\mathrm{Poisson}(\rho d),\qquad 0^0=1 .
+\]
+For \(d\to\infty\) only \(1-e^{-\lambda^2/2}\) remains.
+Uniformly in \(b\) the largest distance among partitions into
+\(b\) blocks is \(1-\tau_{b-1}+o(1)\).
+\end{corollary}
+\begin{proof}
+Under \(U\) the pair product is \(W=(q/(q-1))^p(1-1/d)^Z\),
+where \(Z\sim\mathrm{Bin}(p,d/q)\), independently of singletons.
+If \(d\ge2\), \(W\ge e^{-2Z/d}\) and \(\mathbb EZ/d=p/q\le1\).
+If \(d=1,\ p=o(q)\), then \(Z=0\) with high probability.
+Thus in the first regime \(U(D<\eta)\) becomes arbitrarily small
+as \(\eta\downarrow0\), proving transfer by splitting there.
+Bounded density gives the reverse transfer in the second regime.
+Since \(\operatorname{Var}w=(q/d-1)/(q-1)^2\),
+\(p/(qd)\to0\) gives \(W\to1\) in mean square.
+The limit formulas follow from
+\(\mathbb E_U\min(1,D)=\mathbb E_U\min(\tau_u,W)\) and the
+binomial probabilities. For fixed \(d\) and \(\rho>0\),
+\(Z=0\) has limiting probabilities \(e^{-\rho d}\) and
+\(e^{-\rho(d-1)}\) in the two models.
+
+Among \(c\sqrt q\) specified singletons a repeat is negligible
+legally and has limiting independent probability \(1-e^{-c^2/2}\).
+For \(d=1\) a zero pair sum requires the two copies to meet, of
+probability at most \(p/\binom{q+1}2\) for some pair. For
+\(u/\sqrt q\to\infty\) at least one of two equal halves of
+the singletons is repeat-free legally, an event negligible under
+\(U\). Passing to subsequences proves necessity. For bounded
+\(b/\sqrt q\) the pair product costs \(O(b/q)\) in \(L^1\) by
+telescoping, and \(u\le b-1\). Taking \(b-1\) singletons attains
+the bound. For larger ratios use the two halves on that partition.
+\end{proof}

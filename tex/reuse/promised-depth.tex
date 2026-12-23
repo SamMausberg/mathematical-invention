@@ -1,0 +1,85 @@
+\section{Depth and the promise}\label{sec:preparation}
+
+\begin{proposition}[Partial answers]\label{read:partial}
+At width 40 a fixed finite partial problem has optimal
+reading cost \(\Theta(n/D)\) on trees with the depth
+allowance of \S\ref{sec:intermediate}.
+\end{proposition}
+\begin{proof}
+Ignore blanks, giving empty its own answer. In one mode
+use \(a_i,b_i\) for \(1\le i\le3\) with singleton answer
+\(i\), and a common answer for all \(2a_i,2b_i\).
+Allow \(T_{ij}\), \(i\ne j\), with any submultiset of
+\(2a_i\) or \(2b_j\), giving five private answers per test.
+In the other mode all nonempty words on \(p_0,\ldots,p_3\)
+have one new answer. Here alone request the sum of indices
+modulo four later. No other requirements apply.
+Truncation after three letters in the first mode suffices.
+
+In each stretch of the preceding proof keep 36 states
+for the first mode including empty, splitting the doubles
+by letter type, and four for nonempty residues. A completing
+letter supplies the type. A bare test selects at most
+one double per record. Above the stretches add three
+possible records \(\{2a_i,2b_i\}\) and collapse the four
+residues. These extra records handle doubles made across
+children. Each is still resolved by a bare test. Test
+plus singleton is determined by index, and partial tests
+already identify their history. Read the stretch exits,
+simulating a final merge if needed.
+
+Call a proper wire bad if all-\(p\) inputs yield at most
+three symbols. A nonbad wire of size at least three needs
+all 35 first-mode answers and a split among doubles, since
+an outside test distinguishes \(2a_i,2b_j\) for \(i\ne j\).
+Thus singleton indices never split. A proper parent of
+two such nonbad children must be bad. For each \(i\)
+split a double across them. The two types now have identical
+operands. These three pairs need three different symbols
+by outside tests, forcing at least 37 first-mode states.
+
+Start at root distance
+\(j=\max(0,\lfloor\log_2(n/D)\rfloor-8)\), ignoring earlier
+leaves. In each remaining subtree assign leaves to their
+nearest bad ancestor within it, leaving one residual
+class per subtree. Its height \(h\) is at most
+\(D+\log_2 D+10\), using actual depth if smaller.
+Each class has at most \(4h+8\) leaves. Below either
+child of its top, large nonbad vertices on assigned paths
+form one chain since a fork forces a bad parent.
+At most two leaves depart per step through a small child
+and four at termination. Bad children give no assigned
+leaves. This also covers small tops.
+
+For \(j>0\) the ignored leaves and residual classes thus
+cost at most \(2^j(4h+9)<n/2\). For \(j=0\) lose at most
+one class. Choose one leaf per nonempty bad class. Their
+paths to the assigned ancestors are disjoint. On uniform
+independent \(p\)'s, fix all but one chosen leaf. At least
+two of its settings agree at its bad ancestor, changing
+the residue. Thus with probability at least half the
+reader must inspect that path. Sum expectations, using
+also the trivial one probe for bounded \(n/D\).
+\end{proof}
+
+\begin{proposition}[Sparse promises]\label{read:sparse}
+With blanks and C, A, B compute occurrence of A or B at
+width two. Later ask A parity if the active count
+\(i=\#\mathrm A+\#\mathrm B\) satisfies
+\(i\le g(\#\mathrm C)\), for a fixed nondecreasing
+nonnegative function. For \(k=\max\{i\le n:i\le g(n-i)\}\)
+positive and \(n\ge2\), the tree price is
+\(\Theta(k\log(1+n/k))\).
+\end{proposition}
+\begin{proof}
+Blank continuation forces local OR everywhere. In balance
+search only active subtrees, at most \(\min(2^j,k)\)
+at distance \(j\). Stop at the budget even off promise.
+On \(l=\min(k,\lfloor n/2\rfloor)\) B's and C elsewhere
+every B must be read individually to exclude a flip to A.
+Different supports have different transcripts, so
+\(4^t\ge\binom nl\ge(n/l)^l\). For \(g(x)=\sqrt x\)
+this gives order \(\sqrt n\log n\). The domain itself has no
+finite presentation since different active counts have
+distinct C thresholds.
+\end{proof}

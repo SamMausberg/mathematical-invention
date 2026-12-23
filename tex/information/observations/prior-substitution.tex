@@ -1,0 +1,225 @@
+\section{Substitution before a request}\label{sec:substitution}
+
+For a set of requests \(s\) and two nonempty classes
+\(E\subseteq D\), let \(0<c_s(u)<\infty\) for \(u\in D\).
+For \(r\ge1\) put
+\[
+ A_r(u)=\inf_{\substack{\pi\text{ on }E\\
+                   |\operatorname{supp}\pi|\le r}}
+             \sup_s \frac{\mathbb E_\pi c_s(v)}{c_s(u)},\qquad
+ A_r=\sup_{u\in D}A_r(u).
+\]
+Write \(P=A_1\) and \(A=A_\infty\), permitting any finite support
+when \(r=\infty\). The law may depend on \(u\). The request is
+chosen without observing the draw.
+
+\begin{proposition}\label{substitution:prior}
+For finitely many requests and \(a\ge0\), \(A\le a\) if and only if
+for every prior \(p\)
+\[
+ \inf_{v\in E}\sum_s p_s c_s(v)\le a\inf_{u\in D}\sum_s p_s c_s(u).
+\]
+If \(E\) is compact convex and each cost on it is convex and lower
+semicontinuous, \(A=P\), and the criterion holds for arbitrary
+request sets with finitely supported priors.
+\end{proposition}
+\begin{proof}
+Average a substitution with arbitrarily small slack. Conversely
+fix \(u\). The closed convex upper hull of the vectors \(c(v)\)
+contains \(a c(u)\), since a strictly separating functional would
+have nonnegative coefficients and normalize to a contradicting
+prior. Approximate in this hull and use positivity of the finitely
+many denominators. In the convex case the mean of the draw does
+at least as well in each coordinate. Compactness removes slack
+and gives the simultaneous assertion by finite intersection.
+\end{proof}
+
+\subsection*{Grids and positive rules}
+
+Use the streams of Section~\ref{sec:quadrature-streams} on
+the integer stages \(M\le m\le2M\), \(M\ge2\).
+Take \(E\) exact, \(D\) of Gram tolerance \(0\le\epsilon<1\).
+Charge the shortest paid prefix \(n_m\), equivalently \(n_m/m\).
+Only streams of finite cost on the interval are considered.
+Write
+\[
+ d_q(m)=q(1+\mathbf1_{m>q}),\qquad M\le q<2M,\qquad
+ I(x)=\sum_{m=M+1}^{2M}\frac{x_m}{m(m-1)} .
+\]
+
+\begin{lemma}[\leanref{Information/Observations/GridLottery}{79}{Grid mixtures}]\label{substitution:mixtures}
+Let \(c_M,\ldots,c_{2M}\) be positive and nondecreasing. Put
+\(y_m=\min(c_m,2c_M)\) for \(m>M\) and \(y_M=y_{2M}/2\).
+Among nonnegative mixtures
+\(x=\sum_q p_q d_q\) with \(x\le c\), the maximum of
+\(\sum_q p_q\) is \(I(y)\), attained at \(x=y\).
+\end{lemma}
+\begin{proof}
+The mixtures are precisely the nonnegative nondecreasing
+vectors with \(x_{2M}=2x_M\). Indeed the jumps give
+\(p_q=(x_{q+1}-x_q)/q\), since their costs at \(M\) sum
+to \(x_{2M}-x_M=x_M\). Summation by parts gives
+\(\sum p_q=I(x)\). One may first decrease \(c_M\) to
+\(\min(c_M,c_{2M}/2)\) without changing feasibility.
+Then \(y\) is the coordinatewise greatest feasible vector.
+\end{proof}
+
+\begin{theorem}\label{substitution:interval}
+For each stream \(u\in D\) take \(c_m=n_m(u)\) in
+Lemma~\ref{substitution:mixtures}. Then
+\[
+ A_\infty(u)=\frac1{I(y)},\qquad
+ A_1(u)=\min_{M\le q<2M}\frac{2q}{y_{q+1}},\qquad
+ \frac{A_1(u)}{A_\infty(u)}\le 2\sum_{m=M+1}^{2M}\frac1m .
+\]
+For every positive integer \(r\),
+\[
+ A_r(u)\le C_r A_\infty(u),\qquad
+ C_r=\frac{\ln 2}{r(1-2^{-1/r})}.
+\]
+\end{theorem}
+\begin{proof}
+Every exact stream dominates some \(d_q\). If its first cost is
+at least \(2M\), take \(q=M\). Otherwise the unique rule on
+that prefix last serves some \(q<2M\), and the next prefix costs
+at least \(2q\) since a shorter prefix would determine both
+measures uniquely through order \(q-1\) by
+Lemma~\ref{quadrature:persistence}.
+Conversely the regular \(q\)-gon followed by its missing midpoints
+attains \(d_q\). At \(M\) uniqueness forces all \(q\) points, and
+at \(q+1\) uniqueness below \(2q\) excludes any earlier prefix.
+
+Normalizing the largest mass gives the first formula.
+A single \(q\) costs a factor
+\[
+ \max(q/c_M,2q/c_{q+1})=2q/y_{q+1}.
+\]
+Multiply its minimum by \(I(y)\) and bound each summand separately.
+
+For \(h=(\ln2)/r\) round each \(y_m\) down on the same grid
+\(\exp(h\mathbb Z+U)\), with \(U\) uniform on \([0,h)\).
+The rounded vector \(x\) still doubles at the endpoints and has
+at most \(r\) strict increases. Each ratio \(x_m/y_m\) has mean
+\((1-e^{-h})/h\). Some shift therefore has
+\(I(x)\ge I(y)/C_r\). Normalize its jumps as above.
+\end{proof}
+
+\begin{theorem}\label{substitution:limit}
+Put \(C_\infty=1\), \(\kappa=\sqrt{(1+\epsilon)/(1-\epsilon)}\).
+If \(\kappa\sin(\pi/(2M))<1\), then for \(1\le r\le\infty\)
+\[
+ 1\le A_r\le C_r K,\qquad
+ K=\frac{2M}{\pi}\arcsin\!\left(\kappa\sin\frac{\pi}{2M}\right).
+\]
+At \(\epsilon=0\) all the factors equal one. With \(M\to\infty\)
+first, then \(\epsilon\downarrow0\) through positive values,
+both upper and lower limits equal \(C_r\). The same limits hold
+for nonincreasing positive tolerances \(\epsilon_m\to0\) with
+\(\log(1/\epsilon_m)=o(m)\), imposed stage by stage.
+In particular the limiting deterministic factor is \(2\ln2\).
+\end{theorem}
+\begin{proof}
+Rank at stage \(M\) gives the lower bound one by starting with
+an \(M\)-gon. By Lemma~\ref{quadrature:gaps} every gap at stage
+\(m\) has length at most \(K/m\), since
+\(x\mapsto\arcsin(\kappa\sin x)\) is convex from zero through
+\(\pi/(2M)\) by differentiation. Choose a gap of the paid
+\(M\)-prefix with probability its length \(d\).
+Take \(q=\min(2M,\lfloor K/d\rfloor)\) and start with the regular
+\(q\)-gon. If \(q<2M\), double it. The mean cost is bounded by
+\[
+ \sum_d d q(1+\mathbf1_{m>q})
+ \le K\sum_d(1+\mathbf1_{m>q})\le K n_m .
+\]
+Here gaps count with multiplicity. Each gap with \(m>q\)
+has split by stage \(m\), since \(md>K\). The paid prefixes
+are nested even if used supports change. Now apply
+Theorem~\ref{substitution:interval}.
+
+For sharpness take a stream with \(n_m\le c m\) at all sufficiently
+large stages, for any \(c>1/\ln2\), by Theorem~\ref{quadrature:lists}.
+Suppose a probability mixture of \(s\le r<\infty\) distinct grids
+has expected costs \(x_m\le a n_m\). Order its jump indices
+\(q_1<\cdots<q_s\) and put \(q_{s+1}=2q_1\).
+Combine the first and last constant portions using
+\(x_{2M}=2x_M\). Then
+\[
+ \begin{split}
+ 1=I(x)&=\sum_{i=1}^s x_{q_i+1}(1/q_i-1/q_{i+1})\\
+ &\le ac(1+1/M)\sum_{i=1}^s(1-q_i/q_{i+1})
+ \le ac(1+1/M)r(1-2^{-1/r}).
+ \end{split}
+\]
+Use the arithmetic-geometric mean inequality after padding the
+ratios by ones. Let \(M\to\infty\), then \(c\downarrow1/\ln2\).
+The upper bound has \(K\to\kappa\) for fixed tolerance.
+For varying tolerances use the upper estimate with \(\epsilon_M\)
+and the same construction at the prescribed precisions.
+\end{proof}
+
+\subsection*{Prescribed sections}
+
+In the graph of Section~\ref{sec:robustness}, take \(E\) to be
+the norm-one histories, \(D\) the correct histories of norm at
+most \(b=1+\delta\), and \(c_W\) the minimum norm of a section
+preserving the history. Use the same family of spaces for both
+classes. Write \(L=\log N\).
+
+\begin{lemma}[\leanref{Information/Observations/Transfer}{27}{Transfer of a section}]\label{substitution:transfer}
+Let \(H_*,U_*\) be sections on \(W_*\), and \(V\) a section on
+\(W\) agreeing with \(U_*\) on \(S\). If \(M:W\to D_0\) is a
+contraction and \(T:D_0\to W_*\) has norm at most \(b\) with
+\(TM|_S=\iota_S\), then
+\[
+ V+(H_*-U_*)TM
+\]
+is a section on \(W\) agreeing with \(H_*\) on \(S\), of norm
+at most \(\|V\|+b(\|H_*\|+\|U_*\|)\).
+\end{lemma}
+\begin{proof}
+The difference has zero boundary. Restrict to \(S\) and use
+the triangle inequality.
+\end{proof}
+
+\begin{theorem}\label{substitution:sections}
+For \(0\le\delta\le1\) and all sufficiently large sides as in
+Section~\ref{sec:robustness}, one has \(A=P\).
+For all spaces of informed price at most \(b\),
+\[
+                 P-1\asymp\min(L,\delta L^2).
+\]
+For the terminal spaces of Theorem~\ref{locality:excess}, put
+\(l=\log(2+\min(R,N))\) and \(X=\delta L+\min(l,\delta l^2)\).
+Then
+\[
+ cX\le P-1\le C\min\{L,\delta L^2,1+X\}.
+\]
+In particular \(P\asymp1+X\) uniformly, including radius one.
+\end{theorem}
+\begin{proof}
+All histories extend by linearity. Each cost is convex and
+continuous by extending any change on \(S\) along a fixed projection
+onto \(S\). Thus Proposition~\ref{substitution:prior} applies.
+For either family put \(L_*=\sup_W\min_{H\in E}c_W(H)\).
+Using the restriction of an informed section on each space gives
+\(P\ge L_*/b\). Theorem~\ref{robustness:cost} gives, for each
+\(U\in D\), an \(H\in E\) with
+\(q(U-H)\le C\min(L,\delta L^2)\). Extending the difference
+along the terminal reading adds at most this to every cost.
+Since every cost is at least one, this proves the common upper
+bound. For the full family \(L_*-1\asymp\min(L,\delta L^2)\).
+For the terminal family \(L_*-1\asymp X\) by
+Theorem~\ref{locality:excess}. Both lower estimates absorb
+the subtraction of \(\delta\) for large \(N\).
+
+For the remaining upper bound choose a terminal space \(W_*\)
+minimizing \(c_{W_*}(U)\) up to \(\zeta>0\). Take a strict
+history \(H\) with \(c_{W_*}(H)\le L_*\).
+Use the terminal presentation of \(W_*\) as \(T\) and negative
+terminal evaluation on each \(W\) as \(M\). Applying
+Lemma~\ref{substitution:transfer} to minimizing sections gives
+\[
+ c_W(H)\le c_W(U)+b(L_*+c_W(U)+\zeta).
+\]
+Letting \(\zeta\downarrow0\) yields \(P\le1+b(1+L_*)\).
+\end{proof}

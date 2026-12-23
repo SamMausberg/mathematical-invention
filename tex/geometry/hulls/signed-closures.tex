@@ -1,0 +1,101 @@
+\section{Counting mixed signed closures}\label{sec:mixed}
+
+Return to \S\ref{sec:grid-reuse}, using \(N\) for slot
+count, \(n\) for grid side, \(T=n^{2/3}\).
+Let \(H\) count lattice hulls including empty and \(M\)
+count feasible closures using both colors. Then
+\(q=2H+M\), counting failure once. Put
+\(K=4\zeta(3)/\zeta(2),\ s_0=(K/(2n))^{1/3}\),
+\(\lambda=6(K/2)^{1/3}\). Use natural logarithms.
+
+\begin{lemma}[Primitive directions]\label{grid:primitive}
+For nonzero primitive lattice vectors \(v\) write
+\(\ell(v)=\|v\|_1\). As \(s\downarrow0\),
+\[
+ \log Z(s)=\log\prod_v(1-e^{-s\ell(v)})^{-1}\sim K s^{-2},
+ \qquad \sum_v\frac{\ell(v)}{e^{s\ell(v)}-1}\sim 2K s^{-3}.
+\]
+Any sector of fixed positive angle contains
+\(\Omega(R^2)\) primitive vectors of lengths in
+\([R/2,R]\), uniformly in orientation.
+\end{lemma}
+\begin{proof}
+Before restricting to primitive vectors there are \(4a\)
+of length \(a\). Expand the logarithm and the geometric
+series. For \(h=1,2\) the sums
+\(\sum a^h e^{-ta}\) are bounded by \(C_h t^{-1-h}\)
+and asymptotic to \(h!t^{-1-h}\) at zero by differentiation.
+The two constants are thus \(4\zeta(3),8\zeta(3)\)
+by summable domination. Insert
+\(\sum_{r\mid\gcd(v_1,v_2)}\mu(r)\)
+by inclusion-exclusion. This scales \(s\) by \(r\)
+and multiplies the second sum by \(r\), giving summable
+majorants \(O(r^{-2})\) after normalization. Both constants
+acquire the factor \(1/\zeta(2)\) by absolute multiplication.
+Counting unit squares in the sector gives area with boundary
+error \(O(R+1)\). The same inversion through \(R\) gives
+area divided by \(\zeta(2)\) with error \(O(R\log R)\).
+\end{proof}
+
+\begin{theorem}[Strict shortfall]\label{grid:mixed}
+For some absolute \(\alpha>0\) and large \(n\),
+\[
+       \log H\le(\lambda+o(1))T,\qquad
+       \log M\le(\lambda-\alpha)T .
+\]
+\end{theorem}
+\begin{proof}
+A polygon is recorded by a start and edge multiplicities
+in cyclic order of primitive directions. Its taxicab
+perimeter is at most \(4n\). Thus up to polynomial factors
+the bound is \(e^{4ns_0}Z(s_0)\), with degenerate cases
+absorbed, giving the first estimate.
+
+For disjoint nonempty red and blue hulls \(R,B\) let
+\(D=R-B\). Directions \(u\) with \(\min_D u\cdot x>0\)
+form an open arc \(S\) of length at most \(\pi\).
+Trace minimizing vertices of \(R,-B\) on this arc.
+These lists generate the signed closure, reversing the
+second sign. Indeed slice the pointed cone of
+Proposition~\ref{grid:cone} by setting a positive form
+to one. Expose each vertex strictly in this slice and
+subtract the exposing level times the slicing form,
+taking the other rays strictly positive. This gives a
+line through the corresponding mark, strict on all others.
+Its linear part is nonzero by the opposite color and
+belongs after normalization to \(S\). The mark is a
+unique minimizing vertex in its list.
+
+The two step lists lie in a common open semicircle, by
+rotating the switching normals. Merged in angular order
+they trace the minimizing path of \(D\), simultaneous
+steps adding without cancellation. Each coordinate is
+monotone or turns once. An interior turning minimum is
+positive since the positive coordinate normal lies in
+\(S\), between the two adjacent switching normals or
+at a flat step. A turning maximum is negative for the
+same reason. Thus in \([-n,n]^2\) the variation per
+coordinate is at most \(2n\).
+
+Encode the second list with directions reversed, so each
+direction belongs to just one list. The two starts, angular
+cuts and order cost polynomial factors since there are
+\(O(n^2)\) candidate directions. If \(|S|\le\pi-\eta\),
+a sector of fixed width is missing. By Lemma~\ref{grid:primitive}
+the log product loses \(\Omega_\eta(s_0^{-2})\) on
+vectors of length at most \(1/s_0\).
+
+Otherwise \(D\) lies in a wedge of opening at most \(\eta\)
+around the midpoint direction. In the transverse coordinate
+its range is \(O(\eta n)\) and variation at most twice
+that by the one-turn property. Replace the transverse
+unit vector by a member \(e\) of a fixed \(\eta\)-net.
+The encoded multiplicities satisfy
+\(\sum a_v|e\cdot v|\le C\eta n\) by the length bound.
+Charge \(\ell(v)+|e\cdot v|\) in the product. The prefactor
+costs at most \(C\eta n s_0\) more in log. The product
+loses at least \(c s_0^{-2}\) in log uniformly, using a
+sector with \(|e\cdot v|\ge\ell(v)/3\) and lengths
+between \(1/(2s_0)\) and \(1/s_0\). Choose \(\eta\)
+small since \(n s_0^3=K/2\). Both savings are strict.
+\end{proof}

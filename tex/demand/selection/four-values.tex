@@ -1,0 +1,124 @@
+\section{Four possible records}\label{sec:planes}
+
+\begin{theorem}[\leanref{Demand/Selection/CosetBounds}{91}{Selection by arbitrary demand}]\label{sel:four}
+For \(d\ge2\) and \(K=4\), the exact least weighted
+cost is
+\[
+             n\bigl(\textstyle\sum_b w_b-
+                          \max_{\dim P=2} w(P)\bigr).
+\]
+Every adaptive savings vector divided by \(n\) is dominated
+by the inclusion probabilities of a random plane.
+Any request of weight above two thirds of the best
+plane weight is free in every optimum.
+\end{theorem}
+\begin{proof}
+Exclude zero demand and normalize the maximum plane weight
+to one. Let \(m=\max w_b\ge1/3\). First suppose
+\(m\le3/5\). Put
+\[
+ \lambda=(1-m)/2,\quad g=m-\lambda\in[0,2\lambda],\qquad
+ v_b=\min(m-w_b,2(w_b-\lambda)_+,\lambda).
+\]
+Here \(0\le v_b\le w_b\). Apply the spectral bound of
+Lemma~\ref{sel:slice} to \(v\) and the local one to
+\(w-v\), summing over classes. Since \(\sum p^2\ge1/4\)
+and \(\sum p=1\), it suffices to prove on each nonempty
+slice
+\[
+ (w-v)(L)+\frac4u\sum_b v_b|\widehat{1_S}(b)|^2
+                       \le1+\lambda(1/u-4).
+\]
+Indeed multiply by \(u\) and sum over at most four cells
+at fixed other inputs. The right sides then sum to at
+most one. On the left the local terms dominate
+\(\sum_b(w_b-v_b)s_b\) after averaging and summing over
+slots. The spectral terms similarly dominate
+\(4(\sum p^2)\sum_b v_b s_b\).
+
+Write \(s=|L|\), so \(u\le1/s\), and let \(D\) be the
+largest \(v\)-mass of any other coset of \(L\), zero
+if absent. Squared coefficients are constant on each
+coset, equal to \(u^2\) on \(L\), with total \(u\).
+The left side is therefore at most
+\[
+             w(L)-(1-4u)v(L)+4(1/s-u)D.             \tag{*}
+\]
+For \(s=1\) this is \(4(1-u)D\le D/u\).
+The two sloping bounds on \(v_b\) meet at \(w_b=1/3\),
+so \(D\le\min(\lambda,m-1/3)\le\min(\lambda,1-3\lambda)\).
+These last two values are the endpoints of
+\(\lambda+u(1-4\lambda)\).
+
+For \(s=2\) write \(z,v\) for the weights at the nonzero
+member and \(x=2u\). We need
+\[
+             2(1-x)(D-v-\lambda/x)\le m-z-v.
+\]
+This holds if \(A=D-v\le\lambda\). Otherwise the maximizing
+pair has both \(v\)-weights positive, so its plane gives
+\(D\le2(1-z-2\lambda)=2(m-z)\), also \(D\le2\lambda\).
+The left side is at most \(2(\sqrt A-\sqrt\lambda)^2\)
+by the arithmetic-geometric mean inequality. This is at
+most \((A-\lambda)/2\) since
+\(\sqrt{A/\lambda}\le\sqrt2<5/3\). Use \(v\le\lambda\)
+for the conclusion.
+
+For \(s\ge4\) the excess of (*) over the target increases
+with \(u\) since its derivative is at least
+\(-4s\lambda+\lambda/u^2\ge0\). At \(u=1/s\) the case
+\(s=4\) is the plane bound. For \(s\ge8\) put
+\[
+ y_b=w_b-\lambda\quad(b\ne0),\qquad
+ R(y)=y-(1-4/s)\min(g-y,2y_+,\lambda).
+\]
+We need \(\sum_{b\in L\setminus\{0\}}R(y_b)\le g\).
+Take a maximizing \(y_a=Z\) there and put \(h=g-Z\).
+The remaining pairs \(b,b+a\) have \(y\)-sum at most \(h\).
+
+If \(Z\le g/2\), then \(R(y)\le0\) for \(y\le g/4\).
+Above \(g/4\) the minimum is at least \(g/2\), giving
+\(R(y)\le2g/s\). When both exceed \(g/4\), their
+contributions sum to at most \(4g/s-Z\le2g/s\).
+Count the singleton and \(s/2-1\) pairs.
+If \(Z>g/2\), then \(R(Z)=g-(2-4/s)h\).
+For \(y\le g/2\) the minimum is at least \(y\), giving
+\(R(y)\le4y/s\). A pair of such values contributes at
+most \(4h/s\). If one exceeds \(g/2\), its minimum is
+at least \(h\), giving the same pair bound. Summing
+proves the claim.
+
+Now take \(w_a=m\). For \(m\ge2/3\) keep the larger
+saving on each pair \(b,b+a\) off \(\{0,a\}\). Each
+pair has weight at most \(1-m\). The paired bound gives
+\[
+             \sum w_b s_b\le3(1-m)n+(3m-2)s_a\le n .
+\]
+For \(3/5<m<2/3\) write
+\(m=(1-\theta)3/5+\theta\,2/3\).
+Dominate the demand by mixing a residual vector of maximum
+\(3/5\) with the paired inequalities divided by three.
+On each pair of weights \(b\ge c\) allocate fractions
+\[
+       P=\min(1,1/2+3(b-c)/(2\theta)),\quad 1-P
+\]
+of the transversal choice independently. Set the residual
+at \(a\) to \(3/5\), and on the pair to
+\[
+          \frac{(b-\theta P/3)_+}{1-\theta},\qquad
+          \frac{(c-\theta(1-P)/3)_+}{1-\theta}.
+\]
+For \(P<1\) the unclipped numerators coincide. For \(P=1\)
+the first is at least the second and both are nonnegative.
+Thus the sum is at most \(2/5\) by \(b+c\le1-m\).
+A plane missing \(a\) with any residual at most \(1/5\)
+therefore costs at most one. Otherwise its three members
+each received the entire transversal choice in their
+respective pairs. Subtraction of \(\theta\) in total and
+division by \(1-\theta\) preserve the bound one.
+This proves the interpolation. The small-weight argument
+uses only the plane upper bound and \(1/3\le m\le3/5\),
+so it applies to the residual. Above two thirds the last paired bound forces
+\(s_a=n\). The all-zero case is immediate. Apply
+Theorem~\ref{sel:dual}.
+\end{proof}

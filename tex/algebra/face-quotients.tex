@@ -1,0 +1,59 @@
+\section{Quotients by face sums}\label{sec:face-quotients}
+
+For a collection \(S\) of faces of the \(r\)-cube let
+\(D(S)=\mathbb Z^{2^r}/\langle u_a:a\in S\rangle\), where \(u_a\)
+is the indicator of the vertices of \(a\).
+
+\begin{theorem}\label{face:quotient}
+Let \(A\) be a nontrivial finite abelian group. The least number \(N=2^r\)
+of vertices for which \(D(S)\simeq A\) using only vertices, edges and
+squares satisfies
+\[
+ \log_2|A|\le N\le 512\log_2|A|.
+\]
+\end{theorem}
+\begin{proof}
+Some \(N\) relations have nonzero determinant, divisible by \(|A|\).
+Each row has norm at most two, giving the lower bound.
+
+Change the sign of each generator of odd Hamming weight.
+A selected vertex sets its generator to zero, an edge equates its ends,
+and a square with one corner zero makes the opposite corner the sum
+of the other two. For a cyclic factor of order \(n\), start with \(v=x\)
+and read the binary digits of \(n\) after its leading one. For each
+digit \(b\), form \(z=v+v\), then \(v'=z+bx\). Pass \(x,v'\) to the
+next step as \(x,v\). Set the final output to zero.
+
+Here is an embedding of these relations. Use one eight-dimensional cube
+per digit. The first four coordinates give sixteen sites. In the layer
+where the last four coordinates vanish, choose two disjoint squares and
+three further sites for the input, output and \(x\). Use one square for
+each addition. Mark each nonzero slot by the variable it represents
+among \(x,v,z,v'\), identifying \(v\) with \(x\) at the first step.
+For each variable use a distinct unit vector in the last four coordinates.
+Join all its occurrences by edges to their copies in that layer and
+connect the copies by a tree in the layer. Different trees are disjoint.
+Set every unused vertex to zero.
+
+Take the product with a cube of the least power-of-two size at least the
+total number of digits used. Traverse its vertices in Gray code order,
+one step per vertex. Alternate the two sites for input and output so
+that successive steps for one factor join by edges there and at the
+site for \(x\). Use no such edges between factors. Set unused copies
+to zero. Eliminating the equalities and intermediate sums leaves one
+relation \(nx=0\) per factor. The total digit count is at most
+\(\log_2|A|\), giving the asserted bound.
+\end{proof}
+
+\begin{corollary}\label{face:exponents}
+Two nontrivial finite abelian groups give the same determination
+relations for all the face sums of Theorem~\ref{early:addition} in
+every dimension \(r\ge2\) if and only if their exponents agree.
+\end{corollary}
+\begin{proof}
+Equal exponents suffice by Proposition~\ref{early:span}.
+In the cyclic construction for \(n\ge2\) omit the final zero relation.
+The remaining quotient is infinite cyclic, with output \(\pm nx\).
+The selected faces determine that output exactly when the exponent
+divides \(n\). These tests determine the exponent.
+\end{proof}

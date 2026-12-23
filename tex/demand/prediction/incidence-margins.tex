@@ -1,0 +1,114 @@
+\section{When every maximizing pair gives one parity}\label{sec:margins}
+
+Suppose all differences of \(m\) requests are affine.
+On their varying coordinates \(X\), \(|X|=d\), write them
+as \(H_{A_i}=H\oplus P_{A_i}\) with incidences \(w_j\le m/2\)
+by majority shift. Use zero counts outside. Each request
+is fair after at most \(d\) fixings, and \(H\) is fair
+given \(X\) and up to three more bits. Write \(T\) for
+ties and \(\gamma_1,\gamma_2,\ldots\) for positive margins
+\(m-2w_j\) in increasing order with multiplicity.
+
+\begin{theorem}[Margins and matching]\label{predict:margins}
+The optimum is \(\sum w_j\), attained exactly by \(H_B\)
+for \(B\subseteq T\). In Section~\ref{sec:paired-failure}
+the largest increment is zero for zero or at least three
+ties, and \(\gamma_1\) for two ties \(t,u\), attained by
+\(x_t H,x_t H_u\).
+
+With one tie \(t\) the increment is \(\gamma_2\) unless
+\(\gamma_2<\gamma_3\) and the first two directions can
+be ordered \(i,j\) with neither \(H_i,H_{tj}\) requested.
+In that case put \(V=\{t,i,j\}\) and let \(r_{ab}\) count
+rows meeting \(\{a,b\}\) once. The increment is
+\[
+ \min\left\{\gamma_3,\ 2m-\sum_{v\in V}w_v+
+    \min_{\{a,b\}\subset V}\min(r_{ab},m-r_{ab})\right\}
+ >\gamma_2 .
+\]
+Exactly the passing pairs maximize, all with XOR \(P_V\).
+\end{theorem}
+\begin{proof}
+For any Walsh support \(B\) of the sign of \(h\oplus H\)
+each request costs at least
+\(\min(d+1,|A_i\triangle B|)\) by prescribed predictions
+and degree. An outside index costs at least \(m\) extra
+in total. Inside \(X\) the sum is baseline plus the margins
+in \(B\), attained by the shift. Below increment \(m\)
+the correction uses only \(X\), and decision depths of the
+request corrections are exact by balance. At equality
+every shifted support attains the depth for each request.
+A homogeneous sign of depth equal to degree is a monomial.
+All top terms contain the root by leaf expansion, so restrict
+there and induct.
+
+A one-probe splice at \(H_B\) has sign
+\((l_0+l_1)/2+(-1)^{H_B}(l_0-l_1)/2\)
+for signed literals or constants. For labels with at most
+one outside coordinate the first term is exactly the part
+of degree at most one, by the second fairness hypothesis.
+Identical guesses fail harmlessness. Opposite guesses give
+a shift covering just labels within distance one. Otherwise
+the low part determines the unordered guesses. On their
+disagreement hyperplane any other covered label differs
+by a parity constant there, hence by zero or the defining
+support. Such a splice covers at most two labels.
+
+For positive loss each column must cover some optimum.
+A permitted shift covers at most one optimum, settling three
+or more ties. A unique optimum is immediate. Two distinct
+double outside shifts give eligible columns in these cases.
+For two ties the four vertices require two genuine splices
+and leave a smallest positive flip uncovered. The stated
+products cover opposite edges, since \(x_jH_B\) covers
+\(B,B+j\). Below this increment only the tied variables
+can occur. A nonmonomial two-bit sign has all four coefficients
+nonzero and costs two on those bits after each shift, hence
+at least \(m\) extra.
+
+With one tie each question covers one endpoint and misses
+the other. Each positive direction supplies two further
+labels by flipping it at either end. A genuine splice
+can cover one further label, a shift both in just one
+direction. Thus three directions suffice for an upper bound,
+and exceeding \(\gamma_2\) forces exactly the matching
+stated. To attain \(\gamma_2\) use \(x_iH,x_iH_t\) for
+the unique cheaper positive direction if present and an
+outside direction otherwise. Their nonzero low part excludes
+requests and free optima. The two-variable argument applies
+again below that price.
+
+A passing pair covers the entire three-cube by opposite
+unit balls. Below increment \(\gamma_3\) all support lies
+there. Every nonmonomial defeats both questions by fairness
+after one probe. Odd negative count gives full spectrum
+by reduction modulo four. Otherwise coefficients are
+multiples of one half. By Parseval a nonmonomial has four,
+forming an affine plane since squaring the sign forces
+cancellation of each pair sum. Fixing one coordinate leaves
+two free and costs at least \(m\) extra. Full spectrum
+and the odd three-coordinate plane require degree three.
+The even plane also needs three probes since its three
+quadratic terms have no common root. Any outside parity
+factors must be queried first to attain the degree bound,
+giving the same contradiction. A plane constraining two
+bits costs two when shifted to odd parity there and three
+when even. Choose the rarer class to cost three. This is
+attained by using the third bit to choose which constrained
+bit to return, optionally shifting by one of them. After
+each shift read the selector first. This gives the formula
+since \(2m-\sum_V w_v=(m+\gamma_1+\gamma_2)/2>\gamma_2\).
+\end{proof}
+
+\begin{example}[Identical counts]\label{predict:rows}
+Repeat ten rows \(s\) times with a fresh private bit per
+row and a common parity on \(10s+4\) other bits. Include
+\(t\) on odd rows, \(i\) on rows one through four and \(j\)
+either there too or on rows three through six. Joint prices
+are \(30s,33s-2\), with the same maximizing pairs.
+\end{example}
+\begin{proof}
+The baseline is \(23s\), positive margins start
+\(2s,2s,10s-2\), and both assignments pass.
+The least minority count changes from zero to \(4s\).
+\end{proof}

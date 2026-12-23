@@ -1,0 +1,213 @@
+\section{A single exceptional value}\label{sec:storage}
+
+Let \(n\ge4\), \(k=n+1\), \(W=\mathbb F_2^n\times\mathbb F_2\)
+and \(H(x,z)=z+\mathbf1_{\{x=0\}}\).
+For \(X\in W^r\) adjoin \(D\) arbitrary functions
+\(U_j:W^r\to W\). Let \(D_r\) be the smallest \(D\) for which
+\[
+ X\longmapsto H^{\times kr}\bigl(P(X,U(X))+t\bigr)
+\]
+is a bijection onto \(\mathbb F_2^{kr}\) for some fixed
+\(t\in W^{kr}\) and binary \(kr\times(r+D)\) matrix \(P\)
+acting by scalar combinations of whole words.
+
+\begin{theorem}\label{store:spike}
+Write \(h_2\) for binary entropy in bits. Let \(\delta\)
+be the unique root in \((2^{-n},1/4)\) of
+\[
+ (n-1)h_2(\delta)=(1-\delta)\log_2(2^n-1)-n/k .
+\]
+For fixed \(n\), as \(r\to\infty\),
+\[
+ D_r=\bigl(k(1-h_2(\delta))-1\bigr)r+\Theta_n(\log r).
+\]
+\end{theorem}
+
+\begin{proof}
+All logs are binary unless otherwise indicated. Write
+\(Q=2^n,\ L=kr,\ h=h_2,\ a=1-h(\delta)\).
+The root equates \(1-h(t)\) and \(1/k+D_2(t\Vert1/Q)/n\),
+where \(D_2\) is binary relative entropy. The former decreases
+and the latter increases between \(1/Q\) and \(1/4\).
+At \(1/Q\) the former is larger since \(h(1/16)<1/2\).
+At \(1/4\) it is smaller by \(h(1/4)>0.81\) in the original equation.
+Thus \(a>1/k\).
+
+\emph{Lower bound.}
+Put \(b=r+D,\ R=b-aL\). For uniform input let \(J\) be the rank
+of the rows of \(P\) at which the first \(n\) bits vanish after
+translation. A basis of these rows, specified by its indices,
+determines all such rows by linear dependence and the offsets.
+Together with the \(b\) last bits this determines the output. Hence
+\[
+ \Pr(J\le j)\le 2^{b-L}\sum_{i\le j}\binom Li,\qquad
+ L\le b+Lh(\mathbb EJ/L)
+\]
+by counting and subadditivity. Under independent uniform first
+\(n\) bits on all \(b\) slots, any \(i\) independent equations hold
+with probability \(Q^{-i}\). Expanding over subsets of the chosen
+basis gives \(\mathbb E_0\lambda^J\le(1+(\lambda-1)/Q)^L\)
+for \(\lambda\ge1\). The divergence from this law is at most
+\(n(b-r)\). Tilting by \(\lambda^J\) with
+\(\lambda=\delta(Q-1)/(1-\delta)\) and using the root equation gives
+\[
+ nR\ge v(\mathbb EJ-\delta L),\qquad v=\log\lambda>0 .
+\]
+The entropy bound implies \(R\ge0\) by concavity.
+Assume \(R\le\log L\) and set \(u=h'(\delta)\).
+In a fixed small neighbourhood of \(j/L=\delta\), Stirling's
+formula, the geometric bound on successive binomial terms and
+concavity give
+\[
+ \Pr(J\le j)\ll_n L^{-1/2}2^{R+u(j-\delta L)} .
+\]
+Below the neighbourhood the tail is exponentially small.
+Summing up to \(\delta L+(\tfrac12\log L-R)/u\) bounds the expected
+shortfall by \(O_n(1)\). Thus
+\(R\ge v\log L/(2(nu+v))-O_n(1)\).
+
+\emph{A letter distribution.}
+Let \(E=(M,z)\), with \(z\) independent and fair, and \(M\) of
+mass \(\delta\) at zero and uniform elsewhere. For \(U\le W\)
+write \(E_U=E+U,\ l=k-\dim U\). We claim, with \(\mathsf H\)
+denoting entropy,
+\[
+ l-\mathsf H(E_U)\le l(a-1/k),\qquad
+ 1+l-\mathsf H(E_U,H(E))\le la .
+\]
+A rank \(j\) projection \(M_j\) has entropy at least
+\(j\mathsf H(M)/n=j(h(\delta)+1/k)\) by linear invariance and
+decreasing conditional increments. The same proportional bound
+holds conditionally on \(M\ne0\). If \(U\) contains the last
+direction the answer is independent of the projection. Otherwise
+the quotient has coordinates \((M_j,z+\ell M)\) for \(j=l-1\).
+It remains to show
+\(\mathsf H(M_j,\mathbf1_{\{M=0\}}+\ell M)\ge(j+1)h(\delta)\).
+If \(\ell\) factors through the projection, use
+\(h(\delta)+(1-\delta)(j/n)\log(Q-1)\) and \(h(\delta)<n/k\).
+Otherwise take \(\ell\) as last coordinate. By exchangeability
+given the displayed bit, the entropy is concave in \(j\).
+At zero the bit mass
+\(\delta+(1-\delta)Q/(2Q-2)\) lies between \(\delta\) and
+\(1-\delta\). At \(n-1\) only a zero projection can leave uncertainty,
+of at most \(\delta+(1-\delta)/(Q-1)<n/k\) bits on average.
+This proves the claim.
+
+\emph{Construction.}
+Start with \(b=\lceil aL\rceil\) slots. Partition the \(L\) rows
+into \(m\) groups of sizes between \(g=\lceil C\log L\rceil\)
+and \(2g\), with \(C\) a large fixed constant. Use \(m\) of the
+\(b-r\) helper columns for their indicators. Choose the other
+columns and the offset independently and uniformly.
+For each position \(i\) retain strings \(s\in W^b\) for which
+\(w=Ps+t\) has prescribed letters in the group of \(i\) and
+empirical law \(\mu\) on the remaining \(L'\) rows obtained by
+rounding the law of \(E\) to counts. Prescribe the letters so that
+adding a fixed nonzero vector in the first \(n\) bits changes \(H\) at
+\(i\) alone in its group. Thus each retained input-output pair
+\((X,Y)\) also permits \((X,Y+e_i)\) by changing the group helper.
+
+We show that one choice works for all \(i\), with positive count
+\(Z\) of retained strings for each \(i\) and both marginal collision
+probabilities at most \(L^{O(1)}2^{-L}\) under uniform retention.
+Fix \(i\), and two strings. Let \(U\) span the differences in
+the random columns' slots. Given \(w\), the second image in
+group \(j\) is independently uniform in each row in the coset
+of the first letter shifted by the group helper difference
+\(c_j\in W/U\). For input collisions set \(B(w)=w+U\) on letters,
+and for output collisions set \(B(w)=(w+U,H(w))\).
+Put \(\pi=B_*\mu\) and \(F(c)=\sum_z\sqrt{\pi(z)\pi(z+c)}\),
+shifting only the coset.
+
+Weight each letter of both images by
+\(\mu(w)/\sqrt{\pi(B(w))}\), zero off the support.
+For one unforced row the expected product with the required category
+displacement is \(2^{-k-\dim U}F(c_j)\), by summing within categories.
+On two strings of the required type the total weight on unforced rows
+is \(2^{L'(-2\mathsf H(\mu)+\mathsf H(\pi))}\).
+Dropping the type restrictions after weighting and dividing by the
+square of the retention probability bounds the relative contribution
+by
+\[
+ L^{O(1)}2^{L(l-\mathsf H(B(E)))}\prod_{j\ne j(i)} F(c_j)^{|G_j|},
+\]
+where \(G_j\) is group \(j\). Indeed the type has at least
+\(2^{L'\mathsf H(\mu)}/(L'+1)^{|W|}\) strings. Rounding and the
+forced group cost \(O(\log L)\) in the exponent.
+
+At fixed first string there are at most \(2^{\dim U(q-m)}\)
+differences on random columns, with \(q=b-r\) for equal inputs
+and \(q=b\) for equal outputs. Each group has \(2^{\dim U}\)
+lifts per displacement. Dividing the expected collision counts
+by \((\mathbb EZ)^2 2^{-L}\) therefore gives, up to polynomial
+factors, the sums over \(U\) of
+\[
+ 2^{-l(b-r)+L(l-\mathsf H(E_U))}S_U,\qquad
+ 2^{-lb+L(1+l-\mathsf H(E_U,H(E)))}S_U,
+ \quad S_U=2^l\prod_{j\ne j(i)}\sum_c F(c)^{|G_j|}.
+\]
+Strict entropy inequalities absorb \(S_U\le2^{lm}=2^{o(L)}\).
+At equality no nonzero shift preserves the limiting category law.
+Otherwise enlarging \(U\) by that direction decreases both entropy
+and \(l\) by one, contradicting the corresponding inequality.
+By strict Cauchy--Schwarz and finiteness, all nonzero affinities
+in these cases are bounded away from one for large \(L\).
+Hence \(S_U=O(1)\) for sufficiently large \(C\).
+
+For \(\mathbb EZ^2/(\mathbb EZ)^2\) use the input calculation
+without requiring equal inputs or including \(2^L\), gaining
+\(2^{-lr}\). For \(U=W\) the images are independent, contributing
+at most one. The relative variance is exponentially small.
+Chebyshev's inequality and Markov's inequality on the collision
+counts with factor \(10L\) now suffice by a union bound.
+
+\emph{Completion.}
+For each \(i\) discard pairs incident to either marginal density
+above four times the common polynomial collision bound after
+multiplying by \(2^L\). At most half the mass is lost, leaving
+polynomially bounded densities relative to uniform after normalization.
+
+A polynomial list of such densities on the binary \(L\)-cube
+can be brought within \(\epsilon\) of one everywhere by averaging
+over one translation space of dimension \(O(\log L)\), for
+inverse polynomial \(\epsilon\). Indeed subtract one and denote
+the centred functions by \(f_j\), bounded in modulus by \(K\ge1\).
+Averaging with a random translate halves the expected sum of
+second moments. Reduce it to \(\epsilon K/8\) and put \(\lambda=\lambda_0=1/K\).
+Then
+\[
+ \ln\left(1+\sum_{j,\pm}(\mathbb E\exp(\pm\lambda f_j)-1)\right)
+ \le\lambda\epsilon/4
+\]
+by the quadratic bound on \([-1,1]\).
+Average with a random translate and double \(\lambda\).
+Each moment squares in expectation. Since all excesses are
+nonnegative, a choice at most doubles the logarithm.
+After \(s\) steps each signed value is bounded by
+\(\epsilon/4+L\ln2/(2^s\lambda_0)\), as required.
+
+Smooth input densities to tolerance \(1/2\). Each translation
+generator costs at most \(k\) helper columns to cancel its image
+in the rows by expansion in a basis of \(W\). Reweight to uniform
+inputs, at most doubling output densities. Smooth all base output
+densities to tolerance \(\epsilon=1/(8L)\). Each mask generator
+costs one helper column by the last bit of \(W\).
+These changes preserve both output choices at each input.
+
+Choose \(i\) uniformly, then a pair, then a fair choice between its
+two outputs. For an output set of uniform mass \(p\), let \(F(X)\)
+be the conditional hit probability. The fraction of neighbouring
+inputs is at least \(\mathbb EF+\mathbb E F(1-F)\), since
+\(2F-F^2\le\mathbf1_{\{F>0\}}\).
+The first term is at least \(p-\epsilon\min(p,1-p)\).
+Conditioning further on the pair bounds the second below by
+\[
+ \frac{1-\epsilon}{4L}\sum_i
+ \mathbb E_{\rm unif}(1_S(y)-1_S(y+e_i))^2
+ \ge (1-\epsilon)p(1-p)/L ,
+\]
+where \(S\) is the output set, by expansion in binary characters.
+Thus Hall's condition holds. Choose a perfect matching and fix
+the helper values witnessing each edge. The extra cost is
+\(O_n(\log L)\).
+\end{proof}

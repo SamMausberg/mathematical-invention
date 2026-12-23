@@ -1,0 +1,91 @@
+\section{Pricing several forbidden operations}\label{sec:limits}
+
+\begin{theorem}[Length constraints in the reading program]\label{runs:program}
+Return to fixed finite commutative questions, unrestricted
+depth and \(|P|\le W\). Specify finitely many finite machines
+whose initial states are fixed by blank, requiring state
+decoding or bijective state decoding on runs.
+Limit all runs of machine \(a\) to \(\lfloor n^{\alpha_a}\rfloor\),
+\(0<\alpha_a\le1\). At joint width bounded cost remains possible.
+Below it a computable piecewise affine function \(\beta\)
+with rational coefficients gives
+\[
+          n^\beta/\log n\lesssim t(n)\lesssim n^\beta\log n.
+\]
+At zero exponent the price is \(\Theta(\log n)\).
+\end{theorem}
+\begin{proof}
+Balanced trees at or above \(U\),
+satisfy the limits eventually. Use Theorem~\ref{price:log}
+below joint width there. Otherwise augment each interval
+type of \S207 by the transformation it induces on the following
+finite memory for each machine. Try each attainable raw start
+with the initial machine state. Propagate the relation of
+possible raw and machine pairs under all letters. Kill trials
+on ambiguity, also on reverse ambiguity for bijections.
+Some trial surviving means the interval is good. Store the
+whole transformation including initialization for an empty
+history. Good words are closed under factors by prefix blanks.
+
+Use Lemma~\ref{price:forest} on the augmented semigroup and
+the templates of \S209, now allowing repetitions with trivial
+full list. Compute \(C,B\) by the exponent rules of
+Theorem~\ref{price:power}, omitting all trivial charges.
+Minimize \(z\) over templates starting with a raw letter and
+nonnegative \(x_i,y\) subject to
+\[
+ y+\sum_i x_i=1,\quad C\le z,\quad y+B\le z,\qquad
+ \sum_{j\text{ nested in }i\text{ or }j=i}x_j\le\alpha_a
+\]
+for every repetition \(i\) whose augmented type is good
+for \(a\). Take the least optimum. Fixed witnesses and
+vertex bases give the asserted finite description.
+
+Use multiplicities \(\max(1,\lfloor\delta n^{x_i}\rfloor)\)
+and enough chains, \(O(n^y)\). Apply the conditional charges
+of Proposition~\ref{price:repeat} and the grouping construction
+of Theorem~\ref{price:power}. When all full-list tests are
+trivial the repeated-pair argument in Theorem~\ref{price:log}
+still works for variable copies. A long stretch in one raw
+component has determined output sum given the entering pair
+and exit, since the proof uses only the common relation.
+Find component changes by binary search. Short stretches
+and crossings require boundedly many full child calls.
+This adds a logarithm by maximum up to constants, with
+bounded nesting, hence one logarithmic factor overall.
+
+At a bad repetition a good factor cannot contain a whole
+copy. It meets at most two partial copies and fixed buffers.
+Induction bounds its length by a constant times one plus
+the largest good nested repetition length. Each growing
+such length gains a factor \(\delta\). Truncate the last
+chain by deleting a suffix, simulating it with blanks for
+reading. Any path uses one chain, possibly a reversed first
+step or recoded exit, then \(O(\log n)\) balanced gates.
+Small fixed \(\delta>0\) thus enforces the literal limits.
+
+Conversely use the dyadic bins of Theorem~\ref{price:power}
+with \(T\) a sufficiently large constant times \(t+1\).
+Some path to a leaf of length \(l\) in bin scale \(b\)
+satisfies \((T/b)(1+l)\gtrsim n/\log n\), with full budget
+\(T\) and standalone group budget \(O(b)\). Choosing one
+actual side leaf and blanking the rest preserves every
+extracted run on the tree. Apply Lemma~\ref{price:extract}
+with augmented types. Its selection uses unit charge even
+when all repeated lists are trivial, with no need to bound
+fanout by \(T\). The product of extracted multiplicities is
+comparable to \(1+l\), and each nested product is bounded
+by a constant times the original node length. Good nodes
+therefore obey their limits. With \(x_i=\log_n k_i\),
+\(y=\log_n(T/b)\), length and cost inequalities hold to
+\(O(1/\log n)\) at \(z=\log_n T\). Shrink the \(x_i\)
+by a common \(1-O(1/\log n)\) to meet all positive limits.
+Scale down any excess total or fill a deficit by increasing
+\(y\) by at most \(\log_n\log n+O(1/\log n)\).
+Only \(y+B\) increases, with coefficient one. This gives
+the stated lower bound. Use the logarithmic obstruction
+for zero.
+\end{proof}
+
+This test prices powers. It does not decide all logarithmic
+losses at positive power or impose constant length limits.
